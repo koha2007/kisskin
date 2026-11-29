@@ -66,8 +66,8 @@ interface Body {
   /** 9룩 컬렉션 생성 — 무료 1회를 건드리지 않고 항상 크레딧 차감(_packs.ts collection 참고) */
   collection?: boolean
   /** 무료권 풀 — 'lucky' = 럭키 메이크업(따로 1장). 미지정 = 2026 메이크업(makeup 풀).
-   *  'paint'(페이스 페인팅)·'hair'(헤어 컬러) = 2026-11-11 추가, 무료권 없이 항상 크레딧 1개 */
-  pool?: 'makeup' | 'lucky' | 'paint' | 'hair'
+   *  'paint'(페이스 페인팅)·'hair'(헤어 컬러) = 2026-11-11 추가, 'color'(색으로 찾기) = 2026-11-29 추가 — 무료권 없이 항상 크레딧 1개 */
+  pool?: 'makeup' | 'lucky' | 'paint' | 'hair' | 'color'
 }
 
 export async function onRequestPost({ request, env }: { request: Request; env: Env }) {
@@ -109,7 +109,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
 
   // ── 결제 경로 판정: 사용자가 고른 pay 그대로(_freeUsage.resolveTier) ──
   // 무료권/크레딧은 사용자가 고른다(body.pay) — 우선순위 없음. 9룩 컬렉션은 항상 크레딧.
-  const creditOnly = !!body.collection || body.pool === 'paint' || body.pool === 'hair'
+  const creditOnly = !!body.collection || body.pool === 'paint' || body.pool === 'hair' || body.pool === 'color'
   const picked = creditOnly ? 'credit' : await resolveTier(body.pay, used, FREE_LIMIT, async () =>
     creditsConfigured(env) && (await getBalance(env, user.id).catch(() => 0)) > 0)
   if (picked === 'free_pass_used') {

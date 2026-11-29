@@ -36,6 +36,8 @@ interface Props {
   refreshKey?: number
   /** 갤러리 올리기(룩 id) */
   galleryLook?: string
+  /** 완성본이 나오면 호출(색으로 찾기: 입술 색 일치도 재기) */
+  onResult?: (image: string) => void
 }
 
 const KO = {
@@ -59,7 +61,7 @@ const EN: typeof KO = {
   cmp: [['How', 'Colour or design laid over your photo', 'AI repaints light, shadow and texture'], ['Time', 'Instant', '30–60 seconds'], ['Price', 'Free · unlimited', '1 credit'], ['Heart gallery', 'Yes, with your own photo', 'Yes']],
 }
 
-export default function AiFinish({ isEn, base, pool, ready, blockedHint, build, before, name, desc, onStash, resetKey, refreshKey, galleryLook }: Props) {
+export default function AiFinish({ isEn, base, pool, ready, blockedHint, build, before, name, desc, onStash, resetKey, refreshKey, galleryLook, onResult }: Props) {
   const T = isEn ? EN : KO
   const [loggedIn, setLoggedIn] = useState<boolean | null>(null)
   const [balance, setBalance] = useState<number | null>(null)
@@ -102,6 +104,7 @@ export default function AiFinish({ isEn, base, pool, ready, blockedHint, build, 
     if (r.ok) {
       jobRef.current = ''
       setGen({ k: 'done', image: r.image, balance: r.balance })
+      onResult?.(r.image)
       if (typeof r.balance === 'number') setBalance(r.balance)
       trackEvent('makeup_generated', { style: `${pool}:${b.styleId}` })
       trackEvent('credit_used', { style: `${pool}:${b.styleId}` })
@@ -144,7 +147,7 @@ export default function AiFinish({ isEn, base, pool, ready, blockedHint, build, 
             <figure><img src={before ?? ''} alt="" className="aspect-[3/4] w-full object-cover" /><figcaption className="mt-1 text-center text-[11px] font-bold text-white/70">{T.before}</figcaption></figure>
             <figure><img src={gen.image} alt={name} className="aspect-[3/4] w-full object-cover" /><figcaption className="mt-1 text-center text-[11px] font-bold">{T.after}</figcaption></figure>
           </div>
-          <ResultSaveEmail image={gen.image} name={name} desc={desc} fileName={`kissinskin-${pool}.jpg`} tag={`${pool}:ai`} isEn={isEn} gallery={galleryLook ? { source: pool, lookId: galleryLook } : undefined} />
+          <ResultSaveEmail image={gen.image} name={name} desc={desc} fileName={`kissinskin-${pool}.jpg`} tag={`${pool}:ai`} isEn={isEn} gallery={galleryLook && pool !== 'color' ? { source: pool, lookId: galleryLook } : undefined} />
         </div>
       )}
       <div className="mt-4 space-y-2">
