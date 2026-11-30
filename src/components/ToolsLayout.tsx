@@ -3,6 +3,7 @@ import { useI18n } from '../i18n/I18nContext'
 import { useAuth } from '../hooks/useAuth'
 import { usePageContext } from 'vike-react/usePageContext'
 import { alternateUrl } from '../i18n/alternateUrl'
+import { SiteShareButton, SiteShareFooterRow } from './SiteShare'
 
 type NavLink = { href: string; label: string }
 
@@ -114,6 +115,8 @@ export function ToolsNav() {
               {t('auth.login')}
             </a>
           )}
+          {/* 공유 — 앱 전 사이트 공유 통로(홈 nav 와 같이 고칠 것) */}
+          <SiteShareButton />
           {/* Desktop AI CTA */}
           <a
             href={isEn ? '/en/makeup/' : '/makeup/'}
@@ -125,7 +128,7 @@ export function ToolsNav() {
           {/* Mobile-only AI button + hamburger */}
           <a
             href={isEn ? '/en/makeup/' : '/makeup/'}
-            className="sm:hidden bg-primary-dark text-white px-3 py-1.5 rounded-md text-xs font-bold inline-flex items-center gap-1.5"
+            className="sm:hidden bg-primary-dark text-white px-3 py-1.5 rounded-md text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5"
           >
             {t('tools.nav.aiMakeup')}
           </a>
@@ -174,6 +177,7 @@ export function ToolsNav() {
               ))}
             </ul>
             <div className="p-4 border-t border-slate-200 space-y-3">
+              <SiteShareButton variant="drawer" />
               <button
                 onClick={() => {
                   setLocale(locale === 'ko' ? 'en' : 'ko')
@@ -223,6 +227,7 @@ export function ToolsFooter() {
   return (
     <footer className="palette-brand bg-navy text-white pt-14 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SiteShareFooterRow />
         <div className="grid md:grid-cols-3 gap-10 mb-10">
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2">
