@@ -42,6 +42,8 @@ export default function CollectionDemo({ isEn }: { isEn: boolean }) {
     v.play().catch(() => {})
     gtagEvent('home_demo_restart', { lang })
   }
+  // 11/30 운영자: '사용법'과 '처음으로' 같은 크기
+  const pill = 'inline-flex h-11 w-[132px] items-center justify-center gap-1.5 rounded-full border-[1.5px] text-sm font-extrabold md:h-12 md:w-[160px] md:text-base'
   return (
     <section id="demo" className="bg-cream scroll-mt-16 text-navy" aria-labelledby="demo-title">
       <div className="mx-auto flex max-w-[1120px] items-center gap-3.5 px-5 py-6 md:gap-16 md:px-4 md:py-11">
@@ -56,8 +58,8 @@ export default function CollectionDemo({ isEn }: { isEn: boolean }) {
           </figcaption>
         </figure>
         <div className="flex min-w-0 flex-1 flex-col items-start gap-3 md:gap-4">
-          <h2 id="demo-title" className="rounded-full bg-primary px-3 py-0.5 text-xs font-extrabold md:text-[13px]">{isEn ? 'How it works' : '사용법'}</h2>
-          <button type="button" onClick={restart} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border-[1.5px] border-navy bg-white px-4 text-sm font-extrabold md:text-base">
+          <h2 id="demo-title" className={`${pill} border-primary bg-primary`}>{isEn ? 'How it works' : '사용법'}</h2>
+          <button type="button" onClick={restart} className={`${pill} border-navy bg-white`}>
             <span className="material-symbols-outlined text-[20px]" aria-hidden="true">replay</span>
             {isEn ? 'Watch from the start' : '처음으로'}
           </button>
