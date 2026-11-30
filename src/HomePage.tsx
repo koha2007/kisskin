@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useI18n } from './i18n/I18nContext'
 import { useAuth } from './hooks/useAuth'
 import { EmailSubscribe } from './components/EmailSubscribe'
+import { SiteShareButton, SiteShareBand, SiteShareFooterRow } from './components/SiteShare'
 import MobileBottomNav from './components/home/MobileBottomNav'
 import HomeServices from './components/home/HomeServices'
 import { BUILD_DATE, BUILD_MONTH_KO, BUILD_MONTH_EN } from './lib/buildDate'
@@ -155,6 +156,8 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
               <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>toll</span>
               {isEn ? 'Credits' : '충전하기'}
             </a>
+            {/* 공유 — 앱 전 사이트 공유 통로(ToolsNav 와 같이 고칠 것) */}
+            <SiteShareButton />
             <button
               className="hidden sm:flex bg-primary-dark hover:bg-primary-dark text-white px-5 py-2 rounded-md text-sm font-bold transition-colors items-center gap-1.5"
               onClick={() => onNavigate('analysis')}
@@ -165,7 +168,7 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
             {/* Mobile-only AI button + hamburger */}
             <button
               onClick={() => onNavigate('analysis')}
-              className="sm:hidden bg-primary-dark text-white px-3 py-1.5 rounded-md text-xs font-bold inline-flex items-center gap-1.5"
+              className="sm:hidden bg-primary-dark text-white px-3 py-1.5 rounded-md text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5"
             >
               {t('tools.nav.aiMakeup')}
             </button>
@@ -222,6 +225,7 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
                 ))}
               </ul>
               <div className="p-4 border-t border-slate-200 space-y-3">
+                <SiteShareButton variant="drawer" />
                 <button
                   onClick={() => {
                     setLocale(locale === 'ko' ? 'en' : 'ko')
@@ -278,6 +282,9 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
           <EmailSubscribe source="home" />
         </div>
       </section>
+
+      {/* 친구에게 알려주기 — 초대 크레딧 안내(로그인 시 ?ref= 자동) */}
+      <SiteShareBand />
 
       {/* ── About this site — operator transparency (E-E-A-T) ── */}
       <section id="about-this-site" className="py-16 bg-white border-t border-slate-100">
@@ -527,6 +534,7 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
       {/* Footer */}
       <footer className="bg-navy text-white pt-14 pb-8" role="contentinfo">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SiteShareFooterRow />
           <div className="grid md:grid-cols-3 gap-10 mb-10">
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2">
