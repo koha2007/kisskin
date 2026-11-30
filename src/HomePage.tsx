@@ -3,6 +3,7 @@ import { useI18n } from './i18n/I18nContext'
 import { useAuth } from './hooks/useAuth'
 import { EmailSubscribe } from './components/EmailSubscribe'
 import { SiteShareButton, SiteShareBand, SiteShareFooterRow } from './components/SiteShare'
+import FooterLinks from './components/FooterLinks'
 import MobileBottomNav from './components/home/MobileBottomNav'
 import HomeServices from './components/home/HomeServices'
 import { BUILD_DATE, BUILD_MONTH_KO, BUILD_MONTH_EN } from './lib/buildDate'
@@ -535,9 +536,8 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
       <footer className="bg-navy text-white pt-14 pb-8" role="contentinfo">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SiteShareFooterRow />
-          <div className="grid md:grid-cols-3 gap-10 mb-10">
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-2">
+          <FooterLinks isEn={isEn} brand={<>
+            <div className="flex items-center gap-2">
                 <img src="/logo-sm.webp" alt={isEn ? 'kissinskin' : '키스인스킨 kissinskin'} className="h-10 w-10 rounded-full object-cover" />
                 <span className="text-2xl font-bold tracking-tight">kissinskin</span>
                 {!isEn && <span className="text-sm text-slate-400 font-medium">키스인스킨</span>}
@@ -545,38 +545,7 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
               <p className="text-slate-300 text-sm leading-relaxed max-w-xs">
                 {t('home.footer.desc')}
               </p>
-            </div>
-            <div className="flex flex-col gap-3">
-              <h3 className="font-bold text-sm uppercase tracking-wider text-slate-100">{t('home.footer.service')}</h3>
-              <ul className="flex flex-col gap-2 text-slate-300 text-sm">
-                <li><a href={isEn ? '/en/makeup/' : '/makeup/'} className="hover:text-primary transition-colors cursor-pointer">{t('tools.nav.aiMakeup')}</a></li>
-                <li><a href={isEn ? '/en/looks/' : '/looks/'} className="hover:text-primary transition-colors cursor-pointer">{t('home.footer.styles')}</a></li>
-                <li><a href="#demo" className="hover:text-primary transition-colors cursor-pointer">{t('home.footer.howTo')}</a></li>
-                <li><a href={toolHref('/tools/')} className="hover:text-primary transition-colors cursor-pointer">{isEn ? 'Free Tools' : '무료 도구 모음'}</a></li>
-                <li><a href={isEn ? '/en/color-finder/' : '/color-finder/'} className="hover:text-primary transition-colors cursor-pointer">{isEn ? 'Color Pick' : '컬러 픽'}</a></li>
-                <li><a href={toolHref('/tools/makeup-mbti/')} className="hover:text-primary transition-colors cursor-pointer">{isEn ? 'Makeup MBTI' : '메이크업 MBTI'}</a></li>
-                <li><a href={toolHref('/tools/personal-color/')} className="hover:text-primary transition-colors cursor-pointer">{isEn ? 'Personal Color' : '퍼스널 컬러 진단'}</a></li>
-                <li><a href={toolHref('/tools/face-shape/')} className="hover:text-primary transition-colors cursor-pointer">{isEn ? 'Face Shape' : '얼굴형 진단'}</a></li>
-                <li><a href={toolHref('/tools/perfume-type/')} className="hover:text-primary transition-colors cursor-pointer">{isEn ? 'Perfume Type' : '향수 진단'}</a></li>
-                <li><a href={toolHref('/tools/ideal-type/')} className="hover:text-primary transition-colors cursor-pointer">{isEn ? 'Ideal Type Test' : 'AI 이상형 테스트'}</a></li>
-                <li><a href={isEn ? '/en/looks/' : '/looks/'} className="hover:text-primary transition-colors cursor-pointer">{isEn ? 'Makeup How-To' : '메이크업 방법'}</a></li>
-                <li><a href={isEn ? '/en/class/' : '/class/'} className="hover:text-primary transition-colors cursor-pointer">{isEn ? 'Makeup Class' : '메이크업 클래스'}</a></li>
-                <li><a href={isEn ? '/en/news/' : '/news/'} className="hover:text-primary transition-colors cursor-pointer">{t('nav.news')}</a></li>
-                <li><a href={isEn ? '/en/products/' : '/products/'} className="hover:text-primary transition-colors cursor-pointer">{isEn ? 'Makeup Products' : '메이크업 제품'}</a></li>
-                <li><a href={isEn ? '/en/about-makeup-ai/' : '/about-makeup-ai/'} className="hover:text-primary transition-colors cursor-pointer">{isEn ? 'K-Beauty Guide' : 'K-뷰티 가이드'}</a></li>
-              </ul>
-            </div>
-            <div className="flex flex-col gap-3">
-              <h3 className="font-bold text-sm uppercase tracking-wider text-slate-100">{t('home.footer.legal')}</h3>
-              <ul className="flex flex-col gap-2 text-slate-300 text-sm">
-                <li><a href={isEn ? '/en/about/' : '/about/'} className="hover:text-primary transition-colors cursor-pointer">{isEn ? 'About · Operator' : 'About · 운영자 소개'}</a></li>
-                <li><a href={isEn ? '/en/terms/' : '/terms/'} className="hover:text-primary transition-colors cursor-pointer">Terms of Service</a></li>
-                <li><a href={isEn ? '/en/refund/' : '/refund/'} className="hover:text-primary transition-colors cursor-pointer">Refund Policy</a></li>
-                <li><a href={isEn ? '/en/privacy/' : '/privacy/'} className="hover:text-primary transition-colors cursor-pointer">Privacy Policy · Cookies</a></li>
-                <li><a href={isEn ? '/en/contact/' : '/contact/'} className="hover:text-primary transition-colors cursor-pointer">Contact Us</a></li>
-              </ul>
-            </div>
-          </div>
+          </>} />
           <div className="pt-8 border-t border-navy-mid flex flex-col md:flex-row items-center justify-between gap-4 text-slate-400 text-xs">
             <p>&copy; 2026 kissinskin{isEn ? '' : '(키스인스킨)'} · Operated by <a href={isEn ? '/en/about/' : '/about/'} className="hover:text-primary">koha</a></p>
             <p>Contact: <a href="mailto:support@kissinskin.net" className="hover:text-primary">support@kissinskin.net</a> · <time dateTime={BUILD_DATE}>{isEn ? `Last updated: ${BUILD_MONTH_EN}` : `최종 업데이트: ${BUILD_MONTH_KO}`}</time></p>

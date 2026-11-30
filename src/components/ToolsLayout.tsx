@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth'
 import { usePageContext } from 'vike-react/usePageContext'
 import { alternateUrl } from '../i18n/alternateUrl'
 import { SiteShareButton, SiteShareFooterRow } from './SiteShare'
+import FooterLinks from './FooterLinks'
 
 type NavLink = { href: string; label: string }
 
@@ -228,47 +229,14 @@ export function ToolsFooter() {
     <footer className="palette-brand bg-navy text-white pt-14 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SiteShareFooterRow />
-        <div className="grid md:grid-cols-3 gap-10 mb-10">
-          <div className="flex flex-col gap-4">
+        <FooterLinks isEn={isEn} brand={<>
             <div className="flex items-center gap-2">
               <img src="/logo-sm.webp" alt="kissinskin" className="h-10 w-10 rounded-full object-cover" />
               <span className="text-2xl font-bold tracking-tight">kissinskin</span>
             </div>
             <p className="text-slate-300 text-sm max-w-xs">{t('tools.footer.brandDesc')}</p>
-          </div>
-          <div className="flex flex-col gap-3">
-            <h3 className="font-bold text-sm uppercase tracking-wider text-slate-100">{t('tools.footer.toolsTitle')}</h3>
-            <ul className="flex flex-col gap-2 text-slate-300 text-sm">
-              <li><a href={isEn ? '/en/makeup/' : '/makeup/'} className="hover:text-primary">{t('tools.footer.aiMakeup')}</a></li>
-              <li><a href={isEn ? '/en/lucky-makeup/' : '/lucky-makeup/'} className="hover:text-primary">{isEn ? 'Lucky Makeup' : '럭키 메이크업'}</a></li>
-              <li><a href={isEn ? '/en/face-paint/' : '/face-paint/'} className="hover:text-primary">{isEn ? 'Face Painting' : '페이스 페인팅'}</a></li>
-              <li><a href={isEn ? '/en/hair-color/' : '/hair-color/'} className="hover:text-primary">{isEn ? 'Hair Color' : '헤어 컬러'}</a></li>
-              <li><a href={isEn ? '/en/color-finder/' : '/color-finder/'} className="hover:text-primary">{isEn ? 'Color Pick' : '컬러 픽'}</a></li>
-              <li><a href={localePath('/tools/today-fortune/', isEn)} className="hover:text-primary">{isEn ? 'Today’s Fortune' : '오늘의 운세'}</a></li>
-              <li><a href={localePath('/tools/makeup-mbti/', isEn)} className="hover:text-primary">{t('tools.footer.mbti')}</a></li>
-              <li><a href={localePath('/tools/personal-color/', isEn)} className="hover:text-primary">{t('tools.footer.personalColor')}</a></li>
-              <li><a href={localePath('/tools/face-shape/', isEn)} className="hover:text-primary">{t('tools.footer.faceShape')}</a></li>
-              <li><a href={localePath('/tools/perfume-type/', isEn)} className="hover:text-primary">{t('tools.footer.perfume')}</a></li>
-              <li><a href={localePath('/tools/ideal-type/', isEn)} className="hover:text-primary">{isEn ? 'Ideal Type Test' : 'AI 이상형 테스트'}</a></li>
-              <li><a href={isEn ? '/en/looks/' : '/looks/'} className="hover:text-primary">{isEn ? 'Makeup How-To' : '메이크업 방법'}</a></li>
-              <li><a href={isEn ? '/en/class/' : '/class/'} className="hover:text-primary">{isEn ? 'Makeup Class' : '메이크업 클래스'}</a></li>
-              <li><a href={isEn ? '/en/news/' : '/news/'} className="hover:text-primary">{isEn ? 'News' : '뉴스'}</a></li>
-              <li><a href={isEn ? '/en/products/' : '/products/'} className="hover:text-primary">{isEn ? 'Makeup Products' : '메이크업 제품'}</a></li>
-              <li><a href={localePath('/about-makeup-ai/', isEn)} className="hover:text-primary">{isEn ? 'K-Beauty Guide' : 'K-뷰티 가이드'}</a></li>
-            </ul>
-          </div>
-          <div className="flex flex-col gap-3">
-            <h3 className="font-bold text-sm uppercase tracking-wider text-slate-100">{t('tools.footer.legal')}</h3>
-            <ul className="flex flex-col gap-2 text-slate-300 text-sm">
-              <li><a href={localePath('/about/', isEn)} className="hover:text-primary">{isEn ? 'About · Operator' : '소개 · 운영자'}</a></li>
-              <li><a href={localePath('/terms/', isEn)} className="hover:text-primary">{t('tools.footer.terms')}</a></li>
-              <li><a href={localePath('/privacy/', isEn)} className="hover:text-primary">{t('tools.footer.privacy')}</a></li>
-              <li><a href={localePath('/refund/', isEn)} className="hover:text-primary">{t('tools.footer.refund')}</a></li>
-              <li><a href={localePath('/contact/', isEn)} className="hover:text-primary">{t('tools.footer.contact')}</a></li>
-            </ul>
-          </div>
-        </div>
-        <div className="pt-8 border-t border-navy-mid text-center text-slate-400 text-xs space-y-2">
+          </>} />
+          <div className="pt-8 border-t border-navy-mid text-center text-slate-400 text-xs space-y-2">
           {/* 한글 브랜드명은 본문 텍스트로 있어야 검색엔진이 잡는다(스키마 alternateName 만으로는 안 잡힘).
               이 푸터는 홈을 제외한 전 페이지에 깔리므로 여기가 병기 지점이다. */}
           <p>

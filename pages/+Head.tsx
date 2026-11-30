@@ -81,7 +81,7 @@ export default function Head() {
         // 실제 본문(푸터·소개·히어로)에도 "키스인스킨"을 노출해 둔 상태다.
         "alternateName": ["키스인스킨", "키스인 스킨", "키스인스킨 kissinskin"],
         "url": "https://kissinskin.net",
-        "logo": "https://kissinskin.net/og-image.png",
+        "logo": "https://kissinskin.net/logo.png",
         "description": "셀카 한 장으로 AI가 9가지 K-뷰티 메이크업 룩과 헤어 컬러를 입혀주고, 퍼스널 컬러 진단과 맞춤 화장품을 추천하는 서비스. AI-powered K-beauty makeup simulator with personal color analysis and Korean cosmetics recommendations.",
         "sameAs": [],
         "contactPoint": {

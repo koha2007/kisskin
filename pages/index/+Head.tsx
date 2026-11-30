@@ -20,7 +20,7 @@ export default function Head() {
       <meta property="og:title" content="AI 메이크업 사이트 · 퍼스널컬러 진단 무료 | 키스인스킨 kissinskin" />
       <meta property="og:description" content="키스인스킨(kissinskin) — 셀카 1장으로 약 2~3분이면 9룩 완성. AI 가상 메이크업으로 9가지 K-뷰티 룩과 헤어 컬러를 입혀보고, 퍼스널컬러 진단·얼굴형 테스트는 회원가입 없이 무료." />
       <meta property="og:url" content="https://kissinskin.net/" />
-      <meta property="og:image" content="https://kissinskin.net/og-image.png" />
+      <meta property="og:image" content="https://kissinskin.net/og-kissinskin.png" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:image:type" content="image/png" />
@@ -31,7 +31,7 @@ export default function Head() {
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="AI 메이크업 사이트 · 퍼스널컬러 진단 무료 | 키스인스킨 kissinskin" />
       <meta name="twitter:description" content="키스인스킨(kissinskin) — 셀카 1장으로 약 2~3분이면 9룩 완성. AI 가상 메이크업으로 9가지 K-뷰티 룩과 헤어 컬러를 입혀보고, 퍼스널컬러 진단·얼굴형 테스트는 회원가입 없이 무료." />
-      <meta name="twitter:image" content="https://kissinskin.net/og-image.png" />
+      <meta name="twitter:image" content="https://kissinskin.net/og-kissinskin.png" />
 
       {/* GEO #3 - WebApplication Schema with featureList + multiple offers */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({

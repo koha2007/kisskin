@@ -85,7 +85,7 @@ export default function ShareBar({
           content: {
             title: shareTitle,
             description: shareText,
-            imageUrl: 'https://kissinskin.net/og-image.png',
+            imageUrl: 'https://kissinskin.net/og-kissinskin.png',
             link: { mobileWebUrl: link, webUrl: link },
           },
           buttons: [

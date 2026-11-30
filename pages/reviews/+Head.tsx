@@ -15,7 +15,7 @@ export default function Head() {
       <meta property="og:description" content="화장품 카테고리별 글로벌 베스트셀러 비교 분석." />
       <meta property="og:type" content="website" />
       <meta property="og:url" content="https://kissinskin.net/reviews/" />
-      <meta property="og:image" content="https://kissinskin.net/og-image.png" />
+      <meta property="og:image" content="https://kissinskin.net/og-kissinskin.png" />
       <link rel="canonical" href="https://kissinskin.net/reviews/" />
       <link rel="alternate" hrefLang="ko" href="https://kissinskin.net/reviews/" />
       <link rel="alternate" hrefLang="en" href="https://kissinskin.net/en/reviews/" />
