@@ -29,13 +29,11 @@ const PICK_FAMILIES = ['red', 'coral', 'pink', 'rose']
 const PICK_CHIPS = PICK_FAMILIES.map((f) => CHIPS.filter((c) => c.family === f && c.step >= 1 && c.step <= 3))
 
 // 두 카드 같은 틀: 왼쪽 3열×4줄 칸(같은 칸 비율·간격) + 오른쪽 제목과 버튼만(11/30 운영자: 부제·설명 지우고 제목만,
-// 버튼은 모두 핑크 바탕·네이비 글씨·가운데 정렬·같은 간격).
+// 11/30 운영자: 버튼 모두 삭제, 제목만 — 제목이 링크(컬러 픽은 카드 전체, 이상형은 제목=무료 테스트·사진 칸=무료/유료)).
 const card = 'grid grid-cols-[42%_minmax(0,1fr)] items-center gap-3 rounded-2xl border-[1.5px] border-navy/15 bg-white p-3 md:grid-cols-[240px_minmax(0,1fr)] md:gap-6 md:p-4'
 const grid = 'relative grid grid-cols-3 gap-1 md:gap-1.5'
 const cell = 'aspect-square rounded md:rounded-md'
 const title = 'text-[18px] font-extrabold leading-tight tracking-[-0.03em] md:text-[26px]'
-const btn = 'flex min-h-[42px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-center text-[12.5px] font-extrabold text-navy md:text-[14px]'
-const PINK = { background: '#ef4da0' }
 const tag = 'absolute left-0.5 top-0.5 rounded-full bg-white/95 px-1.5 py-px text-[9px] font-extrabold text-navy md:left-1 md:top-1 md:text-[10px]'
 
 export default function HomeIdealBanner({ isEn }: { isEn: boolean }) {
@@ -57,11 +55,8 @@ export default function HomeIdealBanner({ isEn }: { isEn: boolean }) {
                 <span key={c.id} className={cell} style={{ background: c.hex, boxShadow: 'inset 0 -4px 6px -4px rgba(0,0,0,.25)' }} />
               ))}
             </span>
-            <span className="flex min-w-0 flex-col justify-between gap-3 self-stretch py-0.5">
-              <strong className={title}>{isEn ? 'Color Pick' : '컬러 픽'}</strong>
-              <span className="flex flex-col gap-2">
-                <span className={btn} style={PINK}>{isEn ? 'Pick a colour →' : '색 고르기 →'}</span>
-              </span>
+            <span className="flex min-w-0 flex-col gap-3 self-stretch py-0.5">
+              <strong className={`${title} underline-offset-4 hover:underline`}>{isEn ? 'Color Pick' : '컬러 픽'}</strong>
             </span>
           </a>
 
@@ -76,12 +71,8 @@ export default function HomeIdealBanner({ isEn }: { isEn: boolean }) {
               ))}
               <span className="pointer-events-none absolute bottom-0.5 right-0.5 rounded bg-black/60 px-1 py-px text-[8.5px] font-bold text-white md:bottom-1 md:right-1 md:text-[9.5px]">{isEn ? 'AI-generated' : 'AI 생성 예시'}</span>
             </span>
-            <span className="flex min-w-0 flex-col justify-between gap-3 self-stretch py-0.5">
-              <a href={idealHref} onClick={go('free')} className={title}>{isEn ? 'AI Ideal Type Test' : 'AI 이상형 테스트'}</a>
-              <span className="flex flex-col gap-2">
-                <a href={idealHref} onClick={go('free')} className={btn} style={PINK}>{isEn ? 'Free · Take the test →' : '무료 · 이상형 찾기 →'}</a>
-                <a href={`${idealHref}photo/`} onClick={go('paid')} className={btn} style={PINK}>{isEn ? 'Paid · Photo together →' : '유료 · 이상형 옆에 선 나 →'}</a>
-              </span>
+            <span className="flex min-w-0 flex-col gap-3 self-stretch py-0.5">
+              <a href={idealHref} onClick={go('free')} className={`${title} underline-offset-4 hover:underline`}>{isEn ? 'AI Ideal Type Test' : 'AI 이상형 테스트'}</a>
             </span>
           </div>
         </div>
