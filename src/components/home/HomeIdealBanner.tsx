@@ -57,7 +57,7 @@ export default function HomeIdealBanner({ isEn }: { isEn: boolean }) {
                 <span key={c.id} className={cell} style={{ background: c.hex, boxShadow: 'inset 0 -4px 6px -4px rgba(0,0,0,.25)' }} />
               ))}
             </span>
-            <span className="flex min-w-0 flex-col gap-3">
+            <span className="flex min-w-0 flex-col justify-between gap-3 self-stretch py-0.5">
               <strong className={title}>{isEn ? 'Color Pick' : '컬러 픽'}</strong>
               <span className="flex flex-col gap-2">
                 <span className={btn} style={PINK}>{isEn ? 'Pick a colour →' : '색 고르기 →'}</span>
@@ -76,7 +76,7 @@ export default function HomeIdealBanner({ isEn }: { isEn: boolean }) {
               ))}
               <span className="pointer-events-none absolute bottom-0.5 right-0.5 rounded bg-black/60 px-1 py-px text-[8.5px] font-bold text-white md:bottom-1 md:right-1 md:text-[9.5px]">{isEn ? 'AI-generated' : 'AI 생성 예시'}</span>
             </span>
-            <span className="flex min-w-0 flex-col gap-3">
+            <span className="flex min-w-0 flex-col justify-between gap-3 self-stretch py-0.5">
               <a href={idealHref} onClick={go('free')} className={title}>{isEn ? 'AI Ideal Type Test' : 'AI 이상형 테스트'}</a>
               <span className="flex flex-col gap-2">
                 <a href={idealHref} onClick={go('free')} className={btn} style={PINK}>{isEn ? 'Free · Take the test →' : '무료 · 이상형 찾기 →'}</a>
