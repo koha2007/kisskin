@@ -229,7 +229,7 @@ export default function ResultPage({ onNavigate }: ResultPageProps) {
               : (locale === 'ko' ? 'AI가 추천한 나만의 메이크업 스타일' : 'My AI-recommended makeup styles')
             const imageUrl = data.imageUrl?.startsWith('http')
               ? data.imageUrl
-              : 'https://kissinskin.net/og-image.png'
+              : 'https://kissinskin.net/og-kissinskin.png'
             window.Kakao!.Share.sendDefault({
               objectType: 'feed',
               content: {

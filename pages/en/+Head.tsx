@@ -24,7 +24,7 @@ export default function Head() {
         content="Free virtual makeup try-on. One selfie, about 2–3 minutes — AI applies 9 K-beauty looks with matching hair colour. Compare before/after. First look free with sign-up, no card."
       />
       <meta property="og:url" content="https://kissinskin.net/en/" />
-      <meta property="og:image" content="https://kissinskin.net/og-image-en.png" />
+      <meta property="og:image" content="https://kissinskin.net/og-kissinskin-en.png" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:image:type" content="image/png" />
@@ -36,7 +36,7 @@ export default function Head() {
         name="twitter:description"
         content="Free virtual makeup try-on. One selfie, about 2–3 minutes — AI applies 9 K-beauty looks with matching hair colour. Compare before/after. First look free with sign-up, no card."
       />
-      <meta name="twitter:image" content="https://kissinskin.net/og-image-en.png" />
+      <meta name="twitter:image" content="https://kissinskin.net/og-kissinskin-en.png" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

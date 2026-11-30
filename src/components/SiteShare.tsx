@@ -90,7 +90,7 @@ function useShareActions(where: Where, isEn: boolean) {
           content: {
             title,
             description: text,
-            imageUrl: `${SITE}/og-image.png`,
+            imageUrl: `${SITE}/og-kissinskin.png`,
             link: { mobileWebUrl: link, webUrl: link },
           },
           buttons: [{ title: 'kissinskin 구경하기', link: { mobileWebUrl: link, webUrl: link } }],

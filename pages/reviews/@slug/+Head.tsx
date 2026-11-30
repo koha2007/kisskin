@@ -32,7 +32,7 @@ export default function Head() {
       <meta property="og:title" content={post.title} />
       <meta property="og:description" content={post.summary} />
       <meta property="og:url" content={url} />
-      <meta property="og:image" content="https://kissinskin.net/og-image.png" />
+      <meta property="og:image" content="https://kissinskin.net/og-kissinskin.png" />
       <meta property="article:published_time" content={post.date} />
       <meta property="article:section" content={meta.koLabel} />
       {post.tags.map((t) => (

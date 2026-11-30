@@ -17,7 +17,7 @@ export default function Head() {
         property="og:description"
         content="K-beauty AI site. Editorial, AI, affiliate, and privacy policy."
       />
-      <meta property="og:image" content="https://kissinskin.net/og-image-en.png" />
+      <meta property="og:image" content="https://kissinskin.net/og-kissinskin-en.png" />
       <meta property="og:site_name" content="kissinskin" />
       <meta property="og:locale" content="en_US" />
       <meta property="og:locale:alternate" content="ko_KR" />

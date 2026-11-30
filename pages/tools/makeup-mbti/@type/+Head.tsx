@@ -25,20 +25,20 @@ export default function Head() {
       <meta property="og:url" content={url} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={desc} />
-      <meta property="og:image" content="https://kissinskin.net/og-image.png" />
+      <meta property="og:image" content="https://kissinskin.net/og-kissinskin.png" />
       <meta property="og:site_name" content="kissinskin" />
       <meta property="og:locale" content="ko_KR" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={desc} />
-      <meta name="twitter:image" content="https://kissinskin.net/og-image.png" />
+      <meta name="twitter:image" content="https://kissinskin.net/og-kissinskin.png" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": `${type.koName} (${type.code}) — 메이크업 MBTI`,
         "description": desc,
         "url": url,
-        "image": "https://kissinskin.net/og-image.png",
+        "image": "https://kissinskin.net/og-kissinskin.png",
         "author": { "@type": "Organization", "name": "kissinskin" },
         "publisher": { "@type": "Organization", "name": "kissinskin", "logo": { "@type": "ImageObject", "url": "https://kissinskin.net/logo.png" } },
         "mainEntityOfPage": { "@type": "WebPage", "@id": url },

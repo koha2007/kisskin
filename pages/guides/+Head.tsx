@@ -15,7 +15,7 @@ export default function Head() {
       <meta property="og:description" content="바로 따라할 수 있는 메이크업 실전 가이드 모음." />
       <meta property="og:type" content="website" />
       <meta property="og:url" content="https://kissinskin.net/guides/" />
-      <meta property="og:image" content="https://kissinskin.net/og-image.png" />
+      <meta property="og:image" content="https://kissinskin.net/og-kissinskin.png" />
       <link rel="canonical" href="https://kissinskin.net/guides/" />
       <link rel="alternate" hrefLang="ko" href="https://kissinskin.net/guides/" />
       <link rel="alternate" hrefLang="en" href="https://kissinskin.net/en/guides/" />

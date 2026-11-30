@@ -23,7 +23,7 @@ export default function Head() {
   const translated = hasEnProduct(item.slug)
   const seoTitle = item.seoTitle ?? `${item.brand} ${item.name} · kissinskin 메이크업 제품`
   const seoDesc = item.seoDescription ?? item.summary
-  const ogImage = item.image ? `https://kissinskin.net${item.image}` : 'https://kissinskin.net/og-image.png'
+  const ogImage = item.image ? `https://kissinskin.net${item.image}` : 'https://kissinskin.net/og-kissinskin.png'
 
   return (
     <>

@@ -182,8 +182,8 @@ function serveFallbackOg(pathname: string) {
 <meta property="og:url" content="${escHtml(canonical)}"/>
 <meta property="og:title" content="💄 AI 메이크업 분석 결과 - kissinskin"/>
 <meta property="og:description" content="AI가 분석한 맞춤 K-뷰티 메이크업 룩과 제품 추천 결과를 확인하세요."/>
-<meta property="og:image" content="https://kissinskin.net/og-image.png"/>
-<meta property="og:image:secure_url" content="https://kissinskin.net/og-image.png"/>
+<meta property="og:image" content="https://kissinskin.net/og-kissinskin.png"/>
+<meta property="og:image:secure_url" content="https://kissinskin.net/og-kissinskin.png"/>
 <meta property="og:image:type" content="image/png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
@@ -193,7 +193,7 @@ function serveFallbackOg(pathname: string) {
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="💄 AI 메이크업 분석 결과 - kissinskin"/>
 <meta name="twitter:description" content="AI가 분석한 맞춤 K-뷰티 메이크업 룩과 제품 추천 결과를 확인하세요."/>
-<meta name="twitter:image" content="https://kissinskin.net/og-image.png"/>
+<meta name="twitter:image" content="https://kissinskin.net/og-kissinskin.png"/>
 <link rel="canonical" href="${escHtml(canonical)}"/>
 <meta name="robots" content="noindex, nofollow"/>
 </head>

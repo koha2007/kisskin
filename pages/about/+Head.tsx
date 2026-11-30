@@ -17,7 +17,7 @@ export default function Head() {
         property="og:description"
         content="kissinskin의 운영자, 편집·AI·제휴·개인정보 정책을 공개합니다."
       />
-      <meta property="og:image" content="https://kissinskin.net/og-image.png" />
+      <meta property="og:image" content="https://kissinskin.net/og-kissinskin.png" />
       <meta property="og:site_name" content="kissinskin" />
       <meta property="og:locale" content="ko_KR" />
       <meta property="og:locale:alternate" content="en_US" />
@@ -27,7 +27,7 @@ export default function Head() {
         name="twitter:description"
         content="K-beauty AI site. Operator, editorial standards, affiliate and privacy policy."
       />
-      <meta name="twitter:image" content="https://kissinskin.net/og-image.png" />
+      <meta name="twitter:image" content="https://kissinskin.net/og-kissinskin.png" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

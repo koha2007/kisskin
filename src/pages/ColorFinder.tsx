@@ -32,7 +32,7 @@ const PENDING = 'color:pending'
 const SAVED_KEY = 'color:palette'
 
 const KO = {
-  kicker: 'COLOR FINDER · 색으로 찾기', title: '바르고 싶은 색,', title2: '먼저 고르세요.',
+  kicker: 'COLOR PICK · 컬러 픽', title: '바르고 싶은 색,', title2: '먼저 고르세요.',
   lead: '색 하나를 고르면 그 색의 입술·볼·눈 제품과 메이크업을 한 세트로 찾아 드려요.',
   finish: { all: '전체', matte: '매트', glossy: '글로시', tint: '틴트' } as Record<Finish, string>,
   axis: '밝게 → 진하게', hot: '요즘 많이 고른 색', direct: '📷🎨 직접 고르기',
@@ -60,7 +60,7 @@ const KO = {
   useColor: '이 색으로 찾기', codeHint: '#EC6B4E 처럼 입력',
 }
 const EN: typeof KO = {
-  kicker: 'COLOR FINDER', title: 'Pick the colour', title2: 'you want to wear.',
+  kicker: 'COLOR PICK', title: 'Pick the colour', title2: 'you want to wear.',
   lead: 'Choose one colour and get matching lip, cheek and eye products — plus the look — as one set.',
   finish: { all: 'All', matte: 'Matte', glossy: 'Glossy', tint: 'Tint' },
   axis: 'Light → Deep', hot: 'Trending', direct: '📷🎨 Pick your own',
