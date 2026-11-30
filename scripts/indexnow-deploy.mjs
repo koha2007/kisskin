@@ -34,6 +34,7 @@ const RULES = [
   [/^src\/pages\/LookHowTo|^src\/lib\/looks\/|^pages\/(en\/)?looks\/@id|^public\/looks\/charts\//, ['/looks/', ...looks]],
   [/^src\/pages\/FacePaint|^src\/lib\/paint\/|^pages\/(en\/)?face-paint\//, ['/face-paint/']],
   [/^src\/pages\/HairColor|^src\/lib\/hair\/|^pages\/(en\/)?hair-color\//, ['/hair-color/']],
+  [/^src\/pages\/ColorFinder|^src\/lib\/color-finder\/|^pages\/(en\/)?color-finder\//, ['/color-finder/']],
   [/^src\/pages\/FortuneMakeup|^pages\/(en\/)?lucky-makeup\/\+/, ['/lucky-makeup/']],
   [/^src\/lib\/fortune\/|^public\/fortune\/|^src\/pages\/LuckyLookHowTo|^pages\/(en\/)?lucky-makeup\/@id/, ['/lucky-makeup/', ...lucky]],
   [/^src\/pages\/ToolsHub|^pages\/(en\/)?tools\/\+/, ['/tools/']],
