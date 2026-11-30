@@ -5,7 +5,7 @@ import { supabase } from '../supabase'
 import { fitPreserveAspect } from './compose'
 import type { GenError } from './generateLook'
 
-export type EditPool = 'paint' | 'hair'
+export type EditPool = 'paint' | 'hair' | 'color'
 export type EditResult =
   | { ok: true; image: string; balance?: number }
   | { ok: false; error: GenError }
