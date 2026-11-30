@@ -21,7 +21,7 @@ import { initEngine, renderLook, type Engine } from '../lib/makeup/looksEngine'
 import { buildMask } from '../lib/makeup/maskBuilder'
 import type { Look, LipStyle } from '../lib/makeup/looksConfig'
 import {
-  CHIPS, FAMILIES, DEFAULT_CHIP, SEASON_LABEL, buildSet, chipById, familyById, nearestChip, deltaEHex, matchPct, rgbToHex,
+  CHIPS, FAMILIES, DEFAULT_CHIP, SEASON_LABEL, buildSet, chipById, familyById, nearestChip, isEyeOnly, deltaEHex, matchPct, rgbToHex,
   type Chip, type ColorSet, type Finish, type Intensity, type Part,
 } from '../lib/color-finder/colors'
 import { matchProducts, productLinks, searchLinks, type ProductMatch } from '../lib/color-finder/products'
@@ -58,6 +58,7 @@ const KO = {
   photoHint: '옷·소품·네일·좋아하는 룩 사진 어디든 누르세요.', pickPhoto: '사진 올리기',
   snapTo: '가장 가까운 색', farWarn: '메이크업에 잘 쓰지 않는 색이라 가장 가까운 색으로 맞췄어요.',
   useColor: '이 색으로 찾기', codeHint: '#EC6B4E 처럼 입력',
+  eyeMore: '👁 눈 화장 색 더 보기 — 골드·카키·블루·라벤더·그레이', eyeAdded: '▲ 색상표 아래에 눈 화장 색(골드·카키·블루·라벤더·그레이)이 열렸어요',
 }
 const EN: typeof KO = {
   kicker: 'COLOR PICK', title: 'Pick the colour', title2: 'you want to wear.',
@@ -86,6 +87,7 @@ const EN: typeof KO = {
   photoHint: 'Tap anywhere on an outfit, accessory, nail or look photo.', pickPhoto: 'Upload a photo',
   snapTo: 'Closest colour', farWarn: 'That colour is rare in makeup, so we matched the closest one.',
   useColor: 'Find this colour', codeHint: 'e.g. #EC6B4E',
+  eyeMore: '👁 More eye colours — gold, khaki, blue, lavender, gray', eyeAdded: '▲ Eye colours (gold, khaki, blue, lavender, gray) are now open in the chart',
 }
 
 // 요즘 많이 고른 색 — 처음엔 시즌 추천(운영 데이터가 쌓이면 color_pick 집계로 교체)
@@ -96,6 +98,9 @@ const LOOKS_BY_FAMILY: Record<string, string[]> = {
   orange: ['summer-glow', 'spring-blush', 'natural-glow'], pink: ['kpop-idol', 'blush-draping', 'spring-blush'],
   rose: ['blush-draping', 'autumn-berry', 'cloud-skin'], nude: ['natural-glow', 'cloud-skin', 'summer-glow'],
   brown: ['autumn-berry', 'metallic-eye', 'grunge'], plum: ['autumn-berry', 'grunge', 'maximalist-eye'],
+  // 11/30 눈 전용 계열
+  gold: ['metallic-eye', 'maximalist-eye', 'natural-glow'], khaki: ['grunge', 'metallic-eye', 'natural-glow'],
+  blue: ['maximalist-eye', 'winter-frost', 'grunge'], lavender: ['maximalist-eye', 'winter-frost', 'kpop-idol'], gray: ['grunge', 'metallic-eye', 'winter-frost'],
 }
 const LOOK_NAME: Record<string, [string, string]> = {
   'bold-lip': ['볼드 립', 'Bold Lip'], 'blood-lip': ['블러드 립', 'Blood Lip'], 'winter-frost': ['윈터 프로스트', 'Winter Frost'],
@@ -179,6 +184,7 @@ export default function ColorFinder() {
     if (q.get('paid') === '1') { trackCheckoutReturn(); setRefresh((n) => n + 1) }
     const qc = q.get('c'); if (qc && chipById(qc)) setChipId(qc)
     const qo = q.get('on') as Part | null; if (qo === 'lips' || qo === 'cheeks' || qo === 'eyes') setHero(qo)
+    if (qc && chipById(qc) && isEyeOnly(chipById(qc)!)) setHero('eyes') // 눈 전용 색은 눈에만
     try { setPalette(JSON.parse(localStorage.getItem(SAVED_KEY) || '[]')) } catch { /* noop */ }
     if (q.get('resume') === '1' || q.get('paid') === '1') {
       const ph = takePendingSelfie(); if (ph) { setPhoto(ph); keepPendingSelfie(ph) }
@@ -226,9 +232,17 @@ export default function ColorFinder() {
     return () => { off = true }
   }, [img, status, peek, set, finish, intensity])
 
-  const pick = (id: string, from: string) => {
-    setChipId(id); setOpenMore(null); setAiLip(null)
-    trackEvent('color_pick', { chip: id, on: hero, from })
+  const pick = (id: string, from: string, on: Part = hero) => {
+    const c = chipById(id)
+    const where = c && isEyeOnly(c) ? 'eyes' : on // 눈 전용 색(블루·카키…)은 자동으로 눈에
+    setChipId(id); setHero(where); setOpenMore(null); setAiLip(null)
+    trackEvent('color_pick', { chip: id, on: where, from })
+  }
+  // 입술·볼로 바꾸는데 지금 색이 눈 전용이면 → 가장 가까운 입술·볼 색으로
+  const changeHero = (p: Part) => {
+    setHero(p); setAiLip(null)
+    if (p !== 'eyes' && isEyeOnly(chip)) setChipId(nearestChip(chip.hex).chip.id)
+    trackEvent('color_part', { chip: chip.id, on: p })
   }
   const toggleSave = () => {
     const next = palette.includes(chip.id) ? palette.filter((x) => x !== chip.id) : [chip.id, ...palette].slice(0, 12)
@@ -275,7 +289,7 @@ export default function ColorFinder() {
     const matches: ProductMatch[] = matchProducts(part, target, finish)
     const top = matches[0]
     const rest = matches.slice(1, 5)
-    const s = searchLinks(part, chipForSearch(target), isEn)
+    const s = searchLinks(part, chipForSearch(target, part === 'eyes'), isEn)
     return (
       <div key={part} className="border border-slate-200 bg-white p-3">
         <div className="flex items-center gap-2 text-[12px] font-extrabold">
@@ -358,8 +372,8 @@ export default function ColorFinder() {
               {palette.length > 0 && <span className="ml-auto text-[11.5px] font-extrabold">♡ {T.myPalette} <span className="text-primary-dark">{palette.length}</span></span>}
             </div>
             <div ref={paletteRef} className="mt-2 border border-slate-200 bg-white p-2.5" role="radiogroup" aria-label={isEn ? 'Colour chart' : '색상표'}>
-              {FAMILIES.map((f) => (
-                <div key={f.id} className="mb-1.5 grid grid-cols-[50px_repeat(5,minmax(0,1fr))] items-center gap-1.5">
+              {FAMILIES.filter((f) => !f.eyeOnly || hero === 'eyes').map((f, i, arr) => (
+                <div key={f.id} className={`mb-1.5 ${f.eyeOnly && !arr[i - 1]?.eyeOnly ? 'mt-3 border-t border-dashed border-slate-300 pt-2' : ''}`}>{f.eyeOnly && !arr[i - 1]?.eyeOnly && <p className="mb-1.5 text-[11px] font-extrabold text-slate-500">{isEn ? '👁 Eye colours' : '👁 눈 화장 색'}</p>}<div className="grid grid-cols-[50px_repeat(5,minmax(0,1fr))] items-center gap-1.5">
                   <span className="text-[11.5px] font-extrabold">{isEn ? f.en : f.ko}</span>
                   {CHIPS.filter((c) => c.family === f.id).map((c) => (
                     <button key={c.id} type="button" role="radio" aria-checked={c.id === chip.id} aria-label={isEn ? c.en : c.ko} title={isEn ? c.en : c.ko}
@@ -371,8 +385,13 @@ export default function ColorFinder() {
                       {c.id === chip.id && <span className="absolute inset-0 flex items-center justify-center text-[15px] font-black text-white drop-shadow">✓</span>}
                     </button>
                   ))}
-                </div>
+                </div></div>
               ))}
+              {hero !== 'eyes' && (
+                <button type="button" onClick={() => changeHero('eyes')} className="mt-1 w-full border border-dashed border-slate-300 py-1.5 text-[11.5px] font-bold text-slate-600">
+                  {T.eyeMore} <span className="ml-1 inline-flex gap-0.5 align-middle">{['gold-3', 'khaki-3', 'blue-3', 'lavender-3', 'gray-3'].map((id) => <span key={id} className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: chipById(id)!.hex }} />)}</span>
+                </button>
+              )}
               <div className="mt-1 flex items-center justify-between text-[10.5px] font-bold text-slate-500">
                 <span>{T.axis} · <span className="text-primary">●</span> {T.hot}</span>
                 <button type="button" onClick={() => setSheet(true)} className="border-b-[1.5px] border-navy font-extrabold text-navy">{T.direct}</button>
@@ -397,10 +416,11 @@ export default function ColorFinder() {
             <div className="flex items-center gap-1.5" role="radiogroup" aria-label={T.where}>
               <span className="mr-1 shrink-0 text-[12px] font-extrabold">{T.where}</span>
               {(['lips', 'cheeks', 'eyes'] as Part[]).map((p) => (
-                <button key={p} type="button" role="radio" aria-checked={hero === p} onClick={() => { setHero(p); setAiLip(null); trackEvent('color_part', { chip: chip.id, on: p }) }}
+                <button key={p} type="button" role="radio" aria-checked={hero === p} onClick={() => changeHero(p)}
                   className={`flex-1 border py-2 text-[12.5px] font-extrabold ${hero === p ? 'border-navy bg-navy text-white' : 'border-slate-300 bg-white text-slate-600'}`}>{T.part[p]}</button>
               ))}
             </div>
+            {hero === 'eyes' && <p className="-mt-3 text-[11.5px] font-bold text-slate-500 md:hidden">{T.eyeAdded}</p>}
 
             <div>
               <h2 className="text-lg font-extrabold md:text-xl">{T.setTitle(cname)}</h2>
@@ -480,16 +500,17 @@ export default function ColorFinder() {
         </button>
       </div>
 
-      {sheet && <PickSheet T={T} isEn={isEn} onClose={() => setSheet(false)} onPick={(id) => { pick(id, 'direct'); setSheet(false) }} hero={hero} setHero={setHero} />}
+      {sheet && <PickSheet T={T} isEn={isEn} initialHero={hero} onClose={() => setSheet(false)} onPick={(id, on) => { pick(id, 'direct', on); setSheet(false) }} />}
       <ToolsFooter />
     </div>
   )
 }
 
 /** 검색 링크용 — 목표 색과 가장 가까운 칩의 계열 */
-function chipForSearch(hex: string): Chip { return nearestChip(hex).chip }
+function chipForSearch(hex: string, withEye: boolean): Chip { return nearestChip(hex, withEye).chip }
 
-function PickSheet({ T, isEn, onClose, onPick, hero, setHero }: { T: typeof KO; isEn: boolean; onClose: () => void; onPick: (id: string) => void; hero: Part; setHero: (p: Part) => void }) {
+function PickSheet({ T, isEn, onClose, onPick, initialHero }: { T: typeof KO; isEn: boolean; onClose: () => void; onPick: (id: string, on: Part) => void; initialHero: Part }) {
+  const [hero, setHero] = useState<Part>(initialHero)
   const [tab, setTab] = useState<'photo' | 'wheel' | 'code'>('photo')
   const [hex, setHex] = useState<string | null>(null)
   const [code, setCode] = useState('')
@@ -516,7 +537,7 @@ function PickSheet({ T, isEn, onClose, onPick, hero, setHero }: { T: typeof KO; 
     const f = await pickImage('gallery'); if (!f) return
     setSrc(URL.createObjectURL(f)); setHex(null); setDot(null)
   }
-  const near = hex ? nearestChip(hex) : null
+  const near = hex ? nearestChip(hex, hero === 'eyes') : null
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={T.sheetTitle}>
       <button type="button" aria-label={T.close} onClick={onClose} className="absolute inset-0 bg-navy/40" />
@@ -563,7 +584,7 @@ function PickSheet({ T, isEn, onClose, onPick, hero, setHero }: { T: typeof KO; 
           <span className="mr-1 shrink-0 text-[12px] font-extrabold">{T.where}</span>
           {(['lips', 'cheeks', 'eyes'] as Part[]).map((p) => <button key={p} type="button" onClick={() => setHero(p)} className={`flex-1 border py-2 text-[12px] font-extrabold ${hero === p ? 'border-navy bg-navy text-white' : 'border-slate-300'}`}>{T.part[p]}</button>)}
         </div>
-        <button type="button" disabled={!near} onClick={() => near && onPick(near.chip.id)} className="mt-3 w-full bg-primary py-3.5 text-[15px] font-black text-navy disabled:opacity-40">{T.useColor}</button>
+        <button type="button" disabled={!near} onClick={() => near && onPick(near.chip.id, hero)} className="mt-3 w-full bg-primary py-3.5 text-[15px] font-black text-navy disabled:opacity-40">{T.useColor}</button>
       </div>
     </div>
   )

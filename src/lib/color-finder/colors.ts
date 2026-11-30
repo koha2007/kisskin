@@ -11,7 +11,8 @@ export type Part = 'lips' | 'cheeks' | 'eyes'
 export type Finish = 'all' | 'matte' | 'glossy' | 'tint'
 export type Intensity = 'daily' | 'defined' | 'bold'
 
-export interface Family { id: string; ko: string; en: string }
+/** eyeOnly = 아이섀도 전용 계열(11/30 A안) — '이 색을 → 눈'일 때만 색상표에 나온다. 입술·볼 세트에는 쓰지 않는다. */
+export interface Family { id: string; ko: string; en: string; eyeOnly?: boolean }
 export interface Chip {
   id: string
   family: string
@@ -32,6 +33,12 @@ export const FAMILIES: Family[] = [
   { id: 'nude', ko: '누드', en: 'Nude' },
   { id: 'brown', ko: '브라운', en: 'Brown' },
   { id: 'plum', ko: '플럼', en: 'Plum' },
+  // 11/30 A안 — 눈 화장용(블루·그린·골드·그레이 등은 립·볼로는 거의 안 쓴다)
+  { id: 'gold', ko: '골드', en: 'Gold', eyeOnly: true },
+  { id: 'khaki', ko: '카키', en: 'Khaki', eyeOnly: true },
+  { id: 'blue', ko: '블루', en: 'Blue', eyeOnly: true },
+  { id: 'lavender', ko: '라벤더', en: 'Lavender', eyeOnly: true },
+  { id: 'gray', ko: '그레이', en: 'Gray', eyeOnly: true },
 ]
 
 type Row = [hex: string, ko: string, en: string, seasons: Season[]]
@@ -91,6 +98,41 @@ const ROWS: Record<string, Row[]> = {
     ['#92507D', '베리', 'Berry', ['winter', 'summer']],
     ['#73385F', '플럼', 'Plum', ['winter']],
     ['#4E2342', '블랙베리', 'Blackberry', ['winter']],
+  ],
+  gold: [
+    ['#EAD7AE', '샴페인', 'Champagne', ['spring', 'summer']],
+    ['#D8B572', '허니 골드', 'Honey Gold', ['spring', 'autumn']],
+    ['#B8924E', '앤틱 골드', 'Antique Gold', ['autumn']],
+    ['#8E6B3A', '브론즈', 'Bronze', ['autumn']],
+    ['#5E4627', '다크 브론즈', 'Dark Bronze', ['autumn', 'winter']],
+  ],
+  khaki: [
+    ['#CACDA8', '세이지', 'Sage', ['summer', 'autumn']],
+    ['#A3A672', '올리브', 'Olive', ['autumn']],
+    ['#7E7E4C', '카키', 'Khaki', ['autumn']],
+    ['#5D6038', '모스', 'Moss', ['autumn']],
+    ['#3F4226', '딥 올리브', 'Deep Olive', ['autumn', 'winter']],
+  ],
+  blue: [
+    ['#AFCBEA', '스카이', 'Sky', ['summer']],
+    ['#7499CA', '데님', 'Denim', ['summer']],
+    ['#3F64A8', '코발트', 'Cobalt', ['winter']],
+    ['#27386B', '네이비', 'Navy', ['winter']],
+    ['#171F40', '미드나잇', 'Midnight', ['winter']],
+  ],
+  lavender: [
+    ['#D6C6E8', '라일락', 'Lilac', ['summer']],
+    ['#B59ED7', '라벤더', 'Lavender', ['summer']],
+    ['#8C6DB9', '바이올렛', 'Violet', ['summer', 'winter']],
+    ['#654B8D', '퍼플', 'Purple', ['winter']],
+    ['#402E5D', '딥 퍼플', 'Deep Purple', ['winter']],
+  ],
+  gray: [
+    ['#D7D7DA', '실버', 'Silver', ['summer', 'winter']],
+    ['#A89E95', '토프', 'Taupe', ['autumn', 'summer']],
+    ['#7F7D82', '그레이', 'Gray', ['summer', 'winter']],
+    ['#555358', '스모키', 'Smoky', ['winter']],
+    ['#302F34', '차콜', 'Charcoal', ['winter']],
   ],
 }
 
@@ -161,11 +203,15 @@ export const deltaEHex = (a: string, b: string) => deltaE2000(hexToLab(a), hexTo
 /** 화면 표시용 일치도(%) — ΔE 0 → 100%, ΔE 3 → 94%, ΔE 10 → 80%. 100 근처만 '거의 같은 색'. */
 export const matchPct = (dE: number) => Math.max(0, Math.round(100 - dE * 2))
 
-/** 아무 색이나 → 가장 가까운 칩 (사진에서 뽑기·컬러휠·코드) */
-export function nearestChip(hex: string): { chip: Chip; dE: number } {
+export const isEyeOnly = (chip: Chip): boolean => !!familyById(chip.family).eyeOnly
+
+/** 아무 색이나 → 가장 가까운 칩 (사진에서 뽑기·컬러휠·코드). withEye=false 면 눈 전용 계열은 뺀다(입술·볼). */
+export function nearestChip(hex: string, withEye = false): { chip: Chip; dE: number } {
   const lab = hexToLab(hex)
   let best = CHIPS[0], bestD = Infinity
-  for (const c of CHIPS) { const d = deltaE2000(lab, hexToLab(c.hex)); if (d < bestD) { best = c; bestD = d } }
+  for (const c of CHIPS) {
+    if (!withEye && isEyeOnly(c)) continue
+    const d = deltaE2000(lab, hexToLab(c.hex)); if (d < bestD) { best = c; bestD = d } }
   return { chip: best, dE: bestD }
 }
 
@@ -175,7 +221,7 @@ function fromLch(L: number, C: number, h: number): Lab { const r = (h * Math.PI)
 /** 웜(노랑 쪽) 인가 — Lab 색상각 35° 이상이면 웜, 레드·핑크·로즈·플럼은 대개 쿨 쪽 */
 export function isWarm(hex: string): boolean {
   const [, C, h] = toLch(hexToLab(hex))
-  if (C < 8) return true
+  if (C < 8) return false // 무채색(실버·그레이·차콜)은 쿨 쪽 — 11/30 눈 전용 색 추가 전엔 이 범위 칩이 없었다
   return h >= 35 && h <= 110
 }
 
@@ -211,5 +257,8 @@ export function buildSet(chip: Chip, hero: Part): ColorSet {
   if (hero === 'cheeks') return { hero, chip, lips: snap(deeper, 'family'), cheeks: same, eyes: warm ? EYE_WARM : EYE_COOL }
   const lipPair = chipById(warm ? 'nude-3' : 'rose-2')!
   const eyes: EyeColor = { lid: chip.hex, crease: labToHex(fromLch(Math.max(22, L - 22), C * 0.9, h)), ko: chip.ko, en: chip.en, relation: 'same' }
-  return { hero, chip, lips: { hex: lipPair.hex, ko: lipPair.ko, en: lipPair.en, relation: 'pair' }, cheeks: snap(lighter, 'family'), eyes }
+  // 블루·카키·그레이 같은 눈 전용 색을 볼에 옅게 깔면 멍처럼 보인다 → 볼은 웜/쿨에 맞춘 블러셔('어울리는 색')
+  const cheekPair = chipById(warm ? 'coral-1' : 'rose-1')!
+  const cheeks: SetColor = isEyeOnly(chip) ? { hex: cheekPair.hex, ko: cheekPair.ko, en: cheekPair.en, relation: 'pair' } : snap(lighter, 'family')
+  return { hero, chip, lips: { hex: lipPair.hex, ko: lipPair.ko, en: lipPair.en, relation: 'pair' }, cheeks, eyes }
 }
