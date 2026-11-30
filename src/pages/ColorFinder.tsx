@@ -10,6 +10,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n } from '../i18n/I18nContext'
 import { ToolsNav, ToolsFooter } from '../components/ToolsLayout'
+import AffiliateDisclosure from '../components/AffiliateDisclosure'
 import AiFinish from '../components/edit/AiFinish'
 import { pickImage } from '../lib/nativePicker'
 import { trackEvent } from '../lib/analytics'
@@ -51,7 +52,7 @@ const KO = {
   demo: '예시 모델(AI 생성)이에요. 내 사진으로 바꾸면 바로 대 볼 수 있어요.',
   loading: '얼굴 찾는 중… (처음 한 번 10초 안팎)', noFace: '얼굴을 찾지 못했어요. 정면 사진으로 바꿔 주세요.', engineErr: '인식 도구를 불러오지 못했어요. 새로고침해 주세요.', badFile: '사진을 읽지 못했어요. 다른 사진으로 해 주세요.',
   compare: '누르고 있으면 원래 얼굴', needOwn: '내 사진을 넣으면 AI 완성본을 만들 수 있어요.',
-  aiMatch: (p: number) => `입술 색 일치 ${p}%`, aiMatchLow: '고른 색과 꽤 달라요. 같은 사진·같은 선택으로 다시 만들면 추가 차감 없이 다시 시도해요.',
+  aiMatch: (p: number) => `입술 색 일치 ${p}%`, aiMatchLow: '고른 색과 꽤 달라요. AI 가 조명·피부톤에 맞춰 색을 바꿀 때가 있어요. 다시 만들면 크레딧 1개가 더 들어요.',
   note: '화면·조명에 따라 실제 색과 조금 다를 수 있어요. 얼굴 인식은 이 기기 안에서만 하고, 사진은 AI 완성본을 만들 때만 보내며 저장하지 않아요.',
   sheetTitle: '색 직접 고르기', close: '닫기 ✕', tabPhoto: '📷 사진에서', tabWheel: '🎨 컬러휠', tabCode: '# 코드',
   photoHint: '옷·소품·네일·좋아하는 룩 사진 어디든 누르세요.', pickPhoto: '사진 올리기',
@@ -79,7 +80,7 @@ const EN: typeof KO = {
   demo: 'This is a sample model (AI-generated). Add your photo to try it on yourself.',
   loading: 'Finding your face… (about 10s the first time)', noFace: 'We couldn’t find a face. Try a front-facing photo.', engineErr: 'The tool failed to load. Please refresh.', badFile: 'Couldn’t read that photo. Please try another.',
   compare: 'Hold to see the original', needOwn: 'Add your own photo to make an AI finish.',
-  aiMatch: (p: number) => `Lip colour ${p}% match`, aiMatchLow: 'Quite different from your colour. Make it again with the same photo and choice — you won’t be charged twice.',
+  aiMatch: (p: number) => `Lip colour ${p}% match`, aiMatchLow: 'Quite different from your colour — the AI sometimes shifts colour to suit the light and skin tone. Making it again uses 1 more credit.',
   note: 'Colours can look slightly different on screen and in different light. Face detection runs on this device; your photo is sent only to make the AI finish and is not stored.',
   sheetTitle: 'Pick your own colour', close: 'Close ✕', tabPhoto: '📷 From photo', tabWheel: '🎨 Wheel', tabCode: '# Code',
   photoHint: 'Tap anywhere on an outfit, accessory, nail or look photo.', pickPhoto: 'Upload a photo',
@@ -329,13 +330,15 @@ export default function ColorFinder() {
   return (
     <div className="font-display bg-background-light min-h-screen text-navy">
       <ToolsNav />
-      {/* 모바일: 색상표가 지나가면 고른 계열 5칩 줄 */}
-      <div className={`fixed inset-x-0 top-0 z-40 border-b border-slate-200 bg-white/95 px-4 py-2 shadow-sm backdrop-blur transition-transform md:hidden ${showMini ? 'translate-y-0' : '-translate-y-full'}`} aria-hidden={!showMini}>
+      {/* 색상표가 지나가면 위에 고른 계열 5칩 줄 — PC 도(html·body overflow-x:hidden 때문에 sticky 가 안 먹어서 11/30 고정 줄로 통일) */}
+      <div className={`fixed inset-x-0 top-0 z-40 border-b border-slate-200 bg-white/95 px-4 py-2 shadow-sm backdrop-blur transition-transform ${showMini ? 'translate-y-0' : '-translate-y-full'}`} aria-hidden={!showMini}>
+        <div className="mx-auto max-w-xl">
         <div className="mb-1.5 flex justify-between text-[11px] font-extrabold"><span>{(isEn ? fam.en : fam.ko)} · {cname} · {T.partName[hero]}</span>
           <button type="button" tabIndex={showMini ? 0 : -1} onClick={() => paletteRef.current?.scrollIntoView({ behavior: 'smooth' })} className="font-bold text-slate-500">▲</button></div>
         <div className="flex gap-1.5">{famRow.map((c) => (
           <button key={c.id} type="button" tabIndex={showMini ? 0 : -1} aria-label={isEn ? c.en : c.ko} onClick={() => pick(c.id, 'mini')} className={`h-6 flex-1 rounded ${c.id === chip.id ? 'ring-2 ring-navy ring-offset-1' : 'ring-1 ring-black/10'}`} style={{ background: c.hex }} />
         ))}</div>
+        </div>
       </div>
 
       <main className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
@@ -347,7 +350,7 @@ export default function ColorFinder() {
 
         <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,400px)_minmax(0,1fr)] md:items-start">
           {/* 왼쪽(PC 고정): 색상표 */}
-          <div className="md:sticky md:top-4">
+          <div>
             <div className="flex flex-wrap items-center gap-1.5 text-[12px] font-bold">
               {(['all', 'matte', 'glossy', 'tint'] as Finish[]).map((f) => (
                 <button key={f} type="button" aria-pressed={finish === f} onClick={() => setFinish(f)} className={`border px-2.5 py-1.5 ${finish === f ? 'border-navy bg-navy text-white' : 'border-slate-300 bg-white text-slate-600'}`}>{T.finish[f]}</button>
@@ -402,6 +405,8 @@ export default function ColorFinder() {
             <div>
               <h2 className="text-lg font-extrabold md:text-xl">{T.setTitle(cname)}</h2>
               <div className="mt-2 space-y-2">{order.map((p, i) => partCard(p, i))}</div>
+              {/* 쿠팡 파트너스·해외 링크 고지(공정위·FTC) — 승인 상태를 자동으로 따라간다 */}
+              <AffiliateDisclosure className="mt-2" />
             </div>
 
             {looks.length > 0 && (
