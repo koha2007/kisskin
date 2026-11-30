@@ -20,7 +20,6 @@ import { idealImage } from '../../lib/ideal-type/types'
 const PINK = '#ef4da0'
 const NAVY = '#070953'
 // 흰 바탕 위 작은 글자용 핑크. 로고 핑크(#ef4da0)는 흰 바탕에서 3.37:1 이라 13px 글자에 미달 → 4.75:1 로 진하게.
-const PINK_TEXT = '#d6247f'
 
 interface Tile { ko: string; en: string; koDesc: string; enDesc: string; img: string; path: string; pos?: string; shared?: boolean }
 
@@ -83,8 +82,6 @@ export default function HomeServices({ isEn }: { isEn: boolean }) {
             <img {...smImg(d.img)} alt={d.alt} width={400} height={400} decoding="async" className="aspect-square w-full shrink-0 rounded-[34px] object-cover object-[50%_22%] md:w-[230px] md:rounded-[46px]" />
             <span className="flex min-w-0 flex-col gap-1.5">
               <span className="text-[19px] font-extrabold leading-tight tracking-[-0.04em] md:text-[32px]">{d.name}</span>
-              <span className="text-[13px] font-semibold leading-normal md:text-[15px]" style={{ color: PINK_TEXT }}>{d.desc}</span>
-              <span className="mt-0.5 flex min-h-[44px] w-fit items-center rounded-full border border-navy px-4 text-[13px] font-extrabold">{isEn ? 'Start →' : '시작하기 →'}</span>
             </span>
           </a>
         ))}
