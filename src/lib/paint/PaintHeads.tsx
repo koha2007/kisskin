@@ -65,13 +65,13 @@ export function HairColorHead({ isEn }: { isEn: boolean }) {
 // /color-finder/ (2026-11-29) — 검색어: "립 색 추천"·"코랄 립 추천"·"립스틱 색 찾기" / "lipstick color finder", "find lipstick by color"
 export function ColorFinderHead({ isEn }: { isEn: boolean }) {
   return isEn ? (
-    <Base path="/color-finder/" isEn image="/styles/looks/spring-blush-after.webp" schemaName="Color Finder"
-      title="Lipstick Color Finder — Pick a Colour, Get Lip, Blush & Eye Picks | kissinskin"
+    <Base path="/color-finder/" isEn image="/styles/looks/spring-blush-after.webp" schemaName="Color Pick"
+      title="Color Pick — Pick a Colour, Get a Lip, Blush & Eye Set | kissinskin"
       desc="Pick any colour from a 40-shade makeup chart or from a photo, and get matching K-beauty lip, blush and eyeshadow as one set. Try it on your selfie free, or make the full AI makeup."
       keywords="lipstick color finder, find lipstick by color, lip color picker, makeup color matcher, blush color finder, k-beauty lip tint" />
   ) : (
-    <Base path="/color-finder/" isEn={false} image="/styles/looks/spring-blush-after.webp" schemaName="색으로 찾기"
-      title="색으로 찾기 — 립 색 고르면 볼·눈까지 한 세트 추천 | 키스인스킨"
+    <Base path="/color-finder/" isEn={false} image="/styles/looks/spring-blush-after.webp" schemaName="컬러 픽"
+      title="컬러 픽 — 립 색 고르면 볼·눈까지 한 세트 추천 | 키스인스킨"
       desc="40가지 메이크업 색상표나 사진에서 원하는 색을 고르면 그 색의 립·블러셔·아이섀도를 한 세트로 찾아 드려요. 내 셀카에 무료로 발라 보고, AI로 풀 메이크업까지."
       keywords="립 색 추천, 립스틱 색 찾기, 코랄 립 추천, 립틴트 색, 블러셔 색 추천, 메이크업 색상표, 키스인스킨" />
   )
