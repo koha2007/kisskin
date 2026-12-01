@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n } from '../i18n/I18nContext'
 import { ToolsNav, ToolsFooter } from '../components/ToolsLayout'
-import AffiliateDisclosure from '../components/AffiliateDisclosure'
+import { isMerchantMonetized } from '../config/affiliate'
 import AiFinish from '../components/edit/AiFinish'
 import { pickImage } from '../lib/nativePicker'
 import { trackEvent } from '../lib/analytics'
@@ -271,11 +271,15 @@ export default function ColorFinder() {
   const heroHex = heroColor ? heroColor.hex : set.eyes.lid
   const heroName = heroColor ? (isEn ? heroColor.en : heroColor.ko) : (isEn ? set.eyes.en : set.eyes.ko)
 
-  // 이 색 제품 — 고른 부위 하나, 버튼 하나
-  const top: ProductMatch | undefined = matchProducts(hero, heroHex, FINISH)[0]
-  const search = searchLinks(hero, nearestChip(heroHex, hero === 'eyes').chip, isEn)
-  const shopHref = top ? productLinks(top.product)[shop] : search[shop]
-
+  // 이 색 추천 제품 3개 — 고른 부위 먼저, 나머지 두 부위(세트). 버튼은 하나씩(12/1 운영자: 1개 → 3개)
+  const recs = ([hero, ...(['lips', 'cheeks', 'eyes'] as Part[]).filter((p) => p !== hero)]).map((part) => {
+    const c = part === 'lips' ? set.lips : part === 'cheeks' ? set.cheeks : null
+    const hexT = c ? c.hex : set.eyes.lid
+    const name = c ? (isEn ? c.en : c.ko) : (isEn ? set.eyes.en : set.eyes.ko)
+    const top: ProductMatch | undefined = matchProducts(part, hexT, FINISH)[0]
+    const search = searchLinks(part, nearestChip(hexT, part === 'eyes').chip, isEn)
+    return { part, hexT, name, top, search, href: top ? productLinks(top.product)[shop] : search[shop] }
+  })
   const looks = LOOKS_BY_FAMILY[chip.family] ?? []
   const peekOff = () => setPeek(false)
 
@@ -365,25 +369,29 @@ export default function ColorFinder() {
 
         {/* 첫 화면 아래: 제품 하나 + 비슷한 룩 */}
         <section className="mt-10 border-t border-slate-200 pt-6">
-          <h2 className="text-lg font-extrabold md:text-xl">{T.prodTitle(heroName)}</h2>
-          <div className="mt-3 flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
-            {hero === 'eyes'
-              ? <span className="flex h-11 w-11 shrink-0 overflow-hidden rounded-lg ring-1 ring-black/10"><span className="flex-1" style={{ background: set.eyes.lid }} /><span className="flex-1" style={{ background: set.eyes.crease }} /></span>
-              : <Swatch hex={top?.product.hex ?? heroHex} size="h-11 w-11" round={hero === 'cheeks'} />}
-            <div className="min-w-0 flex-1">
-              {top ? (<>
-                <p className="text-[11px] font-semibold text-slate-500">{isEn ? top.product.brandEn : top.product.brand}</p>
-                <p className="truncate text-[13.5px] font-extrabold">{isEn ? top.product.nameEn : top.product.name} · {top.product.shade}</p>
-              </>) : (<>
-                <p className="text-[13.5px] font-extrabold">{T.partName[hero]} · {heroName}</p>
-                <p className="text-[11.5px] text-slate-500 break-keep">{isEn ? `Search “${search.label}” on YesStyle` : `쿠팡에서 '${search.label}' 검색`}</p>
-              </>)}
-            </div>
-            <a href={shopHref} target="_blank" rel="noopener sponsored" onClick={() => goShop(shop, hero, 0)}
-              className="shrink-0 rounded-lg border-[1.5px] border-navy px-3 py-2 text-[12.5px] font-extrabold">{T.shopBtn}</a>
-          </div>
-          {/* 쿠팡 파트너스·해외 링크 고지(공정위·FTC) — 승인 상태를 자동으로 따라간다 */}
-          <AffiliateDisclosure className="mt-2" />
+          <h2 className="text-lg font-extrabold md:text-xl">{T.prodTitle(cname)}</h2>
+          <ul className="mt-3 grid gap-2 md:grid-cols-3">
+            {recs.map((r, i) => (
+              <li key={r.part} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
+                {r.part === 'eyes'
+                  ? <span className="flex h-11 w-11 shrink-0 overflow-hidden rounded-lg ring-1 ring-black/10"><span className="flex-1" style={{ background: set.eyes.lid }} /><span className="flex-1" style={{ background: set.eyes.crease }} /></span>
+                  : <Swatch hex={r.top?.product.hex ?? r.hexT} size="h-11 w-11" round={r.part === 'cheeks'} />}
+                <div className="min-w-0 flex-1">
+                  {r.top ? (<>
+                    <p className="text-[11px] font-semibold text-slate-500">{T.partName[r.part]} · {isEn ? r.top.product.brandEn : r.top.product.brand}</p>
+                    <p className="truncate text-[13.5px] font-extrabold">{isEn ? r.top.product.nameEn : r.top.product.name} · {r.top.product.shade}</p>
+                  </>) : (<>
+                    <p className="text-[11px] font-semibold text-slate-500">{T.partName[r.part]}</p>
+                    <p className="truncate text-[13.5px] font-extrabold">{r.name} {r.search.label.split(' ').slice(1).join(' ')}</p>
+                  </>)}
+                </div>
+                <a href={r.href} target="_blank" rel="noopener sponsored" onClick={() => goShop(shop, r.part, i)}
+                  className="shrink-0 rounded-lg border-[1.5px] border-navy px-3 py-2 text-[12.5px] font-extrabold">{T.shopBtn}</a>
+              </li>
+            ))}
+          </ul>
+          {/* 12/1 운영자: Amazon·YesStyle '제휴 아님' 문구 삭제(법적 의무 없음). 쿠팡 파트너스 고지는 의무라 쿠팡 링크일 때만 한 줄 */}
+          {isMerchantMonetized(shop) && <p className="mt-2 text-[11px] leading-relaxed text-slate-400" role="note">{shop === 'coupang' ? '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' : 'Links on this page are affiliate links; we may earn a commission at no extra cost to you.'}</p>}
 
           {looks.length > 0 && (
             <div className="mt-6">
