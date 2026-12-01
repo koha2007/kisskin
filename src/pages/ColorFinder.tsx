@@ -17,12 +17,12 @@ import { trackEvent } from '../lib/analytics'
 import { trackAffiliateClick } from '../lib/affiliate/track'
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
 import { savePendingSelfieFromSrc, takePendingSelfie, keepPendingSelfie, clearPendingSelfie } from '../lib/makeup/pendingSelfie'
-import { initEngine, renderLook, type Engine } from '../lib/makeup/looksEngine'
+import { initEngine, type Engine, type LM } from '../lib/makeup/looksEngine'
+import { tintLips, tintCheeks } from '../lib/color-finder/realTint'
 import { buildMask } from '../lib/makeup/maskBuilder'
-import type { Look, LipStyle } from '../lib/makeup/looksConfig'
 import {
   CHIPS, FAMILIES, DEFAULT_CHIP, buildSet, chipById, familyById, nearestChip, isEyeOnly, deltaEHex, matchPct, rgbToHex,
-  type ColorSet, type Finish, type Intensity, type Part,
+  type Finish, type Intensity, type Part,
 } from '../lib/color-finder/colors'
 import { matchProducts, productLinks, searchLinks, type ProductMatch } from '../lib/color-finder/products'
 import { promptColorSet } from '../lib/color-finder/prompt'
@@ -110,17 +110,6 @@ const LOOK_NAME: Record<string, [string, string]> = {
   'cloud-skin': ['클라우드 스킨', 'Cloud Skin'], 'metallic-eye': ['메탈릭 아이', 'Metallic Eye'], grunge: ['그런지', 'Grunge'], 'maximalist-eye': ['맥시멀 아이', 'Maximalist Eye'],
 }
 
-const LIP_STYLE: Record<Finish, LipStyle> = { all: 'glossy', matte: 'matte', glossy: 'glossy', tint: 'gradient' }
-const ALPHA: Record<Intensity, { lip: number; blush: number }> = { daily: { lip: 0.55, blush: 0.2 }, defined: { lip: 0.7, blush: 0.27 }, bold: { lip: 0.85, blush: 0.36 } }
-function previewLook(set: ColorSet, finish: Finish, intensity: Intensity): Look {
-  const a = ALPHA[intensity]
-  return {
-    id: `color:${set.chip.id}`, gender: 'female', name: set.chip.en, nameKo: set.chip.ko, point: '',
-    lip: { color: set.lips.hex, alpha: a.lip, style: LIP_STYLE[finish] },
-    blush: { color: set.cheeks.hex, alpha: set.hero === 'cheeks' ? a.blush * 1.25 : a.blush },
-  }
-}
-
 const loadImg = (src: string) => new Promise<HTMLImageElement>((res, rej) => {
   const im = new Image(); im.crossOrigin = 'anonymous'
   im.onload = () => res(im); im.onerror = () => rej(new Error('img')); im.src = src
@@ -172,6 +161,7 @@ export default function ColorFinder() {
   const engRef = useRef<Promise<Engine> | null>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const aiRef = useRef<HTMLDivElement>(null)
+  const lmRef = useRef<{ img: HTMLImageElement; lm: LM[] | null } | null>(null)
 
   const chip = chipById(chipId) ?? chipById(DEFAULT_CHIP)!
   const set = useMemo(() => buildSet(chip, hero), [chip, hero])
@@ -217,11 +207,18 @@ export default function ColorFinder() {
     let off = false
     engRef.current?.then((eng) => {
       if (off) return
-      const r = renderLook(c, img, previewLook(set, FINISH, INTENSITY), eng)
-      if (!r.face) setStatus('noface')
+      // 12/1 자연스러운 미리보기 — 원래 입술·볼의 명암·결·광택은 두고 색만 옮긴다(realTint)
+      if (lmRef.current?.img !== img) lmRef.current = { img, lm: eng.faceLandmarker.detect(img).faceLandmarks?.[0] ?? null }
+      const lm = lmRef.current.lm
+      const w = img.naturalWidth, h = img.naturalHeight
+      c.width = w; c.height = h
+      const ctx = c.getContext('2d', { willReadFrequently: true })!; ctx.drawImage(img, 0, 0)
+      if (!lm) { setStatus('noface'); return }
+      tintCheeks(ctx, lm, w, h, set.cheeks.hex, hero === 'cheeks' ? 0.42 : 0.3)
+      tintLips(ctx, lm, w, h, set.lips.hex)
     })
     return () => { off = true }
-  }, [img, status, peek, set])
+  }, [img, status, peek, set, hero])
 
   const pick = (id: string, from: string, on: Part = hero) => {
     const c = chipById(id)

@@ -4,6 +4,7 @@
 //   무료·유료 두 칸 → 기능당 카드 한 장(Canva 왕관식 — 유료는 작은 표시만, 결제 권유는 무료 결과 직후.
 //   RevenueCat: 페이월은 '가치를 느낀 뒤'). 이상형 유료 "이상형 옆에 선 나"는 테두리 버튼(11/30 운영자 '유료는?' → 링크보다 분명히).
 // 11/30 운영자: 아이보리 바탕 없애고 흰색, 두 카드 모두 박스 라인만(남색 채움 X).
+// 12/1 운영자: 이상형 카드에 무료·유료 버튼 다시(제목 밑 가운데).
 // GA4: select_promotion creative_slot=home_ideal_banner, promotion_id=color_pick|free|paid
 import { trackEvent } from '../../lib/analytics'
 import { smImg } from '../../lib/smImage'
@@ -71,8 +72,13 @@ export default function HomeIdealBanner({ isEn }: { isEn: boolean }) {
               ))}
               <span className="pointer-events-none absolute bottom-0.5 right-0.5 rounded bg-black/60 px-1 py-px text-[8.5px] font-bold text-white md:bottom-1 md:right-1 md:text-[9.5px]">{isEn ? 'AI-generated' : 'AI 생성 예시'}</span>
             </span>
-            <span className="flex min-w-0 flex-col gap-3 self-stretch py-0.5">
-              <a href={idealHref} onClick={go('free')} className={`${title} underline-offset-4 hover:underline`}>{isEn ? 'AI Ideal Type Test' : 'AI 이상형 테스트'}</a>
+            {/* 12/1 운영자: 무료·유료 버튼을 제목 밑 가운데에 잘 보이게 */}
+            <span className="flex min-w-0 flex-col items-center justify-center gap-2.5 self-stretch py-0.5 text-center md:gap-3">
+              <a href={idealHref} onClick={go('free')} className={`${title} underline-offset-4 hover:underline break-keep`}>{isEn ? 'AI Ideal Type Test' : 'AI 이상형 테스트'}</a>
+              <span className="flex w-full max-w-[240px] flex-col gap-1.5 md:gap-2">
+                <a href={idealHref} onClick={go('free')} className="rounded-xl bg-navy px-3 py-2.5 text-[13px] font-extrabold text-white md:py-3 md:text-[15px]">{isEn ? 'Free test' : '무료 테스트'}</a>
+                <a href={`${idealHref}photo/`} onClick={go('paid')} className="rounded-xl border-[1.5px] border-navy bg-white px-3 py-2 text-[13px] font-extrabold text-navy md:py-2.5 md:text-[15px]">{isEn ? 'Paid · Me with my type' : '유료 · 이상형 옆에 선 나'}</a>
+              </span>
             </span>
           </div>
         </div>
