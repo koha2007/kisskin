@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/analysis/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/analysis/" />
@@ -215,7 +215,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/face-paint/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/face-paint/" />
@@ -224,7 +224,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/en/face-paint/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/face-paint/" />
@@ -467,7 +467,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/tools/beauty-dna/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/beauty-dna/" />
@@ -476,7 +476,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/en/tools/beauty-dna/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/beauty-dna/" />
@@ -569,7 +569,7 @@
   <!-- Long-form Guide -->
   <url>
     <loc>https://kissinskin.net/about-makeup-ai/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -601,7 +601,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/about/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/about/" />
@@ -621,7 +621,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/en/about/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.55</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/about/" />
@@ -666,7 +666,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/en/about-makeup-ai/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/about-makeup-ai/" />
@@ -868,6 +868,8 @@
   <url><loc>https://kissinskin.net/en/products/</loc><lastmod>2026-10-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/products/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/products/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/products/" /></url>
   <url><loc>https://kissinskin.net/class/</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://kissinskin.net/en/class/</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/class/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/class/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/class/" /></url>
+  <url><loc>https://kissinskin.net/news/k-beauty-makeup-exports-q3-2026-growth/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/news/k-beauty-makeup-exports-q3-2026-growth/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/news/k-beauty-makeup-exports-q3-2026-growth/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/news/k-beauty-makeup-exports-q3-2026-growth/" /></url>
+  <url><loc>https://kissinskin.net/en/news/k-beauty-makeup-exports-q3-2026-growth/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/news/k-beauty-makeup-exports-q3-2026-growth/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/news/k-beauty-makeup-exports-q3-2026-growth/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/news/k-beauty-makeup-exports-q3-2026-growth/" /></url>
   <url><loc>https://kissinskin.net/news/olive-young-color-ground-hongdae-makeup-store-launch/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/news/olive-young-color-ground-hongdae-makeup-store-launch/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/news/olive-young-color-ground-hongdae-makeup-store-launch/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/news/olive-young-color-ground-hongdae-makeup-store-launch/" /></url>
   <url><loc>https://kissinskin.net/en/news/olive-young-color-ground-hongdae-makeup-store-launch/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/news/olive-young-color-ground-hongdae-makeup-store-launch/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/news/olive-young-color-ground-hongdae-makeup-store-launch/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/news/olive-young-color-ground-hongdae-makeup-store-launch/" /></url>
   <url><loc>https://kissinskin.net/news/sseen-by-hong-dual-tap-concealer-launch/</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/news/sseen-by-hong-dual-tap-concealer-launch/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/news/sseen-by-hong-dual-tap-concealer-launch/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/news/sseen-by-hong-dual-tap-concealer-launch/" /></url>
@@ -1076,6 +1078,8 @@
   <url><loc>https://kissinskin.net/en/news/sustainable-cosmetics-2026/</loc><lastmod>2026-10-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/news/sustainable-cosmetics-2026/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/news/sustainable-cosmetics-2026/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/news/sustainable-cosmetics-2026/" /></url>
   <url><loc>https://kissinskin.net/news/ai-skincare-personalization-2026/</loc><lastmod>2026-10-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/news/ai-skincare-personalization-2026/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/news/ai-skincare-personalization-2026/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/news/ai-skincare-personalization-2026/" /></url>
   <url><loc>https://kissinskin.net/en/news/ai-skincare-personalization-2026/</loc><lastmod>2026-10-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/news/ai-skincare-personalization-2026/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/news/ai-skincare-personalization-2026/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/news/ai-skincare-personalization-2026/" /></url>
+  <url><loc>https://kissinskin.net/products/anua-pdrn-hyaluronan-100-moisture-cream/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/products/anua-pdrn-hyaluronan-100-moisture-cream/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/products/anua-pdrn-hyaluronan-100-moisture-cream/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/products/anua-pdrn-hyaluronan-100-moisture-cream/" /></url>
+  <url><loc>https://kissinskin.net/en/products/anua-pdrn-hyaluronan-100-moisture-cream/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/products/anua-pdrn-hyaluronan-100-moisture-cream/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/products/anua-pdrn-hyaluronan-100-moisture-cream/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/products/anua-pdrn-hyaluronan-100-moisture-cream/" /></url>
   <url><loc>https://kissinskin.net/products/hourglass-ambient-lighting-edit-unlocked-palette/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/products/hourglass-ambient-lighting-edit-unlocked-palette/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/products/hourglass-ambient-lighting-edit-unlocked-palette/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/products/hourglass-ambient-lighting-edit-unlocked-palette/" /></url>
   <url><loc>https://kissinskin.net/en/products/hourglass-ambient-lighting-edit-unlocked-palette/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/products/hourglass-ambient-lighting-edit-unlocked-palette/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/products/hourglass-ambient-lighting-edit-unlocked-palette/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/products/hourglass-ambient-lighting-edit-unlocked-palette/" /></url>
   <url><loc>https://kissinskin.net/products/peukwi-all-day-cover-black-cushion/</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/products/peukwi-all-day-cover-black-cushion/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/products/peukwi-all-day-cover-black-cushion/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/products/peukwi-all-day-cover-black-cushion/" /></url>
@@ -1290,4 +1294,6 @@
   <url><loc>https://kissinskin.net/en/class/smoky-eye-basics/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/class/smoky-eye-basics/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/class/smoky-eye-basics/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/class/smoky-eye-basics/" /></url>
   <url><loc>https://kissinskin.net/class/blush-placement-face-shape/</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/class/blush-placement-face-shape/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/class/blush-placement-face-shape/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/class/blush-placement-face-shape/" /></url>
   <url><loc>https://kissinskin.net/en/class/blush-placement-face-shape/</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/class/blush-placement-face-shape/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/class/blush-placement-face-shape/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/class/blush-placement-face-shape/" /></url>
+  <url><loc>https://kissinskin.net/class/contour-basics/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/class/contour-basics/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/class/contour-basics/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/class/contour-basics/" /></url>
+  <url><loc>https://kissinskin.net/en/class/contour-basics/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/class/contour-basics/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/class/contour-basics/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/class/contour-basics/" /></url>
 </urlset>

@@ -5,6 +5,44 @@ import type { ProductPost } from './types'
 // language toggle and hreflang map one-to-one). Newest on top.
 export const PRODUCT_ITEMS_EN: ProductPost[] = [
   {
+    slug: 'anua-pdrn-hyaluronan-100-moisture-cream',
+    category: 'skincare',
+    brand: 'Anua',
+    name: 'PDRN Hyaluronic Acid 100 Moisture Cream',
+    title: 'Anua PDRN Hyaluronic Acid 100 Moisture Cream — Deep Hydration & Barrier Care',
+    summary:
+      'Ranked top on Hwahae and Glowpick, Anua\'s PDRN Hyaluronic Acid 100 Moisture Cream delivers intense hydration and barrier support with high-content hyaluronic acid and PDRN.',
+    highlights: ['High-content hyaluronic acid', 'PDRN for barrier strengthening', 'Light gel-cream texture'],
+    details: [
+      'High-content hyaluronic acid deeply hydrates and forms a strong moisture barrier.',
+      'PDRN helps strengthen the skin barrier and supports recovery of damaged skin.',
+      'Gel-cream texture absorbs quickly without stickiness, ideal for daily use.',
+    ],
+    whoFor:
+      'Recommended for dry or combination skin concerned with dryness and weakened barrier. Suitable for those wanting lightweight yet effective hydration.',
+    howTo: [
+      'After cleansing and toner, apply an appropriate amount gently along skin texture.',
+      'Layer a second time if extra hydration is needed.',
+    ],
+    pros: [
+      'Proven hydration and barrier benefits in consumer reviews',
+      'Gel-cream texture finishes fresh without stickiness',
+    ],
+    cons: [
+      'Those with very dry skin may need an additional moisturizer',
+    ],
+    image: '/products/anua-pdrn-hyaluronan-100-moisture-cream.webp',
+    coupangQuery: '아누아 PDRN 히알루론산 수분 크림',
+    globalQuery: 'Anua PDRN hyaluronan 100 moisture cream',
+    clio: false,
+    clioCategory: 'main',
+    date: '2026-12-01',
+    tags: ['moisture cream', 'barrier care', 'hyaluronic acid'],
+    seoTitle: 'Anua PDRN Hyaluronic Acid 100 Cream: Deep Hydration Review',
+    seoDescription:
+      'Discover Anua PDRN Hyaluronic Acid 100 Moisture Cream—top-rated for deep hydration and barrier care, with a fresh gel-cream finish.',
+  },
+  {
     slug: 'hourglass-ambient-lighting-edit-unlocked-palette',
     category: 'trend',
     brand: 'Hourglass',

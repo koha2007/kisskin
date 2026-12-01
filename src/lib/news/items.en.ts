@@ -5,6 +5,27 @@ import type { NewsItem } from './types'
 // Keep EN_NEWS_SLUGS (enSlugs.ts) in sync with this list.
 export const NEWS_ITEMS_EN: NewsItem[] = [
   {
+    slug: 'k-beauty-makeup-exports-q3-2026-growth',
+    category: 'global',
+    title: 'K‑Beauty Makeup Exports Rise 2% in Q3 2026, September Also Up',
+    summary:
+      'In Q3 2026, Korea\'s makeup product exports rose 2% year-on-year to $232 million, with September alone reaching $89.3 million, up 2%. Asia, the US, and Japan remain key export markets with continued demand.',
+    body: [
+      '> TLDR: Q3 exports up 2% | September exports also up 2% | Key markets: China, Japan, US',
+      'In the third quarter of 2026, Korea\'s makeup product exports increased by 2% year-on-year, reaching $232 million.',
+      '> DATA: Q3 exports $232.0M (+2%), September exports $89.3M (+2%)',
+      'Exports for September alone also rose 2% year-on-year to $89.3 million, with the trade balance improving by 2% to $82.6 million. The main export destinations were China, Japan, and the United States.',
+      'Despite intense competition in the global color cosmetics market, K‑Beauty makeup continues to show strong demand in key Asian and North American markets.',
+    ],
+    date: '2026-12-01',
+    readMinutes: 3,
+    tags: ['K‑Beauty', 'Makeup Exports', 'Global Market'],
+    image: '/news/k-beauty-makeup-exports-q3-2026-growth.webp',
+    seoTitle: 'K‑Beauty Makeup Exports Up 2% in Q3 2026, Strong in Key',
+    seoDescription:
+      'Korea\'s makeup exports rose 2% in Q3 2026, with strong demand in Asia, the US, and Japan. Get the latest data and market insights here.',
+  },
+  {
     slug: 'olive-young-color-ground-hongdae-makeup-store-launch',
     category: 'global',
     title: 'CJ Olive Young Opens 4-Story Makeup Specialty Store ‘Color Ground’ in Hongdae',

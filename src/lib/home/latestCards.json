@@ -1,10 +1,18 @@
 {
   "week": {
-    "ko": "11월 다섯째 주",
-    "en": "Fifth week of November"
+    "ko": "12월 첫째 주",
+    "en": "First week of December"
   },
   "products": {
     "ko": [
+      {
+        "slug": "anua-pdrn-hyaluronan-100-moisture-cream",
+        "brand": "아누아",
+        "name": "PDRN 히알루론산 100 수분 크림",
+        "category": "skincare",
+        "image": "/products/anua-pdrn-hyaluronan-100-moisture-cream.webp",
+        "date": "2026-12-01"
+      },
       {
         "slug": "hourglass-ambient-lighting-edit-unlocked-palette",
         "brand": "아워글래스",
@@ -28,17 +36,17 @@
         "category": "eye",
         "image": "/products/maybelline-sky-high-tubing-mascara.webp",
         "date": "2026-11-10"
-      },
-      {
-        "slug": "espoir-lip-tint-glaze",
-        "brand": "에스쁘아",
-        "name": "꾸뛰르 립틴트 글레이즈",
-        "category": "lip",
-        "image": "/products/espoir-lip-tint-glaze.webp",
-        "date": "2026-11-03"
       }
     ],
     "en": [
+      {
+        "slug": "anua-pdrn-hyaluronan-100-moisture-cream",
+        "brand": "Anua",
+        "name": "PDRN Hyaluronic Acid 100 Moisture Cream",
+        "category": "skincare",
+        "image": "/products/anua-pdrn-hyaluronan-100-moisture-cream.webp",
+        "date": "2026-12-01"
+      },
       {
         "slug": "hourglass-ambient-lighting-edit-unlocked-palette",
         "brand": "Hourglass",
@@ -62,19 +70,18 @@
         "category": "eye",
         "image": "/products/maybelline-sky-high-tubing-mascara.webp",
         "date": "2026-11-10"
-      },
-      {
-        "slug": "espoir-lip-tint-glaze",
-        "brand": "espoir",
-        "name": "Couture Lip Tint Glaze",
-        "category": "lip",
-        "image": "/products/espoir-lip-tint-glaze.webp",
-        "date": "2026-11-03"
       }
     ]
   },
   "news": {
     "ko": [
+      {
+        "slug": "k-beauty-makeup-exports-q3-2026-growth",
+        "title": "2026년 3분기 K‑뷰티 메이크업 수출, 9월 수출도 2%↑",
+        "category": "global",
+        "image": "/news/k-beauty-makeup-exports-q3-2026-growth.webp",
+        "date": "2026-12-01"
+      },
       {
         "slug": "olive-young-color-ground-hongdae-makeup-store-launch",
         "title": "CJ 올리브영, 홍대에 메이크업 전문 매장 ‘컬러 그라운드’ 4층 규모 오픈",
@@ -95,16 +102,16 @@
         "category": "skincare",
         "image": "/news/ampoule-n-daiso-entry-and-prime-days-eye-cream-sales-spike.webp",
         "date": "2026-11-10"
-      },
-      {
-        "slug": "moo100-amazon-us-haircare-launch",
-        "title": "MOO100, ‘자몽 워터 샴푸’로 미국 아마존 진출—100만 병 이상 국내 판매 기록",
-        "category": "hair",
-        "image": "/news/moo100-amazon-us-haircare-launch.webp",
-        "date": "2026-11-03"
       }
     ],
     "en": [
+      {
+        "slug": "k-beauty-makeup-exports-q3-2026-growth",
+        "title": "K‑Beauty Makeup Exports Rise 2% in Q3 2026, September Also Up",
+        "category": "global",
+        "image": "/news/k-beauty-makeup-exports-q3-2026-growth.webp",
+        "date": "2026-12-01"
+      },
       {
         "slug": "olive-young-color-ground-hongdae-makeup-store-launch",
         "title": "CJ Olive Young Opens 4-Story Makeup Specialty Store ‘Color Ground’ in Hongdae",
@@ -125,13 +132,6 @@
         "category": "skincare",
         "image": "/news/ampoule-n-daiso-entry-and-prime-days-eye-cream-sales-spike.webp",
         "date": "2026-11-10"
-      },
-      {
-        "slug": "moo100-amazon-us-haircare-launch",
-        "title": "MOO100 Enters US Amazon with 'Grapefruit Water Shampoo'—Over 1 Million Bottles Sold Domestically",
-        "category": "hair",
-        "image": "/news/moo100-amazon-us-haircare-launch.webp",
-        "date": "2026-11-03"
       }
     ]
   }

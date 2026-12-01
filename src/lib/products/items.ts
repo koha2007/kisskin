@@ -5,6 +5,44 @@ import type { ProductPost } from './types'
 // top (the generator inserts right after the array-open anchor below).
 export const PRODUCT_ITEMS: ProductPost[] = [
   {
+    slug: 'anua-pdrn-hyaluronan-100-moisture-cream',
+    category: 'skincare',
+    brand: '아누아',
+    name: 'PDRN 히알루론산 100 수분 크림',
+    title: '아누아 PDRN 히알루론산 100 수분 크림 — 깊은 수분과 장벽 강화',
+    summary:
+      '화해와 글로우픽 랭킹에서 상위권을 차지한 아누아의 PDRN 히알루론산 100 수분 크림은 풍부한 히알루론산과 PDRN 성분으로 피부 보습과 장벽 강화를 동시에 노릴 수 있는 인기 수분 케어 제품입니다.',
+    highlights: ['고함량 히알루론산', 'PDRN 장벽 강화', '가벼운 젤 크림 제형'],
+    details: [
+      '고함량 히알루론산이 피부에 깊은 수분을 공급하며 탄탄한 보습막을 형성합니다.',
+      'PDRN 성분이 피부 장벽을 강화하고 손상된 피부 회복을 돕는 역할을 합니다.',
+      '젤 크림 제형이라 끈적임 없이 산뜻하게 흡수되어 데일리 케어에 적합합니다.',
+    ],
+    whoFor:
+      '건조함과 장벽 약화가 고민인 건성·복합성 피부에 추천합니다. 가볍게 수분을 채우고 싶지만 보습력도 중시하는 분께 적합합니다.',
+    howTo: [
+      '세안 후 토너 단계에서 적당량을 덜어 피부 결을 따라 부드럽게 펴 발라줍니다.',
+      '필요 시 두 번째 레이어로 덧발라 수분감을 더욱 강화할 수 있습니다.',
+    ],
+    pros: [
+      '강력한 보습과 장벽 강화 효과가 소비자 리뷰로 입증됨',
+      '젤 크림 제형으로 끈적임 없이 산뜻하게 마무리',
+    ],
+    cons: [
+      '진한 제형을 선호하는 매우 건조한 피부에는 보조 보습제가 필요할 수 있음',
+    ],
+    image: '/products/anua-pdrn-hyaluronan-100-moisture-cream.webp',
+    coupangQuery: '아누아 PDRN 히알루론산 수분 크림',
+    globalQuery: 'Anua PDRN hyaluronan 100 moisture cream',
+    clio: false,
+    clioCategory: 'main',
+    date: '2026-12-01',
+    tags: ['수분크림', '장벽강화', '히알루론산'],
+    seoTitle: '아누아 PDRN 히알루론산 100 수분 크림 인기',
+    seoDescription:
+      '아누아 PDRN 히알루론산 100 수분 크림은 화해·글로우픽 인기 순위에 오른 실사용자 추천 수분 크림으로 깊은 보습과 피부 장벽 강화에',
+  },
+  {
     slug: 'hourglass-ambient-lighting-edit-unlocked-palette',
     category: 'trend',
     brand: '아워글래스',

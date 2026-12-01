@@ -2180,5 +2180,98 @@
     "chartPrompt": "soft peach-pink blush placement on the cheeks of a blank face chart, showing a naturally flushed and lifted look with clean skin base",
     "videoTitleKo": "얼굴형별 블러셔",
     "videoTitleEn": "Face Shape Blush"
+  },
+  {
+    "slug": "contour-basics",
+    "publishedAt": "2026-12-01",
+    "introKo": "컨투어는 얼굴에 자연스러운 음영을 더해 윤곽을 또렷하게 만들어줘요. 오늘은 초보자도 쉽게 따라 할 수 있는 기본 컨투어 방법만 알려드릴게요.",
+    "introEn": "Contouring adds natural-looking shadows to define your features. Today, let’s go over a simple, beginner-friendly contour routine anyone can follow.",
+    "minutes": 7,
+    "levelKo": "쉬움",
+    "levelEn": "Easy",
+    "steps": [
+      {
+        "area": "cheeks",
+        "crop": "cheekTemple",
+        "titleKo": "컨투어 색 고르기",
+        "titleEn": "Pick your contour shade",
+        "bodyKo": "피부보다 1~2톤 어둡고 붉은 기 없는 회갈색을 골라요. 펄 없는 파우더나 크림 타입이 초보자에게 쉬워요. 손등에 살짝 발라 색을 확인해 보세요.",
+        "bodyEn": "Choose a cool-toned, grayish brown that’s 1–2 shades deeper than your skin. Matte powder or cream is easiest for beginners. Test the shade on the back of your hand.",
+        "toolsKo": "무펄 컨투어 파우더 또는 크림",
+        "toolsEn": "Matte contour powder or cream",
+        "swatches": [
+          "#b49c87",
+          "#8a7662"
+        ],
+        "searchKeywords": "무펄 쿨톤 컨투어 파우더",
+        "shopEn": "matte cool contour",
+        "shortKo": "회갈색, 1~2톤 어두운 색",
+        "shortEn": "Cool, gray-brown, 1–2 shades deeper"
+      },
+      {
+        "area": "cheeks",
+        "crop": "cheekBlend",
+        "titleKo": "귀 앞에서 광대 아래로 짧게",
+        "titleEn": "Short sweep under cheekbone",
+        "bodyKo": "브러시에 소량만 묻혀 귀 앞쪽에서 광대뼈 아래로 2~3cm 짧게 쓸어줘요. 한 번에 넓게 바르면 경계가 진해질 수 있어요.",
+        "bodyEn": "Pick up a small amount on your brush. Start just in front of your ear, then sweep under the cheekbone about 2–3cm. Keep it short—applying too wide makes the line harsh.",
+        "toolsKo": "컨투어 브러시",
+        "toolsEn": "Contour brush",
+        "swatches": [
+          "#8a7662"
+        ],
+        "searchKeywords": "작은 컨투어 브러시",
+        "shopEn": "small contour brush",
+        "shortKo": "귀 앞에서 짧게 쓸기",
+        "shortEn": "Short sweep from ear forward"
+      },
+      {
+        "area": "cheeks",
+        "crop": "jaw",
+        "titleKo": "턱선 따라 얇게",
+        "titleEn": "Thin line along jaw",
+        "bodyKo": "같은 색으로 턱선 아래에 얇게 한 줄 그려요. 턱 끝까지 연결하지 말고 귀 밑에서만 살짝 음영을 줘요.",
+        "bodyEn": "With the same shade, draw a thin line right under your jaw. Don’t bring it all the way to the chin—just softly shade under your ears.",
+        "toolsKo": "컨투어 브러시",
+        "toolsEn": "Contour brush",
+        "swatches": [
+          "#8a7662"
+        ],
+        "searchKeywords": "무펄 컨투어 파우더",
+        "shopEn": "matte contour powder",
+        "shortKo": "턱선은 얇게, 끝까지 X",
+        "shortEn": "Thin line, not all the way"
+      },
+      {
+        "area": "cheeks",
+        "crop": "cheekBlend",
+        "titleKo": "경계 블렌딩",
+        "titleEn": "Blend the edges",
+        "bodyKo": "깨끗한 브러시나 스펀지로 컨투어 경계를 부드럽게 풀어줘요. 블러셔와 이어질 때 자연스럽게 섞이면 좋아요.",
+        "bodyEn": "Use a clean brush or sponge to softly blend out the contour edges. Let it fade naturally into your blush for a seamless look.",
+        "toolsKo": "블렌딩 브러시 · 스펀지",
+        "toolsEn": "Blending brush · sponge",
+        "swatches": [
+          "#b49c87"
+        ],
+        "searchKeywords": "블렌딩 브러시 스펀지",
+        "shopEn": "blending brush sponge",
+        "shortKo": "경계만 자연스럽게 풀기",
+        "shortEn": "Soften only the edges"
+      }
+    ],
+    "tipsKo": [
+      "컨투어는 한 번에 진하게 바르기보다 여러 번 얇게 쌓는 게 자연스러워요.",
+      "블러셔와 컨투어 경계가 겹치면 블러셔로 한 번 더 덮어주면 자연스러워요."
+    ],
+    "tipsEn": [
+      "Build contour slowly in thin layers for the most natural look.",
+      "If contour and blush overlap, sweep a little blush over the edge to blend."
+    ],
+    "mistakeKo": "컨투어를 너무 넓게 바르면 얼굴이 칙칙해 보여요.",
+    "mistakeEn": "Applying contour too wide makes the face look muddy and dull.",
+    "chartPrompt": "On a front-facing woman’s face chart: a soft, matte gray-brown shade is applied in a short, narrow sweep under the cheekbone from the ear forward (about 2–3cm), and a thin line under the jaw near the ears. Edges are softly blended into the skin. Cheeks and jawline show gentle, natural-looking shadows.",
+    "videoTitleKo": "컨투어 기초",
+    "videoTitleEn": "Contouring Basics"
   }
 ]
