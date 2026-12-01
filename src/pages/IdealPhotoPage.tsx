@@ -85,10 +85,14 @@ export default function IdealPhotoPage() {
               <button key={c} type="button" aria-pressed={on} onClick={() => { setCode(c); trackEvent('ideal_photo_pick', { result_slug: c }) }} className={`overflow-hidden rounded-xl border-2 bg-white text-left ${on ? 'border-navy ring-2 ring-navy/25' : 'border-transparent'}`}>
                 <span className="relative block">
                   <img src={idealRealThumb(c, g)} alt={isEn ? `${x.en} — AI-generated fictional person` : `${x.ko} — AI 생성 가상 인물`} width={174} height={228} loading="lazy" className="aspect-[580/760] w-full object-cover object-top" />
-                  <img src={idealBadge(c)} alt="" aria-hidden="true" width={44} height={44} loading="lazy" className="absolute left-1 top-1 h-8 w-8 drop-shadow md:h-11 md:w-11" />
+                  <img src={idealBadge(c)} alt="" aria-hidden="true" width={44} height={44} loading="lazy" className="absolute left-1 top-1 hidden h-11 w-11 drop-shadow md:block" />
                   <span className="absolute bottom-1 right-1 rounded bg-black/55 px-1 py-px text-[9px] font-bold text-white md:text-[10px]">{isEn ? 'AI person' : 'AI 가상 인물'}</span>
                 </span>
-                <span className="block truncate px-1.5 py-1 text-[12px] font-extrabold md:text-[14px]">{isEn ? x.en : x.ko}</span>
+                {/* 12/1 운영자: 모바일(4열·폭 ~80px)에서 사진 위 아이콘이 얼굴을 가림 → 모바일은 이름 옆 작은 아이콘 */}
+                <span className="flex items-center gap-1 px-1.5 py-1 text-[12px] font-extrabold md:text-[14px]">
+                  <img src={idealBadge(c)} alt="" aria-hidden="true" width={16} height={16} loading="lazy" className="h-4 w-4 shrink-0 md:hidden" />
+                  <span className="truncate">{isEn ? x.en : x.ko}</span>
+                </span>
               </button>
             ) })}
           </div>
