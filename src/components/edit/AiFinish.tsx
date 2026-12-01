@@ -38,6 +38,8 @@ interface Props {
   galleryLook?: string
   /** 완성본이 나오면 호출(색으로 찾기: 입술 색 일치도 재기) */
   onResult?: (image: string) => void
+  /** 간단 모드(색으로 찾기 12/1): 남색 박스·비교표 없이 분홍 버튼 하나. 완성본이 나오면 기존 박스로 */
+  compact?: { sub: string; onBlocked?: () => void }
 }
 
 const KO = {
@@ -61,7 +63,7 @@ const EN: typeof KO = {
   cmp: [['How', 'Colour or design laid over your photo', 'AI repaints light, shadow and texture'], ['Time', 'Instant', '30–60 seconds'], ['Price', 'Free · unlimited', '1 credit'], ['Heart gallery', 'Yes, with your own photo', 'Yes']],
 }
 
-export default function AiFinish({ isEn, base, pool, ready, blockedHint, build, before, name, desc, onStash, resetKey, refreshKey, galleryLook, onResult }: Props) {
+export default function AiFinish({ isEn, base, pool, ready, blockedHint, build, before, name, desc, onStash, resetKey, refreshKey, galleryLook, onResult, compact }: Props) {
   const T = isEn ? EN : KO
   const [loggedIn, setLoggedIn] = useState<boolean | null>(null)
   const [balance, setBalance] = useState<number | null>(null)
@@ -124,6 +126,25 @@ export default function AiFinish({ isEn, base, pool, ready, blockedHint, build, 
 
   const btn = 'flex w-full items-center justify-center gap-1.5 py-3.5 text-[15px] font-bold transition-colors disabled:opacity-50'
   const noCredit = loggedIn && balance === 0
+  if (compact && gen.k !== 'done') {
+    const label = loggedIn === false ? T.login : noCredit ? T.buy : T.make
+    const onTap = () => { if (noCredit) void buy(); else if (!ready) compact.onBlocked?.(); else void make() }
+    return (
+      <div className="space-y-1.5">
+        {gen.k === 'busy' ? (
+          <p className="animate-pulse rounded-xl bg-primary/30 py-4 text-center text-sm font-black text-navy">{T.loading}</p>
+        ) : (
+          <button type="button" disabled={paying} onClick={onTap} className="w-full rounded-xl bg-primary py-3 text-center text-navy transition-opacity disabled:opacity-50">
+            <span className="block text-[15px] font-black">{label}</span>
+            <span className="block text-[11.5px] font-bold opacity-80">{compact.sub}</span>
+          </button>
+        )}
+        {err && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{err}</p>}
+        {gen.k === 'error' && T.err[gen.e] && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{T.err[gen.e]}</p>}
+        {typeof balance === 'number' && loggedIn && <p className="text-center text-[11px] font-semibold text-slate-500">{T.left(balance)}</p>}
+      </div>
+    )
+  }
   return (
     <div className="bg-navy p-5 text-white md:p-6">
       <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-on-dark">{T.kicker}</p>

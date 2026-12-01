@@ -21,19 +21,20 @@ import { initEngine, renderLook, type Engine } from '../lib/makeup/looksEngine'
 import { buildMask } from '../lib/makeup/maskBuilder'
 import type { Look, LipStyle } from '../lib/makeup/looksConfig'
 import {
-  CHIPS, FAMILIES, DEFAULT_CHIP, SEASON_LABEL, buildSet, chipById, familyById, nearestChip, isEyeOnly, deltaEHex, matchPct, rgbToHex,
-  type Chip, type ColorSet, type Finish, type Intensity, type Part,
+  CHIPS, FAMILIES, DEFAULT_CHIP, buildSet, chipById, familyById, nearestChip, isEyeOnly, deltaEHex, matchPct, rgbToHex,
+  type ColorSet, type Finish, type Intensity, type Part,
 } from '../lib/color-finder/colors'
 import { matchProducts, productLinks, searchLinks, type ProductMatch } from '../lib/color-finder/products'
 import { promptColorSet } from '../lib/color-finder/prompt'
 
 const DEMO = '/styles/looks/spring-blush-before.webp'
 const PENDING = 'color:pending'
-const SAVED_KEY = 'color:palette'
 
 const KO = {
-  kicker: 'COLOR PICK · 컬러 픽', title: '바르고 싶은 색,', title2: '먼저 고르세요.',
-  lead: '색 하나를 고르면 그 색의 입술·볼·눈 제품과 메이크업을 한 세트로 찾아 드려요.',
+  kicker: 'COLOR PICK · 컬러 픽', title: '바르고 싶은 색,', title2: '내 얼굴에 먼저.',
+  lead: '색을 누르면 얼굴에 바로 발라져요.',
+  tryFree: '내 얼굴로 해보기 · 무료', aiSub: '입술·볼·눈 세트 · 크레딧 1개', prodTitle: (n: string) => `${n} 제품`,
+  fromPhoto: '📷 사진에서 색 뽑기', eyesNote: '눈은 AI 완성본에서 보여요', shopBtn: '찾아보기',
   finish: { all: '전체', matte: '매트', glossy: '글로시', tint: '틴트' } as Record<Finish, string>,
   axis: '밝게 → 진하게', hot: '요즘 많이 고른 색', direct: '📷🎨 직접 고르기',
   save: '♡ 내 팔레트에 저장', saved: '♥ 저장됨', myPalette: '내 팔레트',
@@ -61,8 +62,10 @@ const KO = {
   eyeMore: '👁 눈 화장 색 더 보기 — 골드·카키·블루·라벤더·그레이', eyeAdded: '▲ 색상표 아래에 눈 화장 색(골드·카키·블루·라벤더·그레이)이 열렸어요',
 }
 const EN: typeof KO = {
-  kicker: 'COLOR PICK', title: 'Pick the colour', title2: 'you want to wear.',
-  lead: 'Choose one colour and get matching lip, cheek and eye products — plus the look — as one set.',
+  kicker: 'COLOR PICK', title: 'Pick a colour,', title2: 'see it on your face.',
+  lead: 'Tap a colour and it goes straight onto the face.',
+  tryFree: 'Try it on my face · free', aiSub: 'Lips, cheeks & eyes set · 1 credit', prodTitle: (n: string) => `${n} products`,
+  fromPhoto: '📷 Pick a colour from a photo', eyesNote: 'Eyes show in the AI finish', shopBtn: 'Shop',
   finish: { all: 'All', matte: 'Matte', glossy: 'Glossy', tint: 'Tint' },
   axis: 'Light → Deep', hot: 'Trending', direct: '📷🎨 Pick your own',
   save: '♡ Save to my palette', saved: '♥ Saved', myPalette: 'My palette',
@@ -90,8 +93,6 @@ const EN: typeof KO = {
   eyeMore: '👁 More eye colours — gold, khaki, blue, lavender, gray', eyeAdded: '▲ Eye colours (gold, khaki, blue, lavender, gray) are now open in the chart',
 }
 
-// 요즘 많이 고른 색 — 처음엔 시즌 추천(운영 데이터가 쌓이면 color_pick 집계로 교체)
-const HOT = new Set(['red-3', 'coral-2', 'coral-3', 'pink-2', 'rose-2', 'rose-3', 'nude-2', 'plum-4'])
 // 비슷한 색의 기존 9가지 룩(방법 페이지 /looks/{id}/ 가 있다)
 const LOOKS_BY_FAMILY: Record<string, string[]> = {
   red: ['bold-lip', 'blood-lip', 'winter-frost'], coral: ['spring-blush', 'summer-glow', 'natural-glow'],
@@ -146,6 +147,11 @@ function Swatch({ hex, size = 'h-10 w-10', round = false }: { hex: string; size?
   return <span className={`block shrink-0 ${size} ${round ? 'rounded-full' : 'rounded-md'} ring-1 ring-black/10`} style={{ background: hex, boxShadow: 'inset 0 -6px 10px -6px rgba(0,0,0,.25)' }} />
 }
 
+// 12/1 단순화(시안 v4 A안 — MAC·Sephora형): 얼굴 먼저 → 부위 → 색 계열 → 색 5개, 버튼 2개.
+// 뺀 것: 질감 필터·계절 표시·내 팔레트·강도 3단·비교표·위 고정 색 줄·아래 고정 버튼. 질감=전체, 강도=데일리 고정.
+const FINISH: Finish = 'all'
+const INTENSITY: Intensity = 'daily'
+
 export default function ColorFinder() {
   const { locale } = useI18n()
   const isEn = locale === 'en'
@@ -155,12 +161,7 @@ export default function ColorFinder() {
 
   const [chipId, setChipId] = useState(DEFAULT_CHIP)
   const [hero, setHero] = useState<Part>('lips')
-  const [finish, setFinish] = useState<Finish>('all')
-  const [intensity, setIntensity] = useState<Intensity>('daily')
-  const [palette, setPalette] = useState<string[]>([])
-  const [openMore, setOpenMore] = useState<Part | null>(null)
   const [sheet, setSheet] = useState(false)
-  const [showMini, setShowMini] = useState(false)
   const [photo, setPhoto] = useState<string | null>(null)
   const [img, setImg] = useState<HTMLImageElement | null>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'noface' | 'error'>('loading')
@@ -170,11 +171,9 @@ export default function ColorFinder() {
   const [aiLip, setAiLip] = useState<{ hex: string; pct: number } | null>(null)
   const engRef = useRef<Promise<Engine> | null>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const paletteRef = useRef<HTMLDivElement>(null)
-  const tryRef = useRef<HTMLDivElement>(null)
+  const aiRef = useRef<HTMLDivElement>(null)
 
   const chip = chipById(chipId) ?? chipById(DEFAULT_CHIP)!
-  const fam = familyById(chip.family)
   const set = useMemo(() => buildSet(chip, hero), [chip, hero])
   const cname = isEn ? chip.en : chip.ko
 
@@ -185,23 +184,15 @@ export default function ColorFinder() {
     const qc = q.get('c'); if (qc && chipById(qc)) setChipId(qc)
     const qo = q.get('on') as Part | null; if (qo === 'lips' || qo === 'cheeks' || qo === 'eyes') setHero(qo)
     if (qc && chipById(qc) && isEyeOnly(chipById(qc)!)) setHero('eyes') // 눈 전용 색은 눈에만
-    try { setPalette(JSON.parse(localStorage.getItem(SAVED_KEY) || '[]')) } catch { /* noop */ }
     if (q.get('resume') === '1' || q.get('paid') === '1') {
       const ph = takePendingSelfie(); if (ph) { setPhoto(ph); keepPendingSelfie(ph) }
       try {
-        const st = JSON.parse(sessionStorage.getItem(PENDING) || 'null') as { chipId: string; hero: Part; finish: Finish; intensity: Intensity } | null
-        if (st && chipById(st.chipId)) { setChipId(st.chipId); setHero(st.hero); setFinish(st.finish); setIntensity(st.intensity) }
+        const st = JSON.parse(sessionStorage.getItem(PENDING) || 'null') as { chipId: string; hero: Part } | null
+        if (st && chipById(st.chipId)) { setChipId(st.chipId); setHero(st.hero) }
       } catch { /* noop */ }
-      setTimeout(() => tryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 400)
+      setTimeout(() => aiRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 400)
     }
   }, 0); return () => window.clearTimeout(t) }, [])
-
-  // 색상표가 화면 밖으로 나가면 위에 작은 색 줄(모바일)
-  useEffect(() => {
-    const el = paletteRef.current; if (!el || typeof IntersectionObserver === 'undefined') return
-    const io = new IntersectionObserver(([e]) => setShowMini(!e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 })
-    io.observe(el); return () => io.disconnect()
-  }, [])
 
   // 사진 + 얼굴 인식
   useEffect(() => {
@@ -226,16 +217,16 @@ export default function ColorFinder() {
     let off = false
     engRef.current?.then((eng) => {
       if (off) return
-      const r = renderLook(c, img, previewLook(set, finish, intensity), eng)
+      const r = renderLook(c, img, previewLook(set, FINISH, INTENSITY), eng)
       if (!r.face) setStatus('noface')
     })
     return () => { off = true }
-  }, [img, status, peek, set, finish, intensity])
+  }, [img, status, peek, set])
 
   const pick = (id: string, from: string, on: Part = hero) => {
     const c = chipById(id)
     const where = c && isEyeOnly(c) ? 'eyes' : on // 눈 전용 색(블루·카키…)은 자동으로 눈에
-    setChipId(id); setHero(where); setOpenMore(null); setAiLip(null)
+    setChipId(id); setHero(where); setAiLip(null)
     trackEvent('color_pick', { chip: id, on: where, from })
   }
   // 입술·볼로 바꾸는데 지금 색이 눈 전용이면 → 가장 가까운 입술·볼 색으로
@@ -244,10 +235,11 @@ export default function ColorFinder() {
     if (p !== 'eyes' && isEyeOnly(chip)) setChipId(nearestChip(chip.hex).chip.id)
     trackEvent('color_part', { chip: chip.id, on: p })
   }
-  const toggleSave = () => {
-    const next = palette.includes(chip.id) ? palette.filter((x) => x !== chip.id) : [chip.id, ...palette].slice(0, 12)
-    setPalette(next); try { localStorage.setItem(SAVED_KEY, JSON.stringify(next)) } catch { /* noop */ }
-    if (!palette.includes(chip.id)) trackEvent('color_save', { chip: chip.id })
+  // 계열을 바꾸면 같은 밝기 칸으로
+  const pickFamily = (famId: string) => {
+    const row = CHIPS.filter((c) => c.family === famId)
+    const next = row[Math.min(chip.step, row.length - 1)]
+    if (next) pick(next.id, 'family')
   }
   const choosePhoto = async (mode: 'camera' | 'gallery') => {
     const file = await pickImage(mode); if (!file) return
@@ -261,8 +253,8 @@ export default function ColorFinder() {
   }
   const stash = useCallback(() => {
     if (photo) keepPendingSelfie(photo)
-    try { sessionStorage.setItem(PENDING, JSON.stringify({ chipId, hero, finish, intensity })) } catch { /* noop */ }
-  }, [photo, chipId, hero, finish, intensity])
+    try { sessionStorage.setItem(PENDING, JSON.stringify({ chipId, hero })) } catch { /* noop */ }
+  }, [photo, chipId, hero])
   const onAiResult = useCallback(async (image: string) => {
     try {
       const eng = await (engRef.current ?? (engRef.current = initEngine()))
@@ -275,239 +267,149 @@ export default function ColorFinder() {
     trackAffiliateClick({ merchant, category: part, pageType: 'color_finder', pageSlug: chip.id, slot })
 
   const famRow = CHIPS.filter((c) => c.family === chip.family)
-  // 한국어 = 쿠팡 먼저, 영어 = YesStyle(해외) 먼저
-  const shopOrder: ('coupang' | 'yesstyle')[] = isEn ? ['yesstyle', 'coupang'] : ['coupang', 'yesstyle']
-  const relPill = (r: 'same' | 'family' | 'pair') =>
-    r === 'same' ? 'bg-emerald-50 text-emerald-800' : r === 'family' ? 'bg-amber-50 text-amber-800' : 'bg-indigo-50 text-indigo-800'
+  const families = FAMILIES.filter((f) => !f.eyeOnly || hero === 'eyes')
+  // 한국어 = 쿠팡, 영어 = YesStyle(해외) — 버튼은 하나만
+  const shop: 'coupang' | 'yesstyle' = isEn ? 'yesstyle' : 'coupang'
+  const heroColor = hero === 'lips' ? set.lips : hero === 'cheeks' ? set.cheeks : null
+  const heroHex = heroColor ? heroColor.hex : set.eyes.lid
+  const heroName = heroColor ? (isEn ? heroColor.en : heroColor.ko) : (isEn ? set.eyes.en : set.eyes.ko)
 
-  const partCard = (part: Part, idx: number) => {
-    const c = part === 'lips' ? set.lips : part === 'cheeks' ? set.cheeks : null
-    const eyes = set.eyes
-    const relation = c ? c.relation : eyes.relation
-    const target = c ? c.hex : eyes.lid
-    const label = c ? (isEn ? c.en : c.ko) : (isEn ? eyes.en : eyes.ko)
-    const matches: ProductMatch[] = matchProducts(part, target, finish)
-    const top = matches[0]
-    const rest = matches.slice(1, 5)
-    const s = searchLinks(part, chipForSearch(target, part === 'eyes'), isEn)
-    return (
-      <div key={part} className="border border-slate-200 bg-white p-3">
-        <div className="flex items-center gap-2 text-[12px] font-extrabold">
-          <span>{T.part[part]}</span>
-          <span className={`px-1.5 py-0.5 text-[10.5px] font-bold ${relPill(relation)}`}>{T.rel[relation]} · {label}</span>
-          {rest.length > 0 && <button type="button" onClick={() => setOpenMore(openMore === part ? null : part)} className="ml-auto text-[11px] font-bold text-slate-500">{openMore === part ? T.less : T.more(rest.length)} ›</button>}
-        </div>
-        {top ? (
-          <ul className="mt-2 space-y-2">
-            {[top, ...(openMore === part ? rest : [])].map((m, i) => {
-              const L = productLinks(m.product)
-              return (
-                <li key={m.product.id} className="flex items-center gap-3">
-                  {m.product.palette ? <span className="flex h-10 w-10 shrink-0 overflow-hidden rounded-md ring-1 ring-black/10">{m.product.palette.map((h) => <span key={h} className="flex-1" style={{ background: h }} />)}</span> : <Swatch hex={m.product.hex} round={part === 'cheeks'} />}
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-semibold text-slate-500">{isEn ? m.product.brandEn : m.product.brand}</p>
-                    <p className="truncate text-[13px] font-extrabold">{isEn ? m.product.nameEn : m.product.name} · {m.product.shade}</p>
-                    <p className="text-[11px] font-bold text-emerald-700">{T.match(m.pct)}</p>
-                  </div>
-                  <div className="flex shrink-0 flex-col gap-1">
-                    {shopOrder.map((mch, k) => (
-                      <a key={mch} href={L[mch]} target="_blank" rel="noopener sponsored" onClick={() => goShop(mch, part, idx * 10 + i)}
-                        className={k === 0 ? 'bg-navy px-2.5 py-1.5 text-center text-[11px] font-extrabold text-white' : 'border border-navy px-2.5 py-1 text-center text-[10.5px] font-bold'}>{mch === 'coupang' ? T.buy : T.buyGlobal}</a>
-                    ))}
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
-        ) : (
-          <div className="mt-2 flex items-center gap-3">
-            {c ? <Swatch hex={c.hex} round={part === 'cheeks'} /> : <span className="flex h-10 w-10 shrink-0 overflow-hidden rounded-md ring-1 ring-black/10"><span className="flex-1" style={{ background: eyes.lid }} /><span className="flex-1" style={{ background: eyes.crease }} /></span>}
-            <div className="min-w-0 flex-1">
-              <p className="text-[11.5px] leading-snug text-slate-600 break-keep">{T.noProduct}</p>
-              <div className="mt-1.5 flex flex-wrap gap-1.5">
-                {shopOrder.map((mch, k) => (
-                  <a key={mch} href={s[mch]} target="_blank" rel="noopener sponsored" onClick={() => goShop(mch, part, idx * 10 + k)}
-                    className={k === 0 ? 'bg-navy px-2.5 py-1.5 text-[11px] font-extrabold text-white' : 'border border-navy px-2.5 py-1.5 text-[11px] font-bold'}>{(mch === 'coupang' ? T.coupang : T.yesstyle)}{k === 0 ? ` · ${s.label}` : ''}</a>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    )
-  }
+  // 이 색 제품 — 고른 부위 하나, 버튼 하나
+  const top: ProductMatch | undefined = matchProducts(hero, heroHex, FINISH)[0]
+  const search = searchLinks(hero, nearestChip(heroHex, hero === 'eyes').chip, isEn)
+  const shopHref = top ? productLinks(top.product)[shop] : search[shop]
 
-  const order: Part[] = [hero, ...(['lips', 'cheeks', 'eyes'] as Part[]).filter((p) => p !== hero)]
   const looks = LOOKS_BY_FAMILY[chip.family] ?? []
-  const demoShown = !photo
+  const peekOff = () => setPeek(false)
 
   return (
     <div className="font-display bg-background-light min-h-screen text-navy">
       <ToolsNav />
-      {/* 색상표가 지나가면 위에 고른 계열 5칩 줄 — PC 도(html·body overflow-x:hidden 때문에 sticky 가 안 먹어서 11/30 고정 줄로 통일) */}
-      <div className={`fixed inset-x-0 top-0 z-40 border-b border-slate-200 bg-white/95 px-4 py-2 shadow-sm backdrop-blur transition-transform ${showMini ? 'translate-y-0' : '-translate-y-full'}`} aria-hidden={!showMini}>
-        <div className="mx-auto max-w-xl">
-        <div className="mb-1.5 flex justify-between text-[11px] font-extrabold"><span>{(isEn ? fam.en : fam.ko)} · {cname} · {T.partName[hero]}</span>
-          <button type="button" tabIndex={showMini ? 0 : -1} onClick={() => paletteRef.current?.scrollIntoView({ behavior: 'smooth' })} className="font-bold text-slate-500">▲</button></div>
-        <div className="flex gap-1.5">{famRow.map((c) => (
-          <button key={c.id} type="button" tabIndex={showMini ? 0 : -1} aria-label={isEn ? c.en : c.ko} onClick={() => pick(c.id, 'mini')} className={`h-6 flex-1 rounded ${c.id === chip.id ? 'ring-2 ring-navy ring-offset-1' : 'ring-1 ring-black/10'}`} style={{ background: c.hex }} />
-        ))}</div>
-        </div>
-      </div>
-
-      <main className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
-        <section className="pt-8 md:pt-12">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-dark">{T.kicker}</p>
-          <h1 className="mt-2 text-3xl font-extrabold leading-[1.12] tracking-tight md:text-5xl break-keep">{T.title} <span className="text-primary-dark">{T.title2}</span></h1>
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-slate-600 break-keep">{T.lead}</p>
+      <main className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
+        <section className="pt-3 md:pt-10">
+          <p className="hidden text-[11px] font-bold uppercase tracking-[0.18em] text-primary-dark md:block">{T.kicker}</p>
+          <h1 className="text-[22px] md:mt-1 md:text-4xl font-extrabold leading-[1.15] tracking-tight break-keep">{T.title} <span className="text-primary-dark">{T.title2}</span></h1>
+          <p className="mt-0.5 text-[13px] text-slate-600 break-keep md:mt-1 md:text-[14px]">{T.lead}</p>
         </section>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,400px)_minmax(0,1fr)] md:items-start">
-          {/* 왼쪽(PC 고정): 색상표 */}
-          <div>
-            <div className="flex flex-wrap items-center gap-1.5 text-[12px] font-bold">
-              {(['all', 'matte', 'glossy', 'tint'] as Finish[]).map((f) => (
-                <button key={f} type="button" aria-pressed={finish === f} onClick={() => setFinish(f)} className={`border px-2.5 py-1.5 ${finish === f ? 'border-navy bg-navy text-white' : 'border-slate-300 bg-white text-slate-600'}`}>{T.finish[f]}</button>
-              ))}
-              {palette.length > 0 && <span className="ml-auto text-[11.5px] font-extrabold">♡ {T.myPalette} <span className="text-primary-dark">{palette.length}</span></span>}
-            </div>
-            <div ref={paletteRef} className="mt-2 border border-slate-200 bg-white p-2.5" role="radiogroup" aria-label={isEn ? 'Colour chart' : '색상표'}>
-              {FAMILIES.filter((f) => !f.eyeOnly || hero === 'eyes').map((f, i, arr) => (
-                <div key={f.id} className={`mb-1.5 ${f.eyeOnly && !arr[i - 1]?.eyeOnly ? 'mt-3 border-t border-dashed border-slate-300 pt-2' : ''}`}>{f.eyeOnly && !arr[i - 1]?.eyeOnly && <p className="mb-1.5 text-[11px] font-extrabold text-slate-500">{isEn ? '👁 Eye colours' : '👁 눈 화장 색'}</p>}<div className="grid grid-cols-[50px_repeat(5,minmax(0,1fr))] items-center gap-1.5">
-                  <span className="text-[11.5px] font-extrabold">{isEn ? f.en : f.ko}</span>
-                  {CHIPS.filter((c) => c.family === f.id).map((c) => (
-                    <button key={c.id} type="button" role="radio" aria-checked={c.id === chip.id} aria-label={isEn ? c.en : c.ko} title={isEn ? c.en : c.ko}
-                      onClick={() => pick(c.id, 'chart')}
-                      className={`relative h-9 rounded-md ${c.id === chip.id ? 'outline outline-[2.5px] outline-offset-2 outline-navy' : ''}`}
-                      style={{ background: c.hex, boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.06), inset 0 -5px 8px -5px rgba(0,0,0,.22)' }}>
-                      {HOT.has(c.id) && <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-primary ring-[1.5px] ring-white" />}
-                      {palette.includes(c.id) && <span className="absolute bottom-0.5 left-1 text-[9px] text-white drop-shadow">♥</span>}
-                      {c.id === chip.id && <span className="absolute inset-0 flex items-center justify-center text-[15px] font-black text-white drop-shadow">✓</span>}
-                    </button>
-                  ))}
-                </div></div>
-              ))}
-              {hero !== 'eyes' && (
-                <button type="button" onClick={() => changeHero('eyes')} className="mt-1 w-full border border-dashed border-slate-300 py-1.5 text-[11.5px] font-bold text-slate-600">
-                  {T.eyeMore} <span className="ml-1 inline-flex gap-0.5 align-middle">{['gold-3', 'khaki-3', 'blue-3', 'lavender-3', 'gray-3'].map((id) => <span key={id} className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: chipById(id)!.hex }} />)}</span>
-                </button>
-              )}
-              <div className="mt-1 flex items-center justify-between text-[10.5px] font-bold text-slate-500">
-                <span>{T.axis} · <span className="text-primary">●</span> {T.hot}</span>
-                <button type="button" onClick={() => setSheet(true)} className="border-b-[1.5px] border-navy font-extrabold text-navy">{T.direct}</button>
-              </div>
-            </div>
+        <div className="mt-3 grid gap-3 md:mt-4 md:grid-cols-[minmax(0,440px)_minmax(0,1fr)] md:items-start md:gap-8">
+          {/* 얼굴 — 누르고 있으면 원래 얼굴 */}
+          <div className="relative h-[36vh] max-h-[560px] min-h-[250px] select-none overflow-hidden rounded-2xl bg-slate-200 md:h-[600px] md:max-h-none"
+            style={{ WebkitTouchCallout: 'none' }}
+            onPointerDown={() => status === 'ready' && setPeek(true)} onPointerUp={peekOff} onPointerLeave={peekOff} onPointerCancel={peekOff} onContextMenu={(e) => e.preventDefault()}>
+            <canvas ref={canvasRef} className="block h-full w-full object-cover" style={{ objectPosition: 'center 28%' }} />
+            <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[12.5px] font-extrabold shadow-sm">
+              <Swatch hex={heroHex} size="h-3.5 w-3.5" round />{peek ? (isEn ? 'Original' : '원래 얼굴') : `${T.partName[hero]} · ${heroName}`}
+            </span>
+            {hero === 'eyes' && !peek && <span className="absolute left-3 top-12 rounded-full bg-navy/80 px-2.5 py-1 text-[11px] font-bold text-white">{T.eyesNote}</span>}
+            {!photo && <span className="absolute bottom-3 left-3 text-[10.5px] font-semibold text-white drop-shadow">{isEn ? 'Sample model (AI-generated)' : '예시 모델(AI 생성)'}</span>}
+            {status === 'ready' && <span className="absolute bottom-3 right-3 rounded-full bg-navy/75 px-2.5 py-1 text-[11px] font-bold text-white">{T.compare}</span>}
+            {status === 'loading' && <p className="absolute inset-x-0 bottom-0 bg-navy/80 py-2 text-center text-sm font-bold text-white">{T.loading}</p>}
+            {status === 'noface' && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-navy">{T.noFace}</p>}
+            {status === 'error' && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-navy">{T.engineErr}</p>}
           </div>
 
-          {/* 오른쪽: 결과 */}
-          <div className="min-w-0 space-y-5">
-            <div className="grid grid-cols-[112px_minmax(0,1fr)] border border-slate-200 bg-white shadow-[0_12px_24px_-16px_rgba(7,9,83,.35)]">
-              <div className="relative min-h-[128px]" style={{ background: chip.hex }}><span className="absolute bottom-1.5 left-2 text-[10px] font-extrabold tracking-wider text-white/90">{chip.hex}</span></div>
-              <div className="flex flex-col p-3">
-                <p className="text-xl font-black leading-tight tracking-tight">{cname}</p>
-                <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">{isEn ? fam.en : chip.en}</p>
-                <div className="mt-2 flex flex-wrap gap-1">
-                  {chip.seasons.map((s, i) => <span key={s} className={`px-1.5 py-0.5 text-[10.5px] font-extrabold ${i === 0 ? 'bg-pink-50 text-primary-dark' : 'bg-slate-100'}`}>{isEn ? SEASON_LABEL[s].en : SEASON_LABEL[s].ko} {i === 0 ? '◎' : '○'}</span>)}
-                </div>
-                <button type="button" onClick={toggleSave} className="mt-auto pt-2 text-left text-[12px] font-extrabold text-primary-dark">{palette.includes(chip.id) ? T.saved : T.save}</button>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1.5" role="radiogroup" aria-label={T.where}>
-              <span className="mr-1 shrink-0 text-[12px] font-extrabold">{T.where}</span>
+          {/* 고르기 + 버튼 */}
+          <div className="min-w-0">
+            <div className="grid grid-cols-3 overflow-hidden rounded-xl border-[1.5px] border-navy text-[14px] font-extrabold" role="radiogroup" aria-label={T.where}>
               {(['lips', 'cheeks', 'eyes'] as Part[]).map((p) => (
                 <button key={p} type="button" role="radio" aria-checked={hero === p} onClick={() => changeHero(p)}
-                  className={`flex-1 border py-2 text-[12.5px] font-extrabold ${hero === p ? 'border-navy bg-navy text-white' : 'border-slate-300 bg-white text-slate-600'}`}>{T.part[p]}</button>
+                  className={`py-2.5 ${hero === p ? 'bg-navy text-white' : 'bg-white'}`}>{T.partName[p]}</button>
               ))}
             </div>
-            {hero === 'eyes' && <p className="-mt-3 text-[11.5px] font-bold text-slate-500 md:hidden">{T.eyeAdded}</p>}
 
-            <div>
-              <h2 className="text-lg font-extrabold md:text-xl">{T.setTitle(cname)}</h2>
-              <div className="mt-2 space-y-2">{order.map((p, i) => partCard(p, i))}</div>
-              {/* 쿠팡 파트너스·해외 링크 고지(공정위·FTC) — 승인 상태를 자동으로 따라간다 */}
-              <AffiliateDisclosure className="mt-2" />
+            <div className="-mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0" role="radiogroup" aria-label={isEn ? 'Colour family' : '색 계열'}>
+              {families.map((f) => {
+                const on = f.id === chip.family
+                const mid = CHIPS.find((c) => c.family === f.id && c.step === 2)
+                return (
+                  <button key={f.id} type="button" role="radio" aria-checked={on} onClick={() => pickFamily(f.id)}
+                    className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12.5px] font-bold ${on ? 'border-navy bg-indigo-50 text-navy' : 'border-slate-300 bg-white text-slate-600'}`}>
+                    <span className="h-2.5 w-2.5 rounded-full" style={{ background: mid?.hex }} />{isEn ? f.en : f.ko}
+                  </button>
+                )
+              })}
             </div>
 
-            {looks.length > 0 && (
-              <div>
-                <div className="flex items-baseline justify-between"><h2 className="text-base font-extrabold">{T.looks}</h2></div>
-                <div className="mt-2 grid grid-cols-3 gap-1.5">
-                  {looks.map((id) => (
-                    <a key={id} href={`${lp}/looks/${id}/`} className="group relative block overflow-hidden rounded-lg">
-                      <img src={`/styles/looks/${id}-after.webp`} alt={`${isEn ? LOOK_NAME[id]?.[1] : LOOK_NAME[id]?.[0]} — AI`} loading="lazy" className="aspect-[3/4] w-full object-cover" />
-                      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent px-2 pb-1.5 pt-5 text-[11px] font-extrabold text-white">{isEn ? LOOK_NAME[id]?.[1] : LOOK_NAME[id]?.[0]}</span>
-                    </a>
-                  ))}
+            <div className="mt-2.5 grid grid-cols-5 gap-1" role="radiogroup" aria-label={isEn ? 'Shade' : '색'}>
+              {famRow.map((c) => {
+                const on = c.id === chip.id
+                return (
+                  <button key={c.id} type="button" role="radio" aria-checked={on} onClick={() => pick(c.id, 'chart')} className="flex flex-col items-center gap-1.5">
+                    <span className={`block h-11 w-11 rounded-full md:h-14 md:w-14 ${on ? 'ring-2 ring-navy ring-offset-[3px]' : 'ring-1 ring-black/10'}`}
+                      style={{ background: c.hex, boxShadow: 'inset 0 -6px 10px -6px rgba(0,0,0,.25)' }} />
+                    <span className={`text-center text-[11px] leading-tight break-keep ${on ? 'font-extrabold text-navy' : 'font-semibold text-slate-500'}`}>{isEn ? c.en : c.ko}</span>
+                  </button>
+                )
+              })}
+            </div>
+            <div className="mt-1 text-right">
+              <button type="button" onClick={() => setSheet(true)} className="text-[11.5px] font-bold text-slate-500 underline underline-offset-4">{T.fromPhoto}</button>
+            </div>
+
+            <div ref={aiRef} className="mt-2 space-y-2 scroll-mt-20">
+              <button type="button" onClick={() => void choosePhoto('gallery')} className="w-full rounded-xl bg-navy py-3.5 text-[15px] font-black text-white">{photo ? T.change : T.tryFree}</button>
+              {photo && <button type="button" onClick={() => { setStatus('loading'); setPhoto(null); clearPendingSelfie(); setAiLip(null) }} className="mx-auto block text-[12px] font-bold text-slate-500 underline underline-offset-4">{T.backDemo}</button>}
+              {err && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{err}</p>}
+              <AiFinish isEn={isEn} base={base} pool="color" ready={!!photo && !!img}
+                compact={{ sub: T.aiSub, onBlocked: () => void choosePhoto('gallery') }}
+                build={() => (img ? { source: img, prompt: promptColorSet(set, FINISH, INTENSITY), styleId: `${chip.id}:${hero}:${FINISH}:${INTENSITY}` } : null)}
+                before={photo} name={cname} desc={`${T.partName.lips} ${isEn ? set.lips.en : set.lips.ko} · ${T.partName.cheeks} ${isEn ? set.cheeks.en : set.cheeks.ko} · ${T.partName.eyes} ${isEn ? set.eyes.en : set.eyes.ko}`}
+                onStash={stash} resetKey={`${photo?.length}:${chip.id}:${hero}`} refreshKey={refresh} onResult={onAiResult} />
+              {aiLip && (
+                <div className={`flex items-center gap-3 px-3 py-2.5 ${aiLip.pct >= 88 ? 'bg-emerald-50' : 'bg-amber-50'}`}>
+                  <Swatch hex={set.lips.hex} size="h-7 w-7" /><span className="text-slate-400">→</span><Swatch hex={aiLip.hex} size="h-7 w-7" />
+                  <div className="text-[12px] font-bold leading-snug"><p className={aiLip.pct >= 88 ? 'text-emerald-800' : 'text-amber-800'}>{aiLip.pct >= 88 ? '✓ ' : ''}{T.aiMatch(aiLip.pct)}</p>{aiLip.pct < 88 && <p className="font-semibold text-slate-600 break-keep">{T.aiMatchLow}</p>}</div>
                 </div>
-              </div>
-            )}
-
-            {/* 발라 보기 */}
-            <div ref={tryRef} id="try" className="scroll-mt-16 border-t border-slate-200 pt-5">
-              <h2 className="text-xl font-extrabold md:text-2xl">{T.tryTitle}</h2>
-              <p className="mt-1 text-[13px] text-slate-600 break-keep">{T.tryLead}</p>
-              <div className="mt-3 grid grid-cols-3 border-[1.5px] border-navy text-[12.5px] font-extrabold" role="radiogroup" aria-label="intensity">
-                {(['daily', 'defined', 'bold'] as Intensity[]).map((k) => (
-                  <button key={k} type="button" role="radio" aria-checked={intensity === k} onClick={() => setIntensity(k)} className={`py-2 ${intensity === k ? 'bg-navy text-white' : 'bg-white'}`}>{T.intensity[k]}</button>
-                ))}
-              </div>
-              <div className="relative mx-auto mt-3 max-w-md overflow-hidden rounded-xl bg-slate-200">
-                <canvas ref={canvasRef} className="block h-auto w-full select-none" />
-                <span className="absolute left-2 top-2 flex flex-col gap-0.5 bg-white/95 px-2 py-1.5 text-[10.5px] font-extrabold">
-                  <span className="flex items-center gap-1"><Swatch hex={set.lips.hex} size="h-3 w-3" />{T.partName.lips} · {isEn ? set.lips.en : set.lips.ko}</span>
-                  <span className="flex items-center gap-1"><Swatch hex={set.cheeks.hex} size="h-3 w-3" />{T.partName.cheeks} · {isEn ? set.cheeks.en : set.cheeks.ko}</span>
-                </span>
-                {status === 'loading' && <p className="absolute inset-x-0 bottom-0 bg-navy/80 py-2 text-center text-sm font-bold text-white">{T.loading}</p>}
-                {status === 'noface' && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-navy">{T.noFace}</p>}
-                {status === 'error' && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-navy">{T.engineErr}</p>}
-              </div>
-              {status === 'ready' && (
-                <button type="button" onPointerDown={() => setPeek(true)} onPointerUp={() => setPeek(false)} onPointerLeave={() => setPeek(false)} onContextMenu={(e) => e.preventDefault()}
-                  className="mx-auto mt-2 block w-full max-w-md select-none border border-slate-300 bg-white py-2 text-[13px] font-bold touch-none">{T.compare}</button>
               )}
-              {demoShown && <p className="mx-auto mt-2 max-w-md text-center text-[12px] font-semibold text-slate-600">{T.demo}</p>}
-              <div className="mx-auto mt-2 grid max-w-md grid-cols-2 gap-2">
-                <button type="button" onClick={() => void choosePhoto('camera')} className="bg-navy py-3 text-sm font-bold text-white">{T.camera}</button>
-                <button type="button" onClick={() => void choosePhoto('gallery')} className="border border-navy bg-white py-3 text-sm font-bold">{photo ? T.change : T.gallery}</button>
-              </div>
-              {photo && <button type="button" onClick={() => { setStatus('loading'); setPhoto(null); clearPendingSelfie(); setAiLip(null) }} className="mx-auto mt-2 block text-[12px] font-bold text-slate-500 underline underline-offset-4">{T.backDemo}</button>}
-              {err && <p className="mx-auto mt-2 max-w-md bg-primary/20 px-3 py-2 text-[13px] font-bold">{err}</p>}
-
-              <div className="mx-auto mt-5 max-w-md space-y-3">
-                <AiFinish isEn={isEn} base={base} pool="color" ready={!!photo && !!img}
-                  blockedHint={!photo ? T.needOwn : undefined}
-                  build={() => (img ? { source: img, prompt: promptColorSet(set, finish, intensity), styleId: `${chip.id}:${hero}:${finish}:${intensity}` } : null)}
-                  before={photo} name={cname} desc={`${T.partName.lips} ${isEn ? set.lips.en : set.lips.ko} · ${T.partName.cheeks} ${isEn ? set.cheeks.en : set.cheeks.ko} · ${T.partName.eyes} ${isEn ? set.eyes.en : set.eyes.ko}`}
-                  onStash={stash} resetKey={`${photo?.length}:${chip.id}:${hero}:${finish}:${intensity}`} refreshKey={refresh} onResult={onAiResult} />
-                {aiLip && (
-                  <div className={`flex items-center gap-3 px-3 py-2.5 ${aiLip.pct >= 88 ? 'bg-emerald-50' : 'bg-amber-50'}`}>
-                    <Swatch hex={set.lips.hex} size="h-7 w-7" /><span className="text-slate-400">→</span><Swatch hex={aiLip.hex} size="h-7 w-7" />
-                    <div className="text-[12px] font-bold leading-snug"><p className={aiLip.pct >= 88 ? 'text-emerald-800' : 'text-amber-800'}>{aiLip.pct >= 88 ? '✓ ' : ''}{T.aiMatch(aiLip.pct)}</p>{aiLip.pct < 88 && <p className="font-semibold text-slate-600 break-keep">{T.aiMatchLow}</p>}</div>
-                  </div>
-                )}
-                <p className="text-[11px] leading-relaxed text-slate-500 break-keep">{T.note}</p>
-              </div>
             </div>
           </div>
         </div>
-      </main>
 
-      {/* 모바일 하단 버튼 */}
-      <div className="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-background-light via-background-light/95 to-transparent px-4 pb-4 pt-6 md:hidden">
-        <button type="button" onClick={() => tryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="flex w-full items-center justify-center gap-2 bg-primary py-3.5 text-[15px] font-black text-navy">
-          <span className="h-4 w-4 rounded-full ring-2 ring-white" style={{ background: chip.hex }} />{isEn ? 'Try this set on my face' : '이 세트, 내 얼굴에 발라 보기'}
-        </button>
-      </div>
+        {/* 첫 화면 아래: 제품 하나 + 비슷한 룩 */}
+        <section className="mt-10 border-t border-slate-200 pt-6">
+          <h2 className="text-lg font-extrabold md:text-xl">{T.prodTitle(heroName)}</h2>
+          <div className="mt-3 flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
+            {hero === 'eyes'
+              ? <span className="flex h-11 w-11 shrink-0 overflow-hidden rounded-lg ring-1 ring-black/10"><span className="flex-1" style={{ background: set.eyes.lid }} /><span className="flex-1" style={{ background: set.eyes.crease }} /></span>
+              : <Swatch hex={top?.product.hex ?? heroHex} size="h-11 w-11" round={hero === 'cheeks'} />}
+            <div className="min-w-0 flex-1">
+              {top ? (<>
+                <p className="text-[11px] font-semibold text-slate-500">{isEn ? top.product.brandEn : top.product.brand}</p>
+                <p className="truncate text-[13.5px] font-extrabold">{isEn ? top.product.nameEn : top.product.name} · {top.product.shade}</p>
+              </>) : (<>
+                <p className="text-[13.5px] font-extrabold">{T.partName[hero]} · {heroName}</p>
+                <p className="text-[11.5px] text-slate-500 break-keep">{isEn ? `Search “${search.label}” on YesStyle` : `쿠팡에서 '${search.label}' 검색`}</p>
+              </>)}
+            </div>
+            <a href={shopHref} target="_blank" rel="noopener sponsored" onClick={() => goShop(shop, hero, 0)}
+              className="shrink-0 rounded-lg border-[1.5px] border-navy px-3 py-2 text-[12.5px] font-extrabold">{T.shopBtn}</a>
+          </div>
+          {/* 쿠팡 파트너스·해외 링크 고지(공정위·FTC) — 승인 상태를 자동으로 따라간다 */}
+          <AffiliateDisclosure className="mt-2" />
+
+          {looks.length > 0 && (
+            <div className="mt-6">
+              <h2 className="text-base font-extrabold">{T.looks}</h2>
+              <div className="mt-2 grid grid-cols-3 gap-1.5 md:max-w-xl">
+                {looks.map((id) => (
+                  <a key={id} href={`${lp}/looks/${id}/`} className="group relative block overflow-hidden rounded-lg">
+                    <img src={`/styles/looks/${id}-after.webp`} alt={`${isEn ? LOOK_NAME[id]?.[1] : LOOK_NAME[id]?.[0]} — AI`} loading="lazy" className="aspect-[3/4] w-full object-cover" />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent px-2 pb-1.5 pt-5 text-[11px] font-extrabold text-white">{isEn ? LOOK_NAME[id]?.[1] : LOOK_NAME[id]?.[0]}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+          <p className="mt-6 text-[11px] leading-relaxed text-slate-500 break-keep">{T.note}</p>
+        </section>
+      </main>
 
       {sheet && <PickSheet T={T} isEn={isEn} initialHero={hero} onClose={() => setSheet(false)} onPick={(id, on) => { pick(id, 'direct', on); setSheet(false) }} />}
       <ToolsFooter />
     </div>
   )
 }
-
-/** 검색 링크용 — 목표 색과 가장 가까운 칩의 계열 */
-function chipForSearch(hex: string, withEye: boolean): Chip { return nearestChip(hex, withEye).chip }
 
 function PickSheet({ T, isEn, onClose, onPick, initialHero }: { T: typeof KO; isEn: boolean; onClose: () => void; onPick: (id: string, on: Part) => void; initialHero: Part }) {
   const [hero, setHero] = useState<Part>(initialHero)
