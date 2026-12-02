@@ -2273,5 +2273,114 @@
     "chartPrompt": "On a front-facing woman’s face chart: a soft, matte gray-brown shade is applied in a short, narrow sweep under the cheekbone from the ear forward (about 2–3cm), and a thin line under the jaw near the ears. Edges are softly blended into the skin. Cheeks and jawline show gentle, natural-looking shadows.",
     "videoTitleKo": "컨투어 기초",
     "videoTitleEn": "Contouring Basics"
+  },
+  {
+    "slug": "contour-face-shape",
+    "publishedAt": "2026-12-03",
+    "introKo": "컨투어는 얼굴형에 따라 다르게 해야 자연스럽게 음영이 보여요. 내 얼굴형을 먼저 보고, 어디를 가려 보이고 싶은지 정해보세요.",
+    "introEn": "Contour looks most natural when it matches your face shape. First, identify your face shape and decide which areas you want to shade.",
+    "minutes": 8,
+    "levelKo": "보통",
+    "levelEn": "Medium",
+    "steps": [
+      {
+        "area": "cheeks",
+        "crop": "cheekTemple",
+        "titleKo": "둥근형: 광대 아래 사선",
+        "titleEn": "Round face: diagonal under cheekbone",
+        "bodyKo": "브러시에 컨투어 파우더를 소량 묻혀 광대 아래에서 귀 방향으로 사선으로 쓸어주세요. 2~3번만 가볍게 쓸어주면 자연스러워요.",
+        "bodyEn": "Lightly sweep contour powder under your cheekbones in a diagonal line toward your ears. Two or three gentle strokes are enough for a natural look.",
+        "toolsKo": "컨투어 파우더 · 브러시",
+        "toolsEn": "Contour powder · brush",
+        "swatches": [
+          "#c2a288",
+          "#a88b6a"
+        ],
+        "searchKeywords": "매트 컨투어 파우더 쿨톤",
+        "shopEn": "matte contour powder",
+        "shortKo": "광대 아래 사선으로 쓸기",
+        "shortEn": "Sweep diagonally under cheek"
+      },
+      {
+        "area": "cheeks",
+        "crop": "jaw",
+        "titleKo": "각진형: 턱 모서리만 음영",
+        "titleEn": "Square face: shade jaw corners",
+        "bodyKo": "턱 끝 양쪽 모서리에만 컨투어를 살짝 쓸어주세요. 턱 전체에 바르면 답답해 보여요.",
+        "bodyEn": "Apply contour only to the corners of your jawline. Avoid shading the whole jaw, as it can look heavy.",
+        "toolsKo": "컨투어 파우더 · 브러시",
+        "toolsEn": "Contour powder · brush",
+        "swatches": [
+          "#b4967c"
+        ],
+        "searchKeywords": "쿨톤 컨투어 파우더",
+        "shopEn": "cool contour powder",
+        "shortKo": "턱 모서리만 가볍게",
+        "shortEn": "Lightly shade jaw corners"
+      },
+      {
+        "area": "cheeks",
+        "crop": "cheekTemple",
+        "titleKo": "긴형: 이마 위 · 턱 끝",
+        "titleEn": "Long face: forehead top & chin tip",
+        "bodyKo": "이마 헤어라인 쪽과 턱 끝에 컨투어를 얇게 올려주세요. 세로 길이가 짧아 보이게 연출돼요.",
+        "bodyEn": "Apply a thin layer of contour along the hairline at the top of your forehead and on the tip of your chin. This helps visually shorten the face.",
+        "toolsKo": "컨투어 파우더 · 브러시",
+        "toolsEn": "Contour powder · brush",
+        "swatches": [
+          "#bfa07d"
+        ],
+        "searchKeywords": "내추럴 컨투어 파우더",
+        "shopEn": "natural contour powder",
+        "shortKo": "이마 위, 턱 끝만 음영",
+        "shortEn": "Shade forehead top & chin tip"
+      },
+      {
+        "area": "cheeks",
+        "crop": "cheekTemple",
+        "titleKo": "하트형: 이마 양옆만",
+        "titleEn": "Heart face: sides of forehead",
+        "bodyKo": "이마 양쪽 헤어라인 부분에만 컨투어를 바르면 이마가 좁아 보일 수 있어요.",
+        "bodyEn": "Contour only the sides of your forehead along the hairline to make your forehead appear narrower.",
+        "toolsKo": "컨투어 파우더 · 브러시",
+        "toolsEn": "Contour powder · brush",
+        "swatches": [
+          "#b49882"
+        ],
+        "searchKeywords": "쿨톤 컨투어 파우더",
+        "shopEn": "cool contour powder",
+        "shortKo": "이마 양옆만 살짝 터치",
+        "shortEn": "Touch up forehead sides only"
+      },
+      {
+        "area": "cheeks",
+        "crop": "cheekBlend",
+        "titleKo": "계란형: 최소만",
+        "titleEn": "Oval face: minimal contour",
+        "bodyKo": "얼굴 전체에 음영을 많이 넣지 말고, 필요한 부분에만 아주 연하게 터치해요.",
+        "bodyEn": "Don’t over-contour. Just add a very light touch where you want a bit more definition.",
+        "toolsKo": "컨투어 파우더 · 브러시",
+        "toolsEn": "Contour powder · brush",
+        "swatches": [
+          "#ceb49a"
+        ],
+        "searchKeywords": "연한 컨투어 파우더",
+        "shopEn": "sheer contour powder",
+        "shortKo": "필요한 곳만 아주 연하게",
+        "shortEn": "Contour lightly only if needed"
+      }
+    ],
+    "tipsKo": [
+      "컨투어는 한 번에 많이 바르지 말고, 여러 번 얇게 쌓아야 자연스러워요.",
+      "얼굴형이 헷갈릴 때는 셀카로 정면 사진을 찍어보면 구분이 쉬워요."
+    ],
+    "tipsEn": [
+      "Build up contour in light layers for a natural look—don’t apply too much at once.",
+      "If you’re unsure of your face shape, take a straight-on selfie to check."
+    ],
+    "mistakeKo": "얼굴 전체에 진하게 컨투어를 바르면 답답하고 어두워 보여요.",
+    "mistakeEn": "Contouring heavily all over the face can make it look flat and muddy.",
+    "chartPrompt": "On a clean face chart, show soft taupe-brown matte contour: for round face, diagonal shading under the cheekbones; for square, shading at jaw corners; for long, along top hairline and chin tip; for heart, at forehead sides; for oval, barely-there shading on cheeks. Each area should have its own visible placement, with subtle blending.",
+    "videoTitleKo": "얼굴형별 컨투어"
   }
 ]
