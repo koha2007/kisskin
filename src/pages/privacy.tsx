@@ -41,7 +41,7 @@ export default function Privacy({ onNavigate }: PrivacyProps) {
 function PrivacyKo() {
   return (
     <>
-      <p className="legal-date">시행일: 2026년 3월 8일 · 최종 개정: 2026년 11월 27일</p>
+      <p className="legal-date">시행일: 2026년 3월 8일 · 최종 개정: 2026년 12월 4일</p>
 
       <h2>1. 서문</h2>
       <p>kissinskin("당사")은 <a href="https://kissinskin.net" target="_blank" rel="noopener noreferrer">https://kissinskin.net</a> 웹사이트를 운영합니다. 본 개인정보처리방침은 AI 메이크업 분석 서비스("서비스") 이용 시 이용자의 정보를 어떻게 수집, 이용, 보호, 공개하는지 설명합니다.</p>
@@ -104,6 +104,7 @@ function PrivacyKo() {
       <h3>3.2.1 계정에 저장하는 기록 (로그인 회원)</h3>
       <ul>
         <li>로그인한 회원이 직접 저장한 <strong>무료 진단 결과(내 뷰티 기록)</strong>, <strong>저장한 AI 메이크업 룩</strong>, <strong>저장한 메이크업 방법(/looks/)</strong> 목록은 마이페이지에서 다시 볼 수 있도록 계정에 연결해 보관합니다(Supabase).</li>
+        <li>구글 계정으로 로그인하면 구글이 넘겨주는 <strong>계정 이름·이메일·프로필 사진 주소</strong>가 계정 정보로 저장됩니다. 로그인 표시와 계정 관리에만 쓰입니다.</li>
         <li>업로드한 원본 사진은 저장되지 않습니다. 진단 유형·룩 이름 같은 결과 값을 저장하며, AI 메이크업 룩은 3.2항의 생성 결과 이미지 링크를 함께 기록합니다. 이 기록은 <strong>회원 탈퇴 시 계정과 함께 삭제</strong>되며, 결과 이미지 자체의 삭제는 3.2항에 따라 요청하실 수 있습니다.</li>
       </ul>
 
@@ -228,7 +229,7 @@ function PrivacyKo() {
 
       <h2>9. 수집하지 않는 데이터</h2>
       <ul>
-        <li>이름, 전화번호, 주소를 직접 수집하지 않습니다(결제 시 Polar에 제공되는 경우, 분석 리포트 발송용 이메일 입력 시 제외).</li>
+        <li>전화번호와 주소를 직접 수집하지 않습니다(결제 시 Polar에 제공되는 경우 제외). 이름은 <strong>구글 계정으로 로그인한 경우에만</strong> 구글이 넘겨주는 계정 이름·이메일·프로필 사진 주소가 계정 정보에 저장되며(Supabase), 회원 탈퇴 시 함께 삭제됩니다.</li>
         <li>사용자 계정이나 프로필을 강제 생성하지 않습니다.</li>
         <li>업로드한 사진을 당사의 AI 모델 학습에 이용하지 않습니다 — OpenAI 는 API 데이터 미학습 정책이, Google 은 유료 등급의 데이터 미사용 정책이 적용됩니다.</li>
         <li>생체 식별자(얼굴 임베딩 벡터·해시·템플릿)를 생성하거나 저장하지 않습니다.</li>
@@ -354,7 +355,7 @@ function PrivacyKo() {
 function PrivacyEn() {
   return (
     <>
-      <p className="legal-date">Effective Date: March 8, 2026 · Last updated: November 27, 2026</p>
+      <p className="legal-date">Effective Date: March 8, 2026 · Last updated: December 4, 2026</p>
 
       <h2>1. Introduction</h2>
       <p>kissinskin ("we", "our", "us") operates the website <a href="https://kissinskin.net" target="_blank" rel="noopener noreferrer">https://kissinskin.net</a>. This Privacy Policy explains how we collect, use, protect, and disclose your information when you use our AI makeup analysis service ("Service").</p>
@@ -533,7 +534,7 @@ function PrivacyEn() {
 
       <h2>9. Data We Do NOT Collect</h2>
       <ul>
-        <li>We do not directly collect your name, phone number, or address (except information you provide to Polar during payment, or the email you enter to receive your analysis report).</li>
+        <li>We do not directly collect your phone number or address (except information you provide to Polar during payment). Your name is stored <strong>only if you sign in with Google</strong>: the account name, email and profile picture URL that Google provides are saved with your account (Supabase) and deleted when you delete your account.</li>
         <li>We do not force you to create user accounts or profiles.</li>
         <li>We do not use your uploaded photos to train any model of our own — OpenAI's API no-training policy and Google's paid-tier no-improvement policy apply to the photos we send there.</li>
         <li>We do not create or store biometric identifiers (face embeddings, hashes, or templates).</li>
