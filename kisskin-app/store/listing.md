@@ -1,9 +1,9 @@
-# Play 스토어 등록 정보 (초안 2026-10-11)
+# Play 스토어 등록 정보 (초안 2026-10-11 · 개정 2026-12-04)
 
 Play Console → 스토어 등록정보 → 기본 스토어 등록정보에 그대로 붙여넣는다.
 기본 언어 = 한국어(ko-KR), 번역 추가 = 영어(en-US).
 
-⚠️ 사실만 쓸 것. AI 메이크업은 **로그인 후 첫 1회 무료**, 이후 크레딧(웹 결제). "가입 없이" "완전 무료" 금지.
+⚠️ 사실만 쓸 것. 가입 무료 크레딧 2개(30일), 이후 크레딧(웹 결제, 구독 아님). "가입 없이" "완전 무료" 금지.
 
 ---
 
@@ -13,35 +13,41 @@ Play Console → 스토어 등록정보 → 기본 스토어 등록정보에 그
 kissinskin: 퍼스널컬러 & AI 메이크업
 
 ### 간단한 설명 (80자 이내)
-퍼스널컬러·얼굴형 무료 진단부터 내 셀카로 입어보는 9가지 AI 메이크업 룩까지
+셀카 한 장으로 AI 메이크업·염색·페이스 페인팅을 내 얼굴에 먼저 입어 보기
 
 ### 자세한 설명 (4,000자 이내)
-메이크업도 아트다 — kissinskin
+바르기 전에, 내 얼굴로 먼저. — kissinskin
 
-어울리는 색은 무엇인지, 내 얼굴형엔 어떤 메이크업이 맞는지. kissinskin 은 무료 진단으로 나를 알고, 내 얼굴에 직접 입혀 보며 나만의 메이크업을 찾는 곳입니다.
-
-■ 무료 뷰티 진단 4가지
-· 퍼스널컬러 진단 — 봄 웜·여름 쿨·가을 웜·겨울 쿨, 어울리는 컬러 팔레트와 립·블러셔 추천
-· 얼굴형 진단 — 셀카로 얼굴 비율을 측정해 계란형·둥근형·각진형 등 비율(%)로 보여드려요. 사진은 기기 안에서만 처리되고 서버로 전송되지 않습니다.
-· 메이크업 MBTI — 나의 메이크업 성향 16유형
-· 향수 타입 — 취향으로 찾는 나의 향
-
-■ 나만의 메이크업 찾기
-진단 결과를 하나로 모아 내게 맞는 루틴과 제품을 정리해 드려요.
+셀카 한 장이면 새 메이크업도, 염색도, 페이스 페인팅도 내 얼굴에 먼저 입혀 볼 수 있어요. 사기 전에, 바르기 전에 확인하세요.
 
 ■ AI 메이크업 — 내 셀카에 9가지 룩
-내추럴 글로우, K-팝, 블러시, 메탈릭, 그런지 등 9가지 룩을 내 얼굴 그대로 입혀 봅니다. 로그인하면 첫 1회 무료, 이후에는 크레딧으로 이용할 수 있어요.
+내추럴 글로우, K-팝 아이돌, 블러시, 메탈릭, 그런지 등 9가지 룩을 내 얼굴 그대로 입혀 봅니다. 비포·애프터를 밀어서 비교해 보세요.
+
+■ 럭키 메이크업
+재물운·연애운·직업운 등 원하는 운을 관상의 운 자리에 담은 메이크업 9가지.
+
+■ 나에게 맞는 직업은?
+셀카와 MBTI로 어울리는 직업 3가지를 찾고, 내 얼굴로 만든 직업 카드를 받아 보세요.
+
+■ AI 이상형 테스트
+10문항으로 알아보는 동물상 8가지 이상형. 얼굴·패션·데이트 장소를 미술 포스터 카드 한 장으로.
+
+■ 색으로 찾기
+바르고 싶은 립·블러셔·아이 색을 누르면 내 얼굴에 바로 대 볼 수 있어요.
+
+■ 페이스 페인팅 46종 · 헤어 컬러 16가지
+작은 스티커부터 명화 얼굴까지, 염색 전 헤어 컬러까지 내 사진에 먼저 대 보기.
+
+■ 무료 뷰티 진단
+퍼스널컬러, 얼굴형, 메이크업 MBTI, 향수 타입. 얼굴형 진단 사진은 기기 안에서만 처리되고 서버로 전송되지 않습니다.
 
 ■ 메이크업 방법 & 무료 클래스
-룩마다 단계별 사진으로 따라 하는 방법, 매주 새로 올라오는 무료 메이크업 클래스.
+룩마다 피부·눈·볼·입술 4단계로 따라 하는 방법과 매주 새로 올라오는 무료 클래스.
 
-■ 내 뷰티 기록
-진단 결과와 마음에 든 룩을 계정에 저장해 언제든 다시 볼 수 있어요.
-
-■ K-뷰티 소식
-매주 신제품과 뷰티 뉴스를 정리해 알려 드려요.
-
-· 일부 이미지는 AI 로 생성되었습니다.
+■ 이용 안내
+· 가입하면 무료 크레딧 2개를 드려요(30일 안에 사용). 이후 AI 생성은 크레딧으로 이용하며, 한 번 결제하는 방식이에요(구독 아님).
+· 진단과 간단 미리보기는 무료예요.
+· 결과 이미지는 AI 로 생성된 시뮬레이션이며 실제 화장 결과와 다를 수 있어요.
 · 개인정보처리방침: https://kissinskin.net/privacy/
 
 ---
@@ -52,35 +58,41 @@ kissinskin: 퍼스널컬러 & AI 메이크업
 kissinskin: AI Makeup & Color
 
 ### Short description (≤80)
-Free personal color & face shape tests, plus 9 AI makeup looks on your selfie
+Try AI makeup, hair color and face paint on your own selfie before you apply
 
 ### Full description (≤4,000)
-Makeup is art — kissinskin
+Try it on your face first. — kissinskin
 
-Which colors suit you? What makeup fits your face shape? kissinskin helps you get to know yourself with free beauty tests, then try looks on your own face to find makeup that's truly yours.
-
-■ 4 free beauty tests
-· Personal color — Spring warm, Summer cool, Autumn warm or Winter cool, with your palette and lip & blush picks
-· Face shape — measures your proportions from a selfie and shows the mix as percentages (oval, round, square and more). Your photo is processed on your device only and never uploaded.
-· Makeup MBTI — 16 makeup personality types
-· Perfume type — find a scent that matches your taste
-
-■ Find your own makeup
-All your results in one place, turned into a routine and product picks for you.
+One selfie is all it takes to try new makeup, hair color and face paint on your own face — before you buy, before you apply.
 
 ■ AI makeup — 9 looks on your selfie
-Natural glow, K-pop, blush, metallic, grunge and more, applied to your own face. Your first look is free after you sign in; after that you can use credits.
+Natural glow, K-pop idol, blush, metallic, grunge and more, applied to your own face. Slide to compare before and after.
+
+■ Lucky Makeup
+9 looks that place the luck you want — wealth, love, career and more — on the "luck spots" of Korean face reading.
+
+■ What job suits me?
+Find your top 3 jobs from a selfie and your MBTI, then get a job card made with your own face.
+
+■ AI Ideal Type Test
+10 questions, 8 animal-face types. Your ideal type's face, outfit and date spot on one art-poster card.
+
+■ Shop by color
+Tap a lip, blush or eye color and see it on your face right away.
+
+■ 46 face paintings · 16 hair colors
+From tiny stickers to masterpiece faces, plus hair colors to try before you dye.
+
+■ Free beauty tests
+Personal color, face shape, makeup MBTI and perfume type. Face shape photos are processed on your device only and never uploaded.
 
 ■ How-tos & free classes
-Step-by-step photo guides for every look, and a new free makeup class every week.
+Step-by-step guides for every look (skin, eyes, cheeks, lips) and a new free class every week.
 
-■ My Beauty Record
-Save your results and favorite looks to your account and come back anytime.
-
-■ K-beauty news
-New products and beauty news, rounded up weekly.
-
-· Some images are AI-generated.
+■ Good to know
+· Sign up and get 2 free credits (use within 30 days). After that, AI images use credits — a one-time purchase, not a subscription.
+· Tests and simple previews are free.
+· Results are AI-generated simulations and may differ from real makeup.
 · Privacy policy: https://kissinskin.net/privacy/
 
 ---
@@ -90,3 +102,7 @@ New products and beauty news, rounded up weekly.
 - 태그(최대 5): 뷰티, 메이크업, 사진 편집, 라이프스타일, 셀카
 - 연락처 이메일: support@kissinskin.net · 웹사이트: https://kissinskin.net
 - 광고 포함: **아니요** (배너 광고 없음. 제휴 링크는 광고 SDK 가 아니므로 해당 없음)
+
+## 그래픽 (store/graphics/, 2026-12-04 실사이트 캡처)
+- 휴대전화 스크린샷 1080×1920: ko-01 ~ ko-08 (홈 4기능 · 럭키 · 직업 카드 · 이상형 · 색으로 찾기 · 페이스 페인팅 · 헤어 컬러 · 9룩 방법)
+- 그래픽 이미지 1024×500: feature-ko.png / feature-en.png (비포·애프터 = 홈 히어로와 같은 운영자 사진)
