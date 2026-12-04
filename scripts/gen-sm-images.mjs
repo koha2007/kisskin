@@ -4,7 +4,7 @@
 import { readdirSync, statSync, mkdirSync, copyFileSync, existsSync } from 'node:fs'
 import { join, dirname, extname } from 'node:path'
 
-export const SM_DIRS = ['mood', 'looks/charts', 'ideal-type', 'ideal-type/samples', 'ideal-type/card', 'fortune/looks', 'hair/jj', 'paint/samples', 'styles/looks/hero', 'products', 'news', 'real']
+export const SM_DIRS = ['mood', 'looks/charts', 'ideal-type', 'ideal-type/samples', 'ideal-type/card', 'job-card/ex', 'fortune/looks', 'hair/jj', 'paint/samples', 'styles/looks/hero', 'products', 'news', 'real']
 const W = 480
 let sharp
 try { sharp = (await import('sharp')).default } catch (e) { console.warn('[sm] sharp 없음 — 건너뜀(화면은 원본 사용)', e?.message); process.exit(0) }

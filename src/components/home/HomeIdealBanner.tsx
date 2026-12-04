@@ -10,6 +10,7 @@ import { trackEvent } from '../../lib/analytics'
 import { smImg } from '../../lib/smImage'
 import { idealCardImage } from '../../lib/ideal-type/types'
 import { CHIPS } from '../../lib/color-finder/colors'
+import { JOB_EXAMPLES, jobExampleSrc } from '../../lib/job-card/examples'
 
 // 11/30 운영자: 컬러 픽 칸(3열×4줄)과 칸수·간격 같게 — 무료 6장(위 2줄) + 유료 6장(아래 2줄)
 const FREE = [
@@ -40,7 +41,8 @@ const tag = 'absolute left-0.5 top-0.5 rounded-full bg-white/95 px-1.5 py-px tex
 export default function HomeIdealBanner({ isEn }: { isEn: boolean }) {
   const idealHref = isEn ? '/en/tools/ideal-type/' : '/tools/ideal-type/'
   const pickHref = isEn ? '/en/color-finder/' : '/color-finder/'
-  const go = (id: 'color_pick' | 'free' | 'paid') => () => trackEvent('select_promotion', { creative_slot: 'home_ideal_banner', promotion_id: id })
+  const jobHref = isEn ? '/en/tools/job-card/' : '/tools/job-card/'
+  const go = (id: 'job_card' | 'color_pick' | 'free' | 'paid') => () => trackEvent('select_promotion', { creative_slot: 'home_ideal_banner', promotion_id: id })
   return (
     <section aria-labelledby="home-ideal" className="border-b border-navy/10 bg-white">
       <div className="mx-auto max-w-[1120px] px-5 py-4 text-navy md:px-4 md:py-7">
@@ -49,6 +51,23 @@ export default function HomeIdealBanner({ isEn }: { isEn: boolean }) {
           {isEn ? 'Just launched' : '새로 나왔어요'}
         </h2>
         <div className="mt-3 grid gap-2.5 md:grid-cols-2 md:gap-5">
+          {/* 12/4 직업 카드 — 맨 앞, PC 에선 두 칸 폭. 예시 12장(실제 생성 결과) */}
+          <a href={jobHref} onClick={go('job_card')} className={`${card} md:col-span-2 md:grid-cols-[492px_minmax(0,1fr)]`}>
+            <span className={`${grid} md:grid-cols-6`} aria-hidden="true">
+              {JOB_EXAMPLES.map((x) => (
+                <span key={x.file} className={`relative block overflow-hidden ${cell}`}>
+                  <img {...smImg(jobExampleSrc(x.file))} alt="" width={80} height={80} loading="lazy" decoding="async" className="h-full w-full object-cover object-[50%_25%]" />
+                </span>
+              ))}
+              <span className="pointer-events-none absolute bottom-0.5 right-0.5 rounded bg-black/60 px-1 py-px text-[8.5px] font-bold text-white md:bottom-1 md:right-1 md:text-[9.5px]">{isEn ? 'AI-generated' : 'AI 생성 예시'}</span>
+            </span>
+            <span className="flex min-w-0 flex-col items-center justify-center gap-2.5 self-stretch py-0.5 text-center md:gap-3">
+              <strong className={`${title} break-keep`}>{isEn ? 'What job suits me?' : '나에게 맞는 직업은?'}</strong>
+              <span className="text-[12px] leading-snug text-slate-600 break-keep md:text-[15px]">{isEn ? 'Selfie + MBTI → job cards with your face' : '셀카 + MBTI → 내 얼굴 직업 카드'}</span>
+              <span className="w-full max-w-[240px] rounded-xl bg-navy px-3 py-2.5 text-[13px] font-extrabold text-white md:py-3 md:text-[15px]">{isEn ? 'Start free' : '무료로 시작'}</span>
+            </span>
+          </a>
+
           {/* ① 컬러 픽 */}
           <a href={pickHref} onClick={go('color_pick')} className={card}>
             <span className={grid} aria-hidden="true">

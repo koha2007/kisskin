@@ -7,7 +7,7 @@ export function smSrc(src: string): string {
   const path = src.slice(1).split('?')[0]
   const dir = path.slice(0, path.lastIndexOf('/') + 1)
   // ideal-type 는 바로 아래·samples·card 만(뱃지 등은 원본이 이미 작다)
-  const ok = SM_DIRS.some((d) => dir === d) || dir === 'ideal-type/samples/' || dir === 'ideal-type/card/'
+  const ok = SM_DIRS.some((d) => dir === d) || dir === 'ideal-type/samples/' || dir === 'ideal-type/card/' || dir === 'job-card/ex/'
   return ok ? `/sm${src}` : src
 }
 

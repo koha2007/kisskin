@@ -22,6 +22,7 @@ const EN_TOOL_PATHS = new Set<string>([
   '/tools/perfume-type/',
   '/tools/today-fortune/',
   '/tools/ideal-type/',
+  '/tools/job-card/',
 ])
 
 function localePath(path: string, isEn: boolean): string {
