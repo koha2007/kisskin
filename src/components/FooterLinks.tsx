@@ -27,6 +27,7 @@ function groups(isEn: boolean): { ko: string; en: string; links: L[] }[] {
         { href: e('/tools/personal-color/'), ko: '퍼스널 컬러', en: 'Personal Color' },
         { href: e('/tools/face-shape/'), ko: '얼굴형 진단', en: 'Face Shape' },
         { href: e('/tools/makeup-mbti/'), ko: '메이크업 MBTI', en: 'Makeup MBTI' },
+        { href: e('/tools/job-card/'), ko: '나에게 맞는 직업은?', en: 'What Job Suits Me?' },
         { href: e('/tools/ideal-type/'), ko: 'AI 이상형 테스트', en: 'Ideal Type Test' },
         { href: e('/tools/'), ko: '전체 보기 →', en: 'See all →' },
       ],
