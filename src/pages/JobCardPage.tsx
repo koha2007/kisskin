@@ -24,6 +24,8 @@ const NAVY = '#070953'
 const SURFACE = '#141863'
 const BORDER = 'rgba(255,255,255,0.13)'
 const JOB_KEY = 'kisskin_job_card_job_'
+const ALL = '__all'
+const PREVIEW_KEY = 'kisskin_job_card_preview_used'
 
 type Gen = { k: 'busy'; hd: boolean } | { k: 'done'; image: string; hd: boolean } | { k: 'error'; msg: string; action?: 'login' | 'topup' }
 
@@ -39,6 +41,9 @@ export default function JobCardPage() {
   const [shown, setShown] = useState<Mbti | null>(null)
   const [gen, setGen] = useState<Record<string, Gen>>({})
   const [copied, setCopied] = useState(false)
+  // 12/4 운영자: 셀카 없이 결과에서 맛보기를 누르면 말없이 위로 튀던 문제 → 그 자리에서 사진 고르기 → 체크 → 바로 시작
+  const [pending, setPending] = useState<{ id: string; hd: boolean } | null>(null)
+  const [previewUsed, setPreviewUsed] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
   const touch = useRef<number | null>(null)
 
@@ -48,6 +53,7 @@ export default function JobCardPage() {
     const m = (q.get('m') || '').toUpperCase(), gg = q.get('g')
     if (gg === 'f' || gg === 'm' || gg === 'n') setG(gg)
     if (isMbti(m)) { setMbti(m); setShown(m) }
+    try { if (localStorage.getItem(PREVIEW_KEY)) setPreviewUsed(true) } catch { /* noop */ }
     if (q.get('jc') === '1' || q.get('paid') === '1') {
       const p = takePendingSelfie()
       if (p) { setPhoto(p); setAgree(true); keepPendingSelfie(p) }
@@ -114,15 +120,33 @@ export default function JobCardPage() {
       if (res.ok && d.image) {
         const image = await composeJobCard(d.image, { job, mbti: shown, isEn, preview: !hd })
         if (hd) { try { sessionStorage.removeItem(JOB_KEY + jobIdName) } catch { /* noop */ } trackEvent('job_card_hd_done', { job: jobIdName }) }
+        if (!hd) markPreviewUsed()
         set({ k: 'done', image, hd }); return true
       }
       if (res.status === 401) { keepPendingSelfie(photo); set({ k: 'error', msg: isEn ? 'Please log in to get the HD card.' : '고화질은 로그인 후 받을 수 있어요.', action: 'login' }); return false }
       if (res.status === 402) { keepPendingSelfie(photo); set({ k: 'error', msg: isEn ? 'No credits left. Top up 5 credits ($2.99) and come right back.' : '크레딧이 없어요. 5개($2.99) 충전하면 바로 이어서 만들어요.', action: 'topup' }); return false }
+      if (d.error === 'preview_used') markPreviewUsed()
       if (d.error === 'preview_used' || d.error === 'preview_cap') { set({ k: 'error', msg: isEn ? 'Your free preview is used. Get the HD card for 1 credit — sign-up gives you 2 free credits.' : '무료 맛보기는 이미 썼어요. 고화질은 크레딧 1개 — 가입하면 무료 크레딧 2개를 드려요.' }); return false }
       set({ k: 'error', msg: d.moderation ? (isEn ? 'This photo could not be used. Try a clear, front-facing selfie.' : '이 사진으로는 만들 수 없어요. 정면이 잘 보이는 셀카로 다시 해 주세요.') : (isEn ? 'Generation failed. Tap again — you won\'t be charged twice.' : '만들지 못했어요. 다시 눌러 주세요. 두 번 차감되지 않아요.') })
       return false
     } catch { set({ k: 'error', msg: isEn ? 'Network error. Please try again.' : '연결이 끊겼어요. 다시 시도해 주세요.' }); return false }
   }
+
+  const markPreviewUsed = () => { setPreviewUsed(true); try { localStorage.setItem(PREVIEW_KEY, '1') } catch { /* noop */ } }
+
+  // 결과 칸 버튼 — 셀카·체크가 없으면 그 자리에서 받고 이어서 시작한다
+  const start = (id: string, hd: boolean) => {
+    if (photo && agree) { if (id === ALL) void runAll(); else void run(id, hd); return }
+    setPending({ id, hd })
+    if (!photo) fileRef.current?.click()
+  }
+  useEffect(() => {
+    if (!pending || !photo || !agree) return
+    const p = pending
+    setPending(null)
+    if (p.id === ALL) void runAll(); else void run(p.id, p.hd)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pending, photo, agree])
 
   const runAll = async () => {
     if (!shown) return
@@ -256,7 +280,7 @@ export default function JobCardPage() {
           <section id="result" aria-labelledby="jc-result" className="mt-12 scroll-mt-20">
             <p className="text-[11px] font-bold tracking-[0.18em]" style={{ color: PINK }}>{shown} · {isEn ? MBTI_NAME[shown][1] : MBTI_NAME[shown][0]}</p>
             <h2 id="jc-result" className="mt-1 text-[26px] font-extrabold tracking-[-0.02em]">{isEn ? 'My top 3 jobs' : '나에게 맞는 직업 TOP 3'}</h2>
-            {!ready && <p className="mt-2 border p-3 text-[13px] leading-snug break-keep" style={{ borderColor: 'rgba(239,77,160,0.5)', background: SURFACE }}>{isEn ? 'Add a selfie and tick the box above to see these as cards with your face.' : '위에서 셀카를 올리고 체크하면, 이 직업들을 내 얼굴 카드로 만들 수 있어요.'} <a href="#start" className="font-extrabold underline">{isEn ? 'Add selfie' : '셀카 올리기'}</a></p>}
+            {!ready && <p className="mt-2 border p-3 text-[13px] leading-snug break-keep" style={{ borderColor: 'rgba(239,77,160,0.5)', background: SURFACE }}>{isEn ? 'Add a selfie to see these as cards with your face — 1 free preview.' : '셀카를 올리면 이 직업들을 내 얼굴 카드로 만들어요 — 1위는 무료 맛보기.'} <a href="#start" className="font-extrabold underline">{isEn ? 'Add selfie' : '셀카 올리기'}</a></p>}
 
             <ol className="mt-4 space-y-4">
               {top.map((id, i) => {
@@ -285,10 +309,20 @@ export default function JobCardPage() {
                       </figure>
                     ) : (
                       <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                        {i === 0 && <button type="button" disabled={busy} onClick={() => void run(id, false)} className="min-h-[48px] border text-[14px] font-extrabold disabled:opacity-40" style={{ borderColor: 'rgba(255,255,255,0.4)' }}>{busy && !s.hd ? (isEn ? 'Making… (up to 1 min)' : '만드는 중… (최대 1분)') : (isEn ? 'Free preview with my face' : '내 얼굴로 무료 맛보기')}</button>}
-                        <button type="button" disabled={busy} onClick={() => void run(id, true)} className={`min-h-[48px] text-[14px] font-extrabold disabled:opacity-40 ${i === 0 ? '' : 'sm:col-span-2'}`} style={{ background: PINK, color: NAVY }}>{busy && s.hd ? (isEn ? 'Making HD… (up to 1 min)' : '고화질 만드는 중… (최대 1분)') : (isEn ? 'HD card · 1 credit' : '고화질 카드 · 크레딧 1개')}</button>
+                        {i === 0 && <button type="button" disabled={busy || previewUsed} onClick={() => start(id, false)} className="min-h-[48px] border text-[14px] font-extrabold disabled:opacity-40" style={{ borderColor: 'rgba(255,255,255,0.4)' }}>{busy && !s.hd ? (isEn ? 'Making… (up to 1 min)' : '만드는 중… (최대 1분)') : previewUsed ? (isEn ? 'Free preview used' : '무료 맛보기 사용함') : !photo ? (isEn ? 'Add selfie → free preview' : '셀카 올리고 무료 맛보기') : (isEn ? 'Free preview with my face' : '내 얼굴로 무료 맛보기')}</button>}
+                        <button type="button" disabled={busy} onClick={() => start(id, true)} className={`min-h-[48px] text-[14px] font-extrabold disabled:opacity-40 ${i === 0 ? '' : 'sm:col-span-2'}`} style={{ background: PINK, color: NAVY }}>{busy && s.hd ? (isEn ? 'Making HD… (up to 1 min)' : '고화질 만드는 중… (최대 1분)') : !photo ? (isEn ? 'Add selfie → HD · 1 credit' : '셀카 올리고 고화질 · 크레딧 1개') : (isEn ? 'HD card · 1 credit' : '고화질 카드 · 크레딧 1개')}</button>
                       </div>
                     )}
+                    {pending && pending.id !== ALL && pending.id === id && photo && !agree && (
+                      <div className="mt-3 flex items-center gap-3 border p-3" style={{ borderColor: 'rgba(239,77,160,0.6)', background: NAVY }}>
+                        <img src={photo} alt={isEn ? 'Your selfie' : '내 셀카'} className="h-[60px] w-[48px] shrink-0 rounded object-cover" />
+                        <label className="flex items-start gap-2 text-[13px] leading-snug break-keep">
+                          <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#ef4da0]" />
+                          <span>{isEn ? 'This is a photo of me, and I am 14 or older — start now.' : '내 사진이에요, 만 14세 이상이에요 — 체크하면 바로 시작해요.'}</span>
+                        </label>
+                      </div>
+                    )}
+                    {i === 0 && previewUsed && s?.k !== 'done' && <p className="mt-2 text-[12px] text-white/65 break-keep">{isEn ? 'Free preview used · sign up for 2 free credits = 2 HD cards.' : '무료 맛보기 사용함 · 가입하면 무료 크레딧 2개 = 고화질 2장'}</p>}
                     {s?.k === 'error' && (
                       <p className="mt-3 text-[13px] leading-snug break-keep" role="alert">
                         {s.msg}
@@ -302,7 +336,13 @@ export default function JobCardPage() {
             </ol>
 
             <div className="mt-5 grid gap-2">
-              <button type="button" onClick={() => void runAll()} disabled={Object.values(gen).some((x) => x.k === 'busy')} className={`${btn} text-[16px]`} style={{ background: PINK, color: NAVY }}>{isEn ? 'All 3 in HD · 3 credits' : '고화질 3장 모두 · 크레딧 3개'}</button>
+              <button type="button" onClick={() => start(ALL, true)} disabled={Object.values(gen).some((x) => x.k === 'busy')} className={`${btn} text-[16px]`} style={{ background: PINK, color: NAVY }}>{isEn ? 'All 3 in HD · 3 credits' : '고화질 3장 모두 · 크레딧 3개'}</button>
+              {pending?.id === ALL && photo && !agree && (
+                <label className="flex items-start gap-2 border p-3 text-[13px] leading-snug break-keep" style={{ borderColor: 'rgba(239,77,160,0.6)' }}>
+                  <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#ef4da0]" />
+                  <span>{isEn ? 'This is a photo of me, and I am 14 or older — start now.' : '내 사진이에요, 만 14세 이상이에요 — 체크하면 바로 시작해요.'}</span>
+                </label>
+              )}
               <button type="button" onClick={() => void shareLink()} className="min-h-[48px] border text-[14px] font-extrabold" style={{ borderColor: 'rgba(255,255,255,0.3)' }}>{copied ? (isEn ? 'Link copied' : '링크 복사됨') : (isEn ? 'Share my result link (free)' : '결과 링크 공유 (무료)')}</button>
               <p className="text-center text-[12px] leading-relaxed text-white/60 break-keep">{isEn ? 'Results & link sharing free · 1 free preview (no sign-up, once) · Sign up for 2 free credits = 2 HD cards' : '직업 결과·링크 공유 무료 · 맛보기 1장 무료(가입 X, 1회) · 가입하면 무료 크레딧 2개 = 고화질 2장'}</p>
               <p className="text-center text-[11px] text-white/50 break-keep">{isEn ? 'Every card carries an "AI-generated" label and the kissinskin logo at the bottom.' : '모든 카드 맨 밑에 "AI 생성" 표시와 kissinskin 로고가 들어가요.'}</p>
