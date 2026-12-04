@@ -23,7 +23,7 @@
   <!-- Tools Hub -->
   <url>
     <loc>https://kissinskin.net/tools/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/" />
@@ -251,7 +251,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/color-finder/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/color-finder/" />
@@ -260,7 +260,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/en/color-finder/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/color-finder/" />
@@ -556,6 +556,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
+  <url><loc>https://kissinskin.net/tools/job-card/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kissinskin.net/tools/ideal-type/photo/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kissinskin.net/tools/ideal-type/golden-retriever/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://kissinskin.net/tools/ideal-type/black-cat/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
@@ -583,7 +584,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/privacy/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -639,7 +640,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/en/privacy/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.25</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/privacy/" />
@@ -751,6 +752,7 @@
 
   <!-- EN Ideal Type Test -->
   <url><loc>https://kissinskin.net/en/tools/ideal-type/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/" /></url>
+  <url><loc>https://kissinskin.net/en/tools/job-card/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/job-card/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/job-card/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/job-card/" /></url>
   <url><loc>https://kissinskin.net/en/tools/ideal-type/photo/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/photo/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/photo/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/photo/" /></url>
   <url><loc>https://kissinskin.net/en/tools/ideal-type/golden-retriever/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/golden-retriever/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/golden-retriever/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/golden-retriever/" /></url>
   <url><loc>https://kissinskin.net/en/tools/ideal-type/black-cat/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/black-cat/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/black-cat/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/black-cat/" /></url>
@@ -764,7 +766,7 @@
   <!-- EN Tools Hub -->
   <url>
     <loc>https://kissinskin.net/en/tools/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/" />
@@ -866,8 +868,8 @@
   <url><loc>https://kissinskin.net/en/news/</loc><lastmod>2026-10-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/news/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/news/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/news/" /></url>
   <url><loc>https://kissinskin.net/products/</loc><lastmod>2026-10-13</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://kissinskin.net/en/products/</loc><lastmod>2026-10-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/products/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/products/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/products/" /></url>
-  <url><loc>https://kissinskin.net/class/</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://kissinskin.net/en/class/</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/class/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/class/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/class/" /></url>
+  <url><loc>https://kissinskin.net/class/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://kissinskin.net/en/class/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/class/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/class/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/class/" /></url>
   <url><loc>https://kissinskin.net/news/k-beauty-makeup-exports-q3-2026-growth/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/news/k-beauty-makeup-exports-q3-2026-growth/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/news/k-beauty-makeup-exports-q3-2026-growth/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/news/k-beauty-makeup-exports-q3-2026-growth/" /></url>
   <url><loc>https://kissinskin.net/en/news/k-beauty-makeup-exports-q3-2026-growth/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/news/k-beauty-makeup-exports-q3-2026-growth/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/news/k-beauty-makeup-exports-q3-2026-growth/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/news/k-beauty-makeup-exports-q3-2026-growth/" /></url>
   <url><loc>https://kissinskin.net/news/olive-young-color-ground-hongdae-makeup-store-launch/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/news/olive-young-color-ground-hongdae-makeup-store-launch/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/news/olive-young-color-ground-hongdae-makeup-store-launch/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/news/olive-young-color-ground-hongdae-makeup-store-launch/" /></url>
