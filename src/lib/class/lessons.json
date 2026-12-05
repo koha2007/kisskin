@@ -2382,5 +2382,97 @@
     "mistakeEn": "Contouring heavily all over the face can make it look flat and muddy.",
     "chartPrompt": "On a clean face chart, show soft taupe-brown matte contour: for round face, diagonal shading under the cheekbones; for square, shading at jaw corners; for long, along top hairline and chin tip; for heart, at forehead sides; for oval, barely-there shading on cheeks. Each area should have its own visible placement, with subtle blending.",
     "videoTitleKo": "얼굴형별 컨투어"
+  },
+  {
+    "slug": "highlighter-placement",
+    "publishedAt": "2026-12-05",
+    "introKo": "하이라이터는 펄을 얹어 얼굴에 입체감을 주는 단계예요. 넓게 바르면 얼굴이 부어 보일 수 있으니 좁은 포인트를 정확히 짚어주는 것이 핵심이에요.",
+    "introEn": "Highlighter uses light-reflecting shimmer to add dimension to the face. Applying it too widely can make the face look puffy, so targeting small, precise spots is key.",
+    "minutes": 7,
+    "levelKo": "쉬움",
+    "levelEn": "Easy",
+    "steps": [
+      {
+        "area": "cheeks",
+        "crop": "cheekTemple",
+        "titleKo": "질감 고르기: 크림 vs 파우더",
+        "titleEn": "Choosing textures: cream vs. powder",
+        "bodyKo": "크림 하이라이터는 파우더 전 단계에 손가락으로 톡톡 두드려 바르면 촉촉한 광이 나요. 파우더 하이라이터는 메이크업 마지막 단계에 핑거 브러시나 작은 브러시로 얹어주세요.",
+        "bodyEn": "Cream highlighters create a fresh, dewy sheen when patted on with fingers before applying powder. Powder formulas are best swept lightly with a small brush as the final step over set makeup.",
+        "toolsKo": "크림 하이라이터 또는 파우더 하이라이터 · 작은 핑거 브러시",
+        "toolsEn": "Cream or powder highlighter · small finger brush",
+        "swatches": [
+          "#fbf0e3",
+          "#f4decb"
+        ],
+        "searchKeywords": "은은한 샴페인 하이라이터 파우더",
+        "shopEn": "champagne powder highlighter",
+        "shortKo": "제형에 맞춰 순서 정하기",
+        "shortEn": "Match order to formula"
+      },
+      {
+        "area": "cheeks",
+        "crop": "cheekTemple",
+        "titleKo": "광대뼈 위쪽 C존 가볍게 터치",
+        "titleEn": "Light touch on top of cheekbones",
+        "bodyKo": "웃었을 때 가장 높이 올라오는 광대뼈 위쪽부터 관자놀이 방향으로 가볍게 연결해요. 눈 밑 모공이 많은 볼 중앙까지 내려오면 모공이 도드라져 보일 수 있으니 딱 뼈 위쪽에만 바릅니다.",
+        "bodyEn": "Sweep product lightly along the highest point of the cheekbones toward the temples. Avoid bringing it down into the center of the cheeks where pores are visible, as it can highlight texture.",
+        "toolsKo": "작은 총알 브러시 또는 손가락",
+        "toolsEn": "Small bullet brush or finger",
+        "swatches": [
+          "#fef5ec"
+        ],
+        "searchKeywords": "입자 고운 하이라이터",
+        "shopEn": "fine shimmer highlighter",
+        "shortKo": "광대뼈 위쪽에만 살짝",
+        "shortEn": "Highlight cheekbone tops only"
+      },
+      {
+        "area": "cheeks",
+        "titleKo": "콧등 중간과 코끝 짧게 끊어 바르기",
+        "titleEn": "Short touches on nose bridge and tip",
+        "bodyKo": "콧대 전체를 길게 그리면 코가 길어 보여요. 미간과 콧등 중간 사이에 살짝, 그리고 코끝에 작게 동그라미를 그리듯 콕 찍어주면 코가 입체적이고 짧아 보여요.",
+        "bodyEn": "Drawing a long continuous line down the nose can make it look elongated. Instead, dab lightly between the eyes on the bridge and add a tiny dot on the tip for a lifted, compact look.",
+        "toolsKo": "작은 세부 브러시",
+        "toolsEn": "Small detail brush",
+        "swatches": [
+          "#fff8f0"
+        ],
+        "searchKeywords": "노즈 섀딩 하이라이터 겸용",
+        "shopEn": "detail highlight brush",
+        "shortKo": "콧등과 코끝 끊어서 바르기",
+        "shortEn": "Dab bridge and tip separately"
+      },
+      {
+        "area": "eyes",
+        "crop": "underEye",
+        "titleKo": "눈 앞머리와 윗입술 산 포인트",
+        "titleEn": "Inner eye corners and Cupid's bow",
+        "bodyKo": "작은 브러시로 눈 앞머리 꺾이는 곳에 살짝 얹으면 눈매가 시원해 보여요. 윗입술 산 중앙에도 가볍게 찍어주면 인중이 짧아 보이고 입술선이 살아나요.",
+        "bodyEn": "Tap a tiny bit into the inner corners of the eyes to widen and brighten your gaze. A light touch right above the Cupid's bow shortens the philtrum and defines the lip line.",
+        "toolsKo": "총알 브러시 또는 면봉",
+        "toolsEn": "Small pencil brush or cotton swab",
+        "swatches": [
+          "#fbf3ea"
+        ],
+        "searchKeywords": "스틱 하이라이터 샴페인",
+        "shopEn": "champagne highlighter stick",
+        "shortKo": "눈 앞머리와 입술 산 포인트",
+        "shortEn": "Target inner corners and Cupid's bow"
+      }
+    ],
+    "tipsKo": [
+      "모공이나 요철이 큰 부위에는 펄 하이라이터를 피하는 것이 결을 더 매끈해 보이게 도와줘요.",
+      "코끝 하이라이터는 27편 노즈 섀딩과 함께 연출하면 더욱 자연스러워요."
+    ],
+    "tipsEn": [
+      "Avoid applying shimmery formulas directly over visible pores or textured areas to keep the base skin looking smooth.",
+      "Pairing your nose highlight with nose contouring in Lesson 27 creates a much more balanced, natural dimension."
+    ],
+    "mistakeKo": "하이라이터를 T존과 볼 전체에 넓게 바르면 얼굴이 번들거리거나 들떠 보일 수 있어요.",
+    "mistakeEn": "Sweeping highlighter broadly over the entire T-zone and cheeks can make the face look greasy or overly shiny.",
+    "chartPrompt": "A soft face chart focusing on subtle champagne pearl highlights: luminous pale champagne shimmer precisely placed on the top of cheekbones sweeping up to temples, a small bright shimmer dot between the eyes on the nose bridge and another small dot on the tip of the nose, a gentle glow on the inner eye corners, and a light touch on the Cupid's bow over a clean natural base.",
+    "videoTitleKo": "하이라이터 위치",
+    "videoTitleEn": "Highlighter Placement"
   }
 ]
