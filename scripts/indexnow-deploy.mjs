@@ -53,6 +53,7 @@ const RULES = [
   [/^src\/pages\/privacy|^pages\/(en\/)?privacy\//, ['/privacy/']],
   [/^src\/pages\/terms|^pages\/(en\/)?terms\//, ['/terms/']],
   [/^src\/pages\/refund|^pages\/(en\/)?refund\//, ['/refund/']],
+  [/^src\/pages\/accountDeletion|^pages\/(en\/)?account-deletion\//, ['/account-deletion/']],
   [/^src\/pages\/ClassHub|^pages\/(en\/)?class\/\+/, ['/class/']],
   [/^src\/pages\/NewsHub/, ['/news/']], [/^src\/pages\/GuidesHub/, ['/guides/']],
   [/^src\/pages\/ReviewsHub/, ['/reviews/']], [/^src\/pages\/ProductsHub/, ['/products/']],

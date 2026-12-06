@@ -595,6 +595,15 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://kissinskin.net/account-deletion/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/account-deletion/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/account-deletion/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/account-deletion/" />
+  </url>
+  <url>
     <loc>https://kissinskin.net/contact/</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -664,6 +673,15 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/refund/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/refund/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/refund/" />
+  </url>
+  <url>
+    <loc>https://kissinskin.net/en/account-deletion/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.25</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/account-deletion/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/account-deletion/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/account-deletion/" />
   </url>
   <url>
     <loc>https://kissinskin.net/en/about-makeup-ai/</loc>

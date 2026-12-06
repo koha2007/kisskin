@@ -276,6 +276,7 @@ const PATH_SOURCES = [
   { test: (p) => p === '/privacy/',            files: ['src/pages/privacy.tsx'] },
   { test: (p) => p === '/terms/',              files: ['src/pages/terms.tsx'] },
   { test: (p) => p === '/refund/',             files: ['src/pages/refund.tsx'] },
+  { test: (p) => p === '/account-deletion/',   files: ['src/pages/accountDeletion.tsx'] },
 ]
 
 /** URL 경로 → 소스 파일 목록. 매핑이 없으면 null(=기존 lastmod 유지). */

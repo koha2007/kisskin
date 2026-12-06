@@ -35,6 +35,7 @@ function localePath(path: string, isEn: boolean): string {
   if (path === '/privacy' || path === '/privacy/') return '/en/privacy/'
   if (path === '/terms' || path === '/terms/') return '/en/terms/'
   if (path === '/refund' || path === '/refund/') return '/en/refund/'
+  if (path === '/account-deletion' || path === '/account-deletion/') return '/en/account-deletion/'
   return path
 }
 

@@ -52,6 +52,7 @@ function support(isEn: boolean): L[] {
     { href: e('/terms/'), ko: '이용약관', en: 'Terms' },
     { href: e('/privacy/'), ko: '개인정보처리방침', en: 'Privacy · Cookies' },
     { href: e('/refund/'), ko: '환불정책', en: 'Refunds' },
+    { href: e('/account-deletion/'), ko: '계정 삭제', en: 'Delete Account' },
     { href: e('/contact/'), ko: '문의하기', en: 'Contact' },
   ]
 }
