@@ -5,6 +5,27 @@ import type { NewsItem } from './types'
 // Keep EN_NEWS_SLUGS (enSlugs.ts) in sync with this list.
 export const NEWS_ITEMS_EN: NewsItem[] = [
   {
+    slug: 'hwahae-global-k-beauty-pop-up-seoul',
+    category: 'global',
+    title: 'HWAHAE Hosts Global K-Beauty Pop-Up ‘VERIFIED SEOUL’ in Seongsu-dong',
+    summary:
+      'HWAHAE Global hosted the K-beauty pop-up \'HWAHAE VERIFIED SEOUL\' at MM Blue in Seongsu-dong, Seoul from December 4 to 6, connecting over 20 brands with overseas buyers. The event provided B2B opportunities for brand promotion and international distribution discussions.',
+    body: [
+      '> TLDR: HWAHAE Global Pop-Up | Over 20 Brands Participating | B2B Opportunities Provided for Overseas Buyers',
+      'HWAHAE Global held the \'HWAHAE VERIFIED SEOUL : UNVEILED‑Let’s Make Peace with Your Skin\' pop-up at MM Blue in Seongsu-dong, Seoul, from December 4 to 6, 2026. Around 20 K-beauty brands, including Anua, Abib, and espoir, participated in the event.',
+      '> DATA: Pop-up period Dec 4–6, 2026, over 20 participating brands confirmed',
+      'Designed to accelerate global expansion and distribution partnerships for K-beauty brands, the pop-up featured B2B meetings for expanding overseas distribution networks alongside business sessions with invited domestic and international beauty influencers.',
+      'From a consumer perspective, the pop-up went beyond simple product experiences, serving as a venue for building global partnerships that empowers K-beauty brands to step into overseas markets with confidence.',
+    ],
+    date: '2026-12-08',
+    readMinutes: 3,
+    tags: ['K-Beauty', 'Pop-Up', 'Global', 'Distribution'],
+    image: '/news/hwahae-global-k-beauty-pop-up-seoul.webp',
+    seoTitle: 'HWAHAE Hosts K-Beauty Pop-Up \'VERIFIED SEOUL\' in Seongsu',
+    seoDescription:
+      'HWAHAE Global hosted the VERIFIED SEOUL pop-up in Seongsu, connecting over 20 K-beauty brands with international buyers and global influencers.',
+  },
+  {
     slug: 'k-beauty-makeup-exports-q3-2026-growth',
     category: 'global',
     title: 'K‑Beauty Makeup Exports Rise 2% in Q3 2026, September Also Up',

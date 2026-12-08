@@ -5,6 +5,46 @@ import type { ProductPost } from './types'
 // language toggle and hreflang map one-to-one). Newest on top.
 export const PRODUCT_ITEMS_EN: ProductPost[] = [
   {
+    slug: 'rhode-pocket-blush',
+    category: 'cheek',
+    brand: 'rhode',
+    name: 'Pocket Blush Buildable Hydrating Cream Blush',
+    title: 'rhode Pocket Blush – TikTok & Sephora Viral Cream Blush',
+    summary:
+      'Mentioned over 1,675 times on TikTok, the rhode Pocket Blush is a Sephora best-selling hydrating cream blush known for its natural, dewy color payout.',
+    highlights: ['Hydrating cream texture', 'Sheer yet buildable vibrant color', 'Top 10 Sephora bestseller'],
+    details: [
+      'Features a creamy, moisture-rich formula that melts smoothly into the skin.',
+      'Delivers a natural flush with just a touch or two, and layers seamlessly without caking or clumping.',
+      'Proved its viral popularity and strong sales by ranking #3 among global Sephora bestsellers in October 2024.',
+    ],
+    whoFor:
+      'Ideal for dry to dehydrated skin types who prefer hydrating cream blushes, and highly recommended for those who want a comfortable daily makeup look focused on natural glow and lasting wear.',
+    howTo: [
+      'Apply a small amount onto your fingers or a brush, place it on the apples of your cheeks, and gently blend outwards.',
+      'Layer the product to intensify the color, or apply just one or two light taps for a subtle wash of color.',
+    ],
+    pros: [
+      'Smooth, hydrating cream texture without clumping',
+      'Seamless, natural-looking flush of color',
+    ],
+    cons: [
+      'High moisture content may result in mixed longevity for oily skin types',
+    ],
+    colorFit:
+      'Spring Warm / Autumn Warm – Warm tones melt naturally into the skin for a lively look.',
+    image: '/products/rhode-pocket-blush.webp',
+    coupangQuery: '로드 포켓 블러시 크림 블러시',
+    globalQuery: 'Rhode Pocket Blush Buildable Hydrating Cream Blush',
+    clio: false,
+    clioCategory: 'cheek',
+    date: '2026-12-08',
+    tags: ['CreamBlush', 'HydratingBlush', 'SephoraBestseller'],
+    seoTitle: 'rhode Pocket Blush Review: Hydrating Cream Blush',
+    seoDescription:
+      'Discover the viral rhode Pocket Blush: a hydrating, buildable cream blush that delivers a seamless, dewy flush.',
+  },
+  {
     slug: 'anua-pdrn-hyaluronan-100-moisture-cream',
     category: 'skincare',
     brand: 'Anua',

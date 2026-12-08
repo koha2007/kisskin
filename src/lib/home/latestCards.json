@@ -1,10 +1,18 @@
 {
   "week": {
-    "ko": "12월 첫째 주",
-    "en": "First week of December"
+    "ko": "12월 둘째 주",
+    "en": "Second week of December"
   },
   "products": {
     "ko": [
+      {
+        "slug": "rhode-pocket-blush",
+        "brand": "로드",
+        "name": "포켓 블러시 빌더블 하이드레이팅 크림 블러시",
+        "category": "cheek",
+        "image": "/products/rhode-pocket-blush.webp",
+        "date": "2026-12-08"
+      },
       {
         "slug": "anua-pdrn-hyaluronan-100-moisture-cream",
         "brand": "아누아",
@@ -28,17 +36,17 @@
         "category": "base",
         "image": "/products/peukwi-all-day-cover-black-cushion.webp",
         "date": "2026-11-17"
-      },
-      {
-        "slug": "maybelline-sky-high-tubing-mascara",
-        "brand": "메이블린",
-        "name": "스카이 하이 튜빙 마스카라",
-        "category": "eye",
-        "image": "/products/maybelline-sky-high-tubing-mascara.webp",
-        "date": "2026-11-10"
       }
     ],
     "en": [
+      {
+        "slug": "rhode-pocket-blush",
+        "brand": "rhode",
+        "name": "Pocket Blush Buildable Hydrating Cream Blush",
+        "category": "cheek",
+        "image": "/products/rhode-pocket-blush.webp",
+        "date": "2026-12-08"
+      },
       {
         "slug": "anua-pdrn-hyaluronan-100-moisture-cream",
         "brand": "Anua",
@@ -62,19 +70,18 @@
         "category": "base",
         "image": "/products/peukwi-all-day-cover-black-cushion.webp",
         "date": "2026-11-17"
-      },
-      {
-        "slug": "maybelline-sky-high-tubing-mascara",
-        "brand": "Maybelline",
-        "name": "Lash Sensational Sky High Tubing Mascara",
-        "category": "eye",
-        "image": "/products/maybelline-sky-high-tubing-mascara.webp",
-        "date": "2026-11-10"
       }
     ]
   },
   "news": {
     "ko": [
+      {
+        "slug": "hwahae-global-k-beauty-pop-up-seoul",
+        "title": "HWAHAE, 성수동서 글로벌 K-뷰티 팝업 ‘VERIFIED SEOUL’ 개최",
+        "category": "global",
+        "image": "/news/hwahae-global-k-beauty-pop-up-seoul.webp",
+        "date": "2026-12-08"
+      },
       {
         "slug": "k-beauty-makeup-exports-q3-2026-growth",
         "title": "2026년 3분기 K‑뷰티 메이크업 수출, 9월 수출도 2%↑",
@@ -95,16 +102,16 @@
         "category": "global",
         "image": "/news/sseen-by-hong-dual-tap-concealer-launch.webp",
         "date": "2026-11-17"
-      },
-      {
-        "slug": "ampoule-n-daiso-entry-and-prime-days-eye-cream-sales-spike",
-        "title": "Ampoule N, 다이소 전용 앰플 출시·프라임데이 아이크림 판매 급상승",
-        "category": "skincare",
-        "image": "/news/ampoule-n-daiso-entry-and-prime-days-eye-cream-sales-spike.webp",
-        "date": "2026-11-10"
       }
     ],
     "en": [
+      {
+        "slug": "hwahae-global-k-beauty-pop-up-seoul",
+        "title": "HWAHAE Hosts Global K-Beauty Pop-Up ‘VERIFIED SEOUL’ in Seongsu-dong",
+        "category": "global",
+        "image": "/news/hwahae-global-k-beauty-pop-up-seoul.webp",
+        "date": "2026-12-08"
+      },
       {
         "slug": "k-beauty-makeup-exports-q3-2026-growth",
         "title": "K‑Beauty Makeup Exports Rise 2% in Q3 2026, September Also Up",
@@ -125,13 +132,6 @@
         "category": "global",
         "image": "/news/sseen-by-hong-dual-tap-concealer-launch.webp",
         "date": "2026-11-17"
-      },
-      {
-        "slug": "ampoule-n-daiso-entry-and-prime-days-eye-cream-sales-spike",
-        "title": "Ampoule N Launches Daiso-Exclusive Ampoules; Prime Day Eye Cream Sales Surge",
-        "category": "skincare",
-        "image": "/news/ampoule-n-daiso-entry-and-prime-days-eye-cream-sales-spike.webp",
-        "date": "2026-11-10"
       }
     ]
   }

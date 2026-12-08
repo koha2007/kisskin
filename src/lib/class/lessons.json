@@ -2474,5 +2474,97 @@
     "chartPrompt": "A soft face chart focusing on subtle champagne pearl highlights: luminous pale champagne shimmer precisely placed on the top of cheekbones sweeping up to temples, a small bright shimmer dot between the eyes on the nose bridge and another small dot on the tip of the nose, a gentle glow on the inner eye corners, and a light touch on the Cupid's bow over a clean natural base.",
     "videoTitleKo": "하이라이터 위치",
     "videoTitleEn": "Highlighter Placement"
+  },
+  {
+    "slug": "nose-contour",
+    "publishedAt": "2026-12-08",
+    "introKo": "노즈 쉐딩은 콧대를 강제로 만드는 게 아니라 눈매의 깊이감을 자연스럽게 이어주는 작업이에요. 연한 그레이 브라운 색상으로 선이 남지 않게 블렌딩하면 콧대가 또렷하고 슬림해 보여요.",
+    "introEn": "Nose contouring isn't about drawing a harsh fake ridge—it's about seamlessly connecting depth from the eye sockets. A sheer grey-brown shade blended softly adds clean definition without harsh lines.",
+    "minutes": 5,
+    "levelKo": "보통",
+    "levelEn": "Medium",
+    "steps": [
+      {
+        "area": "brows",
+        "crop": "eyeLid",
+        "titleKo": "눈썹 앞머리 음영 잇기",
+        "titleEn": "Connecting from the Inner Brow",
+        "bodyKo": "회빛이 도는 연한 음영 파우더를 작은 총알 브러시에 묻혀 털어낸 뒤, 눈썹 앞머리의 움푹 들어간 소켓에서 시작해 콧대 옆 1cm 지점까지만 쓸어 내려요. 이 구간이 가장 깊어야 눈매와 코가 자연스럽게 연결돼요.",
+        "bodyEn": "Dip a small detail brush into a muted grey-brown contour powder, tap off the excess, and start in the hollow under the inner brow. Sweep down just 1 cm along the side of the bridge—this area needs the most depth to connect the eyes smoothly.",
+        "toolsKo": "음영 파우더 · 총알 브러시",
+        "toolsEn": "Contour powder · detail contour brush",
+        "swatches": [
+          "#aa9a8f",
+          "#c2b4a8"
+        ],
+        "searchKeywords": "노즈 쉐딩 파우더 브라운",
+        "shopEn": "nose contour powder",
+        "shortKo": "눈썹 밑 움푹한 곳부터 시작",
+        "shortEn": "Start from inner brow hollow"
+      },
+      {
+        "area": "cheeks",
+        "crop": "jaw",
+        "titleKo": "콧방울 아래 짧게 음영 넣기",
+        "titleEn": "Shading Under the Nose Tip",
+        "bodyKo": "콧대 중간은 건너뛰고 콧방울 아래와 코끝 측면에만 음영을 살짝 넣어요. 콧대 전체를 길게 긋지 않고 끝부분만 가볍게 감싸주면 코가 길어 보이지 않고 단정해 보여요.",
+        "bodyEn": "Skip the middle of the bridge and apply shade only beneath the nose tip and along the sides of the nostrils. Framing just the tip keeps the nose from looking elongated while giving it a neat shape.",
+        "toolsKo": "음영 파우더 · 디테일 브러시",
+        "toolsEn": "Contour powder · detail brush",
+        "swatches": [
+          "#aa9a8f"
+        ],
+        "searchKeywords": "노즈 쉐딩 브러시 앙증",
+        "shopEn": "small nose contour brush",
+        "shortKo": "콧대 중간은 비우고 끝만",
+        "shortEn": "Skip middle bridge, frame tip"
+      },
+      {
+        "area": "cheeks",
+        "titleKo": "콧등 하이라이트 짧게 넣기",
+        "titleEn": "Adding Short Highlight Spots",
+        "bodyKo": "은은한 하이라이터를 손가락 끝이나 작은 브러시에 묻혀 눈과 눈 사이 콧대 중앙에 점을 찍듯 0.5cm 짧게 바르고, 코끝 위에 작게 동그라미를 그려요. 길게 잇지 않아야 콧대가 얇고 매끈해 보여요.",
+        "bodyEn": "Dab a subtle highlighter with your fingertip or a small brush—just a 0.5 cm spot between the eyes, and another tiny dot right on top of the tip. Keeping the highlight broken into dots makes the bridge look slim and defined.",
+        "toolsKo": "하이라이터 · 세밀 브러시",
+        "toolsEn": "Highlighter · detail brush",
+        "swatches": [
+          "#f5ede6",
+          "#ebdcd0"
+        ],
+        "searchKeywords": "은은한 하이라이터 파우더",
+        "shopEn": "subtle highlighter powder",
+        "shortKo": "콧등에 점 찍듯 짧게 발라요",
+        "shortEn": "Dot highlight softly in spots"
+      },
+      {
+        "area": "cheeks",
+        "titleKo": "경계선 블렌딩하기",
+        "titleEn": "Softening Every Visible Edge",
+        "bodyKo": "깨끗한 브러시로 음영의 경계면을 바깥쪽으로 살살 쓸어 선이 보이지 않게 퍼뜨려요. 붉은기 없는 은은한 그림자만 남아야 깔끔하게 완성돼요.",
+        "bodyEn": "Use a clean blending brush to gently sweep outward over any visible lines until the edges melt seamlessly into the skin. Leaving only a soft shadow creates a polished finish.",
+        "toolsKo": "블렌딩 브러시",
+        "toolsEn": "Clean blending brush",
+        "swatches": [
+          "#d8cbbd"
+        ],
+        "searchKeywords": "메이크업 블렌딩 브러시",
+        "shopEn": "makeup blending brush",
+        "shortKo": "선이 안 보이게 밖으로 털기",
+        "shortEn": "Blend edges outward until invisible"
+      }
+    ],
+    "tipsKo": [
+      "붉은기나 노란기가 없는 쿨 그레이 브라운 파우더를 사용하면 진짜 그림자처럼 자연스러워요.",
+      "26편에서 배운 하이라이터 기술처럼 콧등 하이라이트를 일자로 길게 연결하지 않는 것이 핵심이에요."
+    ],
+    "tipsEn": [
+      "A cool grey-brown shade without red or yellow undertones mimics natural shadows best.",
+      "As covered in Lesson 26, avoid drawing a continuous straight line of highlight down the bridge."
+    ],
+    "mistakeKo": "진한 갈색 파우더로 콧대 양옆을 일자로 길게 그리면 어색한 선이 도드라져 보여요.",
+    "mistakeEn": "Drawing dark, continuous straight lines down both sides of the bridge creates harsh, unnatural stripes.",
+    "chartPrompt": "soft nose contouring on a pencil chart: muted grey-brown shadows starting under the inner brow head along the upper bridge sides, a soft shadow under the nose tip, and two tiny pearly highlight dots—one between the eyes and one on the tip, perfectly blended with no sharp edges",
+    "videoTitleKo": "노즈 쉐딩",
+    "videoTitleEn": "Soft Nose Contour"
   }
 ]

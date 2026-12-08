@@ -2,6 +2,27 @@ import type { NewsItem } from './types'
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    slug: 'hwahae-global-k-beauty-pop-up-seoul',
+    category: 'global',
+    title: 'HWAHAE, 성수동서 글로벌 K-뷰티 팝업 ‘VERIFIED SEOUL’ 개최',
+    summary:
+      'HWAHAE Global이 12월 4~6일 서울 성수동 MM Blue에서 K‑뷰티 팝업 ‘HWAHAE VERIFIED SEOUL’을 개최하며 20여 브랜드와 해외 바이어를 연결했다. 브랜드 홍보와 해외 유통 논의를 위한 B2B 기회를 제공했다.',
+    body: [
+      '> TLDR: HWAHAE 글로벌 팝업 | 20여 브랜드 참여 | 해외 바이어 대상 B2B 기회 제공',
+      'HWAHAE Global이 2026년 12월 4일부터 6일까지 서울 성수동 MM Blue에서 ‘HWAHAE VERIFIED SEOUL : UNVEILED‑Let’s Make Peace with Your Skin’ 팝업을 개최했다. 이번 이벤트에는 Anua, Abib, espoir 등 20여 개 K‑뷰티 브랜드가 참여했다.',
+      '> DATA: 팝업 기간 2026년 12월 4~6일, 참여 브랜드 20여 개 확인됨',
+      '이 팝업은 해외 유통망 확대를 위한 B2B 미팅과 국내외 뷰티 인플루언서 초청 및 비즈니스 미팅을 병행하며, K‑뷰티 브랜드의 글로벌 진출과 유통 협업을 촉진하는 장으로 기획되었다.',
+      '소비자 관점에서, 해당 팝업은 단순 체험을 넘어 글로벌 파트너십 구축의 장으로서 K‑뷰티 브랜드가 자신감을 갖고 해외 시장에 나설 수 있는 발판을 마련했다.',
+    ],
+    date: '2026-12-08',
+    readMinutes: 3,
+    tags: ['K-뷰티', '팝업', '글로벌', '유통'],
+    image: '/news/hwahae-global-k-beauty-pop-up-seoul.webp',
+    seoTitle: '서울 성수동서 HWAHAE K‑뷰티 팝업 열린다',
+    seoDescription:
+      'HWAHAE Global이 12월 4~6일 서울 성수동서 글로벌 K‑뷰티 팝업 ‘VERIFIED SEOUL’을 열어 브랜드와 해외 바이어',
+  },
+  {
     slug: 'k-beauty-makeup-exports-q3-2026-growth',
     category: 'global',
     title: '2026년 3분기 K‑뷰티 메이크업 수출, 9월 수출도 2%↑',

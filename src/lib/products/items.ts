@@ -5,6 +5,46 @@ import type { ProductPost } from './types'
 // top (the generator inserts right after the array-open anchor below).
 export const PRODUCT_ITEMS: ProductPost[] = [
   {
+    slug: 'rhode-pocket-blush',
+    category: 'cheek',
+    brand: '로드',
+    name: '포켓 블러시 빌더블 하이드레이팅 크림 블러시',
+    title: '로드 포켓 블러시 – TikTok·세포라 인기 크림 블러셔',
+    summary:
+      'TikTok에서 1,675건 이상 언급된 ‘Rhode Pocket Blush’는 세포라 베스트셀러에 오른 수분 크림 블러시로, 자연스럽고 촉촉한 발색이 특징입니다.',
+    highlights: ['수분 충전 크림 텍스처', '쉬어하면서도 쌓아 발라도 선명', '10위권 세포라 베스트셀러'],
+    details: [
+      '크리미한 질감에 수분감이 있어 피부에 부드럽게 녹아드는 제형입니다.',
+      '한두 번 터치해도 자연스러운 발색이 가능하며, 레이어링 시에도 뭉치지 않고 선명합니다.',
+      '2026년 10월 세포라 전세계 베스트셀러 순위에서 3위에 올라 높은 인기와 판매력을 증명했습니다.',
+    ],
+    whoFor:
+      '촉촉한 크림 블러시를 선호하는 건성·건조한 피부 톤에 적합하며, 자연스러운 혈색과 지속력을 중시하는 ‘편안한 일상 메이크업’ 유저에게 추천됩니다.',
+    howTo: [
+      '적은 양을 손가락 또는 브러시에 묻혀 볼 중앙에 얹고, 바깥쪽으로 부드럽게 블렌딩하세요.',
+      '층층이 색을 쌓아 선명도를 높이거나, 한두 번 터치해 은은한 발색으로 활용할 수 있습니다.',
+    ],
+    pros: [
+      '뭉침 없이 부드러운 수분 크림 텍스처',
+      '자연스럽게 이어지는 혈색 효과',
+    ],
+    cons: [
+      '수분감이 많아 지성 피부에는 지속력이 호불호일 수 있음',
+    ],
+    colorFit:
+      '봄 웜/가을 웜 – 따뜻한 톤이 피부에 자연스럽고 생기 있게 스며들기 때문입니다.',
+    image: '/products/rhode-pocket-blush.webp',
+    coupangQuery: '로드 포켓 블러시 크림 블러시',
+    globalQuery: 'Rhode Pocket Blush Buildable Hydrating Cream Blush',
+    clio: false,
+    clioCategory: 'cheek',
+    date: '2026-12-08',
+    tags: ['크림블러시', '수분블러셔', '세포라베스트셀러'],
+    seoTitle: '로드 포켓 블러시 크림 블러셔',
+    seoDescription:
+      'TikTok과 세포라 베스트셀러로 화제인 로드 포켓 블러시 크림 블러셔를 소개합니다.',
+  },
+  {
     slug: 'anua-pdrn-hyaluronan-100-moisture-cream',
     category: 'skincare',
     brand: '아누아',
