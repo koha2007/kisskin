@@ -311,9 +311,12 @@ export default function App() {
 
     const isCamera = msg.type === 'pickCamera';
     try {
+      // 안드로이드 갤러리는 시스템 사진 선택기(권한 불필요)를 쓴다 — Play 사진·동영상 권한 정책.
       const perm = isCamera
         ? await ImagePicker.requestCameraPermissionsAsync()
-        : await ImagePicker.requestMediaLibraryPermissionsAsync();
+        : Platform.OS === 'android'
+          ? { granted: true }
+          : await ImagePicker.requestMediaLibraryPermissionsAsync();
 
       if (!perm.granted) {
         Alert.alert(
