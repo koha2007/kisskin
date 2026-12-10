@@ -103,10 +103,28 @@ const BANNED_KO = /(주름\s*(개선|완화|감소|을\s*없|이\s*없어|예방
 const BANNED_EN = /\b(cure|treat|heal|whiten|anti-?aging|repair|shrink pores|reduce wrinkles)\w*/i
 const BANNED_KW_TOKENS = new Set(['둥글게', '둥글', '사선', '세로', '가로', 'V자', '광대', '헤어라인', '콧등', '각진형', '둥근형', '긴형', '하트형', '계란형', '오벌형'])
 
+// 모델이 JSON 뒤에 설명·두 번째 객체를 덧붙이면 탐욕 정규식이 그것까지 삼켜
+// 'Unexpected non-whitespace character after JSON' 으로 3회 연속 실패했다(2026-12-10).
+// 첫 '{' 부터 문자열을 고려해 괄호 짝을 맞춘 첫 완결 객체만 잘라 파싱한다.
 function extractJson(text) {
-  const m = text.match(/```json\s*([\s\S]*?)```/) || text.match(/(\{[\s\S]*\})/)
-  if (!m) throw new Error('JSON 블록 없음')
-  return JSON.parse(m[1])
+  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/)
+  const src = fenced ? fenced[1] : text
+  const start = src.indexOf('{')
+  if (start < 0) throw new Error('JSON 블록 없음')
+  let depth = 0, inStr = false, esc = false
+  for (let i = start; i < src.length; i++) {
+    const c = src[i]
+    if (inStr) {
+      if (esc) esc = false
+      else if (c === '\\') esc = true
+      else if (c === '"') inStr = false
+      continue
+    }
+    if (c === '"') inStr = true
+    else if (c === '{') depth++
+    else if (c === '}' && --depth === 0) return JSON.parse(src.slice(start, i + 1))
+  }
+  throw new Error('JSON 객체가 닫히지 않음(응답 잘림?)')
 }
 
 function validate(o) {
