@@ -2566,5 +2566,98 @@
     "chartPrompt": "soft nose contouring on a pencil chart: muted grey-brown shadows starting under the inner brow head along the upper bridge sides, a soft shadow under the nose tip, and two tiny pearly highlight dots—one between the eyes and one on the tip, perfectly blended with no sharp edges",
     "videoTitleKo": "노즈 쉐딩",
     "videoTitleEn": "Soft Nose Contour"
+  },
+  {
+    "slug": "lip-liner-basics",
+    "publishedAt": "2026-12-11",
+    "introKo": "립라이너는 입술 선을 깔끔하게 정돈하고, 립 메이크업이 번지지 않게 잡아주는 역할을 해요. 내 입술색과 자연스럽게 어우러지는 선에서 깔끔한 풀립을 완성해 봐요.",
+    "introEn": "Lip liner defines the outer edges and keeps your lipstick from bleeding. Learn how to draw a clean, neat full lip using a shade close to your natural lip color.",
+    "minutes": 7,
+    "levelKo": "쉬움",
+    "levelEn": "Easy",
+    "steps": [
+      {
+        "area": "lips",
+        "crop": "lipLine",
+        "titleKo": "중앙 기준점 찍기",
+        "titleEn": "Dot the bow and center",
+        "bodyKo": "내 입술색과 비슷한 립라이너를 준비해요. 윗입술 산 두 곳과 아랫입술 중앙 가장자리에 점을 가볍게 찍어 중심 기준을 잡아요.",
+        "bodyEn": "Choose a lip liner close to your natural lip color. Place light dots at the two peaks of your Cupid's bow and at the center of your bottom lip line.",
+        "toolsKo": "립라이너",
+        "toolsEn": "Lip liner",
+        "swatches": [
+          "#c88a82"
+        ],
+        "searchKeywords": "내추럴 립라이너 펜슬",
+        "shopEn": "natural lip liner",
+        "shortKo": "입술 산과 아랫입술에 점 찍기",
+        "shortEn": "Dot the bow and bottom lip center"
+      },
+      {
+        "area": "lips",
+        "crop": "lipLine",
+        "titleKo": "외곽선 이어 그리기",
+        "titleEn": "Connect the outline",
+        "bodyKo": "찍어둔 점에서 시작해 입꼬리 방향으로 테두리를 선으로 이어 줘요. 힘을 빼고 부드럽게 그리면 선이 두꺼워지지 않아요.",
+        "bodyEn": "Start from the dots and draw outward toward the corners of your mouth. Use light pressure so the line stays soft and fine.",
+        "toolsKo": "립라이너",
+        "toolsEn": "Lip liner",
+        "swatches": [
+          "#c88a82"
+        ],
+        "searchKeywords": "부드러운 립라이너 펜슬",
+        "shopEn": "creamy lip pencil",
+        "shortKo": "점에서 입꼬리로 선 잇기",
+        "shortEn": "Connect dots to mouth corners"
+      },
+      {
+        "area": "lips",
+        "crop": "lipLine",
+        "titleKo": "입술 안쪽 살짝 채우기",
+        "titleEn": "Shade inside the lines",
+        "bodyKo": "선만 남으면 어색해 보일 수 있어요. 라이너를 옆으로 눕혀 테두리 안쪽을 빗금 치듯 가볍게 채워 바탕을 만들어 줘요.",
+        "bodyEn": "A stark outer line can look unnatural. Tilt the pencil and lightly shade just inside the border to create a seamless base.",
+        "toolsKo": "립라이너",
+        "toolsEn": "Lip liner",
+        "swatches": [
+          "#c88a82",
+          "#b8776f"
+        ],
+        "searchKeywords": "매트 립라이너 펜슬",
+        "shopEn": "matte lip liner pencil",
+        "shortKo": "안쪽을 가볍게 채워주기",
+        "shortEn": "Shade lightly inside the line"
+      },
+      {
+        "area": "lips",
+        "titleKo": "립 바르고 휴지로 블로팅",
+        "titleEn": "Fill color and blot",
+        "bodyKo": "원하는 립스틱을 안쪽부터 테두리까지 꼼꼼하게 채워 발라요. 그 후 휴지를 입술 사이에 끼우고 가볍게 음파 해 유분기를 정돈하면 정갈해 보여요.",
+        "bodyEn": "Apply your lipstick thoroughly from the inside out to the border. Place a tissue between your lips and press gently to remove excess oil for a neat finish.",
+        "toolsKo": "립스틱 · 휴지",
+        "toolsEn": "Lipstick · tissue",
+        "swatches": [
+          "#c88a82",
+          "#bc6b60"
+        ],
+        "searchKeywords": "모이스처 립스틱 로즈",
+        "shopEn": "rose lipstick",
+        "shortKo": "립 바른 뒤 휴지로 음파",
+        "shortEn": "Apply lipstick and press tissue"
+      }
+    ],
+    "tipsKo": [
+      "립라이너 심이 너무 뾰족하면 아플 수 있으니 휴지에 살짝 문질러 뭉툭하게 만든 뒤 사용해요.",
+      "더 자연스러운 영역 확장은 30편 오버립에서 다뤄요."
+    ],
+    "tipsEn": [
+      "If the liner tip is too sharp, dull it slightly on a tissue before lining your lips.",
+      "For natural lip-overlining techniques, check Lesson 30."
+    ],
+    "mistakeKo": "입술색보다 너무 어두운 라이너를 사용하면 입술 테두리만 도드라져 보여요.",
+    "mistakeEn": "Using a liner much darker than your natural lip color creates an overly harsh outer border.",
+    "chartPrompt": "a neutral-toned lip makeup on a female face model: neat rosy-nude lip liner defining the Cupid's bow and bottom lip contour, filled seamlessly with a matching satin rose lipstick with precise clean edges",
+    "videoTitleKo": "립라이너와 풀립",
+    "videoTitleEn": "Lip Liner & Full Lip"
   }
 ]
