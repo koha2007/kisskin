@@ -2659,5 +2659,100 @@
     "chartPrompt": "a neutral-toned lip makeup on a female face model: neat rosy-nude lip liner defining the Cupid's bow and bottom lip contour, filled seamlessly with a matching satin rose lipstick with precise clean edges",
     "videoTitleKo": "립라이너와 풀립",
     "videoTitleEn": "Lip Liner & Full Lip"
+  },
+  {
+    "slug": "gradient-lip",
+    "publishedAt": "2026-12-12",
+    "introKo": "그라데이션 립은 입술 안쪽은 짙게, 바깥쪽은 맑게 번지듯 연출해 청초하고 입체적인 입술을 만들어줘요. 컨실러로 가장자리를 정리하고 안쪽부터 물들이는 공식만 알면 쉬워요.",
+    "introEn": "Korean gradient lips feature a soft fade with color concentrated at the center. Soften the outer borders first, then blend the color outward.",
+    "minutes": 5,
+    "levelKo": "쉬움",
+    "levelEn": "Easy",
+    "steps": [
+      {
+        "area": "lips",
+        "crop": "lipLine",
+        "titleKo": "컨실러로 가장자리 톤 정리",
+        "titleEn": "Mute the outer lip line",
+        "bodyKo": "쿠션이나 컨실러 잔량으로 입술 테두리를 가볍게 두드려 입술 붉은기를 줄여요. 입술 라인을 가려야 안쪽 틴트 색이 더 깨끗하게 돋보여요.",
+        "bodyEn": "Tap leftover cushion or concealer around the outer lip border to soften natural redness. Muting the edges helps the inner color pop cleanly.",
+        "toolsKo": "컨실러 또는 쿠션 퍼프",
+        "toolsEn": "Concealer or cushion puff",
+        "swatches": [
+          "#e8cbb9",
+          "#d8b49f"
+        ],
+        "searchKeywords": "밀착 리퀴드 컨실러",
+        "shopEn": "liquid concealer",
+        "shortKo": "컨실러로 테두리 톤 가리기",
+        "shortEn": "Mute edges with concealer"
+      },
+      {
+        "area": "lips",
+        "crop": "lipLine",
+        "titleKo": "입술 안쪽에 틴트 올리기",
+        "titleEn": "Apply tint to the inner center",
+        "bodyKo": "윗입술과 아랫입술 안쪽 중앙에만 틴트를 톡톡 점찍듯 바릅니다. 테두리까지 채우지 않고 안쪽에만 포인트를 주는 것이 중요해요.",
+        "bodyEn": "Dot tint along the inner center of both lips. Keep the product away from the outer edges to maintain clear contrast.",
+        "toolsKo": "촉촉한 틴트",
+        "toolsEn": "Lip tint",
+        "swatches": [
+          "#c82b3d",
+          "#9e1b29"
+        ],
+        "searchKeywords": "촉촉한 촉촉 틴트 레드",
+        "shopEn": "hydrating lip tint",
+        "shortKo": "안쪽 중앙에만 틴트 얹기",
+        "shortEn": "Dot tint on inner center"
+      },
+      {
+        "area": "lips",
+        "crop": "lipLine",
+        "titleKo": "손가락으로 경계 펴기",
+        "titleEn": "Smudge outward with a finger",
+        "bodyKo": "약지 손가락이나 면봉으로 안쪽 틴트를 바깥쪽으로 살살 문질러 풀어줘요. 안쪽은 진하고 바깥쪽으로 갈수록 물들듯 흐려지게 만듭니다.",
+        "bodyEn": "Use your ring finger or a cotton swab to gently blend the color outward. Let the vivid center naturally fade toward the edges.",
+        "toolsKo": "손가락 또는 면봉",
+        "toolsEn": "Fingertip or cotton swab",
+        "swatches": [
+          "#dd4b5a",
+          "#eb8b95"
+        ],
+        "searchKeywords": "메이크업 면봉 뾰족형",
+        "shopEn": "cotton swab",
+        "shortKo": "손가락으로 바깥쪽 펴기",
+        "shortEn": "Blend color outward"
+      },
+      {
+        "area": "lips",
+        "titleKo": "투명 립밤으로 마무리",
+        "titleEn": "Finish with clear lip balm",
+        "bodyKo": "투명 립밤이나 글로스를 입술 중앙 위주로 얇게 얹어줘요. 각질을 잠재우고 투명한 광택이 올라와 입술이 도톰해 보여요.",
+        "bodyEn": "Layer a clear balm or gloss lightly over the center of the lips. The glossy finish smooths dry patches and creates a fuller look.",
+        "toolsKo": "투명 립밤 또는 립글로스",
+        "toolsEn": "Clear lip balm or lip gloss",
+        "swatches": [
+          "#f5d5d8",
+          "#ffffff"
+        ],
+        "searchKeywords": "투명 립밤 보습",
+        "shopEn": "clear lip balm",
+        "shortKo": "립밤으로 투명 광택 올리기",
+        "shortEn": "Top with clear lip balm"
+      }
+    ],
+    "tipsKo": [
+      "컨실러를 입술 전체에 두껍게 바르면 건조해서 들뜨니, 가장자리에만 얇게 두드리세요.",
+      "도톰하고 영역이 확장된 느낌을 원하시면 30편 오버립 편을 참고해 보세요."
+    ],
+    "tipsEn": [
+      "Avoid applying a thick layer of concealer all over your lips; tap a thin layer only around the outer rim.",
+      "If you want to add volume and overline your lips, check out Lesson 30."
+    ],
+    "mistakeKo": "틴트를 입술 전체에 풀립으로 바르고 음파음파만 하면 가장자리가 지저분하게 뭉쳐요.",
+    "mistakeEn": "Coating the entire lip with tint and smacking your lips together will make the edges messy instead of creating a smooth fade.",
+    "chartPrompt": "A face chart showcasing Korean gradient lips: neutral even skin base, natural brow shapes, clear eyelids with subtle mascara, and lips with muted nude outer borders that smoothly fade into a vibrant berry-red tint at the inner center, topped with a dewy sheen.",
+    "videoTitleKo": "그라데이션 립",
+    "videoTitleEn": "Gradient Lips"
   }
 ]
