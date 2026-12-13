@@ -155,7 +155,7 @@ function ShareButtons({ url, where, tone }: { url: string; where: Where; tone: '
       <a href={a.xHref(withRef(url))} onClick={a.onExternal('x')} target="_blank" rel="noopener noreferrer" className={plain} aria-label={isEn ? 'Share on X' : 'X에 공유'}>
         <XIcon />X
       </a>
-      <a href={a.fbHref(withRef(url))} onClick={a.onExternal('facebook')} target="_blank" rel="noopener noreferrer" className={plain} aria-label={isEn ? 'Share on Facebook' : '페이스북에 공유'}>
+      <a href={a.fbHref(withRef(url))} onClick={a.onExternal('facebook')} target="_blank" rel="noopener noreferrer" className={plain} aria-label={isEn ? 'Share on Facebook' : 'Facebook에 공유'}>
         <FbIcon />Facebook
       </a>
     </div>

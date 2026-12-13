@@ -122,8 +122,8 @@ function Hero({ isEn, prefix }: { isEn: boolean; prefix: string }) {
       <div className="rd-container grid items-center gap-8 pb-16 pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,520px)] md:gap-16 md:pb-24 md:pt-16">
         <div className="md:order-1">
           <Eyebrow>{isEn ? 'AI makeup try-on' : 'AI 메이크업 미리보기'}</Eyebrow>
-          <h1 id="home-hero" className="rd-display text-ink">
-            {isEn ? <>Try K-beauty makeup<br />on your own face</> : <>바르기 전에,<br />내 얼굴로 먼저.</>}
+          <h1 id="home-hero" className="rd-display text-balance text-ink">
+            {isEn ? 'Try K-beauty makeup on your own face' : <>바르기 전에,<br />내 얼굴로 먼저.</>}
           </h1>
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted md:mt-6 md:text-lg break-keep">
             {isEn
@@ -212,7 +212,9 @@ function LookGrid({ isEn, prefix }: { isEn: boolean; prefix: string }) {
       titleId="home-looks"
       eyebrow={isEn ? '9 looks' : '9가지 룩'}
       title={isEn ? 'One selfie, nine of you' : '셀카 한 장, 아홉 명의 나'}
-      lead={isEn ? 'The same AI-generated model in nine looks. Hover to see her bare face.' : '같은 AI 생성 모델 한 명에게 9가지 룩을 입혔어요. 마우스를 올리면 메이크업 전 얼굴이 보여요.'}
+      lead={isEn
+        ? <>The same AI-generated model in nine looks.<span className="hidden md:inline"> Hover to see her bare face.</span></>
+        : <>같은 AI 생성 모델 한 명에게 9가지 룩을 입혔어요.<span className="hidden md:inline"> 마우스를 올리면 메이크업 전 얼굴이 보여요.</span></>}
       aside={<ButtonLink href={`${prefix}/looks/`} variant="ghost" className="self-start md:self-end">{isEn ? 'How to do each look' : '룩별 메이크업 방법'} →</ButtonLink>}
     >
       <ul className="grid grid-cols-3 gap-2 md:max-w-[960px] md:gap-5">
@@ -244,7 +246,7 @@ function More({ isEn, prefix }: { isEn: boolean; prefix: string }) {
   ]
   return (
     <Section titleId="home-more" eyebrow={isEn ? 'More to try' : '더 해보기'} title={isEn ? 'Beyond makeup' : '메이크업 말고도'}>
-      <ul className="-mx-5 flex snap-x gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible md:px-0">
+      <ul className="-mx-5 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible md:px-0">
         {items.map((it) => (
           <li key={it.href} className="w-[42%] shrink-0 snap-start md:w-auto">
             <a href={it.href} onClick={it.on} className="group block">

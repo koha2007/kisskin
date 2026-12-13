@@ -76,7 +76,7 @@ export function ToolsNav() {
     <nav className="palette-brand sticky top-0 z-40 w-full bg-white/95 backdrop-blur border-b border-line" role="navigation">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <a href={isEn ? '/en/' : '/'} className="flex items-center gap-2 rounded-md -ml-1 px-1 py-1 hover:bg-accent-soft transition-colors" aria-label="kissinskin home">
-          <img src="/logo-sm.webp" alt="kissinskin" className="h-9 w-9 rounded-full object-cover" width={36} height={36} />
+          <img src="/logo-sm.webp" alt="" className="h-9 w-9 rounded-full object-cover" width={36} height={36} />
           <span className="text-xl font-bold tracking-tight text-ink">kissinskin</span>
         </a>
 

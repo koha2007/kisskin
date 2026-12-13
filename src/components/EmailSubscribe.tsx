@@ -267,7 +267,7 @@ export function EmailSubscribe({ source, variant = 'card', className = '', resul
         )}
 
         {/* 광고성 정보 수신 동의 고지(정보통신망법). 링크는 진짜 <a> 로 둔다. */}
-        <p className={`text-[11px] leading-relaxed mt-3 ${dark ? 'text-white/50' : 'text-navy/50'}`}>
+        <p className={`text-[11px] leading-relaxed mt-3 ${dark ? 'text-white/70' : 'text-muted'}`}>
           {isEn ? (
             <>
               The letter may include new releases and promotions. Unsubscribe from the bottom of any

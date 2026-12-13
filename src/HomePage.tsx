@@ -113,7 +113,7 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
       <nav className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur border-b border-line" role="navigation" aria-label={t('nav.mainMenu')}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <a href={isEn ? '/en/' : '/'} className="flex items-center gap-2 rounded-md -ml-1 px-1 py-1 hover:bg-accent-soft transition-colors" aria-label="kissinskin home">
-            <img src="/logo-sm.webp" alt="kissinskin" className="h-9 w-9 rounded-full object-cover" width={36} height={36} />
+            <img src="/logo-sm.webp" alt="" className="h-9 w-9 rounded-full object-cover" width={36} height={36} />
             <span className="text-xl font-bold tracking-tight text-ink">kissinskin</span>
           </a>
           {/* Unified site nav — must match ToolsNav in src/components/ToolsLayout.tsx */}
@@ -278,8 +278,8 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
       <HomeRedesign isEn={isEn} />
 
       {/* 메일 구독 — 1단계 목표(구독 1,000) */}
-      <section className="bg-cream py-8 md:py-12">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <section className="rd-section border-t border-line bg-white">
+        <div className="mx-auto max-w-3xl px-5 md:px-8">
           <EmailSubscribe source="home" />
         </div>
       </section>
@@ -288,9 +288,9 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
       <SiteShareBand />
 
       {/* ── About this site — operator transparency (E-E-A-T) ── */}
-      <section id="about-this-site" className="py-16 bg-white border-t border-slate-100">
+      <section id="about-this-site" className="rd-section border-t border-line bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-3xl md:text-[2.5rem] font-semibold text-navy tracking-tight mb-4 leading-snug">
+          <h2 className="rd-h2 mb-4 text-ink">
             {isEn ? 'Who runs this site' : '만든 사람과 운영 방식'}
           </h2>
           <p className="text-slate-600 text-base leading-relaxed mb-4">
@@ -342,7 +342,7 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
           </div>
 
           <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-slate-500">
-            <span className="font-semibold uppercase tracking-[0.18em] text-slate-400">{isEn ? 'Editorial standards' : '편집 기준'}</span>
+            <span className="font-semibold uppercase tracking-[0.18em] text-muted">{isEn ? 'Editorial standards' : '편집 기준'}</span>
             <span className="inline-flex items-center gap-1.5">
               <span className="material-symbols-outlined text-primary text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
               {isEn ? 'Original content' : '고유 콘텐츠'}
@@ -360,7 +360,7 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
       </section>
 
       {/* ── 심화 가이드 + FAQ (홈 하단 접기 — DOM 유지로 SEO 손실 0) ── */}
-      <section id="guide" className="py-12 md:py-16 bg-cream scroll-mt-16" aria-labelledby="guide-title">
+      <section id="guide" className="rd-section bg-accent-soft scroll-mt-16" aria-labelledby="guide-title">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <details className="group border border-slate-200 bg-white">
             <summary className="cursor-pointer list-none p-6 flex items-center justify-between gap-3">
