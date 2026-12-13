@@ -11,7 +11,7 @@
 //
 // IMPORTANT: this is shell-only — question content, option counts and scoring stay in each page.
 
-const PRIMARY = '#ef4da0'
+const PRIMARY = '#d6246e'
 
 export interface QuizOptionView {
   key: string | number

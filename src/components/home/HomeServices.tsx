@@ -17,9 +17,9 @@ import HomeGalleryStrip from './HomeGalleryStrip'
 import HomeIdealBanner from './HomeIdealBanner'
 import { idealImage } from '../../lib/ideal-type/types'
 
-const PINK = '#ef4da0'
-const NAVY = '#070953'
-// 흰 바탕 위 작은 글자용 핑크. 로고 핑크(#ef4da0)는 흰 바탕에서 3.37:1 이라 13px 글자에 미달 → 4.75:1 로 진하게.
+const PINK = '#d6246e'
+const NAVY = '#18141a'
+// 흰 바탕 위 작은 글자용 핑크. 로고 핑크(#d6246e)는 흰 바탕에서 3.37:1 이라 13px 글자에 미달 → 4.75:1 로 진하게.
 
 interface Tile { ko: string; en: string; koDesc: string; enDesc: string; img: string; path: string; pos?: string; shared?: boolean }
 

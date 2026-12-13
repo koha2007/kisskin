@@ -19,9 +19,9 @@ import { startPackCheckout } from '../lib/makeup/packCheckout'
 import { composeJobCard } from '../lib/job-card/composeCard'
 import { JOB_BY_ID, JOB_EXAMPLES, MBTI_JOBS, MBTI_NAME, MBTI_TYPES, QUESTIONS, isMbti, jobExampleSrc, traitGrade, type JobGender, type Letter, type Mbti } from '../lib/job-card/jobs'
 
-const PINK = '#ef4da0'
-const NAVY = '#070953'
-const SURFACE = '#141863'
+const PINK = '#d6246e'
+const NAVY = '#18141a'
+const SURFACE = '#262028'
 const BORDER = 'rgba(255,255,255,0.13)'
 const JOB_KEY = 'kisskin_job_card_job_'
 const ALL = '__all'
@@ -240,7 +240,7 @@ export default function JobCardPage() {
             </div>
           </div>
           <label className="mt-3 flex items-start gap-2 text-[13px] leading-snug text-white/85 break-keep">
-            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#ef4da0]" />
+            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#d6246e]" />
             <span>{isEn ? 'This is a photo of me (not someone else), and I am 14 or older.' : '내 사진이에요(다른 사람 사진 X), 만 14세 이상이에요.'}</span>
           </label>
 
@@ -317,7 +317,7 @@ export default function JobCardPage() {
                       <div className="mt-3 flex items-center gap-3 border p-3" style={{ borderColor: 'rgba(239,77,160,0.6)', background: NAVY }}>
                         <img src={photo} alt={isEn ? 'Your selfie' : '내 셀카'} className="h-[60px] w-[48px] shrink-0 rounded object-cover" />
                         <label className="flex items-start gap-2 text-[13px] leading-snug break-keep">
-                          <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#ef4da0]" />
+                          <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#d6246e]" />
                           <span>{isEn ? 'This is a photo of me, and I am 14 or older — start now.' : '내 사진이에요, 만 14세 이상이에요 — 체크하면 바로 시작해요.'}</span>
                         </label>
                       </div>
@@ -339,7 +339,7 @@ export default function JobCardPage() {
               <button type="button" onClick={() => start(ALL, true)} disabled={Object.values(gen).some((x) => x.k === 'busy')} className={`${btn} text-[16px]`} style={{ background: PINK, color: NAVY }}>{isEn ? 'All 3 in HD · 3 credits' : '고화질 3장 모두 · 크레딧 3개'}</button>
               {pending?.id === ALL && photo && !agree && (
                 <label className="flex items-start gap-2 border p-3 text-[13px] leading-snug break-keep" style={{ borderColor: 'rgba(239,77,160,0.6)' }}>
-                  <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#ef4da0]" />
+                  <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#d6246e]" />
                   <span>{isEn ? 'This is a photo of me, and I am 14 or older — start now.' : '내 사진이에요, 만 14세 이상이에요 — 체크하면 바로 시작해요.'}</span>
                 </label>
               )}

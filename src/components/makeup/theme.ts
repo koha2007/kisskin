@@ -16,8 +16,8 @@
 //   · 모서리 언어를 홈과 맞춘다 — 버튼은 각지게, 사진/카드만 둥글게(홈: CTA 각짐,
 //     썸네일 rounded-lg, 히어로 슬라이더 rounded-2xl).
 
-export const NAVY = '#070953'
-export const PRIMARY = '#ef4da0'
+export const NAVY = '#18141a'
+export const PRIMARY = '#d6246e'
 
 /** 화면 배경 — 네이비 단색 + 우상단 옅은 핑크 워시 한 겹 */
 export const screenBg = {
@@ -25,7 +25,7 @@ export const screenBg = {
 }
 
 /** 카드/서피스 — 반투명 유리가 아니라 네이비 한 단계 위의 솔리드 면 */
-export const SURFACE = '#141863'
+export const SURFACE = '#262028'
 export const SURFACE_2 = '#1B2077'
 export const BORDER = 'rgba(255,255,255,0.13)'
 

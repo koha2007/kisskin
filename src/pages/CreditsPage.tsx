@@ -12,10 +12,10 @@ import { getFreeStatus, type FreeStatus } from '../lib/freeStatus'
 const C = {
   cream: '#f8f6f6',
   surface: '#ffffff',
-  navy: '#070953',
+  navy: '#18141a',
   muted: '#6b6f8c',
   line: 'rgba(7, 9, 83, 0.16)',
-  primary: '#ef4da0',
+  primary: '#d6246e',
   sage: '#2f6b3f',
 } as const
 const RAD = '4px'

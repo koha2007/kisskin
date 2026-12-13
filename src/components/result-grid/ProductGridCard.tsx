@@ -27,7 +27,7 @@ const btn = 'flex items-center justify-center gap-1.5 w-full text-[12px] font-bo
 
 export function ProductGridCard({
   item,
-  accent = '#ef4da0',
+  accent = '#d6246e',
   pageType,
   pageSlug,
   span,

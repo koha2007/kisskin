@@ -653,7 +653,7 @@ async function renderNineBoard(srcs: string[], ids: FortuneLookId[], isEn: boole
   const ctx = cv.getContext('2d')!
   const SANS = '"Pretendard", "Apple SD Gothic Neo", sans-serif'
   ctx.fillStyle = '#f8f6f6'; ctx.fillRect(0, 0, cv.width, cv.height)
-  ctx.fillStyle = '#070953'; ctx.font = `900 64px ${SANS}`; ctx.textAlign = 'center'
+  ctx.fillStyle = '#18141a'; ctx.font = `900 64px ${SANS}`; ctx.textAlign = 'center'
   ctx.fillText(isEn ? 'MY 9 LUCKY LOOKS' : '나의 럭키 메이크업 9', cv.width / 2, 96)
   const imgs = await Promise.all(srcs.map((src) => new Promise<HTMLImageElement>((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src })))
   imgs.forEach((im, k) => {
@@ -667,9 +667,9 @@ async function renderNineBoard(srcs: string[], ids: FortuneLookId[], isEn: boole
     const l = fortuneLookById(ids[k])
     ctx.fillStyle = '#fff'; ctx.font = `800 28px ${SANS}`
     ctx.fillText(isEn ? l.nameEn : l.fortuneKo, x + W / 2, y + H - 16)
-    ctx.strokeStyle = '#070953'; ctx.lineWidth = 4; ctx.strokeRect(x, y, W, H)
+    ctx.strokeStyle = '#18141a'; ctx.lineWidth = 4; ctx.strokeRect(x, y, W, H)
   })
-  ctx.fillStyle = '#070953'; ctx.font = `700 30px ${SANS}`
+  ctx.fillStyle = '#18141a'; ctx.font = `700 30px ${SANS}`
   ctx.fillText(isEn ? 'kissinskin.net/en/lucky-makeup · AI simulation' : 'kissinskin.net/lucky-makeup · AI 시뮬레이션', cv.width / 2, cv.height - 34)
   return cv.toDataURL('image/jpeg', 0.9)
 }

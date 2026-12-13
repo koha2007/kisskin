@@ -335,7 +335,7 @@ export default function AiMakeupPage() {
             <div className="mx-auto mt-6 max-w-xl">
               <h3 className="mb-3 text-base font-extrabold">{T.shop}</h3>
               <ResultGrid>
-                {lookProducts(look).map((p, i) => <ProductGridCard key={p.searchKeywords} item={p} accent="#c4177c" pageType="makeup" pageSlug={`makeup-${look}`} slot={i + 1} />)}
+                {lookProducts(look).map((p, i) => <ProductGridCard key={p.searchKeywords} item={p} accent="#b01a5c" pageType="makeup" pageSlug={`makeup-${look}`} slot={i + 1} />)}
               </ResultGrid>
               <p className="mt-3 text-center text-[11px] text-slate-500">{T.shopNote}</p>
               <AffiliateDisclosure className="mt-1 text-center" />

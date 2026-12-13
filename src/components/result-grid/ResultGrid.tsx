@@ -138,7 +138,7 @@ export function IconCard({
   icon,
   label,
   text,
-  accent = '#ef4da0',
+  accent = '#d6246e',
   tint,
 }: {
   icon: string
@@ -199,7 +199,7 @@ export function ImageCard({
 export function AxisCard({
   title,
   axes,
-  accent = '#ef4da0',
+  accent = '#d6246e',
   tint,
 }: {
   title: string
@@ -228,7 +228,7 @@ export function AxisCard({
 }
 
 /** Single tip with a bulb glyph. */
-export function TipCard({ tip, accent = '#ef4da0', tint }: { tip: string; accent?: string; tint?: string }) {
+export function TipCard({ tip, accent = '#d6246e', tint }: { tip: string; accent?: string; tint?: string }) {
   return (
     <GridCard className="p-4" accent={accent} tint={tint}>
       <span className="material-symbols-outlined text-lg mb-2 block" style={{ color: accent }}>
@@ -283,7 +283,7 @@ export function ChipsCard({
 export function AccordionCard({
   title,
   paragraphs,
-  accent = '#ef4da0',
+  accent = '#d6246e',
 }: {
   title: string
   paragraphs: string[]

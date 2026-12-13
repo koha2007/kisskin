@@ -19,7 +19,7 @@ interface Props {
 
 export default function RecommendedProducts({
   items,
-  accentColor = '#ef4da0',
+  accentColor = '#d6246e',
   headingEmoji = '🛍️',
   subtitle,
   pageType,

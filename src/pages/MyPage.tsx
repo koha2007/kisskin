@@ -22,11 +22,11 @@ import MarketingConsent from '../components/MarketingConsent'
 const C = {
   cream: '#f8f6f6',
   surface: '#ffffff',
-  navy: '#070953',
+  navy: '#18141a',
   muted: '#6b6f8c',
   line: 'rgba(7, 9, 83, 0.16)',
-  primary: '#ef4da0',
-  primaryDark: '#c4177c',
+  primary: '#d6246e',
+  primaryDark: '#b01a5c',
   mustard: '#c79340',
   sage: '#7e9b6a',
 } as const
@@ -35,7 +35,7 @@ const RAD = '4px'
 
 /**
  * 파괴적 동작(회원 탈퇴) 전용 색.
- * 시그니처 핑크(#ef4da0)와 같은 계열이면 "탈퇴"가 메인 CTA 처럼 보인다.
+ * 시그니처 핑크(#d6246e)와 같은 계열이면 "탈퇴"가 메인 CTA 처럼 보인다.
  * 채도를 낮추고 확실히 어둡게 잡아 팔레트 안에 있으면서도 구분되게 한다.
  */
 const DANGER = '#8f2d20'
