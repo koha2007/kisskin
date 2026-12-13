@@ -322,4 +322,6 @@ summary {
 .rd-display { font-family: var(--font-heading); font-size: clamp(2.5rem, 6vw, 4.75rem); line-height: 1.04; letter-spacing: -0.02em; font-weight: 500; font-variant-numeric: lining-nums; word-break: keep-all; }
 .rd-h2 { font-family: var(--font-heading); font-size: clamp(1.875rem, 3.6vw, 3rem); line-height: 1.1; letter-spacing: -0.015em; font-weight: 500; font-variant-numeric: lining-nums; word-break: keep-all; }
 .rd-h3 { font-size: 1.125rem; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; word-break: keep-all; }
-:lang(ko) .rd-display, :lang(ko) .rd-h2 { font-weight: 700; letter-spacing: -0.035em; }
+:lang(ko) .rd-display, :lang(ko) .rd-h2 { font-family: var(--font-body); font-weight: 700; letter-spacing: -0.035em; }
+/* 한글 eyebrow — 대문자·넓은 자간이 한글엔 의미 없고 띄어 읽힌다 */
+:lang(ko) .rd-eyebrow { letter-spacing: 0.02em; }

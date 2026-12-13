@@ -36,7 +36,7 @@ export function Card({ className = '', soft = false, ...rest }: HTMLAttributes<H
 }
 
 export function Eyebrow({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <p className={`mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent-ink ${className}`}>{children}</p>
+  return <p className={`rd-eyebrow mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent-ink ${className}`}>{children}</p>
 }
 
 interface SectionProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
