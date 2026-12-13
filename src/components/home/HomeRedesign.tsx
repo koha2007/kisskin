@@ -104,7 +104,7 @@ function HeroCompare({ id, isEn }: { id: MakeupStyleId; isEn: boolean }) {
           aria-valuetext={isEn ? `${Math.round(100 - pos)}% makeup shown` : `메이크업 ${Math.round(100 - pos)}% 보임`}
           onKeyDown={key}
           onPointerDown={handleDown}
-          className="pointer-events-auto absolute left-1/2 top-[82%] flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full bg-white text-ink shadow-lg touch-none"
+          className="pointer-events-auto absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full bg-white text-ink shadow-lg touch-none"
         >
           <span className="material-symbols-outlined text-xl" aria-hidden="true">code</span>
         </span>
