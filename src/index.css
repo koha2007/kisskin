@@ -317,3 +317,9 @@ summary {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* 리디자인 제목 단계 — 영문은 Cormorant(세리프), 한글은 폴백 Pretendard. 한글은 세리프 대비가 없으니 굵기로 위계를 잡는다. */
+.rd-display { font-family: var(--font-heading); font-size: clamp(2.5rem, 6vw, 4.75rem); line-height: 1.04; letter-spacing: -0.02em; font-weight: 500; font-variant-numeric: lining-nums; word-break: keep-all; }
+.rd-h2 { font-family: var(--font-heading); font-size: clamp(1.875rem, 3.6vw, 3rem); line-height: 1.1; letter-spacing: -0.015em; font-weight: 500; font-variant-numeric: lining-nums; word-break: keep-all; }
+.rd-h3 { font-size: 1.125rem; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; word-break: keep-all; }
+:lang(ko) .rd-display, :lang(ko) .rd-h2 { font-weight: 700; letter-spacing: -0.035em; }

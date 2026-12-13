@@ -73,11 +73,11 @@ export function ToolsNav() {
   ]
 
   return (
-    <nav className="palette-brand sticky top-0 z-40 w-full bg-navy border-b border-navy-light/50" role="navigation">
+    <nav className="palette-brand sticky top-0 z-40 w-full bg-white/95 backdrop-blur border-b border-line" role="navigation">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <a href={isEn ? '/en/' : '/'} className="flex items-center gap-2 rounded-md -ml-1 px-1 py-1 hover:bg-navy-light/30 transition-colors" aria-label="kissinskin home">
+        <a href={isEn ? '/en/' : '/'} className="flex items-center gap-2 rounded-md -ml-1 px-1 py-1 hover:bg-accent-soft transition-colors" aria-label="kissinskin home">
           <img src="/logo-sm.webp" alt="kissinskin" className="h-9 w-9 rounded-full object-cover" width={36} height={36} />
-          <span className="text-xl font-bold tracking-tight text-white">kissinskin</span>
+          <span className="text-xl font-bold tracking-tight text-ink">kissinskin</span>
         </a>
 
         {/* Desktop links — plain text, matching the home nav in src/HomePage.tsx */}
@@ -86,7 +86,7 @@ export function ToolsNav() {
             <a
               key={l.href}
               href={l.href}
-              className="text-sm font-medium text-slate-200 hover:text-primary transition-colors cursor-pointer"
+              className="text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors cursor-pointer"
             >
               {l.label}
             </a>
@@ -97,7 +97,7 @@ export function ToolsNav() {
         <div className="flex items-center gap-2 md:gap-3">
           <button
             onClick={() => setLocale(locale === 'ko' ? 'en' : 'ko')}
-            className="hidden md:inline-flex text-sm font-medium text-slate-200 hover:text-primary transition-colors px-2 py-1 rounded-md border border-slate-500"
+            className="hidden md:inline-flex text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors px-2 py-1 rounded-full border border-line"
             aria-label="Switch language"
           >
             {locale === 'ko' ? 'EN' : '한국어'}
@@ -105,7 +105,7 @@ export function ToolsNav() {
           {user ? (
             <a
               href="/mypage/"
-              className="hidden md:flex text-sm font-medium text-slate-200 hover:text-primary transition-colors px-3 py-1.5 rounded-md border border-slate-500 items-center gap-1.5"
+              className="hidden md:flex text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors px-3 py-1.5 rounded-full border border-line items-center gap-1.5"
             >
               <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>person</span>
               <span>{t('auth.mypage')}</span>
@@ -113,7 +113,7 @@ export function ToolsNav() {
           ) : (
             <a
               href="/auth/"
-              className="hidden md:inline-flex text-sm font-medium text-slate-200 hover:text-primary transition-colors px-3 py-1.5 rounded-md border border-slate-500"
+              className="hidden md:inline-flex text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors px-3 py-1.5 rounded-full border border-line"
             >
               {t('auth.login')}
             </a>
@@ -123,7 +123,7 @@ export function ToolsNav() {
           {/* Desktop AI CTA */}
           <a
             href={isEn ? '/en/makeup/' : '/makeup/'}
-            className="hidden sm:flex bg-primary-dark hover:bg-primary-dark text-white px-5 py-2 rounded-md text-sm font-bold transition-colors items-center gap-1.5"
+            className="hidden sm:flex bg-ink hover:bg-accent-ink text-white px-5 py-2.5 rounded-full text-sm font-bold transition-colors items-center gap-1.5"
           >
             {t('tools.nav.aiMakeup')}
           </a>
@@ -131,7 +131,7 @@ export function ToolsNav() {
           {/* Mobile-only AI button + hamburger */}
           <a
             href={isEn ? '/en/makeup/' : '/makeup/'}
-            className="sm:hidden bg-primary-dark text-white px-3 py-1.5 rounded-md text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5"
+            className="sm:hidden bg-ink text-white px-3.5 min-h-11 rounded-full text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5"
           >
             {t('tools.nav.aiMakeup')}
           </a>
@@ -139,7 +139,7 @@ export function ToolsNav() {
             onClick={() => setOpen(true)}
             aria-label={isEn ? 'Open menu' : '메뉴 열기'}
             aria-expanded={open}
-            className="md:hidden text-white p-2 rounded-md border border-slate-500 hover:bg-navy-light/30"
+            className="md:hidden text-ink p-2.5 rounded-full border border-line hover:bg-accent-soft"
           >
             <span className="material-symbols-outlined text-2xl leading-none align-middle">menu</span>
           </button>

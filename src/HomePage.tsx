@@ -110,33 +110,33 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
       `}</style>
 
       {/* ── 상단바 (로고 + 메뉴 + AI CTA + 햄버거) ── */}
-      <nav className="sticky top-0 z-50 w-full bg-navy border-b border-navy-light/50" role="navigation" aria-label={t('nav.mainMenu')}>
+      <nav className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur border-b border-line" role="navigation" aria-label={t('nav.mainMenu')}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <a href={isEn ? '/en/' : '/'} className="flex items-center gap-2 rounded-md -ml-1 px-1 py-1 hover:bg-navy-light/30 transition-colors" aria-label="kissinskin home">
+          <a href={isEn ? '/en/' : '/'} className="flex items-center gap-2 rounded-md -ml-1 px-1 py-1 hover:bg-accent-soft transition-colors" aria-label="kissinskin home">
             <img src="/logo-sm.webp" alt="kissinskin" className="h-9 w-9 rounded-full object-cover" width={36} height={36} />
-            <span className="text-xl font-bold tracking-tight text-white">kissinskin</span>
+            <span className="text-xl font-bold tracking-tight text-ink">kissinskin</span>
           </a>
           {/* Unified site nav — must match ToolsNav in src/components/ToolsLayout.tsx */}
           <div className="hidden md:flex items-center gap-5">
-            <a href={isEn ? '/en/lucky-makeup/' : '/lucky-makeup/'} className="text-sm font-medium text-slate-200 hover:text-primary transition-colors cursor-pointer">{isEn ? 'Lucky Makeup' : '럭키 메이크업'}</a>
-            <a href="#free" className="text-sm font-medium text-slate-200 hover:text-primary transition-colors cursor-pointer">{t('common.freeTools')}</a>
-            <a href={isEn ? '/en/looks/' : '/looks/'} className="text-sm font-medium text-slate-200 hover:text-primary transition-colors cursor-pointer">{isEn ? 'How-To' : '메이크업 방법'}</a>
-            <a href={isEn ? '/en/class/' : '/class/'} className="text-sm font-medium text-slate-200 hover:text-primary transition-colors cursor-pointer">{isEn ? 'Class' : '메이크업 클래스'}</a>
-            <a href={isEn ? '/en/news/' : '/news/'} className="text-sm font-medium text-slate-200 hover:text-primary transition-colors cursor-pointer">{t('nav.news')}</a>
-            <a href={isEn ? '/en/products/' : '/products/'} className="text-sm font-medium text-slate-200 hover:text-primary transition-colors cursor-pointer">{isEn ? 'Makeup Products' : '메이크업 제품'}</a>
-            <a href={isEn ? '/en/about/' : '/about/'} className="text-sm font-medium text-slate-200 hover:text-primary transition-colors cursor-pointer">{t('nav.about')}</a>
+            <a href={isEn ? '/en/lucky-makeup/' : '/lucky-makeup/'} className="text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors cursor-pointer">{isEn ? 'Lucky Makeup' : '럭키 메이크업'}</a>
+            <a href="#free" className="text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors cursor-pointer">{t('common.freeTools')}</a>
+            <a href={isEn ? '/en/looks/' : '/looks/'} className="text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors cursor-pointer">{isEn ? 'How-To' : '메이크업 방법'}</a>
+            <a href={isEn ? '/en/class/' : '/class/'} className="text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors cursor-pointer">{isEn ? 'Class' : '메이크업 클래스'}</a>
+            <a href={isEn ? '/en/news/' : '/news/'} className="text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors cursor-pointer">{t('nav.news')}</a>
+            <a href={isEn ? '/en/products/' : '/products/'} className="text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors cursor-pointer">{isEn ? 'Makeup Products' : '메이크업 제품'}</a>
+            <a href={isEn ? '/en/about/' : '/about/'} className="text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors cursor-pointer">{t('nav.about')}</a>
           </div>
           <div className="flex items-center gap-2 md:gap-3">
             <button
               onClick={() => setLocale(locale === 'ko' ? 'en' : 'ko')}
-              className="hidden md:inline-flex text-sm font-medium text-slate-200 hover:text-primary transition-colors px-2 py-1 rounded-md border border-slate-500"
+              className="hidden md:inline-flex text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors px-2 py-1 rounded-full border border-line"
             >
               {locale === 'ko' ? 'EN' : '한국어'}
             </button>
             {user ? (
               <button
                 onClick={() => onNavigate('mypage')}
-                className="hidden md:flex text-sm font-medium text-slate-200 hover:text-primary transition-colors px-3 py-1.5 rounded-md border border-slate-500 items-center gap-1.5"
+                className="hidden md:flex text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors px-3 py-1.5 rounded-full border border-line items-center gap-1.5"
               >
                 <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>person</span>
                 <span>{t('auth.mypage')}</span>
@@ -144,7 +144,7 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
             ) : (
               <button
                 onClick={() => onNavigate('auth')}
-                className="hidden md:inline-flex text-sm font-medium text-slate-200 hover:text-primary transition-colors px-3 py-1.5 rounded-md border border-slate-500"
+                className="hidden md:inline-flex text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors px-3 py-1.5 rounded-full border border-line"
               >
                 {t('auth.login')}
               </button>
@@ -152,7 +152,7 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
             {/* 크레딧 충전 진입 — 로그인 버튼 옆 (충전 화면 직행) */}
             <a
               href="/analysis/?topup=1"
-              className="hidden md:inline-flex items-center gap-1.5 text-sm font-medium text-slate-200 hover:text-primary transition-colors px-3 py-1.5 rounded-md border border-slate-500"
+              className="hidden md:inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors px-3 py-1.5 rounded-full border border-line"
             >
               <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>toll</span>
               {isEn ? 'Credits' : '충전하기'}
@@ -160,7 +160,7 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
             {/* 공유 — 앱 전 사이트 공유 통로(ToolsNav 와 같이 고칠 것) */}
             <SiteShareButton />
             <button
-              className="hidden sm:flex bg-primary-dark hover:bg-primary-dark text-white px-5 py-2 rounded-md text-sm font-bold transition-colors items-center gap-1.5"
+              className="hidden sm:flex bg-ink hover:bg-accent-ink text-white px-5 py-2.5 rounded-full text-sm font-bold transition-colors items-center gap-1.5"
               onClick={() => onNavigate('analysis')}
             >
               {t('tools.nav.aiMakeup')}
@@ -169,7 +169,7 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
             {/* Mobile-only AI button + hamburger */}
             <button
               onClick={() => onNavigate('analysis')}
-              className="sm:hidden bg-primary-dark text-white px-3 py-1.5 rounded-md text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5"
+              className="sm:hidden bg-ink text-white px-3.5 min-h-11 rounded-full text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5"
             >
               {t('tools.nav.aiMakeup')}
             </button>
@@ -177,7 +177,7 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
               onClick={() => setMobileMenuOpen(true)}
               aria-label={t('nav.openMenu')}
               aria-expanded={mobileMenuOpen}
-              className="md:hidden text-white p-2 rounded-md border border-slate-500 hover:bg-navy-light/30"
+              className="md:hidden text-ink p-2.5 rounded-full border border-line hover:bg-accent-soft"
             >
               <span className="material-symbols-outlined text-2xl leading-none align-middle">menu</span>
             </button>

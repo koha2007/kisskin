@@ -200,7 +200,7 @@ export function SiteShareButton({ variant = 'bar' }: { variant?: 'bar' | 'drawer
           onClick={onClick}
           aria-label={isEn ? 'Share this page' : '이 페이지 공유하기'}
           title={isEn ? 'Share' : '공유하기'}
-          className="hidden min-[390px]:inline-flex items-center justify-center shrink-0 text-slate-200 hover:text-primary p-1.5 md:p-2 rounded-md md:border md:border-slate-500 hover:bg-navy-light/30 transition-colors"
+          className="hidden min-[390px]:inline-flex items-center justify-center shrink-0 min-h-11 min-w-11 text-ink-soft hover:text-accent-ink p-1.5 md:p-2 rounded-md md:border md:border-line hover:bg-accent-soft transition-colors"
         >
           <span className="material-symbols-outlined text-[20px] leading-none" aria-hidden="true">share</span>
         </button>
