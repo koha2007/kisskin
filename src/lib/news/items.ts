@@ -2,6 +2,27 @@ import type { NewsItem } from './types'
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    slug: 'missha-rf-therma-pro-device-launch',
+    category: 'global',
+    title: '미샤, 첫 RF 홈케어 디바이스 ‘RF THERMA PRO’ 출시하며 K‑뷰티 기기 시장 도전',
+    summary:
+      '미샤가 K‑뷰티 최초로 RF(라디오주파수) 홈케어 디바이스 ‘RF THERMA PRO’를 출시하며 뷰티 디바이스 시장에 첫발을 내디뎠습니다. 이로써 전통적 화장품 브랜드가 디바이스 영역으로 확장하는 새로운 흐름이 점차 가시화되고 있습니다.',
+    body: [
+      '> TLDR: 미샤 첫 RF 디바이스 출시 | K‑뷰티, 화장품에서 디바이스로 확장 | 홈케어 시장 진출 본격화',
+      'K‑뷰티 대표 브랜드 미샤가 라디오주파수(RF) 기술을 적용한 첫 홈케어 기기 ‘RF THERMA PRO’를 출시했습니다. 이는 브랜드가 화장품을 넘어 뷰티 디바이스 시장으로 확장하는 신호로 해석됩니다.',
+      '> DATA: 미샤가 RF 홈케어 디바이스 시장에 첫 도전 (이뉴스투데이, 2026년 12월 3일)',
+      '이 신제품은 기존 화장품 중심 브랜드들이 가정용 뷰티 디바이스 영역으로 영역을 넓히는 대표적 사례입니다. 화장품과 기기를 결합하는 하이브리드 전략이 치열해지는 글로벌 뷰티 시장에서 눈에 띕니다.',
+      '소비자 관점에서, 미샤의 이번 디바이스 출시로 K‑뷰티 홈케어 선택지가 다양해졌습니다. 화장품 중심 브랜드들이 기기까지 아우르는 확장 전략은 사용자 경험 중심의 차별화된 경쟁력으로 작용할 수 있습니다.',
+    ],
+    date: '2026-12-16',
+    readMinutes: 3,
+    tags: ['미샤', '뷰티디바이스', '홈케어', 'K뷰티'],
+    image: '/news/missha-rf-therma-pro-device-launch.webp',
+    seoTitle: '미샤 RF 홈케어 디바이스 출시',
+    seoDescription:
+      '미샤가 RF 기술 기반 홈케어 디바이스 ‘RF THERMA PRO’를 출시하며 뷰티 디바이스 시장에 진출한 소식입니다.',
+  },
+  {
     slug: 'hwahae-global-k-beauty-pop-up-seoul',
     category: 'global',
     title: 'HWAHAE, 성수동서 글로벌 K-뷰티 팝업 ‘VERIFIED SEOUL’ 개최',

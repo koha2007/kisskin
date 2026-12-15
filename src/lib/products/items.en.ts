@@ -5,6 +5,44 @@ import type { ProductPost } from './types'
 // language toggle and hreflang map one-to-one). Newest on top.
 export const PRODUCT_ITEMS_EN: ProductPost[] = [
   {
+    slug: 'unove-deep-damage-repair-hair-mask',
+    category: 'hair',
+    brand: 'unove',
+    name: 'Deep Damage Repair Hair Mask',
+    title: 'unove Deep Damage Repair Hair Mask – Instant Recovery for Damaged Hair',
+    summary:
+      'With over 100,000 reviews and a 4.9 rating, the unove Deep Damage Repair Hair Mask delivers intensive moisture and elasticity restoration for damaged hair.',
+    highlights: ['Over 100,000 reviews', 'Outstanding 4.9 rating', 'Intensive moisture for damaged hair'],
+    details: [
+      'Ranked #2 in Olive Young\'s Top 100 Haircare with 105,942 reviews and a 4.9 rating, showing high trust.',
+      'Achieved #1 in Glowpick\'s hair mask/pack category, earning recognition for its damage care line.',
+      'Rich texture provides soft hydration, with instant recovery effects proven by consistent reviews.',
+    ],
+    whoFor:
+      'Recommended for those with hair damaged by frequent coloring or heat styling, especially if you struggle with split ends or dryness.',
+    howTo: [
+      'After shampooing, apply an appropriate amount evenly to towel-dried hair.',
+      'Rinse thoroughly with lukewarm water after 5–10 minutes to instantly feel smoother, more resilient hair.',
+    ],
+    pros: [
+      'Proven reliability with overwhelming reviews and high rating',
+      'Effective intensive moisture and elasticity recovery for damaged hair',
+    ],
+    cons: [
+      'Rich texture may not suit everyone\'s preference',
+    ],
+    image: '/products/unove-deep-damage-repair-hair-mask.webp',
+    coupangQuery: '어노브 딥 데미지 리페어 헤어 마스크',
+    globalQuery: 'Unove Deep Damage Repair Hair Mask',
+    clio: false,
+    clioCategory: 'main',
+    date: '2026-12-16',
+    tags: ['hair mask', 'damaged hair care', 'intensive moisture'],
+    seoTitle: 'unove Deep Damage Repair Hair Mask for Damaged Hair',
+    seoDescription:
+      'Discover unove\'s Deep Damage Repair Hair Mask—trusted by 100K+ reviews for instant moisture and elasticity recovery on damaged hair.',
+  },
+  {
     slug: 'rhode-pocket-blush',
     category: 'cheek',
     brand: 'rhode',

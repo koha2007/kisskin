@@ -5,6 +5,27 @@ import type { NewsItem } from './types'
 // Keep EN_NEWS_SLUGS (enSlugs.ts) in sync with this list.
 export const NEWS_ITEMS_EN: NewsItem[] = [
   {
+    slug: 'missha-rf-therma-pro-device-launch',
+    category: 'global',
+    title: 'MISSHA Launches First RF Homecare Device ‘RF THERMA PRO,’ Entering the K-Beauty Device Market',
+    summary:
+      'MISSHA has launched the ‘RF THERMA PRO,’ the first RF (radio frequency) homecare device in K-beauty, marking its entry into the beauty device market. This move highlights a growing trend of traditional cosmetics brands expanding into the device sector.',
+    body: [
+      '> TLDR: MISSHA launches its first RF device | K-beauty expands from cosmetics to devices | Full-scale entry into the homecare market',
+      'K-beauty flagship brand MISSHA has released its first homecare device featuring radio frequency (RF) technology, the ‘RF THERMA PRO.’ This signals the brand’s expansion beyond cosmetics into the beauty device market.',
+      '> DATA: MISSHA’s first entry into the RF homecare device market (eNews Today, December 3, 2026)',
+      'This new product is a representative example of cosmetics-focused brands expanding into the at-home beauty device sector. The hybrid strategy of combining cosmetics and devices stands out in the increasingly competitive global beauty market.',
+      'From a consumer perspective, MISSHA’s device launch has diversified K-beauty homecare options. The expansion strategy of cosmetics brands into devices can serve as a differentiated competitive edge focused on user experience.',
+    ],
+    date: '2026-12-16',
+    readMinutes: 3,
+    tags: ['MISSHA', 'beauty device', 'homecare', 'K-beauty'],
+    image: '/news/missha-rf-therma-pro-device-launch.webp',
+    seoTitle: 'MISSHA Debuts RF THERMA PRO, Entering K-Beauty Device',
+    seoDescription:
+      'MISSHA launches its first RF homecare device, signaling a major move as K-beauty brands expand from cosmetics into the beauty device sector.',
+  },
+  {
     slug: 'hwahae-global-k-beauty-pop-up-seoul',
     category: 'global',
     title: 'HWAHAE Hosts Global K-Beauty Pop-Up ‘VERIFIED SEOUL’ in Seongsu-dong',

@@ -1,10 +1,18 @@
 {
   "week": {
-    "ko": "12월 둘째 주",
-    "en": "Second week of December"
+    "ko": "12월 셋째 주",
+    "en": "Third week of December"
   },
   "products": {
     "ko": [
+      {
+        "slug": "unove-deep-damage-repair-hair-mask",
+        "brand": "어노브",
+        "name": "딥 데미지 리페어 헤어 마스크",
+        "category": "hair",
+        "image": "/products/unove-deep-damage-repair-hair-mask.webp",
+        "date": "2026-12-16"
+      },
       {
         "slug": "rhode-pocket-blush",
         "brand": "로드",
@@ -28,17 +36,17 @@
         "category": "trend",
         "image": "/products/hourglass-ambient-lighting-edit-unlocked-palette.webp",
         "date": "2026-11-24"
-      },
-      {
-        "slug": "peukwi-all-day-cover-black-cushion",
-        "brand": "퓌",
-        "name": "올데이 커버 블랙 쿠션",
-        "category": "base",
-        "image": "/products/peukwi-all-day-cover-black-cushion.webp",
-        "date": "2026-11-17"
       }
     ],
     "en": [
+      {
+        "slug": "unove-deep-damage-repair-hair-mask",
+        "brand": "unove",
+        "name": "Deep Damage Repair Hair Mask",
+        "category": "hair",
+        "image": "/products/unove-deep-damage-repair-hair-mask.webp",
+        "date": "2026-12-16"
+      },
       {
         "slug": "rhode-pocket-blush",
         "brand": "rhode",
@@ -62,19 +70,18 @@
         "category": "trend",
         "image": "/products/hourglass-ambient-lighting-edit-unlocked-palette.webp",
         "date": "2026-11-24"
-      },
-      {
-        "slug": "peukwi-all-day-cover-black-cushion",
-        "brand": "fwee",
-        "name": "All Day Cover Black Cushion",
-        "category": "base",
-        "image": "/products/peukwi-all-day-cover-black-cushion.webp",
-        "date": "2026-11-17"
       }
     ]
   },
   "news": {
     "ko": [
+      {
+        "slug": "missha-rf-therma-pro-device-launch",
+        "title": "미샤, 첫 RF 홈케어 디바이스 ‘RF THERMA PRO’ 출시하며 K‑뷰티 기기 시장 도전",
+        "category": "global",
+        "image": "/news/missha-rf-therma-pro-device-launch.webp",
+        "date": "2026-12-16"
+      },
       {
         "slug": "hwahae-global-k-beauty-pop-up-seoul",
         "title": "HWAHAE, 성수동서 글로벌 K-뷰티 팝업 ‘VERIFIED SEOUL’ 개최",
@@ -95,16 +102,16 @@
         "category": "global",
         "image": "/news/olive-young-color-ground-hongdae-makeup-store-launch.webp",
         "date": "2026-11-24"
-      },
-      {
-        "slug": "sseen-by-hong-dual-tap-concealer-launch",
-        "title": "메이크업 아티스트 홍현정, 듀얼 팁 컨실러 출시로 K‑뷰티 컬러 영역 진출",
-        "category": "global",
-        "image": "/news/sseen-by-hong-dual-tap-concealer-launch.webp",
-        "date": "2026-11-17"
       }
     ],
     "en": [
+      {
+        "slug": "missha-rf-therma-pro-device-launch",
+        "title": "MISSHA Launches First RF Homecare Device ‘RF THERMA PRO,’ Entering the K-Beauty Device Market",
+        "category": "global",
+        "image": "/news/missha-rf-therma-pro-device-launch.webp",
+        "date": "2026-12-16"
+      },
       {
         "slug": "hwahae-global-k-beauty-pop-up-seoul",
         "title": "HWAHAE Hosts Global K-Beauty Pop-Up ‘VERIFIED SEOUL’ in Seongsu-dong",
@@ -125,13 +132,6 @@
         "category": "global",
         "image": "/news/olive-young-color-ground-hongdae-makeup-store-launch.webp",
         "date": "2026-11-24"
-      },
-      {
-        "slug": "sseen-by-hong-dual-tap-concealer-launch",
-        "title": "Makeup Artist Hong Hyun-jung Enters K-Beauty Color Sector with Dual-Tip Concealer Launch",
-        "category": "global",
-        "image": "/news/sseen-by-hong-dual-tap-concealer-launch.webp",
-        "date": "2026-11-17"
       }
     ]
   }

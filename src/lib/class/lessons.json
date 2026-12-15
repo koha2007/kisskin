@@ -2754,5 +2754,113 @@
     "chartPrompt": "A face chart showcasing Korean gradient lips: neutral even skin base, natural brow shapes, clear eyelids with subtle mascara, and lips with muted nude outer borders that smoothly fade into a vibrant berry-red tint at the inner center, topped with a dewy sheen.",
     "videoTitleKo": "그라데이션 립",
     "videoTitleEn": "Gradient Lips"
+  },
+  {
+    "slug": "overline-lips",
+    "publishedAt": "2026-12-16",
+    "introKo": "입술을 자연스럽게 도톰해 보이게 하고 싶다면 오버립이 좋아요. 윗입술 산과 아랫입술 중앙만 살짝 바깥으로 그리면 과하지 않게 연출할 수 있어요.",
+    "introEn": "Want fuller lips without looking overdone? Try a natural overline—just a little outside the peaks of your upper lip and the center of your lower lip.",
+    "minutes": 7,
+    "levelKo": "보통",
+    "levelEn": "Medium",
+    "steps": [
+      {
+        "area": "lips",
+        "crop": "lipLine",
+        "titleKo": "입술 라인 정리",
+        "titleEn": "Clean up your lip line",
+        "bodyKo": "입술에 남은 파운데이션이나 컨실러를 티슈로 가볍게 닦아내요. 자연스러운 오버립을 위해 입술 본연의 라인을 살려주는 게 좋아요.",
+        "bodyEn": "Gently wipe off any leftover foundation or concealer from your lips with a tissue. Keeping your natural lip line visible helps guide your overlining.",
+        "toolsKo": "티슈",
+        "toolsEn": "Tissue",
+        "swatches": [
+          "#f6d2cb"
+        ],
+        "searchKeywords": "무향 화장용 티슈",
+        "shopEn": "facial tissue",
+        "shortKo": "입술 라인 깨끗하게",
+        "shortEn": "Clean up the lip line"
+      },
+      {
+        "area": "lips",
+        "crop": "lipLine",
+        "titleKo": "립라이너로 오버립 그리기",
+        "titleEn": "Overline with lip liner",
+        "bodyKo": "립라이너로 윗입술 산과 아랫입술 중앙만 입술보다 1mm 바깥쪽에 그려요. 입꼬리는 본래 입술 안쪽에만 그려야 자연스러워요.",
+        "bodyEn": "Use a lip liner to outline just the peaks of your upper lip and the center of your lower lip about 1mm outside your natural line. Keep the corners inside your real lip line for a natural look.",
+        "toolsKo": "립라이너",
+        "toolsEn": "Lip liner",
+        "swatches": [
+          "#b85c5c"
+        ],
+        "searchKeywords": "매트 립라이너 로즈",
+        "shopEn": "rose lip liner",
+        "shortKo": "산과 중앙만 살짝 오버",
+        "shortEn": "Overline peaks and center only"
+      },
+      {
+        "area": "lips",
+        "crop": "lipLine",
+        "titleKo": "립라이너 블렌딩",
+        "titleEn": "Blend your lip liner",
+        "bodyKo": "립브러시나 손가락으로 라인 경계를 살짝 풀어줘요. 너무 또렷하면 인위적으로 보여요.",
+        "bodyEn": "Soften the edge of the liner with a lip brush or your fingertip. If the line is too sharp, it can look unnatural.",
+        "toolsKo": "립브러시(또는 손가락)",
+        "toolsEn": "Lip brush or fingertip",
+        "swatches": [
+          "#b85c5c"
+        ],
+        "searchKeywords": "립브러시 부드러운모",
+        "shopEn": "soft lip brush",
+        "shortKo": "경계 부드럽게 풀기",
+        "shortEn": "Soften the liner edge"
+      },
+      {
+        "area": "lips",
+        "titleKo": "립스틱 채우기",
+        "titleEn": "Fill in with lipstick",
+        "bodyKo": "입술 전체를 립스틱으로 채워요. 립라이너보다 한 톤 밝거나 비슷한 색을 쓰면 자연스럽게 어우러져요.",
+        "bodyEn": "Fill in your lips with lipstick. Choose a shade one tone lighter or similar to your liner for a seamless blend.",
+        "toolsKo": "립스틱",
+        "toolsEn": "Lipstick",
+        "swatches": [
+          "#e6787a"
+        ],
+        "searchKeywords": "크리미 립스틱 피치코랄",
+        "shopEn": "creamy peach lipstick",
+        "shortKo": "립스틱으로 채우기",
+        "shortEn": "Fill in with lipstick"
+      },
+      {
+        "area": "lips",
+        "crop": "lipLine",
+        "titleKo": "중앙에 글로스 올리기",
+        "titleEn": "Add gloss to the center",
+        "bodyKo": "입술 중앙에만 투명 글로스를 얹어주면 입술이 더 입체적으로 보여요. 너무 넓게 바르지 않게 조심해요.",
+        "bodyEn": "Dab a clear gloss only on the center of your lips for a fuller look. Avoid spreading it too wide for a natural finish.",
+        "toolsKo": "투명 립글로스",
+        "toolsEn": "Clear lip gloss",
+        "swatches": [
+          "#f9e5e2"
+        ],
+        "searchKeywords": "투명 립글로스 촉촉",
+        "shopEn": "clear lip gloss",
+        "shortKo": "중앙만 글로스 터치",
+        "shortEn": "Gloss only in the center"
+      }
+    ],
+    "tipsKo": [
+      "립라이너 색은 립스틱보다 한 톤 진하게 골라요.",
+      "입꼬리는 절대 바깥으로 오버하지 않아요."
+    ],
+    "tipsEn": [
+      "Pick a lip liner one shade deeper than your lipstick.",
+      "Never overline the corners for a natural look."
+    ],
+    "mistakeKo": "입술 전체를 두껍게 오버립하면 인위적이고 번져 보일 수 있어요.",
+    "mistakeEn": "Overlining the entire lip makes it look unnatural and can smear easily.",
+    "chartPrompt": "on the lips, a softly blurred outline extends about 1mm outside only the cupid’s bow and center of the lower lip, with a rose-toned liner. The corners remain inside the natural lip line. The lips are filled with a peachy-rose color, and a touch of clear gloss is visible only at the center of the lips.",
+    "videoTitleKo": "자연스러운 오버립",
+    "videoTitleEn": "Natural Overlined Lips"
   }
 ]

@@ -2,6 +2,7 @@
 // Tiny standalone module (no bodies) so the i18n context and nav can import the
 // list cheaply. Keep in sync with NEWS_ITEMS_EN in items.en.ts.
 export const EN_NEWS_SLUGS = [
+  'missha-rf-therma-pro-device-launch',
   'hwahae-global-k-beauty-pop-up-seoul',
   'k-beauty-makeup-exports-q3-2026-growth',
   'olive-young-color-ground-hongdae-makeup-store-launch',

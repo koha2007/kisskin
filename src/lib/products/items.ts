@@ -5,6 +5,44 @@ import type { ProductPost } from './types'
 // top (the generator inserts right after the array-open anchor below).
 export const PRODUCT_ITEMS: ProductPost[] = [
   {
+    slug: 'unove-deep-damage-repair-hair-mask',
+    category: 'hair',
+    brand: '어노브',
+    name: '딥 데미지 리페어 헤어 마스크',
+    title: '어노브 딥 데미지 리페어 헤어 마스크 – 손상 모발 즉각 회복',
+    summary:
+      '리뷰 수 10만 건 이상, 평점 4.9점의 압도적 인기를 자랑하는 어노브 딥 데미지 리페어 헤어 마스크는 손상 모발에 집중 보습과 탄력 회복을 제공합니다.',
+    highlights: ['리뷰 10만 건 이상', '평점 4.9점 압도적 인기', '손상 케어 집중 보습'],
+    details: [
+      '올리브영 인기 헤어케어 TOP 100에서 2위에 올라 리뷰 수 105,942건, 평점 4.9로 높은 신뢰도를 보여줍니다.',
+      '글로우픽 헤어 마스크/팩 카테고리에서 1위에 오르며 손상 케어 라인 전체가 인정을 받았습니다.',
+      '풍부한 제형으로 모발에 부드러운 보습감을 제공하며, 꾸준한 리뷰로 입증된 즉각적인 회복 효과가 특징입니다.',
+    ],
+    whoFor:
+      '자주 염색하거나 열 스타일링으로 손상된 모발에 영양과 탄력을 원하는 분들께 추천됩니다. 특히 모발 끝 갈라짐이나 건조함이 고민인 중·고손상 모발에 잘 맞는 제품입니다.',
+    howTo: [
+      '샴푸 후 타월 드라이한 모발에 적당량을 덜어 모발 전체에 골고루 바릅니다.',
+      '5~10분 후 미온수로 깨끗이 헹구면, 윤기 있고 탄력 있는 모발 결을 즉시 느낄 수 있습니다.',
+    ],
+    pros: [
+      '압도적인 리뷰 수와 평점으로 검증된 신뢰성',
+      '손상 모발에 효과적인 집중 보습과 탄력 회복',
+    ],
+    cons: [
+      '호불호가 갈릴 수 있는 진한 제형',
+    ],
+    image: '/products/unove-deep-damage-repair-hair-mask.webp',
+    coupangQuery: '어노브 딥 데미지 리페어 헤어 마스크',
+    globalQuery: 'Unove Deep Damage Repair Hair Mask',
+    clio: false,
+    clioCategory: 'main',
+    date: '2026-12-16',
+    tags: ['헤어팩', '손상모케어', '집중보습'],
+    seoTitle: '어노브 딥 데미지 리페어 헤어 마스크',
+    seoDescription:
+      '손상된 모발을 즉시 회복시키는 어노브의 인기 헤어 마스크 사용 후기와 특징 수록',
+  },
+  {
     slug: 'rhode-pocket-blush',
     category: 'cheek',
     brand: '로드',
