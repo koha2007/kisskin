@@ -2862,5 +2862,97 @@
     "chartPrompt": "on the lips, a softly blurred outline extends about 1mm outside only the cupid’s bow and center of the lower lip, with a rose-toned liner. The corners remain inside the natural lip line. The lips are filled with a peachy-rose color, and a touch of clear gloss is visible only at the center of the lips.",
     "videoTitleKo": "자연스러운 오버립",
     "videoTitleEn": "Natural Overlined Lips"
+  },
+  {
+    "slug": "long-lasting-lipstick",
+    "publishedAt": "2026-12-17",
+    "introKo": "컵에 립스틱 자국이 남거나 마스크에 묻어나는 게 고민이라면 바르는 방법만 바꾸면 돼요. 얇게 레이어링하고 티슈로 기름기를 눌러주면 하루 종일 끄떡없이 유지되어 보여요.",
+    "introEn": "If you are tired of lip prints on cups or masks, a simple adjustment in application technique makes all the difference. Thin layering combined with tissue blotting creates a look that stays put all day.",
+    "minutes": 10,
+    "levelKo": "쉬움",
+    "levelEn": "Easy",
+    "steps": [
+      {
+        "area": "lips",
+        "crop": "lipLine",
+        "titleKo": "립 라이너로 입술 전체 바탕 채우기",
+        "titleEn": "Fill the entire lip with liner as a base",
+        "bodyKo": "유분기가 적고 밀착력이 높은 립 라이너로 입술 테두리를 잡은 뒤, 입술 안쪽까지 넓게 얇게 채워줘요. 매트한 라이너가 립스틱의 든든한 접착제 역할을 해줘요.",
+        "bodyEn": "Outline the lips with a low-oil, high-adhesion lip liner, then fill in the entire surface with a thin layer. A matte liner acts as a gripping anchor for any lip color you apply on top.",
+        "toolsKo": "매트 립 라이너",
+        "toolsEn": "Matte lip liner",
+        "swatches": [
+          "#b56b69"
+        ],
+        "searchKeywords": "매트 립 라이너 누드",
+        "shopEn": "matte lip liner",
+        "shortKo": "립 라이너로 전체 채우기",
+        "shortEn": "Fill whole lip with liner"
+      },
+      {
+        "area": "lips",
+        "crop": "lipLine",
+        "titleKo": "첫 번째 레이어 얇게 펴 바르기",
+        "titleEn": "Apply a thin first layer of color",
+        "bodyKo": "픽싱력이 뛰어난 매트 립스틱이나 픽싱 틴트를 고른 뒤, 손가락이나 립 브러시에 양을 아주 적게 묻혀 입술 중심부터 바깥쪽으로 얇게 밀착시켜요.",
+        "bodyEn": "Choose a long-wearing matte lipstick or fixing tint. Take a tiny amount onto a lip brush or fingertip, then press it thinly onto the lips working from the center outward.",
+        "toolsKo": "매트 립스틱 또는 픽싱 틴트 · 립 브러시",
+        "toolsEn": "Matte lipstick or fixing tint · lip brush",
+        "swatches": [
+          "#c44b51"
+        ],
+        "searchKeywords": "매트 립스틱 픽싱 틴트",
+        "shopEn": "matte fixing lip tint",
+        "shortKo": "양 조절해서 얇게 바르기",
+        "shortEn": "Apply a tiny, thin layer"
+      },
+      {
+        "area": "lips",
+        "crop": "lipLine",
+        "titleKo": "티슈 블로팅으로 불필요한 유분 제거",
+        "titleEn": "Blot with a tissue to remove excess oil",
+        "bodyKo": "티슈 한 장을 가볍게 입술 사이에 물거나 겉면에 살짝 눌러 겉도는 유분과 잉여 제형을 거두어내요. 이 과정이 묻어남을 막는 가장 중요한 단계예요.",
+        "bodyEn": "Gently press a single ply of tissue between your lips or over the surface to absorb excess oil and unabsorbed product. This step is crucial for preventing transfer.",
+        "toolsKo": "미용 티슈",
+        "toolsEn": "Facial tissue",
+        "swatches": [
+          "#b8454b"
+        ],
+        "searchKeywords": "미용 티슈 메이크업",
+        "shopEn": "facial tissue",
+        "shortKo": "티슈로 유분 가볍게 누르기",
+        "shortEn": "Blot away excess oil with tissue"
+      },
+      {
+        "area": "lips",
+        "crop": "lipLine",
+        "titleKo": "두 번째 레이어 얇게 올려 고정하기",
+        "titleEn": "Layer a thin second coat to lock it in",
+        "bodyKo": "동일한 컬러를 다시 한번 아주 얇게 입술 중앙 위주로 톡톡 올려줘요. 얇은 레이어 두 번이 두껍게 한 번 바르는 것보다 훨씬 매끈하고 오랫동안 고정되어 보여요.",
+        "bodyEn": "Pat another sheer layer of the same shade mainly onto the center of the lips. Two thin coats lock onto the skin much better than one thick layer, looking smoother and lasting longer.",
+        "toolsKo": "매트 립스틱 또는 픽싱 틴트",
+        "toolsEn": "Matte lipstick or fixing tint",
+        "swatches": [
+          "#d13840"
+        ],
+        "searchKeywords": "지속력 좋은 립스틱",
+        "shopEn": "long-wearing matte lipstick",
+        "shortKo": "한 번 더 얇게 톡톡 올리기",
+        "shortEn": "Pat a second thin layer"
+      }
+    ],
+    "tipsKo": [
+      "틴트를 바른 후 1분 동안 음파음파 하지 않고 완전히 굳을 때까지 기다리면 픽싱력이 훨씬 높아져요.",
+      "투명 파우더를 티슈 위에 대고 브러시로 가볍게 쓸어주면 보송함과 지속력이 더욱 살아나요."
+    ],
+    "tipsEn": [
+      "Avoid smacking your lips together for one full minute after applying a tint to let the formula set completely.",
+      "Hold a single ply of tissue over your lips and dust translucent powder over it for maximum stay-put matte hold."
+    ],
+    "mistakeKo": "글로시한 립밤을 바르자마자 립스틱을 얹으면 픽싱되지 않고 겉돌아 쉽게 지워져요.",
+    "mistakeEn": "Applying lipstick immediately over a glossy lip balm prevents it from setting, causing it to slip and smear.",
+    "chartPrompt": "a realistic pencil chart of a woman's lower face focused on lips. The lips are fully filled with a vivid crimson red shade, featuring a soft velvety matte finish with crisp clean borders and no shine or gloss",
+    "videoTitleKo": "안 묻어나는 립",
+    "videoTitleEn": "Transfer-Proof Lips"
   }
 ]
