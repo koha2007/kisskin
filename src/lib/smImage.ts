@@ -1,6 +1,6 @@
 // 홈 화면용 작은 이미지(가로 480px) — 2026-11-26. 파일은 빌드 때 scripts/gen-sm-images.mjs 가 public/sm 에 만든다.
 // <img {...smImg(src)} /> — /sm/... 를 쓰고, 없거나 깨지면 한 번만 원본으로 되돌린다.
-const SM_DIRS = ['mood/', 'looks/charts/', 'ideal-type/', 'fortune/looks/', 'hair/jj/', 'paint/samples/', 'styles/looks/hero/', 'products/', 'news/', 'real/']
+const SM_DIRS = ['mood/', 'looks/charts/', 'ideal-type/', 'fortune/looks/', 'hair/jj/', 'paint/samples/', 'paint/compare/', 'styles/looks/hero/', 'products/', 'news/', 'real/']
 
 export function smSrc(src: string): string {
   if (!src.startsWith('/') || src.startsWith('/sm/')) return src

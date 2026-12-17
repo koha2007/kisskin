@@ -20,11 +20,11 @@ import MarketingConsent from '../components/MarketingConsent'
  * 인라인 스타일 덩어리라 Tailwind @theme 이 닿지 않는다. index.css 와 함께 고칠 것.
  */
 const C = {
-  cream: '#f8f6f6',
+  cream: '#faf7f8',
   surface: '#ffffff',
-  navy: '#070953',
-  muted: '#6b6f8c',
-  line: 'rgba(7, 9, 83, 0.16)',
+  navy: '#18141a',
+  muted: '#6e6670',
+  line: 'rgba(24,20,26,0.16)',
   primary: '#ef4da0',
   primaryDark: '#c4177c',
   mustard: '#c79340',
@@ -423,7 +423,7 @@ export default function MyPage({ onNavigate, user: userProp, onLogout: onLogoutP
             style={{
               padding: '10px 18px', borderRadius: RAD, border: 'none',
               background: C.primary,
-              color: '#fff', fontSize: '13px', fontWeight: 700, cursor: 'pointer',
+              color: C.navy, fontSize: '13px', fontWeight: 700, cursor: 'pointer',
               display: 'flex', alignItems: 'center', gap: '6px',
             }}
           >
@@ -733,8 +733,8 @@ export default function MyPage({ onNavigate, user: userProp, onLogout: onLogoutP
                 padding: '10px',
                 borderRadius: RAD,
                 border: 'none',
-                background: passwordLoading ? C.muted : C.primary,
-                color: '#fff',
+                background: passwordLoading ? C.line : C.primary,
+                color: C.navy,
                 fontSize: '14px',
                 fontWeight: 600,
                 cursor: passwordLoading ? 'not-allowed' : 'pointer',

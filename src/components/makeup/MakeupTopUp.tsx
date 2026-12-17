@@ -119,11 +119,11 @@ export default function MakeupTopUp({ isEn, onBack, resultSrc, doneStyle, photo,
             return (
               <div key={s.id} className="relative aspect-[4/5] overflow-hidden rounded-lg" style={{ background: s.mood }}>
                 {src && <img src={src} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
-                {!mine && <span className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(7,9,83,0.88) 0%, rgba(7,9,83,0.25) 55%, rgba(7,9,83,0.35) 100%)' }} />}
+                {!mine && <span className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(24,20,26,0.88) 0%, rgba(24,20,26,0.25) 55%, rgba(24,20,26,0.35) 100%)' }} />}
                 {mine ? (
                   <>
                     <span className="absolute inset-0 rounded-lg" style={{ boxShadow: `inset 0 0 0 3px ${PRIMARY}` }} />
-                    <span className="absolute left-1.5 top-1.5 px-1.5 py-0.5 text-[10px] font-extrabold" style={{ background: PRIMARY }}>
+                    <span className="absolute left-1.5 top-1.5 px-1.5 py-0.5 text-[10px] font-extrabold text-ink" style={{ background: PRIMARY }}>
                       {hasResult ? (isEn ? 'You ✓' : '내 얼굴 ✓') : (isEn ? 'You' : '내 얼굴')}
                     </span>
                   </>
@@ -172,10 +172,10 @@ export default function MakeupTopUp({ isEn, onBack, resultSrc, doneStyle, photo,
                 aria-checked={on}
                 onClick={() => setPlan(id)}
                 className="relative flex items-center gap-3 px-4 py-4 text-left transition-colors"
-                style={{ background: on ? 'rgba(239, 77, 160,0.12)' : surfaceStyle.background, border: `${on ? 2 : 1}px solid ${on ? PRIMARY : BORDER}` }}
+                style={{ background: on ? 'rgba(239,77,160,0.12)' : surfaceStyle.background, border: `${on ? 2 : 1}px solid ${on ? PRIMARY : BORDER}` }}
               >
                 {id === 'collection' && (
-                  <span className="absolute -top-2.5 left-4 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em]" style={{ background: PRIMARY }}>
+                  <span className="absolute -top-2.5 left-4 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink" style={{ background: PRIMARY }}>
                     {isEn ? 'Best pick' : '추천'}
                   </span>
                 )}

@@ -7,8 +7,8 @@ interface SectionHeaderProps {
   subtitle?: ReactNode
   /** dark = 네이비 배경 위(제목 흰색) */
   tone?: 'light' | 'dark'
-  /** 섹션 안 하위 블록이면 3 */
-  level?: 2 | 3
+  /** 페이지 제목이면 1, 섹션 안 하위 블록이면 3 */
+  level?: 1 | 2 | 3
   /** section 의 aria-labelledby 대상 */
   titleId?: string
   className?: string
@@ -38,7 +38,9 @@ export default function SectionHeader({
       <p className={`text-[11px] md:text-xs font-bold uppercase tracking-[0.2em] mb-3 ${dark ? 'text-primary-on-dark' : 'text-primary-dark'}`}>
         {eyebrow}
       </p>
-      {level === 3 ? (
+      {level === 1 ? (
+        <h1 id={titleId} className={cls}>{title}</h1>
+      ) : level === 3 ? (
         <h3 id={titleId} className={cls}>{title}</h3>
       ) : (
         <h2 id={titleId} className={cls}>{title}</h2>

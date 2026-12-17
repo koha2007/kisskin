@@ -64,13 +64,13 @@ export function BeautyRecord({ bare = false }: Props) {
                 padding: '12px 14px',
                 borderRadius: 10,
                 textDecoration: 'none',
-                border: d ? `1px solid ${d.accent}33` : '1px dashed rgba(7,9,83,0.2)',
+                border: d ? `1px solid ${d.accent}33` : '1px dashed rgba(24,20,26,0.2)',
                 background: d ? `${d.accent}0f` : 'transparent',
               }}
             >
               <div style={{ fontSize: 11, color: '#6b6f8c', marginBottom: 4 }}>{label(f)}</div>
               {d ? (
-                <div style={{ fontSize: 14, fontWeight: 700, color: '#070953', display: 'flex', alignItems: 'center', gap: 6 }}>
+                <div style={{ fontSize: 14, fontWeight: 700, color: '#18141a', display: 'flex', alignItems: 'center', gap: 6 }}>
                   <span aria-hidden>{d.emoji}</span>
                   <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{d.name}</span>
                 </div>
@@ -89,7 +89,7 @@ export function BeautyRecord({ bare = false }: Props) {
       {looks.length > 0 && (
         <div style={{ marginTop: 18 }}>
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 8 }}>
-            <span style={{ fontSize: 13, fontWeight: 700, color: '#070953' }}>
+            <span style={{ fontSize: 13, fontWeight: 700, color: '#18141a' }}>
               {isEn ? 'My makeup looks' : '내 메이크업 룩'}
             </span>
             <a href={href('/analysis/')} style={{ fontSize: 13, fontWeight: 600, color: '#c4177c', textDecoration: 'none' }}>

@@ -20,8 +20,8 @@ import { composeJobCard } from '../lib/job-card/composeCard'
 import { JOB_BY_ID, JOB_EXAMPLES, MBTI_JOBS, MBTI_NAME, MBTI_TYPES, QUESTIONS, isMbti, jobExampleSrc, traitGrade, type JobGender, type Letter, type Mbti } from '../lib/job-card/jobs'
 
 const PINK = '#ef4da0'
-const NAVY = '#070953'
-const SURFACE = '#141863'
+const NAVY = '#18141a'
+const SURFACE = '#262028'
 const BORDER = 'rgba(255,255,255,0.13)'
 const JOB_KEY = 'kisskin_job_card_job_'
 const ALL = '__all'
@@ -221,7 +221,7 @@ export default function JobCardPage() {
           </div>
         </section>
 
-        <a href="#start" onClick={() => trackEvent('job_card_start')} className={`${btn} mt-6 flex items-center justify-center text-[16px]`} style={{ background: PINK, color: NAVY }}>{isEn ? 'Start for free' : '무료로 시작하기'}</a>
+        <a href="#start" onClick={() => trackEvent('job_card_start')} className={`${btn} mt-6 flex items-center justify-center text-[16px]`} style={{ background: PINK, color: '#18141a' }}>{isEn ? 'Start for free' : '무료로 시작하기'}</a>
         <p className="mt-2 text-center text-[12px] leading-relaxed text-white/65 break-keep">{isEn ? 'Job results free · 1 preview card with your face free · HD card = 1 credit' : '직업 결과 무료 · 내 얼굴 카드 1장 맛보기 무료 · 고화질 카드는 크레딧 1개'}</p>
 
         {/* ② 입력 — 셀카·성별·MBTI */}
@@ -253,7 +253,7 @@ export default function JobCardPage() {
 
           <div className="mt-5 flex items-baseline justify-between">
             <h3 className="text-[14px] font-extrabold">MBTI</h3>
-            <button type="button" onClick={() => { setQuiz([]); setMbti(null) }} className="text-[13px] font-bold" style={{ color: PINK }}>{isEn ? 'Don\'t know → 4 quick questions' : '몰라요 → 질문 4개'}</button>
+            <button type="button" onClick={() => { setQuiz([]); setMbti(null) }} className="text-[13px] font-bold" style={{ color: '#ef4da0' }}>{isEn ? 'Don\'t know → 4 quick questions' : '몰라요 → 질문 4개'}</button>
           </div>
           {quiz ? (
             <div className="mt-2 border p-4" style={{ background: SURFACE, borderColor: BORDER }}>
@@ -271,14 +271,14 @@ export default function JobCardPage() {
             </div>
           )}
 
-          <button type="button" disabled={!mbti} onClick={() => mbti && showResult(mbti)} className={`${btn} mt-5 text-[16px]`} style={{ background: PINK, color: NAVY }}>{isEn ? 'See my top 3 jobs' : '내 직업 3개 보기'}</button>
+          <button type="button" disabled={!mbti} onClick={() => mbti && showResult(mbti)} className={`${btn} mt-5 text-[16px]`} style={{ background: PINK, color: '#18141a' }}>{isEn ? 'See my top 3 jobs' : '내 직업 3개 보기'}</button>
           <p className="mt-2 text-center text-[11px] text-white/60 break-keep">{isEn ? 'Your selfie is sent to the AI only to make the card and is not stored.' : '사진은 카드 만들기에만 AI로 보내고 저장하지 않아요.'}</p>
         </section>
 
         {/* ③ 결과 — TOP 3 + 맛보기/고화질 */}
         {shown && top && (
           <section id="result" aria-labelledby="jc-result" className="mt-12 scroll-mt-20">
-            <p className="text-[11px] font-bold tracking-[0.18em]" style={{ color: PINK }}>{shown} · {isEn ? MBTI_NAME[shown][1] : MBTI_NAME[shown][0]}</p>
+            <p className="text-[11px] font-bold tracking-[0.18em]" style={{ color: '#ef4da0' }}>{shown} · {isEn ? MBTI_NAME[shown][1] : MBTI_NAME[shown][0]}</p>
             <h2 id="jc-result" className="mt-1 text-[26px] font-extrabold tracking-[-0.02em]">{isEn ? 'My top 3 jobs' : '나에게 맞는 직업 TOP 3'}</h2>
             {!ready && <p className="mt-2 border p-3 text-[13px] leading-snug break-keep" style={{ borderColor: 'rgba(239,77,160,0.5)', background: SURFACE }}>{isEn ? 'Add a selfie to see these as cards with your face — 1 free preview.' : '셀카를 올리면 이 직업들을 내 얼굴 카드로 만들어요 — 1위는 무료 맛보기.'} <a href="#start" className="font-extrabold underline">{isEn ? 'Add selfie' : '셀카 올리기'}</a></p>}
 
@@ -291,7 +291,7 @@ export default function JobCardPage() {
                 return (
                   <li key={id} className="border p-4" style={{ background: SURFACE, borderColor: BORDER }}>
                     <div className="flex items-baseline gap-2">
-                      <span className="text-[13px] font-extrabold" style={{ color: PINK }}>{isEn ? `#${i + 1}` : `${i + 1}위`}</span>
+                      <span className="text-[13px] font-extrabold" style={{ color: '#ef4da0' }}>{isEn ? `#${i + 1}` : `${i + 1}위`}</span>
                       <h3 className="text-[21px] font-extrabold">{isEn ? job.en : job.ko}</h3>
                     </div>
                     <p className="mt-1 text-[14px] leading-relaxed text-white/85 break-keep">{isEn ? job.descEn : job.descKo}</p>
@@ -303,14 +303,14 @@ export default function JobCardPage() {
                         <img src={s.image} alt={isEn ? `My ${job.en} card, AI-generated` : `내 ${job.ko} 카드, AI 생성`} className="mx-auto w-full max-w-[360px] rounded-xl" />
                         <figcaption className="mx-auto mt-3 grid max-w-[360px] gap-2">
                           <button type="button" onClick={() => void save(id, s.image, s.hd)} className="min-h-[48px] border text-[14px] font-extrabold" style={{ borderColor: 'rgba(255,255,255,0.3)' }}>{isEn ? 'Save / share (9:16)' : '저장 · 공유 (9:16)'}</button>
-                          {!s.hd && <button type="button" onClick={() => void run(id, true)} className="min-h-[48px] text-[14px] font-extrabold" style={{ background: PINK, color: NAVY }}>{isEn ? 'Get it in HD · 1 credit' : '고화질로 받기 · 크레딧 1개'}</button>}
+                          {!s.hd && <button type="button" onClick={() => void run(id, true)} className="min-h-[48px] text-[14px] font-extrabold" style={{ background: PINK, color: '#18141a' }}>{isEn ? 'Get it in HD · 1 credit' : '고화질로 받기 · 크레딧 1개'}</button>}
                           <a href={makeupHref} onClick={() => toMakeup(job.look, id)} className="flex min-h-[48px] items-center justify-center border text-[14px] font-extrabold" style={{ borderColor: 'rgba(239,77,160,0.6)' }}>{isEn ? 'Try this makeup on my real face →' : '이 메이크업 진짜 내 얼굴에 해보기 →'}</a>
                         </figcaption>
                       </figure>
                     ) : (
                       <div className="mt-4 grid gap-2 sm:grid-cols-2">
                         {i === 0 && <button type="button" disabled={busy || previewUsed} onClick={() => start(id, false)} className="min-h-[48px] border text-[14px] font-extrabold disabled:opacity-40" style={{ borderColor: 'rgba(255,255,255,0.4)' }}>{busy && !s.hd ? (isEn ? 'Making… (up to 1 min)' : '만드는 중… (최대 1분)') : previewUsed ? (isEn ? 'Free preview used' : '무료 맛보기 사용함') : !photo ? (isEn ? 'Add selfie → free preview' : '셀카 올리고 무료 맛보기') : (isEn ? 'Free preview with my face' : '내 얼굴로 무료 맛보기')}</button>}
-                        <button type="button" disabled={busy} onClick={() => start(id, true)} className={`min-h-[48px] text-[14px] font-extrabold disabled:opacity-40 ${i === 0 ? '' : 'sm:col-span-2'}`} style={{ background: PINK, color: NAVY }}>{busy && s.hd ? (isEn ? 'Making HD… (up to 1 min)' : '고화질 만드는 중… (최대 1분)') : !photo ? (isEn ? 'Add selfie → HD · 1 credit' : '셀카 올리고 고화질 · 크레딧 1개') : (isEn ? 'HD card · 1 credit' : '고화질 카드 · 크레딧 1개')}</button>
+                        <button type="button" disabled={busy} onClick={() => start(id, true)} className={`min-h-[48px] text-[14px] font-extrabold disabled:opacity-40 ${i === 0 ? '' : 'sm:col-span-2'}`} style={{ background: PINK, color: '#18141a' }}>{busy && s.hd ? (isEn ? 'Making HD… (up to 1 min)' : '고화질 만드는 중… (최대 1분)') : !photo ? (isEn ? 'Add selfie → HD · 1 credit' : '셀카 올리고 고화질 · 크레딧 1개') : (isEn ? 'HD card · 1 credit' : '고화질 카드 · 크레딧 1개')}</button>
                       </div>
                     )}
                     {pending && pending.id !== ALL && pending.id === id && photo && !agree && (
@@ -336,7 +336,7 @@ export default function JobCardPage() {
             </ol>
 
             <div className="mt-5 grid gap-2">
-              <button type="button" onClick={() => start(ALL, true)} disabled={Object.values(gen).some((x) => x.k === 'busy')} className={`${btn} text-[16px]`} style={{ background: PINK, color: NAVY }}>{isEn ? 'All 3 in HD · 3 credits' : '고화질 3장 모두 · 크레딧 3개'}</button>
+              <button type="button" onClick={() => start(ALL, true)} disabled={Object.values(gen).some((x) => x.k === 'busy')} className={`${btn} text-[16px]`} style={{ background: PINK, color: '#18141a' }}>{isEn ? 'All 3 in HD · 3 credits' : '고화질 3장 모두 · 크레딧 3개'}</button>
               {pending?.id === ALL && photo && !agree && (
                 <label className="flex items-start gap-2 border p-3 text-[13px] leading-snug break-keep" style={{ borderColor: 'rgba(239,77,160,0.6)' }}>
                   <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#ef4da0]" />

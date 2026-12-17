@@ -155,7 +155,7 @@ function ShareButtons({ url, where, tone }: { url: string; where: Where; tone: '
       <a href={a.xHref(withRef(url))} onClick={a.onExternal('x')} target="_blank" rel="noopener noreferrer" className={plain} aria-label={isEn ? 'Share on X' : 'X에 공유'}>
         <XIcon />X
       </a>
-      <a href={a.fbHref(withRef(url))} onClick={a.onExternal('facebook')} target="_blank" rel="noopener noreferrer" className={plain} aria-label={isEn ? 'Share on Facebook' : '페이스북에 공유'}>
+      <a href={a.fbHref(withRef(url))} onClick={a.onExternal('facebook')} target="_blank" rel="noopener noreferrer" className={plain} aria-label={isEn ? 'Share on Facebook' : 'Facebook에 공유'}>
         <FbIcon />Facebook
       </a>
     </div>
@@ -200,7 +200,7 @@ export function SiteShareButton({ variant = 'bar' }: { variant?: 'bar' | 'drawer
           onClick={onClick}
           aria-label={isEn ? 'Share this page' : '이 페이지 공유하기'}
           title={isEn ? 'Share' : '공유하기'}
-          className="hidden min-[390px]:inline-flex items-center justify-center shrink-0 text-slate-200 hover:text-primary p-1.5 md:p-2 rounded-md md:border md:border-slate-500 hover:bg-navy-light/30 transition-colors"
+          className="hidden min-[390px]:inline-flex items-center justify-center shrink-0 min-h-11 min-w-11 text-ink-soft hover:text-accent-ink p-1.5 md:p-2 rounded-md md:border md:border-line hover:bg-accent-soft transition-colors"
         >
           <span className="material-symbols-outlined text-[20px] leading-none" aria-hidden="true">share</span>
         </button>
@@ -266,7 +266,7 @@ export function SiteShareBand() {
             <button
               type="button"
               onClick={() => { void a.nativeShare(url) }}
-              className="w-full sm:w-auto mb-3 inline-flex items-center justify-center gap-2 bg-primary-dark hover:bg-primary-dark text-white px-6 py-3 rounded-full text-sm font-bold"
+              className="w-full sm:w-auto mb-3 inline-flex items-center justify-center gap-2 bg-primary hover:brightness-95 text-ink px-6 py-3 rounded-full text-sm font-bold"
             >
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">ios_share</span>
               {isEn ? 'Share with a friend' : '친구에게 공유하기'}

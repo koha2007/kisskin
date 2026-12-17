@@ -76,6 +76,7 @@ export default function CookieConsent() {
       ? {
           title: '쿠키 사용 안내',
           body: '서비스 개선을 위해 분석 쿠키(Google Analytics·Clarity)를 사용합니다.',
+          short: '분석 쿠키를 써요.',
           accept: '모두 동의',
           deny: '필수만 허용',
           details: '자세히',
@@ -86,6 +87,7 @@ export default function CookieConsent() {
       : {
           title: 'Cookie notice',
           body: 'We use analytics cookies (Google Analytics, Clarity) to improve the service.',
+          short: 'We use analytics cookies.',
           accept: 'Accept all',
           deny: 'Essential only',
           details: 'Details',
@@ -99,51 +101,32 @@ export default function CookieConsent() {
       role="dialog"
       aria-live="polite"
       aria-label={t.title}
-      className="fixed bottom-0 inset-x-0 z-[100] p-2 md:p-4 pointer-events-none"
+      style={{ bottom: 'var(--bottom-nav-h, 0px)' }}
+      className="bottom-banner fixed inset-x-0 z-[100] p-2 md:p-4 pointer-events-none"
     >
-      {/* 2026-09-26 압축: 390×844 첫 화면의 약 25%(210px)를 덮고 있었다. 방문의 90%가 신규라
-          거의 모든 첫 화면이 이 배너 차지였다 — 네이버에서 제품명으로 검색해 온 사람은
-          제품명·구매 버튼 대신 이걸 봤다. EU 밖은 기본 허용이라 여기선 안내 역할이 크다. */}
-      <div className="max-w-3xl mx-auto bg-[#fffdf8] border border-navy/15 shadow-[0_-4px_24px_rgba(35,42,82,0.10)] rounded px-3 py-2.5 md:p-4 pointer-events-auto">
-        <div className="flex flex-col md:flex-row gap-2 md:gap-4 md:items-center">
-          <div className="flex-1 min-w-0">
-            <div className="sr-only">{t.title}</div>
-            <p className="text-[13px] md:text-sm text-slate-700 leading-snug">{t.body}</p>
-            {details && (
-              <p className="mt-3 text-xs text-slate-500 leading-relaxed">
-                {t.managed}
-              </p>
-            )}
-            <div className="mt-1 text-xs">
-              <a href="/privacy/" className="text-navy underline hover:text-primary">
-                {t.link}
-              </a>
-              <button
-                type="button"
-                onClick={() => setDetails((v) => !v)}
-                className="ml-3 text-slate-500 hover:text-navy underline"
-              >
-                {t.details}
-              </button>
-            </div>
-          </div>
-          <div className="flex items-center justify-end gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => decide('denied')}
-              className="px-3 py-1.5 text-[13px] font-semibold text-slate-700 hover:text-navy border border-navy/20 hover:border-navy rounded transition-colors"
-            >
-              {t.deny}
+      {/* 2026-12-17 한 줄로: 첫 화면 전후 사진의 입술을 가리고 있었다. 도구 이름·처리방침 링크는 '자세히' 안에. */}
+      <div className="max-w-3xl mx-auto rounded-2xl border border-line bg-white px-3 py-1.5 shadow-[0_-4px_24px_rgba(24,20,26,0.10)] md:px-4 md:py-2 pointer-events-auto">
+        <div className="sr-only">{t.title}</div>
+        <div className="flex items-center gap-1.5 md:gap-3">
+          <p className="min-w-0 flex-1 text-[13px] leading-tight text-slate-700 md:text-sm break-keep">
+            {t.short}{' '}
+            <button type="button" aria-expanded={details} onClick={() => setDetails((v) => !v)} className="min-h-6 font-medium text-navy underline underline-offset-2 hover:text-primary-dark">
+              {t.details}
             </button>
-            <button
-              type="button"
-              onClick={() => decide('granted')}
-              className="px-3 py-1.5 text-[13px] font-semibold bg-navy text-white hover:bg-navy-mid rounded transition-colors"
-            >
-              {t.accept}
-            </button>
-          </div>
+          </p>
+          <button type="button" onClick={() => decide('denied')} className="min-h-11 shrink-0 rounded-full px-2.5 text-[13px] font-semibold text-slate-700 underline underline-offset-4 hover:text-navy">
+            {t.deny}
+          </button>
+          <button type="button" onClick={() => decide('granted')} className="min-h-9 shrink-0 rounded-full bg-navy px-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-navy-mid">
+            {t.accept}
+          </button>
         </div>
+        {details && (
+          <div className="pb-2 pt-1 text-xs leading-relaxed text-slate-600">
+            <p>{t.body} {t.managed}</p>
+            <a href={locale === 'ko' ? '/privacy/' : '/en/privacy/'} className="mt-1 inline-block text-navy underline hover:text-primary-dark">{t.link}</a>
+          </div>
+        )}
       </div>
     </div>
   )

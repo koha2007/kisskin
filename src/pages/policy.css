@@ -1,7 +1,7 @@
 /* ===== Legal Pages (Terms, Privacy, Refund) ===== */
 .legal-page {
   min-height: 100vh;
-  background: #f8f6f6;            /* 힐다 크림 — 사이트 배경과 통일 */
+  background: #ffffff;            /* 사이트 배경과 통일 */
 }
 
 .legal-header {
@@ -10,7 +10,7 @@
   gap: 12px;
   padding: 16px 20px;
   background: #ffffff;
-  border-bottom: 1px solid rgba(7, 9, 83, 0.16);
+  border-bottom: 1px solid #ebe4e8;
   position: sticky;
   top: 0;
   z-index: 10;
@@ -21,7 +21,7 @@
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #070953;
+  color: #18141a;
   margin: 0;
   flex: 1;
 }
@@ -31,38 +31,38 @@
   border: none;
   cursor: pointer;
   padding: 4px;
-  color: #070953;
+  color: #18141a;
   display: flex;
   align-items: center;
 }
 
 .legal-lang {
   background: none;
-  border: 1px solid rgba(7, 9, 83, 0.16);
+  border: 1px solid #ebe4e8;
   border-radius: 4px;
   padding: 4px 10px;
   font-size: 12px;
   font-weight: 600;
-  color: #070953;
+  color: #18141a;
   cursor: pointer;
 }
 
 .legal-lang:hover {
   border-color: #ef4da0;
-  color: #ef4da0;
+  color: #c4177c;
 }
 
 .legal-content {
   max-width: 720px;
   margin: 0 auto;
   padding: 24px 20px 60px;
-  color: #2a2d8a;
+  color: #3a333d;
   line-height: 1.7;
   font-size: 15px;
 }
 
 .legal-content .legal-date {
-  color: #6b6f8c;
+  color: #6e6670;
   font-size: 13px;
   margin-bottom: 24px;
 }
@@ -72,14 +72,14 @@
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #070953;
+  color: #18141a;
   margin: 28px 0 10px;
 }
 
 .legal-content h3 {
   font-size: 14px;
   font-weight: 600;
-  color: #121570;
+  color: #262028;
   margin: 16px 0 6px;
 }
 
@@ -116,19 +116,19 @@
 
 .legal-table th,
 .legal-table td {
-  border: 1px solid rgba(7, 9, 83, 0.16);
+  border: 1px solid #ebe4e8;
   padding: 8px 12px;
   text-align: left;
 }
 
 .legal-table th {
-  background: #f8f1ec;
+  background: #fbf3f6;
   font-weight: 600;
-  color: #070953;
+  color: #18141a;
 }
 
 .legal-table td {
-  color: #2a2d8a;
+  color: #3a333d;
 }
 
 .legal-link {

@@ -18,8 +18,8 @@ export interface NewsCategoryMeta {
 }
 
 export const NEWS_CATEGORIES: NewsCategoryMeta[] = [
-  { code: 'trend', koLabel: '트렌드', enLabel: 'Trend', emoji: '✨', color: '#ef4da0' },
-  { code: 'lip', koLabel: '립', enLabel: 'Lip', emoji: '💋', color: '#ef4da0' },
+  { code: 'trend', koLabel: '트렌드', enLabel: 'Trend', emoji: '✨', color: '#c4177c' },
+  { code: 'lip', koLabel: '립', enLabel: 'Lip', emoji: '💋', color: '#c4177c' },
   { code: 'eye', koLabel: '아이', enLabel: 'Eye', emoji: '👁️', color: '#8e6e9e' },
   { code: 'base', koLabel: '베이스', enLabel: 'Base', emoji: '✨', color: '#c79340' },
   { code: 'cheek', koLabel: '치크', enLabel: 'Cheek', emoji: '🌸', color: '#c4177c' },

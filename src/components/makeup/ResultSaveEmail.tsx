@@ -133,7 +133,7 @@ export default function ResultSaveEmail({ image, name, desc, fileName, tag, isEn
             <a href={isEn ? '/en/gallery/' : '/gallery/'} className="font-extrabold text-white underline underline-offset-2">{isEn ? 'heart gallery' : '하트 갤러리'}</a>{isEn ? ' and collect hearts.' : '에 올려 하트를 받을 수 있어요.'}</span>
         </p>
       )}
-      <button type="button" onClick={() => void save('story')} className="flex w-full items-center justify-center gap-1.5 bg-primary-dark py-3.5 text-[15px] font-bold text-white hover:bg-primary transition-colors">
+      <button type="button" onClick={() => void save('story')} className="flex w-full items-center justify-center gap-1.5 rounded-full bg-primary py-3.5 text-[15px] font-bold text-ink hover:brightness-95 transition-colors">
         <span className="material-symbols-outlined text-base">download</span>{isEn ? 'Save · Story 9:16' : '이미지 저장 · 스토리 9:16'}
       </button>
       <button type="button" onClick={() => void save('feed')} className="flex w-full items-center justify-center gap-1.5 border border-white/60 py-2.5 text-[13px] font-bold text-white">
@@ -160,7 +160,7 @@ export default function ResultSaveEmail({ image, name, desc, fileName, tag, isEn
                 placeholder={isEn ? 'you@example.com' : '이메일 주소'}
                 className="min-w-0 flex-1 bg-white px-3 py-2.5 text-[14px] font-medium text-navy placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-white/60" />
               <button type="button" onClick={() => void sendEmail()} disabled={emailState === 'sending'}
-                className="shrink-0 bg-primary-dark px-4 py-2.5 text-[13px] font-extrabold text-white hover:bg-primary disabled:opacity-50 transition-colors">
+                className="shrink-0 bg-primary px-4 py-2.5 text-[13px] font-extrabold text-ink hover:brightness-95 disabled:opacity-50 transition-colors">
                 {emailState === 'sending' ? (isEn ? 'Sending…' : '전송 중…') : (isEn ? 'Send' : '보내기')}
               </button>
             </div>

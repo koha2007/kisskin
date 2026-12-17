@@ -167,7 +167,7 @@ export function EmailSubscribe({ source, variant = 'card', className = '', resul
         aria-live="polite"
       >
         <div className="flex items-start gap-3">
-          <span className={`material-symbols-outlined text-xl ${dark ? 'text-white' : 'text-primary'}`}>
+          <span className={`material-symbols-outlined text-xl ${dark ? 'text-white' : 'text-primary-dark'}`}>
             {status === 'already' ? 'check_circle' : status === 'recent' ? 'schedule_send' : 'mark_email_unread'}
           </span>
           <div>
@@ -239,8 +239,8 @@ export function EmailSubscribe({ source, variant = 'card', className = '', resul
           <button
             type="submit"
             disabled={status === 'sending'}
-            className={`inline-flex items-center justify-center gap-2 px-6 py-3 font-bold text-sm whitespace-nowrap transition-colors disabled:opacity-60 ${
-              dark ? 'bg-white text-navy hover:bg-white/90' : 'bg-primary-dark text-white hover:brightness-90'
+            className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold text-sm whitespace-nowrap transition-colors disabled:opacity-60 ${
+              dark ? 'bg-white text-navy hover:bg-white/90' : 'bg-primary text-ink hover:brightness-95'
             }`}
           >
             {status === 'sending'
@@ -259,7 +259,7 @@ export function EmailSubscribe({ source, variant = 'card', className = '', resul
         </form>
 
         {status === 'error' && (
-          <p className="text-xs mt-2 font-semibold text-primary" role="alert">
+          <p className="text-xs mt-2 font-semibold text-primary-dark" role="alert">
             {isEn
               ? 'Something went wrong. Check the address and try again.'
               : '보내지 못했어요. 주소를 확인하고 다시 시도해 주세요.'}
@@ -267,7 +267,7 @@ export function EmailSubscribe({ source, variant = 'card', className = '', resul
         )}
 
         {/* 광고성 정보 수신 동의 고지(정보통신망법). 링크는 진짜 <a> 로 둔다. */}
-        <p className={`text-[11px] leading-relaxed mt-3 ${dark ? 'text-white/50' : 'text-navy/50'}`}>
+        <p className={`text-[11px] leading-relaxed mt-3 ${dark ? 'text-white/70' : 'text-muted'}`}>
           {isEn ? (
             <>
               The letter may include new releases and promotions. Unsubscribe from the bottom of any

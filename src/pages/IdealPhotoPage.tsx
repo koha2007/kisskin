@@ -47,7 +47,7 @@ export default function IdealPhotoPage() {
     <div className="font-display bg-background-light min-h-screen text-navy">
       <ToolsNav />
       <main className="mx-auto max-w-[1080px] px-5 pb-16 pt-6 md:px-6 md:pt-10">
-        <span className="inline-block rounded-full px-2.5 py-0.5 text-[12px] font-extrabold text-navy" style={{ background: '#ef4da0' }}>{isEn ? 'PAID · 1st preview free' : '유료 · 첫 맛보기 무료'}</span>
+        <span className="inline-block rounded-full px-2.5 py-0.5 text-[12px] font-extrabold text-ink" style={{ background: '#ef4da0' }}>{isEn ? 'PAID · 1st preview free' : '유료 · 첫 맛보기 무료'}</span>
         <h1 className="mt-2 text-[32px] font-extrabold leading-tight tracking-[-0.04em] md:text-[50px] break-keep">{isEn ? 'Me + my ideal type' : '이상형 옆에 선 나'}</h1>
         <p className="mt-2 max-w-[640px] text-[16px] leading-snug md:text-[18px] break-keep">{isEn ? 'Pick your ideal type, add one selfie — get a date photo of the two of you, with K-pop idol makeup on your face. Or get your ideal type alone in a studio shot.' : '이상형을 고르고 셀카 한 장만 올리면, 둘이 함께 찍은 데이트 사진이 나와요. 내 얼굴엔 K-pop 아이돌 메이크업까지. 이상형 혼자 찍은 스튜디오 컷도 받을 수 있어요.'}</p>
         <ul className="mt-3 flex flex-wrap gap-2 text-[13px] font-bold">

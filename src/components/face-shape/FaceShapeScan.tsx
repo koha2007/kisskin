@@ -129,7 +129,7 @@ export default function FaceShapeScan({ isEn, basePath, onQuiz }: { isEn: boolea
                   ))}
                 </dl>
                 <a href={`${basePath}/${FACE_SHAPE_TYPES[st.r.mix[0].code].slug}/`}
-                  className={`${btn} w-full bg-primary text-white hover:bg-primary-dark`}>
+                  className={`${btn} w-full bg-primary text-ink hover:brightness-95`}>
                   {T.see}<span className="material-symbols-outlined text-lg">arrow_forward</span>
                 </a>
                 <p className="text-[11px] leading-relaxed text-slate-500">{T.note}</p>

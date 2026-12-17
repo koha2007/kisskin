@@ -88,7 +88,7 @@ export default function FooterLinks({ isEn, brand }: { isEn: boolean; brand: Rea
             <details key={g.ko} className="group border-b border-navy-mid">
               <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between text-sm font-bold text-slate-100 [&::-webkit-details-marker]:hidden">
                 {label(g)}
-                <span className="material-symbols-outlined text-[20px] text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                <span className="material-symbols-outlined text-[20px] text-slate-300 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
               </summary>
               <ul className="grid grid-cols-2 gap-x-4 gap-y-1 pb-4 text-sm text-slate-300">
                 {g.links.map((l) => <li key={l.href}><a href={l.href} className={`flex min-h-[40px] items-center ${A}`}>{label(l)}</a></li>)}

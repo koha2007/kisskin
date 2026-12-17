@@ -175,7 +175,7 @@ export default function GalleryLightbox({ posts, index, hearted, isEn, onIndex, 
           aria-pressed={on}
           aria-label={isEn ? `Heart, ${p.hearts}` : `하트 ${p.hearts}개`}
           onClick={() => { if (!on) setPop((n) => n + 1); onHeart(p.id) }}
-          className={`flex min-h-[52px] shrink-0 items-center gap-1.5 rounded-full px-5 text-[16px] font-extrabold transition ${on ? 'bg-primary text-navy' : 'bg-white/12 hover:bg-white/20'}`}
+          className={`flex min-h-[52px] shrink-0 items-center gap-1.5 rounded-full px-5 text-[16px] font-extrabold transition ${on ? 'bg-primary text-ink' : 'bg-white/12 hover:bg-white/20'}`}
           style={on ? undefined : { background: 'rgba(255,255,255,0.12)' }}
         >
           <span className="material-symbols-outlined text-[24px]" style={on ? { fontVariationSettings: "'FILL' 1" } : undefined}>favorite</span>

@@ -18,7 +18,8 @@ export async function composeJobCard(src: string, opts: { job: Job; mbti: string
   const { job, mbti, isEn, preview } = opts
   try {
     const img = await load(src)
-    try { await document.fonts?.ready } catch { /* noop */ }
+    // 12/13 부터 페이지는 Paperlogy 를 안 쓴다 → ready 만 기다리면 글꼴이 안 받아진 채 그려진다. 직접 불러온다.
+    try { await Promise.all([document.fonts?.load('800 46px Paperlogy'), document.fonts?.load('500 28px Paperlogy')]) } catch { /* noop */ }
     const c = document.createElement('canvas'); c.width = W; c.height = H
     const ctx = c.getContext('2d')
     if (!ctx) return src

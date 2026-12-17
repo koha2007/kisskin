@@ -10,11 +10,11 @@ import { getFreeStatus, type FreeStatus } from '../lib/freeStatus'
 
 // MyPage 와 같은 팔레트(인라인 스타일 페이지)
 const C = {
-  cream: '#f8f6f6',
+  cream: '#faf7f8',
   surface: '#ffffff',
-  navy: '#070953',
-  muted: '#6b6f8c',
-  line: 'rgba(7, 9, 83, 0.16)',
+  navy: '#18141a',
+  muted: '#6e6670',
+  line: 'rgba(24,20,26,0.16)',
   primary: '#ef4da0',
   sage: '#2f6b3f',
 } as const
@@ -29,7 +29,7 @@ const h2: React.CSSProperties = { fontSize: '15px', fontWeight: 700, color: C.na
 const btn = (primary: boolean): React.CSSProperties => ({
   flex: 1, minWidth: '140px', padding: '12px 14px', borderRadius: RAD, fontSize: '14px', fontWeight: 700, textDecoration: 'none',
   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
-  background: primary ? C.primary : '#fff', color: primary ? '#fff' : C.navy, border: primary ? 'none' : `1px solid ${C.line}`,
+  background: primary ? C.primary : '#fff', color: C.navy, border: primary ? 'none' : `1px solid ${C.line}`,
 })
 
 export default function CreditsPage() {

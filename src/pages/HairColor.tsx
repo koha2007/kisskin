@@ -213,8 +213,8 @@ export default function HairColor() {
               <div className="relative mx-auto mt-4 max-w-md overflow-hidden bg-slate-200">
                 <canvas ref={canvasRef} className="block h-auto w-full select-none" />
                 {status === 'loading' && !demoShown && <p className="absolute inset-x-0 bottom-0 bg-navy/80 py-2 text-center text-sm font-bold text-white">{T.loading}</p>}
-                {status === 'nohair' && !demoShown && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-navy">{T.noHair}</p>}
-                {status === 'error' && !demoShown && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-navy">{T.engineErr}</p>}
+                {status === 'nohair' && !demoShown && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-ink">{T.noHair}</p>}
+                {status === 'error' && !demoShown && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-ink">{T.engineErr}</p>}
                 {status === 'ready' && mask?.hat && <p className="absolute inset-x-0 top-0 bg-primary/90 py-1.5 text-center text-[12px] font-bold text-navy">{T.hat}</p>}
               </div>
               {canUse && (
@@ -257,7 +257,7 @@ export default function HairColor() {
                   <div className="mt-4">
                     {saved
                       ? <div className="bg-navy p-3"><ResultSaveEmail image={saved} name={name} desc={cardDesc} fileName={`kissinskin-hair-${color}.jpg`} tag="hair:free" isEn={isEn} gallery={photo ? { source: 'hair', lookId: color } : undefined} galleryNeedsOwnPhoto={!photo} /></div>
-                      : <button type="button" onClick={saveFree} className="w-full bg-primary py-3 text-sm font-extrabold text-navy">{T.save}</button>}
+                      : <button type="button" onClick={saveFree} className="w-full bg-primary py-3 text-sm font-extrabold text-ink">{T.save}</button>}
                   </div>
                 )}
               </div>

@@ -13,7 +13,7 @@ function byDateDesc<T extends { date: string }>(a: T, b: T) {
   return a.date < b.date ? 1 : -1
 }
 function gradient(color: string) {
-  return `linear-gradient(150deg, ${color}, color-mix(in srgb, ${color} 55%, #070953))`
+  return `linear-gradient(150deg, ${color}, color-mix(in srgb, ${color} 55%, #18141a))`
 }
 function fmt(iso: string) {
   // 'YYYY-MM-DD' 는 UTC 자정으로 읽힌다 — 로컬 게터면 미국 시간대에서 하루 앞당겨지고

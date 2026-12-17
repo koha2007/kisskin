@@ -121,7 +121,7 @@ export function ToolHero({
         ) : (
           <button
             onClick={onStart}
-            className="bg-primary-dark px-10 py-4 text-lg font-bold text-white transition-[filter] hover:brightness-90"
+            className="rounded-full bg-primary px-10 py-4 text-lg font-bold text-ink transition-[filter] hover:brightness-95"
           >
             {startLabel}
           </button>
@@ -299,7 +299,7 @@ export function TypePreviewSection({
         <div className="text-center mt-10">
           <button
             onClick={onStart}
-            className="bg-primary-dark hover:brightness-90 text-white px-10 py-4 text-lg font-bold inline-flex items-center gap-2 transition-[filter]"
+            className="rounded-full bg-primary hover:brightness-95 text-ink px-10 py-4 text-lg font-bold inline-flex items-center gap-2 transition-[filter]"
           >
             {startLabel}
             <span className="material-symbols-outlined">arrow_forward</span>

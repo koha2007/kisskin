@@ -270,7 +270,7 @@ export default function FacePaint() {
                         : <img src={`/paint/thumb/${d.id}.webp?v=20261111c`} alt={isEn ? `${d.en} on an AI-generated model` : `${d.ko}, AI 생성 모델`} loading="lazy" className="h-full w-full object-cover" />}
                       {d.tagKo && <span className="absolute bottom-1.5 left-1.5 bg-white/90 px-1.5 py-0.5 text-[10px] font-extrabold text-primary-dark">{isEn ? d.tagEn : d.tagKo}</span>}
                       {(d.monthKo) && <span className="absolute left-1.5 top-1.5 bg-navy px-1.5 py-0.5 text-[10px] font-extrabold text-white">{isEn ? d.monthEn : d.monthKo}</span>}
-                      {on && <span className="material-symbols-outlined absolute right-1.5 top-1.5 rounded-full bg-primary p-0.5 text-[16px] text-navy" style={{ fontVariationSettings: "'FILL' 1" }}>check</span>}
+                      {on && <span className="material-symbols-outlined absolute right-1.5 top-1.5 rounded-full bg-primary p-0.5 text-[16px] text-ink" style={{ fontVariationSettings: "'FILL' 1" }}>check</span>}
                     </span>
                     <span className="block p-2 md:p-3">
                       <span className={`block text-[13px] font-extrabold leading-tight md:text-base break-keep ${on ? 'text-primary-dark' : ''}`}>{isEn ? d.en : d.ko}</span>
@@ -292,8 +292,8 @@ export default function FacePaint() {
                   <canvas ref={canvasRef} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
                     className="block h-auto w-full touch-none select-none" style={{ cursor: full ? 'default' : 'grab' }} aria-label={T.dragTip} />
                   {status === 'loading' && <p className="absolute inset-x-0 bottom-0 bg-navy/80 py-2 text-center text-sm font-bold text-white">{T.loading}</p>}
-                  {status === 'noface' && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-navy">{T.noFace}</p>}
-                  {status === 'error' && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-navy">{T.engineErr}</p>}
+                  {status === 'noface' && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-ink">{T.noFace}</p>}
+                  {status === 'error' && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-ink">{T.engineErr}</p>}
                   {fullD?.sample && (
                     <figure className="absolute right-2 top-2 w-24 border-2 border-white bg-white shadow md:w-28">
                       <img src={fullD.sample} alt="" className="aspect-[3/4] w-full object-cover" />
@@ -348,7 +348,7 @@ export default function FacePaint() {
                       <div className="mt-4">
                         {saved
                           ? <div className="bg-navy p-3"><ResultSaveEmail image={saved} name={names} desc={descs} fileName="kissinskin-face-paint.jpg" tag="paint:free" isEn={isEn} gallery={photo ? { source: 'paint', lookId: items[0]?.id ?? 'pearl-corner' } : undefined} galleryNeedsOwnPhoto={!photo} /></div>
-                          : <button type="button" onClick={saveFree} className="w-full bg-primary py-3 text-sm font-extrabold text-navy">{T.save}</button>}
+                          : <button type="button" onClick={saveFree} className="w-full bg-primary py-3 text-sm font-extrabold text-ink">{T.save}</button>}
                       </div>
                     )}
                   </div>

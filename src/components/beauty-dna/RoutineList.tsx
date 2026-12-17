@@ -12,7 +12,7 @@ export default function RoutineList({ steps, className = '' }: Props) {
       {steps.map((s, i) => (
         <li key={s.key} className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-4 md:p-5">
           <div className="flex flex-col items-center gap-1 shrink-0">
-            <span className="font-serif text-lg font-semibold text-primary lining-nums">{i + 1}</span>
+            <span className="font-serif text-lg font-semibold text-primary-dark lining-nums">{i + 1}</span>
             <span
               className="material-symbols-outlined text-slate-400 text-[20px]"
               style={{ fontVariationSettings: "'FILL' 1" }}

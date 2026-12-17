@@ -407,7 +407,7 @@ function MemberPerks({ id }: { id: MakeupStyleId }) {
                   setJustSaved(nowSaved)
                   trackEvent(nowSaved ? 'look_saved' : 'look_unsaved', { look: id })
                 }}
-                className={`mt-4 inline-flex w-fit items-center gap-1.5 px-4 py-2.5 text-sm font-bold transition-colors ${isSaved ? 'bg-primary text-white' : 'bg-white text-navy'}`}
+                className={`mt-4 inline-flex w-fit items-center gap-1.5 px-4 py-2.5 text-sm font-bold transition-colors ${isSaved ? 'bg-primary text-ink' : 'bg-white text-navy'}`}
               >
                 <span className="material-symbols-outlined text-base" style={{ fontVariationSettings: isSaved ? "'FILL' 1" : "'FILL' 0" }}>bookmark</span>
                 {isSaved ? (isEn ? (justSaved ? 'Saved' : 'Saved — tap to remove') : (justSaved ? '저장됨' : '저장됨 · 누르면 해제')) : (isEn ? 'Save' : '저장')}

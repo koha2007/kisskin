@@ -36,9 +36,9 @@ export default function Head() {
           재신청해서 승인되면 이 한 줄을 되살리고 실제 슬롯을 함께 넣을 것.
           <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5109067049933124" crossOrigin="anonymous" /> */}
       {/* 상단 네비가 bg-navy 라 모바일 브라우저 크롬을 같은 색으로 이어 붙인다.
-          2026-07-23: 브랜드 팔레트를 네이비+핑크로 되돌리면서 #070953 로 복귀
+          2026-07-23: 브랜드 네이비로 통일 → 2026-12-13 리디자인에서 잉크 #18141a
           (힐다 크림/버밀리언은 /tools/* 본문 전용 — src/index.css 팔레트 2층 구조 참고). */}
-      <meta name="theme-color" content="#070953" />
+      <meta name="theme-color" content="#18141a" />
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
       <meta name="apple-mobile-web-app-title" content="Kissinskin" />
@@ -57,8 +57,11 @@ export default function Head() {
       <meta name="copyright" content="kissinskin" />
       <meta httpEquiv="Content-Language" content={isEn ? 'en' : 'ko'} />
       <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="" />
-      {/* Paperlogy 본문 굵기 미리 받기 — @font-face 는 src/index.css */}
-      <link rel="preload" href="/fonts/Paperlogy-500.woff2" as="font" type="font/woff2" crossOrigin="" />
+      {/* 2026-12-13 리디자인 — 본문 Pretendard Variable(동적 서브셋: 쓰는 글자 조각만 받는다, Paperlogy 3벌 470KB 대체)
+          + 영문 제목 Cormorant Garamond. 토큰은 src/index.css @theme --font-body / --font-heading */}
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" />
       {/* 카카오 SDK 는 공유 버튼이 있는 화면에서만 받는다 — src/lib/kakaoSdk.ts (2026-11-26) */}
       {/*
         아이콘 폰트는 <head> 에서 동기 로드한다. 예전엔 bodyHtmlEnd 에서 media="print"

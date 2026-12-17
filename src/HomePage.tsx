@@ -1,53 +1,14 @@
-import { useState, useEffect } from 'react'
 import { useI18n } from './i18n/I18nContext'
-import { useAuth } from './hooks/useAuth'
 import { EmailSubscribe } from './components/EmailSubscribe'
-import { SiteShareButton, SiteShareBand, SiteShareFooterRow } from './components/SiteShare'
+import { SiteShareFooterRow } from './components/SiteShare'
 import FooterLinks from './components/FooterLinks'
-import MobileBottomNav from './components/home/MobileBottomNav'
-import HomeServices from './components/home/HomeServices'
+import { ToolsNav } from './components/ToolsLayout'
+import HomeRedesign from './components/home/HomeRedesign'
 import { BUILD_DATE, BUILD_MONTH_KO, BUILD_MONTH_EN } from './lib/buildDate'
 
-// 히어로에서 "완성 예시" 로 먼저 보여줄 룩 4종 — 톤(내추럴/블러쉬/눈/아이돌)이 서로 겹치지
-// 않게 고른다. 썸네일은 각 룩의 실제 결과(after)를 쓴다.
-
-const PAGE_PATHS: Record<string, string> = {
-  home: '/', analysis: '/makeup/', terms: '/terms/', privacy: '/privacy/',
-  refund: '/refund/', contact: '/contact/', auth: '/auth/', mypage: '/mypage/',
-}
-
-interface HomePageProps {
-  onNavigate?: (page: string) => void
-  user?: { email?: string } | null
-  onLogout?: () => void
-}
-
-function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps) {
-  const onNavigate = (page: string) => {
-    if (onNavigateProp) { onNavigateProp(page); return }
-    let path = PAGE_PATHS[page] || '/'
-    if (page === 'analysis' && window.location.pathname.startsWith('/en')) path = '/en/makeup/'
-    // location.assign(): href= 대입과 동작 동일하지만 메서드 호출이라
-    // eslint react-hooks/immutability(전역 객체 속성 대입 금지)에 걸리지 않는다.
-    window.location.assign(path)
-  }
-
-  const { user: authUser } = useAuth()
-  const user = userProp ?? authUser
-
+function HomePage() {
   const { t, locale, setLocale } = useI18n()
   const isEn = locale === 'en'
-
-  // 도구 4종과 도구 허브는 /en/ 아래 완전한 영문 미러가 프리렌더된다 → 영문일 땐 프리픽스를 붙인다.
-  // (/analysis/ 는 예외 — KO·EN 공용 앱이라 프리픽스가 없다.)
-  const toolHref = (path: string) => (isEn ? `/en${path}` : path)
-
-  // ── 히어로 업로드 CTA ──
-  // 2026-07-27: 예전엔 이 버튼이 pickImage('gallery') 로 **앨범 피커를 곧바로** 열었다.
-  // 업로드 단계를 한 번 줄이려는 의도였지만, 버튼에 붙은 건 카메라 아이콘이라
-  // "사진기를 눌렀는데 앨범이 열린다"는 혼란이 생겼다(운영자 리포트).
-  // 이제는 업로드 화면(/analysis/)으로 보내 거기서 '카메라로 촬영 / 앨범에서 선택'을
-  // 사용자가 직접 고르게 한다 — 아래 네이비 CTA 와 목적지가 같아졌다.
 
   // Bottom-of-home guide FAQ — shared by the accordion and the FAQPage JSON-LD so
   // structured data always matches the visible text in the active language.
@@ -56,7 +17,7 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
         { q: 'What happens to my selfie after I upload it?', a: 'Your photo is sent securely for AI processing and deleted as soon as it’s done. It’s never used for training, and unless you tap save or share yourself, the result image is never made public.' },
         { q: 'How close is the result to real makeup?', a: 'You’ll get the most natural result from a front-facing selfie in natural light. Lighting, angle, and anything covering your face (glasses, masks) can make it look different from real makeup. Swatch in store before you buy.' },
         { q: 'Can I use it for free?', a: 'Yes. The Makeup MBTI, Personal Color, Face Shape, and Perfume tools are all free and unlimited with no sign-up. AI makeup: sign up and get 2 looks free, no card needed (sign-in keeps people from farming unlimited free generations). After that, 1 look = 1 credit · credits from $2.99 (5 credits) · all 9 looks $4.99.' },
-        { q: 'Where can I buy the recommended cosmetics?', a: 'Your results recommend by category (lipstick, eyeshadow, blush, and so on), and This week’s look on the home page links to specific product pages. We don’t sell products ourselves — you buy from outside stores such as Olive Young, Sephora, Coupang or Amazon. We never lock you into a single store.' },
+        { q: 'Where can I buy the recommended cosmetics?', a: 'Your results recommend by category (lipstick, eyeshadow, blush, and so on), and our New Products and Reviews pages cover specific items. We don’t sell products ourselves — you buy from outside stores such as Olive Young, Sephora, Coupang or Amazon. We never lock you into a single store.' },
         { q: 'Can men use it too?', a: 'Yes. Men get a grooming-focused set — a natural healthy base, clean skin tone-up, and tinted-balm looks — with no lipstick or eye makeup forced on.' },
         { q: 'Is the result really me, not a different face?', a: 'Yes. The makeup is applied as a precise overlay that locks your facial structure, features, and expression. We add only lip, cheek, and skin retouching inside a tight mask — your identity stays exactly the same.' },
       ]
@@ -64,29 +25,13 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
         { q: '셀카 업로드 후 사진은 어떻게 처리되나요?', a: '사진은 AI 처리를 위해 안전하게 전송되고, 처리가 끝나면 바로 삭제돼요. 학습 데이터로 쓰이지 않아요. 또한 본인이 직접 저장·공유 버튼을 누르지 않으면 결과 이미지도 외부에 공개되지 않습니다.' },
         { q: '결과가 실제 메이크업과 얼마나 비슷한가요?', a: '정면을 향한 자연광 셀카에서 가장 자연스러운 결과가 나와요. 조명, 각도, 안경이나 마스크 같은 가림에 따라 실제 메이크업과 다르게 보일 수 있어요. 구매 전에는 매장에서 한 번 더 발색을 확인해 보세요.' },
         { q: '무료로 사용할 수 있나요?', a: '네. 메이크업 MBTI · 퍼스널 컬러 · 얼굴형 · 향수 진단 도구는 가입 없이 모두 무료·무제한입니다. AI 메이크업은 회원가입하면 무료 2장이고 카드 등록은 필요 없어요(이 기능만 로그인이 필요한 건 무제한 무료 생성 악용을 막기 위해서예요). 그다음은 1룩 = 크레딧 1개 · 크레딧 5개 $2.99부터 · 9룩 전부 $4.99예요.' },
-        { q: '추천된 화장품은 어디서 살 수 있나요?', a: '결과에서는 카테고리별 추천(립스틱·아이섀도우·블러쉬 등)을, 홈의 ‘이번 주 추천 룩’에서는 제품 페이지를 안내해요. 키스인스킨이 직접 판매하지는 않고, 구매는 올리브영·세포라·쿠팡·아마존 등 외부 판매처에서 합니다. 우리는 구매 채널을 강제하지 않습니다.' },
+        { q: '추천된 화장품은 어디서 살 수 있나요?', a: '결과에서는 카테고리별 추천(립스틱·아이섀도우·블러쉬 등)을, ‘신제품’과 ‘제품 리뷰’ 페이지에서는 제품을 하나씩 안내해요. 키스인스킨이 직접 판매하지는 않고, 구매는 올리브영·세포라·쿠팡·아마존 등 외부 판매처에서 합니다. 우리는 구매 채널을 강제하지 않습니다.' },
         { q: '남성도 사용할 수 있나요?', a: '네. 남성은 그루밍 중심으로 자연스러운 혈색 베이스·깨끗한 피부 톤업·틴티드 밤 룩을 제공하며, 립스틱이나 아이 메이크업을 억지로 입히지 않습니다.' },
         { q: '결과가 정말 제 얼굴인가요, 다른 얼굴이 되진 않나요?', a: '네. 메이크업은 얼굴 구조·이목구비·표정을 고정한 채 정밀한 오버레이로만 입혀집니다. 좁은 마스크 안쪽의 립·볼·피부 보정만 더하므로 정체성은 그대로 유지됩니다.' },
       ]
 
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-
-  useEffect(() => {
-    if (!mobileMenuOpen) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false)
-    }
-    document.addEventListener('keydown', onKey)
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = prev
-    }
-  }, [mobileMenuOpen])
-
   return (
-    <div className="font-display bg-background-light text-navy antialiased overflow-x-hidden pb-[calc(60px+env(safe-area-inset-bottom))] md:pb-0">
+    <div className="font-display bg-background-light text-navy antialiased overflow-x-clip">
       <style>{`
         @keyframes fadeInUp {
           from { opacity: 0; transform: translateY(20px); }
@@ -109,188 +54,25 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
         }
       `}</style>
 
-      {/* ── 상단바 (로고 + 메뉴 + AI CTA + 햄버거) ── */}
-      <nav className="sticky top-0 z-50 w-full bg-navy border-b border-navy-light/50" role="navigation" aria-label={t('nav.mainMenu')}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <a href={isEn ? '/en/' : '/'} className="flex items-center gap-2 rounded-md -ml-1 px-1 py-1 hover:bg-navy-light/30 transition-colors" aria-label="kissinskin home">
-            <img src="/logo-sm.webp" alt="kissinskin" className="h-9 w-9 rounded-full object-cover" width={36} height={36} />
-            <span className="text-xl font-bold tracking-tight text-white">kissinskin</span>
-          </a>
-          {/* Unified site nav — must match ToolsNav in src/components/ToolsLayout.tsx */}
-          <div className="hidden md:flex items-center gap-5">
-            <a href={isEn ? '/en/lucky-makeup/' : '/lucky-makeup/'} className="text-sm font-medium text-slate-200 hover:text-primary transition-colors cursor-pointer">{isEn ? 'Lucky Makeup' : '럭키 메이크업'}</a>
-            <a href="#free" className="text-sm font-medium text-slate-200 hover:text-primary transition-colors cursor-pointer">{t('common.freeTools')}</a>
-            <a href={isEn ? '/en/looks/' : '/looks/'} className="text-sm font-medium text-slate-200 hover:text-primary transition-colors cursor-pointer">{isEn ? 'How-To' : '메이크업 방법'}</a>
-            <a href={isEn ? '/en/class/' : '/class/'} className="text-sm font-medium text-slate-200 hover:text-primary transition-colors cursor-pointer">{isEn ? 'Class' : '메이크업 클래스'}</a>
-            <a href={isEn ? '/en/news/' : '/news/'} className="text-sm font-medium text-slate-200 hover:text-primary transition-colors cursor-pointer">{t('nav.news')}</a>
-            <a href={isEn ? '/en/products/' : '/products/'} className="text-sm font-medium text-slate-200 hover:text-primary transition-colors cursor-pointer">{isEn ? 'Makeup Products' : '메이크업 제품'}</a>
-            <a href={isEn ? '/en/about/' : '/about/'} className="text-sm font-medium text-slate-200 hover:text-primary transition-colors cursor-pointer">{t('nav.about')}</a>
-          </div>
-          <div className="flex items-center gap-2 md:gap-3">
-            <button
-              onClick={() => setLocale(locale === 'ko' ? 'en' : 'ko')}
-              className="hidden md:inline-flex text-sm font-medium text-slate-200 hover:text-primary transition-colors px-2 py-1 rounded-md border border-slate-500"
-            >
-              {locale === 'ko' ? 'EN' : '한국어'}
-            </button>
-            {user ? (
-              <button
-                onClick={() => onNavigate('mypage')}
-                className="hidden md:flex text-sm font-medium text-slate-200 hover:text-primary transition-colors px-3 py-1.5 rounded-md border border-slate-500 items-center gap-1.5"
-              >
-                <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>person</span>
-                <span>{t('auth.mypage')}</span>
-              </button>
-            ) : (
-              <button
-                onClick={() => onNavigate('auth')}
-                className="hidden md:inline-flex text-sm font-medium text-slate-200 hover:text-primary transition-colors px-3 py-1.5 rounded-md border border-slate-500"
-              >
-                {t('auth.login')}
-              </button>
-            )}
-            {/* 크레딧 충전 진입 — 로그인 버튼 옆 (충전 화면 직행) */}
-            <a
-              href="/analysis/?topup=1"
-              className="hidden md:inline-flex items-center gap-1.5 text-sm font-medium text-slate-200 hover:text-primary transition-colors px-3 py-1.5 rounded-md border border-slate-500"
-            >
-              <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>toll</span>
-              {isEn ? 'Credits' : '충전하기'}
-            </a>
-            {/* 공유 — 앱 전 사이트 공유 통로(ToolsNav 와 같이 고칠 것) */}
-            <SiteShareButton />
-            <button
-              className="hidden sm:flex bg-primary-dark hover:bg-primary-dark text-white px-5 py-2 rounded-md text-sm font-bold transition-colors items-center gap-1.5"
-              onClick={() => onNavigate('analysis')}
-            >
-              {t('tools.nav.aiMakeup')}
-            </button>
-
-            {/* Mobile-only AI button + hamburger */}
-            <button
-              onClick={() => onNavigate('analysis')}
-              className="sm:hidden bg-primary-dark text-white px-3 py-1.5 rounded-md text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5"
-            >
-              {t('tools.nav.aiMakeup')}
-            </button>
-            <button
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label={t('nav.openMenu')}
-              aria-expanded={mobileMenuOpen}
-              className="md:hidden text-white p-2 rounded-md border border-slate-500 hover:bg-navy-light/30"
-            >
-              <span className="material-symbols-outlined text-2xl leading-none align-middle">menu</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile drawer */}
-        {mobileMenuOpen && (
-          <div className="md:hidden fixed inset-0 z-50">
-            <div
-              className="absolute inset-0 bg-navy/70 backdrop-blur-sm"
-              onClick={() => setMobileMenuOpen(false)}
-              aria-hidden="true"
-            />
-            <div className="absolute top-0 right-0 h-full w-[80%] max-w-sm bg-white shadow-2xl flex flex-col">
-              <div className="h-16 flex items-center justify-between px-4 border-b border-slate-200">
-                <span className="text-base font-bold text-navy">{t('nav.menu')}</span>
-                <button
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-label={t('nav.closeMenu')}
-                  className="p-2 rounded-md hover:bg-slate-100 text-navy"
-                >
-                  <span className="material-symbols-outlined text-2xl leading-none align-middle">close</span>
-                </button>
-              </div>
-              <ul className="flex-1 overflow-y-auto py-2">
-                {[
-                  { href: isEn ? '/en/lucky-makeup/' : '/lucky-makeup/', label: isEn ? 'Lucky Makeup' : '럭키 메이크업' },
-                  { href: toolHref('/tools/'), label: t('common.freeTools') },
-                  { href: isEn ? '/en/looks/' : '/looks/', label: isEn ? 'Makeup How-To' : '메이크업 방법' },
-                  { href: isEn ? '/en/class/' : '/class/', label: isEn ? 'Makeup Class' : '메이크업 클래스' },
-                  { href: isEn ? '/en/news/' : '/news/', label: t('nav.news') },
-                  { href: isEn ? '/en/products/' : '/products/', label: isEn ? 'Makeup Products' : '메이크업 제품' },
-                  { href: isEn ? '/en/about/' : '/about/', label: t('nav.about') },
-                ].map((l) => (
-                  <li key={l.href}>
-                    <a
-                      href={l.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-between px-5 py-4 text-base font-semibold text-navy border-b border-slate-100 hover:bg-slate-50"
-                    >
-                      {l.label}
-                      <span className="material-symbols-outlined text-lg text-slate-400">chevron_right</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <div className="p-4 border-t border-slate-200 space-y-3">
-                <SiteShareButton variant="drawer" />
-                <button
-                  onClick={() => {
-                    setLocale(locale === 'ko' ? 'en' : 'ko')
-                    setMobileMenuOpen(false)
-                  }}
-                  className="w-full text-sm font-medium text-slate-700 hover:text-navy py-2.5 rounded-lg border border-slate-300"
-                >
-                  {locale === 'ko' ? 'English' : '한국어'}
-                </button>
-                {user ? (
-                  <button
-                    onClick={() => {
-                      onNavigate('mypage')
-                      setMobileMenuOpen(false)
-                    }}
-                    className="w-full text-sm font-medium text-slate-700 hover:text-navy py-2.5 rounded-lg border border-slate-300 inline-flex items-center justify-center gap-1.5"
-                  >
-                    <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>person</span>
-                    {t('auth.mypage')}
-                  </button>
-                ) : (
-                  <button
-                    onClick={() => {
-                      onNavigate('auth')
-                      setMobileMenuOpen(false)
-                    }}
-                    className="w-full text-sm font-medium text-slate-700 hover:text-navy py-2.5 rounded-lg border border-slate-300"
-                  >
-                    {t('auth.login')}
-                  </button>
-                )}
-                <button
-                  onClick={() => {
-                    onNavigate('analysis')
-                    setMobileMenuOpen(false)
-                  }}
-                  className="w-full bg-primary-dark hover:bg-primary-dark transition-colors text-white py-3 rounded-md text-sm font-bold inline-flex items-center justify-center gap-1.5"
-                >
-                  {t('tools.nav.aiMakeup')}
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-      </nav>
+      {/* 상단 메뉴 — 2026-12-16 전 페이지 공용 ToolsNav 하나로 통일(예전엔 홈만 따로 있어 두 곳을 같이 고쳐야 했다) */}
+      <ToolsNav />
 
       <main>
-      {/* 2026-11-02 개편 — 두 문 → 사용법 영상 → 유료 → 무료 (HomeServices) */}
-      <HomeServices isEn={isEn} />
+      {/* 2026-12-13 리디자인 — 순서는 HomeRedesign.tsx 머리말 참고. 옛 HomeServices 는 파일만 남김 */}
+      <HomeRedesign isEn={isEn} />
 
       {/* 메일 구독 — 1단계 목표(구독 1,000) */}
-      <section className="bg-cream py-8 md:py-12">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <section className="rd-section border-t border-line bg-white">
+        <div className="mx-auto max-w-3xl px-5 md:px-8">
           <EmailSubscribe source="home" />
         </div>
       </section>
 
-      {/* 친구에게 알려주기 — 초대 크레딧 안내(로그인 시 ?ref= 자동) */}
-      <SiteShareBand />
 
       {/* ── About this site — operator transparency (E-E-A-T) ── */}
-      <section id="about-this-site" className="py-16 bg-white border-t border-slate-100">
+      <section id="about-this-site" className="rd-section border-t border-line bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-3xl md:text-[2.5rem] font-semibold text-navy tracking-tight mb-4 leading-snug">
+          <h2 className="rd-h2 mb-4 text-ink">
             {isEn ? 'Who runs this site' : '만든 사람과 운영 방식'}
           </h2>
           <p className="text-slate-600 text-base leading-relaxed mb-4">
@@ -342,7 +124,7 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
           </div>
 
           <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-slate-500">
-            <span className="font-semibold uppercase tracking-[0.18em] text-slate-400">{isEn ? 'Editorial standards' : '편집 기준'}</span>
+            <span className="font-semibold uppercase tracking-[0.18em] text-muted">{isEn ? 'Editorial standards' : '편집 기준'}</span>
             <span className="inline-flex items-center gap-1.5">
               <span className="material-symbols-outlined text-primary text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
               {isEn ? 'Original content' : '고유 콘텐츠'}
@@ -360,7 +142,7 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
       </section>
 
       {/* ── 심화 가이드 + FAQ (홈 하단 접기 — DOM 유지로 SEO 손실 0) ── */}
-      <section id="guide" className="py-12 md:py-16 bg-cream scroll-mt-16" aria-labelledby="guide-title">
+      <section id="guide" className="rd-section bg-accent-soft scroll-mt-16" aria-labelledby="guide-title">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <details className="group border border-slate-200 bg-white">
             <summary className="cursor-pointer list-none p-6 flex items-center justify-between gap-3">
@@ -540,13 +322,13 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
             <div className="flex items-center gap-2">
                 <img src="/logo-sm.webp" alt={isEn ? 'kissinskin' : '키스인스킨 kissinskin'} className="h-10 w-10 rounded-full object-cover" />
                 <span className="text-2xl font-bold tracking-tight">kissinskin</span>
-                {!isEn && <span className="text-sm text-slate-400 font-medium">키스인스킨</span>}
+                {!isEn && <span className="text-sm text-slate-300 font-medium">키스인스킨</span>}
               </div>
               <p className="text-slate-300 text-sm leading-relaxed max-w-xs">
                 {t('home.footer.desc')}
               </p>
           </>} />
-          <div className="pt-8 border-t border-navy-mid flex flex-col md:flex-row items-center justify-between gap-4 text-slate-400 text-xs">
+          <div className="pt-8 border-t border-navy-mid flex flex-col md:flex-row items-center justify-between gap-4 text-slate-300 text-xs">
             <p>&copy; 2026 kissinskin{isEn ? '' : '(키스인스킨)'} · Operated by <a href={isEn ? '/en/about/' : '/about/'} className="hover:text-primary">koha</a></p>
             <p>Contact: <a href="mailto:support@kissinskin.net" className="hover:text-primary">support@kissinskin.net</a> · <time dateTime={BUILD_DATE}>{isEn ? `Last updated: ${BUILD_MONTH_EN}` : `최종 업데이트: ${BUILD_MONTH_KO}`}</time></p>
             {/* 언어 전환 — 상단 토글은 <button onClick> 이라 크롤러가 못 따라간다. 검색엔진이
@@ -567,9 +349,6 @@ function HomePage({ onNavigate: onNavigateProp, user: userProp }: HomePageProps)
           </div>
         </div>
       </footer>
-
-      {/* 모바일 하단 고정 네비 — 홈/진단/결과/마이 */}
-      <MobileBottomNav />
     </div>
   )
 }

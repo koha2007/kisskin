@@ -133,8 +133,8 @@ export default function InstallPrompt() {
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-[90] p-3 pointer-events-none"
-      style={{ paddingBottom: 'calc(12px + env(safe-area-inset-bottom, 0px))' }}
+      className="bottom-banner fixed inset-x-0 z-[90] p-3 pointer-events-none"
+      style={{ bottom: 'var(--bottom-nav-h, env(safe-area-inset-bottom, 0px))' }}
       role="complementary"
       aria-label={isEn ? 'Install kissinskin' : '키스인스킨 설치'}
     >

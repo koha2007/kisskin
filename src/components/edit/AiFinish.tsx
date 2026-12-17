@@ -134,9 +134,9 @@ export default function AiFinish({ isEn, base, pool, ready, blockedHint, build, 
         {gen.k === 'busy' ? (
           <p className="animate-pulse rounded-xl bg-primary/30 py-4 text-center text-sm font-black text-navy">{T.loading}</p>
         ) : (
-          <button type="button" disabled={paying} onClick={onTap} className="w-full rounded-xl bg-primary py-3 text-center text-navy transition-opacity disabled:opacity-50">
+          <button type="button" disabled={paying} onClick={onTap} className="w-full rounded-xl bg-primary py-3 text-center text-ink transition-opacity disabled:opacity-50">
             <span className="block text-[15px] font-black">{label}</span>
-            <span className="block text-[11.5px] font-bold opacity-80">{compact.sub}</span>
+            <span className="block text-[11.5px] font-bold">{compact.sub}</span>
           </button>
         )}
         {err && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{err}</p>}
@@ -177,11 +177,11 @@ export default function AiFinish({ isEn, base, pool, ready, blockedHint, build, 
         {gen.k === 'busy' ? (
           <p className="animate-pulse bg-white/10 py-4 text-center text-sm font-bold">{T.loading}</p>
         ) : loggedIn === false ? (
-          <button type="button" disabled={!ready} onClick={() => void make()} className={`${btn} bg-primary text-navy`}>{T.login}</button>
+          <button type="button" disabled={!ready} onClick={() => void make()} className={`${btn} bg-primary text-ink`}>{T.login}</button>
         ) : noCredit ? (
-          <button type="button" disabled={paying} onClick={() => void buy()} className={`${btn} bg-primary text-navy`}>{T.buy}</button>
+          <button type="button" disabled={paying} onClick={() => void buy()} className={`${btn} bg-primary text-ink`}>{T.buy}</button>
         ) : (
-          <button type="button" disabled={!ready} onClick={() => void make()} className={`${btn} bg-primary text-navy`}>{gen.k === 'done' ? T.again : T.make}</button>
+          <button type="button" disabled={!ready} onClick={() => void make()} className={`${btn} bg-primary text-ink`}>{gen.k === 'done' ? T.again : T.make}</button>
         )}
         {!ready && blockedHint && <p className="text-center text-[12px] font-semibold text-white/80 break-keep">{blockedHint}</p>}
         {typeof balance === 'number' && loggedIn && <p className="text-center text-[11px] text-white/70">{T.left(balance)}</p>}

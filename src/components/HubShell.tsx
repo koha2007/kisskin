@@ -74,7 +74,7 @@ function slugAspect(slug: string, hasImage = false) {
 
 // Category-color gradient header (color → toward navy) — the single accent point.
 function headerGradient(color: string) {
-  return `linear-gradient(150deg, ${color}, color-mix(in srgb, ${color} 55%, #070953))`
+  return `linear-gradient(150deg, ${color}, color-mix(in srgb, ${color} 55%, #18141a))`
 }
 
 export default function HubShell({
@@ -298,7 +298,7 @@ export default function HubShell({
             </p>
             <a
               href={isEn ? '/en/' : '/analysis/'}
-              className="inline-flex items-center gap-2 bg-primary-dark hover:brightness-90 text-white px-7 py-3.5 text-sm md:text-base font-bold transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-primary hover:brightness-95 text-ink px-7 py-3.5 text-sm md:text-base font-bold transition-colors"
             >
               {isEn ? 'Start AI Makeup' : 'AI 메이크업 시작'}
               <span className="material-symbols-outlined text-base">arrow_forward</span>
@@ -314,7 +314,7 @@ export default function HubShell({
 
 function MetaRow({ item, isEn }: { item: HubItem; isEn: boolean }) {
   return (
-    <div className="flex items-center gap-2 text-[11px] text-slate-400">
+    <div className="flex flex-wrap items-center gap-x-2 whitespace-nowrap text-[11px] text-slate-400">
       <span>{formatDate(item.date)}</span>
       <span className="text-slate-300">·</span>
       <span>{isEn ? `${item.readMinutes} min` : `${item.readMinutes}분`}</span>

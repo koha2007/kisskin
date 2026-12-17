@@ -31,18 +31,18 @@ function safeNext(): string | null {
  * 값을 한 곳에 모아 index.css 의 @theme 과 1:1 로 대응시킨다.
  */
 const C = {
-  cream: '#f8f6f6',
+  cream: '#faf7f8',
   surface: '#ffffff',
-  navy: '#070953',
-  muted: '#6b6f8c',
-  line: 'rgba(7, 9, 83, 0.16)',
+  navy: '#18141a',
+  muted: '#6e6670',
+  line: 'rgba(24,20,26,0.16)',
   primary: '#ef4da0',
   primaryDark: '#c4177c',
   mustard: '#c79340',
   sage: '#7e9b6a',
 } as const
 
-const R = { sm: '4px', md: '4px' } as const
+const R = { sm: '10px', md: '16px', pill: '999px' } as const
 
 const inputStyle: React.CSSProperties = {
   width: '100%',
@@ -283,11 +283,10 @@ export default function AuthPage({ onNavigate }: AuthPageProps) {
               }}
               style={{
                 padding: '10px 20px',
-                borderRadius: R.sm,
+                borderRadius: R.pill,
                 border: 'none',
-                // 같은 이유로 여기도 primary-dark — 13px 라 대비 여유가 더 없다.
-                background: C.primaryDark,
-                color: '#fff',
+                background: C.primary, // 로고 핑크 + 잉크 글자(5.4:1)
+                color: C.navy,
                 fontSize: '13px',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -312,7 +311,7 @@ export default function AuthPage({ onNavigate }: AuthPageProps) {
             style={{
               width: '100%',
               padding: '12px',
-              borderRadius: R.sm,
+              borderRadius: R.pill,
               border: `1px solid ${C.line}`,
               background: '#fff',
               color: C.navy,
@@ -500,13 +499,11 @@ export default function AuthPage({ onNavigate }: AuthPageProps) {
             style={{
               width: '100%',
               padding: '12px',
-              borderRadius: R.sm,
+              borderRadius: R.pill,
               border: 'none',
-              // ⚠ 흰 글자가 얹히는 면이라 원색(#ef4da0)을 쓰면 안 된다 — 15px bold 기준
-              // 3.74:1 로 AA(4.5:1) 미달이었다(2026-09-23 실측). 글자가 끼는 자리는
-              // primary-dark 가 규칙이다(src/index.css 팔레트 주석).
-              background: loading ? C.muted : C.primaryDark,
-              color: '#fff',
+              // 로고 핑크 위 흰 글자는 3.37:1 로 AA 미달 → 글자는 잉크(5.4:1). 12/17 로고 핑크 통일
+              background: loading ? C.line : C.primary,
+              color: C.navy,
               fontSize: '15px',
               fontWeight: 700,
               cursor: loading ? 'not-allowed' : 'pointer',

@@ -8,7 +8,7 @@ const CALLOUT_STYLES: Record<CalloutType, { border: string; label: string; label
     border: 'border-primary',
     label: '핵심',
     labelEn: 'Key',
-    labelColor: 'text-primary',
+    labelColor: 'text-primary-dark',
   },
   warn: {
     border: 'border-amber-500',
@@ -79,7 +79,7 @@ export function Verdict({ children, label = 'Final Verdict' }: { children: React
   return (
     <aside className="not-prose my-10 p-6 md:p-7 bg-primary/5 border border-primary/20 rounded-lg">
       <div className="flex items-center gap-2 mb-3">
-        <span className="material-symbols-outlined text-primary text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>
+        <span className="material-symbols-outlined text-primary-dark text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>
           stars
         </span>
         <div className="text-[11px] font-bold uppercase tracking-[0.22em] text-primary-dark">
@@ -224,7 +224,7 @@ export function ToolCta({ label, href, desc }: { label: string; href: string; de
       className="not-prose group my-8 flex items-center gap-4 rounded-2xl border border-primary/25 bg-primary/[0.04] px-5 py-4 no-underline transition-colors hover:bg-primary/[0.09]"
     >
       <span
-        className="material-symbols-outlined shrink-0 text-primary text-[26px]"
+        className="material-symbols-outlined shrink-0 text-primary-dark text-[26px]"
         style={{ fontVariationSettings: "'FILL' 1" }}
         aria-hidden
       >
@@ -235,7 +235,7 @@ export function ToolCta({ label, href, desc }: { label: string; href: string; de
         {desc && <span className="mt-0.5 block text-[13.5px] leading-snug text-slate-600">{desc}</span>}
       </span>
       <span
-        className="material-symbols-outlined shrink-0 text-primary transition-transform group-hover:translate-x-0.5"
+        className="material-symbols-outlined shrink-0 text-primary-dark transition-transform group-hover:translate-x-0.5"
         aria-hidden
       >
         arrow_forward

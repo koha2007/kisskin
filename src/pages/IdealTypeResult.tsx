@@ -122,7 +122,7 @@ export default function IdealTypeResult({ code }: { code: IdealTypeCode }) {
               </section>
             )}
             {/* 매출 동선 핵심 — 이 사람 만나는 날 내 메이크업 */}
-            <a href={lookHref} onClick={() => trackEvent('ideal_to_makeup', { result_slug: code, look: t.look })} className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-4 rounded-3xl p-3 text-white" style={{ background: '#070953' }}>
+            <a href={lookHref} onClick={() => trackEvent('ideal_to_makeup', { result_slug: code, look: t.look })} className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-4 rounded-3xl p-3 text-white" style={{ background: '#18141a' }}>
               <img src={LOOK_HERO[t.look].after} alt={isEn ? `${look?.subEn ?? ''} makeup, AI-generated model` : `${look?.nameKo ?? ''} 메이크업, AI 생성 모델`} width={96} height={128} loading="lazy" className="aspect-[3/4] w-full rounded-2xl object-cover" />
               <span className="flex min-w-0 flex-col gap-1">
                 <span className="text-[12px] font-bold text-white/70">{isEn ? 'Your makeup for the day you meet them' : '이 사람 만나는 날 내 메이크업'}</span>
