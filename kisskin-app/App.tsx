@@ -1,7 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import {
-  SafeAreaView,
   StyleSheet,
   Platform,
   BackHandler,
@@ -10,6 +9,7 @@ import {
   Alert,
   Linking,
 } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { WebView, WebViewMessageEvent } from 'react-native-webview';
 import * as ImagePicker from 'expo-image-picker';
 import * as Notifications from 'expo-notifications';
@@ -357,8 +357,10 @@ export default function App() {
   };
 
   return (
+    // edge-to-edge: 상태바 색을 칠하지 않고, 흰 바탕 위에 상하좌우 안전 영역만큼 띄운다
+    <SafeAreaProvider>
     <SafeAreaView style={styles.container}>
-      <StatusBar style="dark" backgroundColor="#ffffff" />
+      <StatusBar style="dark" />
       {isLoading && (
         <View style={styles.loader}>
           <ActivityIndicator size="large" color="#eb4763" />
@@ -388,6 +390,7 @@ export default function App() {
         cacheEnabled
       />
     </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 

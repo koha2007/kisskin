@@ -2,8 +2,8 @@
   "expo": {
     "name": "kissinskin",
     "slug": "kisskin-app",
-    "version": "1.0.0",
-    "orientation": "portrait",
+    "version": "1.0.1",
+    "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
@@ -67,7 +67,18 @@
           "granularPermissions": []
         }
       ],
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "extraProguardRules": "# 웹 <-> 앱 다리(window.ReactNativeWebView.postMessage)\n-keepclassmembers class * {\n  @android.webkit.JavascriptInterface <methods>;\n}\n-keep class com.reactnativecommunity.webview.** { *; }\n"
+          }
+        }
+      ],
+      "./plugins/withAndroidRelease"
     ],
     "owner": "kissinskin",
     "extra": {
