@@ -3,6 +3,8 @@ import { usePageContext } from 'vike-react/usePageContext'
 import { I18nProvider } from '../src/i18n/context'
 import CookieConsent from '../src/components/CookieConsent'
 import InstallPrompt from '../src/components/InstallPrompt'
+import MobileBottomNav from '../src/components/home/MobileBottomNav'
+import { hidesBottomNav } from '../src/config/services'
 import { captureRef } from '../src/lib/referral'
 import { startAuthTracking } from '../src/hooks/useAuth'
 import '../src/index.css'
@@ -31,6 +33,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="palette-hilda" style={{ display: 'contents' }}>{children}</div>
       ) : (
         children
+      )}
+      {/* 하단 탭 + 본문이 가리지 않게 같은 높이의 빈칸(푸터와 같은 색) */}
+      {!hidesBottomNav(path) && (
+        <>
+          <div className="bg-navy lg:hidden" style={{ height: 'var(--bottom-nav-h, 57px)' }} aria-hidden="true" />
+          <MobileBottomNav />
+        </>
       )}
       <CookieConsent />
       {/* 홈 화면 설치 유도 — 쿠키 배너가 정리된 뒤에만 뜬다(둘 다 화면 아래 고정). */}

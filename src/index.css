@@ -59,6 +59,9 @@
   --color-accent-ink: #b01a5c;
   --color-accent-soft: #fbf3f6;
   --color-surface: #ffffff;
+  /* 무료 표시 전용 초록 — PriceBadge 에서만. 글자/바탕 7:1 이상 */
+  --color-free-soft: #dcf5e6;
+  --color-free-ink: #0f5c36;
 
   /* 기존 이름 → 새 값 */
   --color-slate-400: #8a828c;
@@ -307,7 +310,10 @@ summary {
 /* ─────────────────────────────────────────────────────────────────────────
    2026-12-13 리디자인 공통 — 섹션 여백(8px 그리드) · 포커스 · 모션 끄기
    ───────────────────────────────────────────────────────────────────────── */
-.rd-section { padding-block: 64px; }
+/* 하단 탭이 있는 화면 — 아래에 고정되는 배너(쿠키·설치)를 탭 위로 올린다 */
+@media (max-width: 1023px) { :root:has(.bottom-nav) { --bottom-nav-h: calc(57px + env(safe-area-inset-bottom)); } }
+
+.rd-section { padding-block: 48px; }
 @media (min-width: 768px) { .rd-section { padding-block: 96px; } }
 .rd-container { margin-inline: auto; max-width: 1200px; padding-inline: 20px; }
 @media (min-width: 768px) { .rd-container { padding-inline: 40px; } }

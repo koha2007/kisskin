@@ -58,11 +58,11 @@ export function Section({ eyebrow, title, lead, titleId, tone = 'white', align =
     <section {...rest} aria-labelledby={title ? titleId : undefined} className={`rd-section ${tone === 'soft' ? 'bg-accent-soft' : 'bg-white'} ${className}`}>
       <div className="rd-container">
         {(title || eyebrow) && (
-          <div className={`mb-10 flex flex-col gap-4 md:mb-14 ${center ? 'items-center text-center' : 'md:flex-row md:items-end md:justify-between'}`}>
+          <div className={`mb-6 flex flex-col gap-3 md:mb-12 ${center ? 'items-center text-center' : 'md:flex-row md:items-end md:justify-between'}`}>
             <div className={center ? 'max-w-2xl' : 'max-w-3xl'}>
               {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
               {title && <h2 id={titleId} className="rd-h2 text-ink">{title}</h2>}
-              {lead && <p className="mt-4 text-base leading-relaxed text-muted md:text-[17px] break-keep">{lead}</p>}
+              {lead && <p className="mt-3 text-base leading-relaxed text-muted md:text-[17px] break-keep">{lead}</p>}
             </div>
             {aside}
           </div>
@@ -72,3 +72,4 @@ export function Section({ eyebrow, title, lead, titleId, tone = 'white', align =
     </section>
   )
 }
+export { PriceBadge } from './PriceBadge'

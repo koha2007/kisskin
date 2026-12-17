@@ -5,39 +5,9 @@ import { usePageContext } from 'vike-react/usePageContext'
 import { alternateUrl } from '../i18n/alternateUrl'
 import { SiteShareButton, SiteShareFooterRow } from './SiteShare'
 import FooterLinks from './FooterLinks'
-
-type NavLink = { href: string; label: string }
-
-// Paths under `/tools/...` that have a prerendered /en/... variant.
-// Used to swap nav/footer hrefs when locale === 'en'.
-// ⚠ 여기에 등록하고 **호출부에서도 localePath() 를 쓰지 않으면** 영문 페이지가 한국어로 샌다.
-//   실제로 그랬다(2026-07-14): 이 Set 에 향수가 빠져 있었고 푸터 3개 링크는 아예 하드코딩이라,
-//   영문 페이지 77개 중 73개가 영어 라벨 + 한국어 목적지로 나가고 있었다. 도구를 추가할 땐
-//   이 Set 과 호출부를 같이 볼 것.
-const EN_TOOL_PATHS = new Set<string>([
-  '/tools/',
-  '/tools/face-shape/',
-  '/tools/personal-color/',
-  '/tools/makeup-mbti/',
-  '/tools/perfume-type/',
-  '/tools/today-fortune/',
-  '/tools/ideal-type/',
-  '/tools/job-card/',
-])
-
-function localePath(path: string, isEn: boolean): string {
-  if (!isEn) return path
-  if (EN_TOOL_PATHS.has(path)) return `/en${path}`
-  // Other top-level EN landing pages
-  if (path === '/about/' || path === '/about') return '/en/about/'
-  if (path === '/about-makeup-ai/' || path === '/about-makeup-ai') return '/en/about-makeup-ai/'
-  if (path === '/contact' || path === '/contact/') return '/en/contact/'
-  if (path === '/privacy' || path === '/privacy/') return '/en/privacy/'
-  if (path === '/terms' || path === '/terms/') return '/en/terms/'
-  if (path === '/refund' || path === '/refund/') return '/en/refund/'
-  if (path === '/account-deletion' || path === '/account-deletion/') return '/en/account-deletion/'
-  return path
-}
+import { PriceBadge } from './ui'
+import { STUDIO, FREE, LEARN, GROUP_LABEL, groupOfPath, serviceHref } from '../config/services'
+import type { Service, ServiceGroup } from '../config/services'
 
 export function ToolsNav() {
   const { t, locale, setLocale } = useI18n()
@@ -60,44 +30,62 @@ export function ToolsNav() {
     }
   }, [open])
 
-  const links: NavLink[] = [
-    // Unified site nav — must match the home nav in src/HomePage.tsx.
-    // 2026-10-22 럭키 메이크업 = 독립 상품(무료 도구 밖). 홈 네비(src/HomePage.tsx)도 같이.
-    { href: isEn ? '/en/lucky-makeup/' : '/lucky-makeup/', label: isEn ? 'Lucky Makeup' : '럭키 메이크업' },
-    { href: localePath('/tools/', isEn), label: t('common.freeTools') },
-    { href: isEn ? '/en/looks/' : '/looks/', label: isEn ? 'How-To' : '메이크업 방법' },
-    { href: isEn ? '/en/class/' : '/class/', label: isEn ? 'Class' : '메이크업 클래스' },
-    { href: isEn ? '/en/news/' : '/news/', label: isEn ? 'News' : '뉴스' },
-    { href: isEn ? '/en/products/' : '/products/', label: isEn ? 'Makeup Products' : '메이크업 제품' },
-    { href: localePath('/about/', isEn), label: isEn ? 'About' : '소개' },
+  // 2026-12-16 메뉴 7개 한 줄 → 묶음 3개. 크레딧/무료가 메뉴에서부터 갈린다. 목록은 src/config/services.ts 한 곳.
+  const p = isEn ? '/en' : ''
+  const here = groupOfPath(usePageContext().urlPathname ?? '/')
+  const groups: { key: ServiceGroup; items: Service[] }[] = [
+    { key: 'studio', items: STUDIO },
+    { key: 'free', items: FREE },
+    { key: 'learn', items: LEARN },
   ]
+  const name = (k: ServiceGroup) => (isEn ? GROUP_LABEL[k].en : GROUP_LABEL[k].ko)
+  const badge = (k: ServiceGroup) => (k === 'learn' ? null : <PriceBadge kind={k === 'free' ? 'free' : 'credit'} isEn={isEn} />)
 
   return (
-    <nav className="palette-brand sticky top-0 z-40 w-full bg-white/95 backdrop-blur border-b border-line" role="navigation">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    // ⚠ 이 바에 backdrop-blur 금지 — 안쪽 fixed 메뉴 판이 바 높이(64px)에 갇혀 투명하게 깨진다(12/16)
+    <nav className="palette-brand sticky top-0 z-40 w-full bg-white border-b border-line" role="navigation">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 h-16 flex items-center justify-between">
         <a href={isEn ? '/en/' : '/'} className="flex items-center gap-2 rounded-md -ml-1 px-1 py-1 hover:bg-accent-soft transition-colors" aria-label="kissinskin home">
           <img src="/logo-sm.webp" alt="" className="h-9 w-9 rounded-full object-cover" width={36} height={36} />
           <span className="text-xl font-bold tracking-tight text-ink">kissinskin</span>
         </a>
 
-        {/* Desktop links — plain text, matching the home nav in src/HomePage.tsx */}
-        <div className="hidden md:flex items-center gap-5">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors cursor-pointer"
-            >
-              {l.label}
-            </a>
+        {/* Desktop — 묶음 이름에 올리거나 초점을 두면 펼쳐진다. 링크는 항상 DOM 에 있다(크롤러용, 조건부 렌더 금지) */}
+        <ul className="hidden h-full items-stretch lg:flex">
+          {groups.map((g) => (
+            <li key={g.key} className="group/m relative flex">
+              <a href={`${p}/tools/#${g.key}`} aria-current={here === g.key ? 'true' : undefined} className={`flex items-center gap-1 px-3 text-[15px] font-semibold transition-colors hover:text-accent-ink lg:px-4 ${here === g.key ? 'text-accent-ink' : 'text-ink'}`}>
+                {name(g.key)}
+                <span className="material-symbols-outlined !text-lg leading-none" aria-hidden="true">expand_more</span>
+              </a>
+              <div className="invisible absolute left-0 top-full w-[300px] rounded-b-card border border-line bg-white p-2 opacity-0 shadow-lg transition-opacity duration-150 group-hover/m:visible group-hover/m:opacity-100 group-focus-within/m:visible group-focus-within/m:opacity-100">
+                {g.key !== 'learn' && (
+                  <p className="flex items-center gap-2 px-3 pb-2 pt-2 text-[13px] text-muted">
+                    {badge(g.key)}
+                    {g.key === 'studio' ? (isEn ? 'per result' : '결과 1장마다') : (isEn ? 'No sign-up' : '가입 없이')}
+                  </p>
+                )}
+                <ul>
+                  {g.items.map((s) => (
+                    <li key={s.id}>
+                      <a href={serviceHref(s, isEn)} className="flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 text-[15px] font-medium text-ink hover:bg-accent-soft">
+                        {isEn ? s.en : s.ko}
+                        {s.koTry && <span className="text-xs font-semibold text-free-ink">{isEn ? s.enTry : s.koTry}</span>}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
           ))}
-        </div>
+          <li className="flex"><a href={`${p}/makeup/#price`} className="flex items-center px-3 text-[15px] font-semibold text-ink hover:text-accent-ink lg:px-4">{isEn ? 'Pricing' : '가격'}</a></li>
+        </ul>
 
         {/* Actions — language / login keep their outline; AI CTA is a filled pill */}
-        <div className="flex items-center gap-2 md:gap-3">
+        <div className="flex items-center gap-2 lg:gap-3">
           <button
             onClick={() => setLocale(locale === 'ko' ? 'en' : 'ko')}
-            className="hidden md:inline-flex text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors px-2 py-1 rounded-full border border-line"
+            className="hidden lg:inline-flex text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors px-2 py-1 rounded-full border border-line"
             aria-label="Switch language"
           >
             {locale === 'ko' ? 'EN' : '한국어'}
@@ -105,7 +93,7 @@ export function ToolsNav() {
           {user ? (
             <a
               href="/mypage/"
-              className="hidden md:flex text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors px-3 py-1.5 rounded-full border border-line items-center gap-1.5"
+              className="hidden lg:flex text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors px-3 py-1.5 rounded-full border border-line items-center gap-1.5"
             >
               <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>person</span>
               <span>{t('auth.mypage')}</span>
@@ -113,12 +101,17 @@ export function ToolsNav() {
           ) : (
             <a
               href="/auth/"
-              className="hidden md:inline-flex text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors px-3 py-1.5 rounded-full border border-line"
+              className="hidden lg:inline-flex text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors px-3 py-1.5 rounded-full border border-line"
             >
               {t('auth.login')}
             </a>
           )}
-          {/* 공유 — 앱 전 사이트 공유 통로(홈 nav 와 같이 고칠 것) */}
+          {/* 크레딧 충전 — 홈에만 있던 것을 전 페이지로 */}
+          <a href="/analysis/?topup=1" className="hidden lg:inline-flex text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors px-3 py-1.5 rounded-full border border-line items-center gap-1.5">
+            <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>toll</span>
+            {isEn ? 'Credits' : '충전하기'}
+          </a>
+          {/* 공유 — 앱 전 사이트 공유 통로 */}
           <SiteShareButton />
           {/* Desktop AI CTA */}
           <a
@@ -139,7 +132,7 @@ export function ToolsNav() {
             onClick={() => setOpen(true)}
             aria-label={isEn ? 'Open menu' : '메뉴 열기'}
             aria-expanded={open}
-            className="md:hidden text-ink p-2.5 rounded-full border border-line hover:bg-accent-soft"
+            className="lg:hidden text-ink p-2.5 rounded-full border border-line hover:bg-accent-soft"
           >
             <span className="material-symbols-outlined text-2xl leading-none align-middle">menu</span>
           </button>
@@ -148,7 +141,7 @@ export function ToolsNav() {
 
       {/* Mobile drawer */}
       {open && (
-        <div className="md:hidden fixed inset-0 z-50">
+        <div className="lg:hidden fixed inset-0 z-50">
           <div
             className="absolute inset-0 bg-navy/70 backdrop-blur-sm"
             onClick={() => setOpen(false)}
@@ -165,20 +158,28 @@ export function ToolsNav() {
                 <span className="material-symbols-outlined text-2xl leading-none align-middle">close</span>
               </button>
             </div>
-            <ul className="flex-1 overflow-y-auto py-2">
-              {links.map((l) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href}
-                    onClick={() => setOpen(false)}
-                    className="flex items-center justify-between px-5 py-4 text-base font-semibold text-navy border-b border-slate-100 hover:bg-slate-50"
-                  >
-                    {l.label}
-                    <span className="material-symbols-outlined text-lg text-slate-400">chevron_right</span>
-                  </a>
-                </li>
+            <div className="flex-1 overflow-y-auto px-5 pb-6">
+              {groups.map((g) => (
+                <section key={g.key} aria-label={name(g.key)} className="pt-6">
+                  <h2 className="flex items-center justify-between text-lg font-bold text-ink">{name(g.key)}{badge(g.key)}</h2>
+                  <ul className="mt-2">
+                    {g.items.map((s) => (
+                      <li key={s.id}>
+                        <a href={serviceHref(s, isEn)} onClick={() => setOpen(false)} className="flex min-h-11 items-center justify-between gap-3 border-b border-line text-[15px] font-medium text-ink">
+                          {isEn ? s.en : s.ko}
+                          {s.koTry && <span className="text-xs font-semibold text-free-ink">{isEn ? s.enTry : s.koTry}</span>}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               ))}
-            </ul>
+              <ul className="mt-6">
+                {[{ href: `${p}/makeup/#price`, label: isEn ? 'Pricing' : '가격' }, { href: `${p}/about/`, label: isEn ? 'About' : '소개' }].map((l) => (
+                  <li key={l.href}><a href={l.href} onClick={() => setOpen(false)} className="flex min-h-11 items-center text-[15px] font-semibold text-ink">{l.label}</a></li>
+                ))}
+              </ul>
+            </div>
             <div className="p-4 border-t border-slate-200 space-y-3">
               <SiteShareButton variant="drawer" />
               <button
