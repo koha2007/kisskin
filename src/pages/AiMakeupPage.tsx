@@ -228,7 +228,7 @@ export default function AiMakeupPage() {
                 ))}
               </ul>
               <div className="mt-3 grid grid-cols-2 gap-2">
-                <a href="#looks" className="flex items-center justify-center rounded-full bg-accent-ink py-3.5 text-sm font-bold text-white">{T.pickCta}</a>
+                <a href="#looks" className="flex items-center justify-center rounded-full bg-primary py-3.5 text-sm font-bold text-ink">{T.pickCta}</a>
                 <a href="#price" className="flex items-center justify-center rounded-full border border-ink bg-white py-3.5 text-sm font-bold">{T.priceCta}</a>
               </div>
               <p className="mt-2 text-center text-[11px] text-slate-500">{T.noSub}</p>
@@ -252,9 +252,9 @@ export default function AiMakeupPage() {
                   <button key={s.id} type="button" role={mode === 'one' ? 'radio' : 'checkbox'} aria-checked={on} onClick={() => pick(s.id)} className={`block border-2 bg-white text-left transition-colors ${on ? 'border-primary' : 'border-transparent ring-1 ring-slate-200 hover:ring-navy'}`}>
                     <span className="relative block aspect-[4/5] overflow-hidden bg-cream md:aspect-square">
                       <img src={LOOK_HERO[s.id].after} alt={isEn ? `${s.subEn} makeup, AI-generated model` : `${s.nameKo}, AI 생성 모델`} loading="lazy" className="h-full w-full object-cover object-[50%_26%]" />
-                      {mode === 'five' && order >= 0 ? <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-[13px] font-extrabold text-white md:right-3 md:top-3">{order + 1}</span>
+                      {mode === 'five' && order >= 0 ? <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-[13px] font-extrabold text-ink md:right-3 md:top-3">{order + 1}</span>
                         : mode === 'five' ? <span className="absolute right-1.5 top-1.5 h-6 w-6 rounded-full border-2 border-white bg-navy/25 md:right-3 md:top-3" />
-                        : on && <span className="material-symbols-outlined absolute right-1.5 top-1.5 rounded-full bg-primary p-0.5 text-[16px] text-white md:right-3 md:top-3" style={{ fontVariationSettings: "'FILL' 1" }}>check</span>}
+                        : on && <span className="material-symbols-outlined absolute right-1.5 top-1.5 rounded-full bg-primary p-0.5 text-[16px] text-ink md:right-3 md:top-3" style={{ fontVariationSettings: "'FILL' 1" }}>check</span>}
                     </span>
                     <span className="block p-2 md:p-4">
                       <span className={`block text-[13px] font-extrabold leading-tight md:text-lg break-keep ${on ? 'text-primary-dark' : ''}`}>{isEn ? s.subEn : s.nameKo}</span>
@@ -310,18 +310,18 @@ export default function AiMakeupPage() {
                   )}
                   {loggedIn === false ? (
                     <>
-                      <button type="button" disabled={!photo} onClick={() => void generate()} className={`${btn} bg-primary text-white`}>{T.loginMake}</button>
+                      <button type="button" disabled={!photo} onClick={() => void generate()} className={`${btn} bg-primary text-ink`}>{T.loginMake}</button>
                       <p className="text-center text-[11px] text-white/70 break-keep">{T.loginNote}</p>
                     </>
                   ) : none ? (
-                    <button type="button" disabled={paying} onClick={() => void buy(STARTER)} className={`${btn} bg-primary text-white`}>{T.buy5}</button>
+                    <button type="button" disabled={paying} onClick={() => void buy(STARTER)} className={`${btn} bg-primary text-ink`}>{T.buy5}</button>
                   ) : free && freeLeft > 0 && credits > 0 ? (
                     <div className="grid grid-cols-2 gap-2">
-                      <button type="button" disabled={!photo} onClick={() => void generate('free')} className={`${btn} bg-primary text-white`}>{T.useFree}</button>
+                      <button type="button" disabled={!photo} onClick={() => void generate('free')} className={`${btn} bg-primary text-ink`}>{T.useFree}</button>
                       <button type="button" disabled={!photo} onClick={() => void generate('credit')} className={`${btn} bg-white text-navy`}>{T.useCredit}</button>
                     </div>
                   ) : (
-                    <button type="button" disabled={!photo} onClick={() => void generate(free ? (freeLeft > 0 ? 'free' : 'credit') : undefined)} className={`${btn} bg-primary text-white`}>{free ? (freeLeft > 0 ? T.makeFree : T.makeCredit) : T.make}</button>
+                    <button type="button" disabled={!photo} onClick={() => void generate(free ? (freeLeft > 0 ? 'free' : 'credit') : undefined)} className={`${btn} bg-primary text-ink`}>{free ? (freeLeft > 0 ? T.makeFree : T.makeCredit) : T.make}</button>
                   )}
                   {free && <p className="text-center text-[11px] text-white/70">{T.counts(freeLeft, credits)}</p>}
                   {!photo && <p className="text-center text-[11px] text-white/60 break-keep">{T.photoTip}</p>}
@@ -335,7 +335,7 @@ export default function AiMakeupPage() {
             <div className="mx-auto mt-6 max-w-xl">
               <h3 className="mb-3 text-base font-extrabold">{T.shop}</h3>
               <ResultGrid>
-                {lookProducts(look).map((p, i) => <ProductGridCard key={p.searchKeywords} item={p} accent="#b01a5c" pageType="makeup" pageSlug={`makeup-${look}`} slot={i + 1} />)}
+                {lookProducts(look).map((p, i) => <ProductGridCard key={p.searchKeywords} item={p} accent="#c4177c" pageType="makeup" pageSlug={`makeup-${look}`} slot={i + 1} />)}
               </ResultGrid>
               <p className="mt-3 text-center text-[11px] text-slate-500">{T.shopNote}</p>
               <AffiliateDisclosure className="mt-1 text-center" />
@@ -357,7 +357,7 @@ export default function AiMakeupPage() {
               <h2 className="text-xl font-extrabold">{T.nineTitle}</h2>
               <p className="mt-1 text-sm text-slate-600 break-keep">{T.nineDesc}</p>
             </div>
-            <button type="button" onClick={goNine} className="w-full rounded-full bg-accent-ink px-5 py-3.5 text-sm font-bold text-white sm:w-auto">{T.nineBtn}</button>
+            <button type="button" onClick={goNine} className="w-full rounded-full bg-primary px-5 py-3.5 text-sm font-bold text-ink sm:w-auto">{T.nineBtn}</button>
           </div>
 
           <div id="price" className="mt-14 scroll-mt-20">
@@ -372,8 +372,8 @@ export default function AiMakeupPage() {
                   <ul className="mb-4 mt-4 space-y-1.5 text-sm">{r.i.map((t) => <li key={t} className="break-keep">· {t}</li>)}</ul>
                   <div className="mt-auto">
                     {i === 0 && <button type="button" onClick={() => changeMode('one', 'looks')} className="block w-full rounded-full border border-navy py-3 text-center text-sm font-bold">{T.pickCta}</button>}
-                    {i === 1 && <button type="button" onClick={() => changeMode('five', 'looks')} className="w-full rounded-full bg-primary py-3 text-sm font-bold text-white">{T.pick5}</button>}
-                    {i === 2 && <button type="button" onClick={() => changeMode('nine', 'nine')} className="w-full rounded-full bg-primary py-3 text-sm font-bold text-white">{T.nineBtn}</button>}
+                    {i === 1 && <button type="button" onClick={() => changeMode('five', 'looks')} className="w-full rounded-full bg-primary py-3 text-sm font-bold text-ink">{T.pick5}</button>}
+                    {i === 2 && <button type="button" onClick={() => changeMode('nine', 'nine')} className="w-full rounded-full bg-primary py-3 text-sm font-bold text-ink">{T.nineBtn}</button>}
                   </div>
                 </div>
               ))}

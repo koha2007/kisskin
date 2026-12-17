@@ -570,7 +570,7 @@ export default function MakeupResult({ styleId, beforeSrc, afterSrc, usage, onRe
                     />
                     {!done && <span className="absolute inset-0 opacity-55 mix-blend-soft-light" style={{ background: s.mood }} />}
                     {!done && <span className="absolute inset-0 flex items-center justify-center"><span className="material-symbols-outlined text-[22px] text-white/90" style={{ fontVariationSettings: "'FILL' 1" }}>lock</span></span>}
-                    {done && <span className="absolute right-1 top-1 rounded-full px-1.5 py-0.5 text-[9px] font-extrabold" style={{ background: PRIMARY }}>{isEn ? 'Done' : '완성'}</span>}
+                    {done && <span className="absolute right-1 top-1 rounded-full px-1.5 py-0.5 text-[9px] font-extrabold text-ink" style={{ background: PRIMARY }}>{isEn ? 'Done' : '완성'}</span>}
                     <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-1 pb-1 pt-3 text-[9.5px] font-extrabold leading-tight">{isEn ? s.subEn : s.nameKo}</span>
                   </span>
                 )
@@ -688,7 +688,7 @@ export default function MakeupResult({ styleId, beforeSrc, afterSrc, usage, onRe
                     type="button"
                     onClick={handleEmail}
                     disabled={emailState === 'sending'}
-                    className="shrink-0 px-4 py-2.5 text-[13px] font-extrabold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+                    className="shrink-0 px-4 py-2.5 text-[13px] font-extrabold text-ink transition-opacity hover:opacity-90 disabled:opacity-50"
                     style={{ background: PRIMARY }}
                   >
                     {emailState === 'sending' ? (isEn ? 'Sending…' : '전송 중…') : (isEn ? 'Send' : '보내기')}

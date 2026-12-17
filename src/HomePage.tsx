@@ -45,7 +45,7 @@ function HomePage() {
         .animate-fade-in-up-delay { animation: fadeInUp 0.8s ease-out 0.2s forwards; opacity: 0; }
         .animate-fade-in-up-delay2 { animation: fadeInUp 0.8s ease-out 0.4s forwards; opacity: 0; }
         .shimmer-text {
-          background: linear-gradient(90deg, #d6246e, #e0a63c, #d6246e);
+          background: linear-gradient(90deg, #ef4da0, #e0a63c, #ef4da0);
           background-size: 200% auto;
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;

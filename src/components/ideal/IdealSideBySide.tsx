@@ -137,13 +137,13 @@ export default function IdealSideBySide({ isEn, code, g, place, name, hideSample
             </div>
           )}
           {!solo && <label className="flex items-start gap-2 text-[13px] leading-snug text-white/85 break-keep">
-            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#d6246e]" />
+            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#ef4da0]" />
             <span>{isEn ? 'This is a photo of me (not someone else), and I am 14 or older. The other person is a fictional AI character.' : '내 사진이에요(다른 사람 사진 X), 만 14세 이상이에요. 옆 사람은 AI 가상 인물이에요.'}</span>
           </label>}
           <button type="button" disabled={(!solo && (!photo || !agree)) || busy} onClick={() => run(false)} className="min-h-[48px] rounded-full border border-white px-5 text-[15px] font-extrabold disabled:opacity-40">
             {busy && !st.hd ? (isEn ? 'Making… (up to 1 min)' : '만드는 중… (최대 1분)') : (isEn ? 'Free preview (low-res)' : '무료 맛보기 (저화질)')}
           </button>
-          <button type="button" disabled={(!solo && (!photo || !agree)) || busy} onClick={() => run(true)} className="min-h-[48px] rounded-full px-5 text-[15px] font-extrabold text-white disabled:opacity-40" style={{ background: '#d6246e' }}>
+          <button type="button" disabled={(!solo && (!photo || !agree)) || busy} onClick={() => run(true)} className="min-h-[48px] rounded-full px-5 text-[15px] font-extrabold text-ink disabled:opacity-40" style={{ background: '#ef4da0' }}>
             {busy && st.hd ? (isEn ? 'Making HD… (up to 1 min)' : '고화질 만드는 중… (최대 1분)') : (isEn ? 'Get HD · 1 credit' : '고화질로 받기 · 크레딧 1개')}
           </button>
           <p className="text-[11px] leading-snug text-white/60 break-keep">{solo ? (isEn ? 'A fictional AI person — not anyone real. Every result carries an "AI-generated" label.' : 'AI가 만든 가상 인물이에요(실존 인물 아님). 결과에는 "AI 생성" 표시가 들어가요.') : (isEn ? 'Your selfie is sent to the AI only to make this photo and is not stored. Every result carries an "AI-generated" label.' : '셀카는 이 사진을 만드는 데만 AI로 보내고 저장하지 않아요. 결과에는 "AI 생성" 표시가 들어가요.')}</p>
@@ -162,7 +162,7 @@ export default function IdealSideBySide({ isEn, code, g, place, name, hideSample
           <img src={st.image} alt={solo ? (isEn ? 'Your ideal type in a studio photo, AI-generated fictional person' : '스튜디오 컷 이상형, AI 생성 가상 인물') : (isEn ? 'You and your ideal type, AI-generated' : '이상형 옆에 선 나, AI 생성')} className="mx-auto w-full max-w-[420px] rounded-2xl" />
           <figcaption className="mt-3 flex flex-wrap justify-center gap-2">
             <button type="button" onClick={() => void save()} className="min-h-[44px] rounded-full bg-white px-5 text-[14px] font-extrabold text-navy">{isEn ? 'Save / share' : '저장·공유'}</button>
-            {!st.hd && <button type="button" onClick={() => run(true)} className="min-h-[44px] rounded-full px-5 text-[14px] font-extrabold text-white" style={{ background: '#d6246e' }}>{isEn ? 'Get it in HD · 1 credit' : '고화질로 받기 · 크레딧 1개'}</button>}
+            {!st.hd && <button type="button" onClick={() => run(true)} className="min-h-[44px] rounded-full px-5 text-[14px] font-extrabold text-ink" style={{ background: '#ef4da0' }}>{isEn ? 'Get it in HD · 1 credit' : '고화질로 받기 · 크레딧 1개'}</button>}
           </figcaption>
         </figure>
       )}

@@ -48,8 +48,8 @@
 }
 
 .legal-lang:hover {
-  border-color: #d6246e;
-  color: #d6246e;
+  border-color: #ef4da0;
+  color: #c4177c;
 }
 
 .legal-content {
@@ -97,7 +97,7 @@
 }
 
 .legal-content a {
-  color: #b01a5c;
+  color: #c4177c;
   text-decoration: underline;
   cursor: pointer;
 }
@@ -132,7 +132,7 @@
 }
 
 .legal-link {
-  color: #b01a5c;
+  color: #c4177c;
   text-decoration: underline;
   cursor: pointer;
 }

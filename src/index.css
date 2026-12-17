@@ -47,17 +47,18 @@
 
 @theme {
   /* ── 2026-12-13 리디자인 토큰 (docs/redesign-benchmark.md) ──────────────────
-     잉크 #18141A · 포인트 핑크 #D6246E · 연핑크 #FBF3F6.
+     잉크 #18141A · 포인트 핑크 #ef4da0 · 연핑크 #FDF2F8. (포인트 = 로고 핑크, 12/17 운영자 통일)
+     ⚠ 로고 핑크 위 흰 글자 3.37:1 → 핑크 바탕 글자는 잉크(5.4:1), 흰 바탕의 작은 핑크 글자는 accent-ink #C4177C.
      기존 이름(navy·primary·slate·blush·cream)은 **값만** 새 팔레트로 바꿨다 → tsx 수백 곳의
      `text-navy`·`bg-primary` 가 손대지 않아도 따라온다. 되돌릴 땐 이 블록만 git 원복.
-     대비(흰 바탕): ink 18.2 · accent 4.84 · accent-ink 6.67(연핑크 위 6.12) · muted 5.53 */
+     대비(흰 바탕): ink 18.2 · accent 3.37(글자 금지) · accent-ink 5.58 · muted 5.53 */
   --color-ink: #18141a;
   --color-ink-soft: #3a333d;
   --color-muted: #6e6670;
   --color-line: #ebe4e8;
-  --color-accent: #d6246e;
-  --color-accent-ink: #b01a5c;
-  --color-accent-soft: #fbf3f6;
+  --color-accent: #ef4da0;
+  --color-accent-ink: #c4177c;
+  --color-accent-soft: #fdf2f8;
   --color-surface: #ffffff;
   /* 무료 표시 전용 초록 — PriceBadge 에서만. 글자/바탕 7:1 이상 */
   --color-free-soft: #dcf5e6;
@@ -70,24 +71,24 @@
   --color-slate-700: #3a333d;
   --color-slate-800: #262028;
   --color-slate-900: #18141a;
-  --color-primary: #d6246e;
-  --color-primary-dark: #b01a5c;
-  /* 잉크 위 액센트 글자 — 6.27:1 */
-  --color-primary-on-dark: #ef6aa0;
+  --color-primary: #ef4da0;
+  --color-primary-dark: #c4177c;
+  /* 잉크 위 액센트 글자 — 5.41:1 */
+  --color-primary-on-dark: #ef4da0;
   --color-background-light: #ffffff;
   --color-background-dark: #18141a;
   --color-cream: #faf7f8;
-  --color-blush: #fbf3f6;
+  --color-blush: #fdf2f8;
   --color-navy: #18141a;
   --color-navy-mid: #262028;
   --color-navy-light: #3a333d;
-  --color-tool-ai: #d6246e;
+  --color-tool-ai: #ef4da0;
   --color-tool-mbti: #18141a;
   --color-tool-pc: #18141a;
   --color-tool-face: #18141a;
   --color-tool-perfume: #18141a;
   --color-tool-guide: #18141a;
-  --color-tool-ai-ink: #b01a5c;
+  --color-tool-ai-ink: #c4177c;
   --color-tool-mbti-ink: #18141a;
   --color-tool-pc-ink: #18141a;
   --color-tool-face-ink: #18141a;
@@ -121,13 +122,13 @@
 
 /* 무료 도구 본문 — 힐다 팔레트. pages/+Layout.tsx 가 /tools/* 에만 씌운다. */
 .palette-hilda {
-  --color-primary: #d6246e;
-  --color-primary-dark: #b01a5c;
-  --color-primary-on-dark: #ef6aa0;
+  --color-primary: #ef4da0;
+  --color-primary-dark: #c4177c;
+  --color-primary-on-dark: #ef4da0;
   --color-background-light: #ffffff;
   --color-background-dark: #18141a;
   --color-cream: #faf7f8;
-  --color-blush: #fbf3f6;
+  --color-blush: #fdf2f8;
   --color-navy: #18141a;
   --color-navy-mid: #262028;
   --color-navy-light: #3a333d;
@@ -136,13 +137,13 @@
 /* 힐다 영역 안에서도 네비·푸터는 브랜드 색이어야 한다 —
    상단 바가 페이지마다 다른 색이면 같은 사이트로 안 읽힌다. */
 .palette-brand {
-  --color-primary: #d6246e;
-  --color-primary-dark: #b01a5c;
-  --color-primary-on-dark: #ef6aa0;
+  --color-primary: #ef4da0;
+  --color-primary-dark: #c4177c;
+  --color-primary-on-dark: #ef4da0;
   --color-background-light: #ffffff;
   --color-background-dark: #18141a;
   --color-cream: #faf7f8;
-  --color-blush: #fbf3f6;
+  --color-blush: #fdf2f8;
   --color-navy: #18141a;
   --color-navy-mid: #262028;
   --color-navy-light: #3a333d;

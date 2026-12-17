@@ -15,7 +15,7 @@ const C = {
   navy: '#18141a',
   muted: '#6e6670',
   line: 'rgba(24,20,26,0.16)',
-  primary: '#d6246e',
+  primary: '#ef4da0',
   sage: '#2f6b3f',
 } as const
 const RAD = '4px'
@@ -29,7 +29,7 @@ const h2: React.CSSProperties = { fontSize: '15px', fontWeight: 700, color: C.na
 const btn = (primary: boolean): React.CSSProperties => ({
   flex: 1, minWidth: '140px', padding: '12px 14px', borderRadius: RAD, fontSize: '14px', fontWeight: 700, textDecoration: 'none',
   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
-  background: primary ? C.primary : '#fff', color: primary ? '#fff' : C.navy, border: primary ? 'none' : `1px solid ${C.line}`,
+  background: primary ? C.primary : '#fff', color: C.navy, border: primary ? 'none' : `1px solid ${C.line}`,
 })
 
 export default function CreditsPage() {

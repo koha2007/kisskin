@@ -17,7 +17,7 @@ export interface ReviewCategoryMeta {
 }
 
 export const REVIEW_CATEGORIES: ReviewCategoryMeta[] = [
-  { code: 'lip', koLabel: '립 제품', enLabel: 'Lip', emoji: '💋', color: '#d6246e' },
+  { code: 'lip', koLabel: '립 제품', enLabel: 'Lip', emoji: '💋', color: '#c4177c' },
   { code: 'base', koLabel: '베이스', enLabel: 'Base', emoji: '✨', color: '#c79340' },
   { code: 'eye', koLabel: '아이 제품', enLabel: 'Eye', emoji: '👁️', color: '#8e6e9e' },
   { code: 'skincare', koLabel: '스킨케어', enLabel: 'Skincare', emoji: '💧', color: '#4e9fa6' },

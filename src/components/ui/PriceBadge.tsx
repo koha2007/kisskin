@@ -7,7 +7,7 @@ const base = 'inline-flex h-6 items-center gap-1 whitespace-nowrap rounded-full 
 export function PriceBadge({ kind, isEn, credits = 1, className = '' }: Props) {
   if (kind === 'free') return <span className={`${base} bg-free-soft text-free-ink ${className}`}>{isEn ? 'Free' : '무료'}</span>
   return (
-    <span className={`${base} bg-accent-ink text-white ${className}`}>
+    <span className={`${base} bg-primary text-ink ${className}`}>
       <span className="material-symbols-outlined !text-[14px] leading-none" aria-hidden="true">toll</span>
       {isEn ? `${credits} credit${credits > 1 ? 's' : ''}` : `크레딧 ${credits}`}
     </span>

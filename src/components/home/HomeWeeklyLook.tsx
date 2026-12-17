@@ -8,7 +8,7 @@ import CARDS from '../../lib/home/latestCards.json'
 import { LOOK_HERO } from '../../lib/makeup/lookImages'
 import { trackEvent } from '../../lib/analytics'
 
-const PINK = '#d6246e'
+const PINK = '#ef4da0'
 /** 새 소식의 신제품은 메이크업 제품을 먼저 고른다. 최근 글에 없으면 가장 최신 글. */
 const MAKEUP_CATEGORIES = ['lip', 'eye', 'cheek', 'base']
 

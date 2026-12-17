@@ -11,7 +11,7 @@
 //
 // IMPORTANT: this is shell-only — question content, option counts and scoring stay in each page.
 
-const PRIMARY = '#d6246e'
+const PRIMARY = '#ef4da0'
 
 export interface QuizOptionView {
   key: string | number
@@ -92,7 +92,7 @@ export function QuizScreen({
       >
         <div className="border border-navy/20 bg-cream p-5 text-left md:p-7">
           {questionTag && (
-            <p className="t-eyebrow mb-2" style={{ color: accent }}>{questionTag}</p>
+            <p className="t-eyebrow mb-2" style={{ color: accent === PRIMARY ? '#c4177c' : accent }}>{questionTag}</p>
           )}
           <h2 className="t-h2 text-navy">{question}</h2>
           {description && <p className="t-caption mt-2 text-slate-600">{description}</p>}

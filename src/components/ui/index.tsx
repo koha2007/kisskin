@@ -9,8 +9,8 @@ type Size = 'md' | 'lg'
 const base =
   'inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 disabled:opacity-50'
 const variants: Record<Variant, string> = {
-  primary: 'bg-accent-ink text-white hover:bg-ink',
-  accent: 'bg-accent-ink text-white hover:bg-ink',
+  primary: 'bg-primary text-ink hover:bg-ink hover:text-white',
+  accent: 'bg-primary text-ink hover:bg-ink hover:text-white',
   secondary: 'border border-ink text-ink bg-white hover:bg-accent-soft',
   ghost: 'text-ink underline underline-offset-4 decoration-1 hover:text-accent-ink',
 }

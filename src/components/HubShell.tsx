@@ -298,7 +298,7 @@ export default function HubShell({
             </p>
             <a
               href={isEn ? '/en/' : '/analysis/'}
-              className="inline-flex items-center gap-2 rounded-full bg-primary-dark hover:brightness-90 text-white px-7 py-3.5 text-sm md:text-base font-bold transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-primary hover:brightness-95 text-ink px-7 py-3.5 text-sm md:text-base font-bold transition-colors"
             >
               {isEn ? 'Start AI Makeup' : 'AI 메이크업 시작'}
               <span className="material-symbols-outlined text-base">arrow_forward</span>

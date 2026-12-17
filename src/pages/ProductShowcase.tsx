@@ -69,7 +69,7 @@ export default function ProductShowcase({ slug }: Props) {
 
         {/* Brand + name */}
         <div>
-          <div className="text-[13px] font-bold uppercase tracking-[0.15em] text-primary">{item.brand}</div>
+          <div className="text-[13px] font-bold uppercase tracking-[0.15em] text-primary-dark">{item.brand}</div>
           <h1 className="mt-1.5 font-serif text-[26px] md:text-[34px] font-semibold leading-tight text-navy tracking-tight">
             {item.name}
           </h1>
@@ -327,7 +327,7 @@ export default function ProductShowcase({ slug }: Props) {
                       )}
                     </div>
                     <div className="p-3">
-                      <div className="text-[11px] font-bold uppercase tracking-wide text-primary truncate">{r.brand}</div>
+                      <div className="text-[11px] font-bold uppercase tracking-wide text-primary-dark truncate">{r.brand}</div>
                       <h3 className="text-[13px] font-semibold leading-snug text-navy line-clamp-2 group-hover:text-primary transition-colors">
                         {r.name}
                       </h3>

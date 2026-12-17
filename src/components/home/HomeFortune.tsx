@@ -66,7 +66,7 @@ export default function HomeFortune({ isEn }: { isEn: boolean }) {
           {sel(isEn ? 'Birth hour (optional)' : '태어난 시 (몰라도 돼요)', b.h, (h) => setB({ ...b, h }), HOURS, (o) => hourLabel(o, isEn), 'col-span-3 md:col-span-1')}
         </div>
         <button type="button" onClick={go} disabled={!ready}
-          className="mt-3 flex w-full items-center justify-center gap-1.5 bg-primary-dark py-4 text-base font-bold text-white hover:bg-primary disabled:opacity-60 transition-colors">
+          className="mt-3 flex w-full items-center justify-center gap-1.5 bg-primary py-4 text-base font-bold text-ink hover:brightness-95 disabled:opacity-60 transition-colors">
           {isEn ? 'See today’s fortune' : '오늘의 운세 보기'}<span className="material-symbols-outlined text-lg">arrow_forward</span>
         </button>
         <p className="mt-2 text-center text-[11px] text-white/50">{isEn ? 'Your birth date never leaves this device.' : '생년월일은 이 기기 밖으로 나가지 않아요.'}</p>

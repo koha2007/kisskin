@@ -83,7 +83,7 @@ export default function ProductBuyButtons({
         onClick={() =>
           trackAffiliateClick({ merchant: 'coupang', category: trackCategory, pageType, pageSlug })
         }
-        className="inline-flex items-center gap-1.5 rounded-md bg-primary-dark hover:brightness-90 px-4 py-2 text-sm font-bold text-white transition-[filter]"
+        className="inline-flex items-center gap-1.5 rounded-md bg-primary hover:brightness-95 px-4 py-2 text-sm font-bold text-ink transition-[filter]"
       >
         🛒 {t('recProducts.findProducts')}
         <span className="material-symbols-outlined text-base">arrow_outward</span>

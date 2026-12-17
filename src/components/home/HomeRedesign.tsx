@@ -256,7 +256,7 @@ function Pricing({ isEn, prefix }: { isEn: boolean; prefix: string }) {
       <ul className="grid grid-cols-2 gap-x-2.5 gap-y-4 md:gap-4 lg:grid-cols-4">
         {plans.map((p) => (
           <li key={p.id} className="relative">
-            {p.best && <span className="absolute -top-3 left-4 z-10 md:left-6 rounded-full bg-accent-ink px-3 py-1 text-xs font-semibold text-white">{isEn ? 'Recommended' : '추천'}</span>}
+            {p.best && <span className="absolute -top-3 left-4 z-10 md:left-6 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-ink">{isEn ? 'Recommended' : '추천'}</span>}
             <Card className={`flex h-full flex-col p-4 md:p-6 ${p.best ? 'border-2 !border-ink' : ''}`}>
               <h3 className="text-sm font-semibold text-muted">{p.name}</h3>
               <p className="mt-2 font-heading text-[32px] md:mt-3 md:text-[40px] font-medium leading-none text-ink lining-nums">{p.price}</p>

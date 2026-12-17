@@ -19,7 +19,7 @@ interface Props {
 
 export default function RecommendedProducts({
   items,
-  accentColor = '#d6246e',
+  accentColor = '#ef4da0',
   headingEmoji = '🛍️',
   subtitle,
   pageType,
@@ -187,7 +187,7 @@ export default function RecommendedProducts({
                           pageSlug,
                         })
                       }
-                      className="inline-flex items-center gap-1.5 rounded-md bg-primary-dark hover:brightness-90 px-4 py-2 text-sm font-bold text-white transition-[filter]"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-primary hover:brightness-95 px-4 py-2 text-sm font-bold text-ink transition-[filter]"
                     >
                       🛒 {t('recProducts.findProducts')}
                       <span className="material-symbols-outlined text-base">arrow_outward</span>

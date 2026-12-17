@@ -32,7 +32,7 @@ export default function AboutMakeupAi() {
       <section className="relative py-16 md:py-24 overflow-hidden bg-cream">
         
         <div className="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/70 backdrop-blur-sm border border-primary/25 text-primary text-xs font-bold uppercase tracking-wider mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/70 backdrop-blur-sm border border-primary/25 text-primary-dark text-xs font-bold uppercase tracking-wider mb-6">
             <span className="material-symbols-outlined text-sm">menu_book</span>
             {hero.badge}
           </div>
@@ -51,7 +51,7 @@ export default function AboutMakeupAi() {
           <h2 className="text-sm font-extrabold text-slate-400 uppercase tracking-widest mb-4">{hero.tocLabel}</h2>
           <ol className="grid md:grid-cols-2 gap-y-2 gap-x-6 text-sm">
             {hero.toc.map(([href, label]) => (
-              <li key={href}><a href={href} className="text-primary hover:underline">{label}</a></li>
+              <li key={href}><a href={href} className="text-primary-dark hover:underline">{label}</a></li>
             ))}
           </ol>
         </div>
@@ -164,7 +164,7 @@ function AboutMakeupAiBodyKo({ t }: { t: (key: string) => string }) {
               <span className="material-symbols-outlined text-primary text-5xl mb-4 block" style={{ fontVariationSettings: "'FILL' 1" }}>auto_awesome</span>
               <h2 className="text-2xl md:text-3xl font-extrabold text-navy mb-3">이론은 충분히 이해하셨나요?</h2>
               <p className="text-slate-600 mb-6 max-w-lg mx-auto text-sm md:text-base">직접 본인 얼굴에 6가지 스타일을 시뮬레이션해 보세요. 무엇이 가장 잘 어울리는지 바로 확인할 수 있습니다.</p>
-              <a href="/analysis/" className="bg-primary-dark hover:rounded-full bg-primary-dark transition-colors text-white px-10 py-4 text-lg font-bold inline-flex items-center gap-2">
+              <a href="/analysis/" className="bg-primary rounded-full transition-colors text-ink px-10 py-4 text-lg font-bold inline-flex items-center gap-2">
                 {t('tools.common.aiMakeupStart')}
                 <span className="material-symbols-outlined">arrow_forward</span>
               </a>

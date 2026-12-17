@@ -112,7 +112,7 @@ export default function MakeupStyleSelect({ onConfirm, onBack, isEn = false, ini
 
         {/* 선택 체크 (우상단 동그라미 체크) */}
         {isSel && (
-          <span className="absolute top-1.5 right-1.5 w-5 h-5 flex items-center justify-center text-white" style={{ background: PRIMARY }}>
+          <span className="absolute top-1.5 right-1.5 w-5 h-5 flex items-center justify-center text-ink" style={{ background: PRIMARY }}>
             <span className="material-symbols-outlined text-base" style={{ fontVariationSettings: "'FILL' 1" }}>
               check
             </span>

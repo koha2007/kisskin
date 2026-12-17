@@ -256,9 +256,9 @@ export default function FortuneMakeup() {
                       <img src={lookImg(l.id)} alt={isEn ? `${l.nameEn} makeup` : l.nameKo} loading="lazy"
                         className="h-full w-full origin-[50%_30%] scale-[1.12] object-cover object-[50%_22%] transition-transform duration-500 group-hover:scale-[1.18]" />
                       <span className="absolute left-1.5 top-1.5 md:left-3 md:top-3 h-2.5 w-2.5 md:h-3 md:w-3 rounded-full ring-2 ring-white" style={{ background: l.accent }} aria-hidden="true" />
-                      {mode === 'five' && order >= 0 ? <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary-dark text-[13px] font-extrabold text-white md:right-3 md:top-3">{order + 1}</span>
+                      {mode === 'five' && order >= 0 ? <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-[13px] font-extrabold text-ink md:right-3 md:top-3">{order + 1}</span>
                         : mode === 'five' ? <span className="absolute right-1.5 top-1.5 h-6 w-6 rounded-full border-2 border-white bg-navy/25 md:right-3 md:top-3" />
-                        : on && <span className="material-symbols-outlined absolute right-1.5 top-1.5 md:right-3 md:top-3 rounded-full bg-primary-dark p-0.5 text-[16px] md:text-[20px] text-white" aria-hidden="true">check</span>}
+                        : on && <span className="material-symbols-outlined absolute right-1.5 top-1.5 md:right-3 md:top-3 rounded-full bg-primary p-0.5 text-[16px] md:text-[20px] text-ink" aria-hidden="true">check</span>}
                     </span>
                     <span className="block p-2 md:p-4">
                       <span className={`block text-[13px] md:text-lg font-extrabold leading-tight ${on ? 'text-primary-dark' : ''}`}>{isEn ? l.nameEn : l.fortuneKo}</span>
@@ -334,18 +334,18 @@ export default function FortuneMakeup() {
                   {/* 생성하기 — 9종(MakeupStyleSelect)과 같은 규칙: 둘 다 있으면 두 버튼, 하나면 그것, 없으면 충전 */}
                   {loggedIn === false ? (
                     <>
-                      <button type="button" disabled={!photo} onClick={() => void generate()} className={`${btn} bg-primary-dark text-white hover:bg-primary`}>{T.loginMake}</button>
+                      <button type="button" disabled={!photo} onClick={() => void generate()} className={`${btn} bg-primary text-ink hover:brightness-95`}>{T.loginMake}</button>
                       <p className="text-center text-[11px] text-white/70">{T.loginNote}</p>
                     </>
                   ) : none ? (
                     <button type="button" disabled={paying} onClick={() => void buyFive()} className={`${btn} bg-white text-navy hover:bg-cream`}>{T.topup}</button>
                   ) : free && freeLeft > 0 && credits > 0 ? (
                     <div className="grid grid-cols-2 gap-2">
-                      <button type="button" disabled={!photo} onClick={() => void generate('free')} className={`${btn} bg-primary-dark text-white hover:bg-primary`}>{T.useFree}</button>
-                      <button type="button" disabled={!photo} onClick={() => void generate('credit')} className={`${btn} bg-primary-dark text-white hover:bg-primary`}>{T.useCredit}</button>
+                      <button type="button" disabled={!photo} onClick={() => void generate('free')} className={`${btn} bg-primary text-ink hover:brightness-95`}>{T.useFree}</button>
+                      <button type="button" disabled={!photo} onClick={() => void generate('credit')} className={`${btn} bg-primary text-ink hover:brightness-95`}>{T.useCredit}</button>
                     </div>
                   ) : (
-                    <button type="button" disabled={!photo} onClick={() => void generate(free ? (freeLeft > 0 ? 'free' : 'credit') : undefined)} className={`${btn} bg-primary-dark text-white hover:bg-primary`}>
+                    <button type="button" disabled={!photo} onClick={() => void generate(free ? (freeLeft > 0 ? 'free' : 'credit') : undefined)} className={`${btn} bg-primary text-ink hover:brightness-95`}>
                       {free ? (freeLeft > 0 ? T.makeFree : T.makeCredit) : T.make}<span className="material-symbols-outlined text-base">auto_awesome</span>
                     </button>
                   )}
@@ -425,14 +425,14 @@ function PriceTable({ isEn, onMode, onFifteen, paying }: { isEn: boolean; onMode
       <div className="mt-5 grid gap-3 md:grid-cols-3 md:gap-5">
         {rows.map((r) => (
           <div key={r.n} className={`relative flex flex-col p-5 md:p-6 ${r.best ? 'bg-navy text-white' : 'border border-slate-200 bg-white'}`}>
-            {r.best && <span className="absolute right-4 top-4 bg-primary-dark px-2 py-0.5 text-[10px] font-bold text-white">{isEn ? 'BEST VALUE' : '추천'}</span>}
+            {r.best && <span className="absolute right-4 top-4 bg-primary px-2 py-0.5 text-[10px] font-bold text-ink">{isEn ? 'BEST VALUE' : '추천'}</span>}
             <p className={`text-sm font-extrabold ${r.best ? 'text-primary-on-dark' : 'text-primary-dark'}`}>{r.n}</p>
             <p className="mt-2 text-4xl font-extrabold leading-none tabular-nums">{r.price}</p>
             <p className={`mt-2 text-xs font-semibold ${r.best ? 'text-white/70' : 'text-slate-500'}`}>{r.sub}</p>
             <ul className={`mb-4 mt-4 space-y-1.5 text-sm ${r.best ? 'text-white/90' : 'text-slate-700'}`}>
               {r.items.map((t) => <li key={t} className="flex gap-1.5"><span className={`material-symbols-outlined text-base ${r.best ? 'text-primary-on-dark' : 'text-primary'}`}>check</span>{t}</li>)}
             </ul>
-            <button type="button" onClick={() => onMode(r.mode)} className={`mt-auto w-full py-3 text-sm font-bold ${r.mode === 'one' ? 'border border-navy' : 'bg-primary text-white'}`}>{r.cta}</button>
+            <button type="button" onClick={() => onMode(r.mode)} className={`mt-auto w-full py-3 text-sm font-bold ${r.mode === 'one' ? 'border border-navy' : 'bg-primary text-ink'}`}>{r.cta}</button>
           </div>
         ))}
       </div>
@@ -595,7 +595,7 @@ function NineBox({ isEn, base, photo, lacking, order, loggedIn, free, resume, on
             <>
               <img src={images[id] ?? lookImg(id)} alt="" className={`aspect-[3/4] w-full object-cover object-[50%_28%] ${images[id] ? '' : 'opacity-50'}`} />
               {busy === id && <span className="absolute inset-0 flex items-center justify-center bg-navy/50"><span className="h-6 w-6 animate-spin rounded-full border-2 border-white/40 border-t-white" /></span>}
-              {images[id] && <span className="material-symbols-outlined absolute right-1 top-1 rounded-full bg-primary-dark text-[14px] text-white">{files ? 'download' : 'check'}</span>}
+              {images[id] && <span className="material-symbols-outlined absolute right-1 top-1 rounded-full bg-primary text-[14px] text-ink">{files ? 'download' : 'check'}</span>}
               <span className="absolute inset-x-0 bottom-0 bg-navy/70 px-1 py-0.5 text-center text-[10.5px] font-bold text-white">{isEn ? l.nameEn : l.fortuneKo}</span>
             </>
           )
@@ -630,10 +630,10 @@ function NineBox({ isEn, base, photo, lacking, order, loggedIn, free, resume, on
           )
           : !selfie ? <button type="button" onClick={onPhoto} className={`${btn} bg-navy text-white hover:bg-navy-mid`}>{isEn ? 'Add a selfie to make all 9' : '셀카 올리고 9장 만들기'}</button>
           : loggedIn === false ? <button type="button" onClick={onLogin} className={`${btn} bg-navy text-white hover:bg-navy-mid`}>{isEn ? `Log in to make all 9 — $${LUCKY_PRICE.nine.usd}` : `로그인하고 9장 만들기 — $${LUCKY_PRICE.nine.usd}`}</button>
-          : free && credits >= needed ? <button type="button" onClick={() => void make()} className={`${btn} bg-primary-dark text-white hover:bg-primary`}>{needed === 0
+          : free && credits >= needed ? <button type="button" onClick={() => void make()} className={`${btn} bg-primary text-ink hover:brightness-95`}>{needed === 0
               ? (isEn ? `Finish the last ${left.length} — no extra charge` : `남은 ${left.length}장 이어서 만들기 (추가 차감 없음)`)
               : (isEn ? `Make ${left.length === 9 ? 'all 9' : `the last ${left.length}`} — uses ${needed} of your looks` : `보유 ${needed}장으로 ${left.length === 9 ? '9장 전부' : `남은 ${left.length}장`} 만들기`)}</button>
-          : <button type="button" disabled={paying || waiting} onClick={() => void pay()} className={`${btn} bg-primary-dark text-white hover:bg-primary disabled:opacity-60`}>
+          : <button type="button" disabled={paying || waiting} onClick={() => void pay()} className={`${btn} bg-primary text-ink hover:brightness-95 disabled:opacity-60`}>
               {waiting ? (isEn ? 'Checking your payment…' : '결제 확인 중…') : paying ? '…' : (isEn ? `Make all 9 — $${LUCKY_PRICE.nine.usd}` : `$${LUCKY_PRICE.nine.usd}로 9장 전부 만들기`)}
             </button>}
         <p className="text-center text-[11px] text-slate-500">

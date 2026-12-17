@@ -16,7 +16,8 @@ const HeartCards = lazy(() => import('./HomeGalleryStrip'))
 interface Sample { id: string; ko: string; en: string; after: string; before?: string; /** 그 결과로 바로 여는 주소(없으면 기능 첫 화면) */ q?: string }
 interface Tab { id: string; pos?: string; items: Sample[] }
 
-const paint = (id: string, ko: string, en: string): Sample => ({ id, ko, en, before: '/paint/samples/before.webp?v=20261217', after: `/paint/samples/${id}.webp?v=20261111c`, q: `?d=${id}` })
+// 페인팅만 전후 얼굴 크기·높이가 달랐다 → 얼굴 기준점으로 맞춘 전용 사진(12/17). 헤어·럭키·메이크업은 원래 일치
+const paint = (id: string, ko: string, en: string): Sample => ({ id, ko, en, before: '/paint/compare/before.webp?v=20261217b', after: `/paint/compare/${id}.webp?v=20261217b`, q: `?d=${id}` })
 const hair = (id: string, ko: string, en: string): Sample => ({ id, ko, en, before: '/hair/model/front.webp', after: `/hair/jj/${id}-front.webp?v=20261111b`, q: `?c=${id}` })
 const lucky = (id: Parameters<typeof luckyLookImg>[0], ko: string, en: string): Sample => ({ id, ko, en, before: LUCKY_BEFORE_IMG, after: luckyLookImg(id), q: `?look=${id}` })
 const makeup = (id: keyof typeof LOOK_HERO, ko: string, en: string): Sample => ({ id, ko, en, ...LOOK_HERO[id], q: `?look=${id}` })

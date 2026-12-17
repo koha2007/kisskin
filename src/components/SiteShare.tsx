@@ -266,7 +266,7 @@ export function SiteShareBand() {
             <button
               type="button"
               onClick={() => { void a.nativeShare(url) }}
-              className="w-full sm:w-auto mb-3 inline-flex items-center justify-center gap-2 bg-primary-dark hover:bg-primary-dark text-white px-6 py-3 rounded-full text-sm font-bold"
+              className="w-full sm:w-auto mb-3 inline-flex items-center justify-center gap-2 bg-primary hover:brightness-95 text-ink px-6 py-3 rounded-full text-sm font-bold"
             >
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">ios_share</span>
               {isEn ? 'Share with a friend' : '친구에게 공유하기'}

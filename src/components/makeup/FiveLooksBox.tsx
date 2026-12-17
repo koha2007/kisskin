@@ -275,7 +275,7 @@ export default function FiveLooksBox({ storeKey, isEn, base, photo, picked, look
             <>
               <img src={image ?? l.img} alt={image ? l.name : ''} className={`aspect-[3/4] w-full object-cover object-[50%_26%] ${image ? '' : 'opacity-60'}`} />
               {working.includes(l.id) && <span className="absolute inset-0 flex items-center justify-center bg-navy/50"><span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" /></span>}
-              {files && <span className="material-symbols-outlined absolute right-0.5 top-0.5 rounded-full bg-primary-dark text-[13px] text-white">download</span>}
+              {files && <span className="material-symbols-outlined absolute right-0.5 top-0.5 rounded-full bg-primary text-[13px] text-ink">download</span>}
               <span className="absolute inset-x-0 bottom-0 truncate bg-navy/75 px-0.5 py-0.5 text-center text-[9.5px] font-bold">{l.name}</span>
             </>
           ) : (
@@ -299,7 +299,7 @@ export default function FiveLooksBox({ storeKey, isEn, base, photo, picked, look
           <p className="bg-white/10 py-4 text-center text-sm font-bold">{isEn ? 'Payment done. Checking your looks…' : '결제 확인 중… 들어오면 바로 만들어요'}</p>
         ) : done ? (
           <>
-            <button type="button" onClick={() => void saveAll()} disabled={!files} className={`${btn} bg-primary text-white`}>{files ? (isEn ? 'Save all 5 images' : '5장 모두 저장') : (isEn ? 'Preparing images…' : '저장 이미지 준비 중…')}</button>
+            <button type="button" onClick={() => void saveAll()} disabled={!files} className={`${btn} bg-primary text-ink`}>{files ? (isEn ? 'Save all 5 images' : '5장 모두 저장') : (isEn ? 'Preparing images…' : '저장 이미지 준비 중…')}</button>
             <button type="button" onClick={() => void sendMail()} disabled={!singles || mail === 'sending' || mail === 'sent'} className={`${btn} border border-white/40 text-white`}>
               <span className="material-symbols-outlined text-base">mail</span>
               {mail === 'sending' ? (isEn ? 'Sending…' : '보내는 중…') : mail === 'sent' ? (isEn ? `Sent to ${mailTo}` : `${mailTo} 로 보냈어요`) : (isEn ? 'Email all 5 to me' : '내 메일로 5장 받기')}
@@ -330,17 +330,17 @@ export default function FiveLooksBox({ storeKey, isEn, base, photo, picked, look
               </div>
             )}
             {loggedIn === false ? (
-              <button type="button" disabled={!selfie} onClick={() => void goLogin()} className={`${btn} bg-primary text-white`}>{isEn ? 'Log in to make all 5' : '로그인하고 5장 만들기'}</button>
+              <button type="button" disabled={!selfie} onClick={() => void goLogin()} className={`${btn} bg-primary text-ink`}>{isEn ? 'Log in to make all 5' : '로그인하고 5장 만들기'}</button>
             ) : !free ? (
-              <button type="button" disabled className={`${btn} bg-primary text-white`}>{isEn ? 'Checking your looks…' : '보유 장수 확인 중…'}</button>
+              <button type="button" disabled className={`${btn} bg-primary text-ink`}>{isEn ? 'Checking your looks…' : '보유 장수 확인 중…'}</button>
             ) : enough ? (
-              <button type="button" disabled={!selfie} onClick={() => void make()} className={`${btn} bg-primary text-white`}>
+              <button type="button" disabled={!selfie} onClick={() => void make()} className={`${btn} bg-primary text-ink`}>
                 {started
                   ? (isEn ? `Finish the last ${unfinished.length}${needed === 0 ? ' — no extra charge' : ''}` : `남은 ${unfinished.length}장 이어서 만들기${needed === 0 ? ' (추가 차감 없음)' : ''}`)
                   : (isEn ? 'Make all 5 — uses 5 of your looks' : '보유 5장으로 5장 만들기')}
               </button>
             ) : (
-              <button type="button" disabled={!selfie || paying} onClick={() => void buy()} className={`${btn} bg-primary text-white`}>{paying ? '…' : (isEn ? 'Buy & make all 5 · $2.99' : '5장 구매하고 만들기 · $2.99')}</button>
+              <button type="button" disabled={!selfie || paying} onClick={() => void buy()} className={`${btn} bg-primary text-ink`}>{paying ? '…' : (isEn ? 'Buy & make all 5 · $2.99' : '5장 구매하고 만들기 · $2.99')}</button>
             )}
             {free && <p className="text-center text-[11px] text-white/70">{isEn ? `You have ${credits} looks (incl. free credits)` : `보유 ${credits}장 (가입 무료 크레딧 포함)`}</p>}
             {!selfie && <p className="text-center text-[11px] text-white/60 break-keep">{isEn ? 'All 5 use the same selfie. Front-facing, even light works best.' : '5장 모두 같은 셀카로 만들어요. 정면·고른 조명이면 더 잘 나와요.'}</p>}

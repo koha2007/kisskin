@@ -123,7 +123,7 @@ export default function MakeupTopUp({ isEn, onBack, resultSrc, doneStyle, photo,
                 {mine ? (
                   <>
                     <span className="absolute inset-0 rounded-lg" style={{ boxShadow: `inset 0 0 0 3px ${PRIMARY}` }} />
-                    <span className="absolute left-1.5 top-1.5 px-1.5 py-0.5 text-[10px] font-extrabold" style={{ background: PRIMARY }}>
+                    <span className="absolute left-1.5 top-1.5 px-1.5 py-0.5 text-[10px] font-extrabold text-ink" style={{ background: PRIMARY }}>
                       {hasResult ? (isEn ? 'You ✓' : '내 얼굴 ✓') : (isEn ? 'You' : '내 얼굴')}
                     </span>
                   </>
@@ -172,10 +172,10 @@ export default function MakeupTopUp({ isEn, onBack, resultSrc, doneStyle, photo,
                 aria-checked={on}
                 onClick={() => setPlan(id)}
                 className="relative flex items-center gap-3 px-4 py-4 text-left transition-colors"
-                style={{ background: on ? 'rgba(214,36,110,0.12)' : surfaceStyle.background, border: `${on ? 2 : 1}px solid ${on ? PRIMARY : BORDER}` }}
+                style={{ background: on ? 'rgba(239,77,160,0.12)' : surfaceStyle.background, border: `${on ? 2 : 1}px solid ${on ? PRIMARY : BORDER}` }}
               >
                 {id === 'collection' && (
-                  <span className="absolute -top-2.5 left-4 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em]" style={{ background: PRIMARY }}>
+                  <span className="absolute -top-2.5 left-4 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink" style={{ background: PRIMARY }}>
                     {isEn ? 'Best pick' : '추천'}
                   </span>
                 )}
