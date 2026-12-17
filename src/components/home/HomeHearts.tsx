@@ -40,7 +40,7 @@ const TABS: Tab[] = [
   { id: 'job', items: [
     job('astronaut-op', '우주비행사', 'Astronaut'), job('pilot-f', '파일럿', 'Pilot'), job('chef-op', '셰프', 'Chef'), job('archmage-black', '대마법사', 'Archmage'),
     job('kpop-performer-west', 'K-pop 퍼포머', 'K-pop Performer'), job('detective-sea', '탐정', 'Detective'), job('tarot-master-f', '타로 마스터', 'Tarot Master'), job('racer-op', '레이싱 드라이버', 'Racing Driver'),
-    job('firefighter-op', '소방관', 'Firefighter'), job('white-hacker-f', '화이트 해커', 'White Hacker'), job('makeup-artist-f', '메이크업 아티스트', 'Makeup Artist'), job('surgeon-op', '외과 의사', 'Surgeon'),
+    job('firefighter-op', '소방관', 'Firefighter'), job('white-hacker-f', '화이트 해커', 'White Hacker'), job('makeup-artist-f', '메이크업 아티스트', 'Makeup Artist'), job('surgeon-op', '외과의사', 'Surgeon'),
   ] },
   { id: 'ideal-photo', items: [
     ideal('f-golden-photobooth', '포토부스', 'Photo booth'), ideal('m-fox-hanbok', '한복 나들이', 'Hanbok date'), ideal('f-wolf-hongdae', '홍대 밤거리', 'Hongdae at night'), ideal('m-deer-winter', '겨울 데이트', 'Winter date'),

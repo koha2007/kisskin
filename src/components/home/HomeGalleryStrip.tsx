@@ -5,26 +5,17 @@
 // 참여 안내 한 줄(빈 띠로 메인이 비어 보이지 않게). 선물·순위 문구는 아직 넣지 않는다.
 // 2026-12-17 리디자인: HomeHearts 안으로 들어감 — 바깥 여백·큰 제목은 부모가 맡는다.
 // 2026-12-17 운영자: "직업군 카드도 배치, 다양하게 테스트한 걸 사용자들이 보면 좋겠다" → 가로 띠를 모아보기로.
-//   갤러리 카드 + 직업 카드 12장 + 이상형 사진 6장을 섞어서. PC 6칸×2줄(더 보기로 나머지), 모바일은 2줄을 옆으로 넘긴다.
+//   갤러리 카드 + 직업 카드 36장 + 이상형 사진 6장을 섞어서. PC 6칸×2줄(더 보기로 나머지), 모바일은 2줄을 옆으로 넘긴다.
 //   갤러리 카드 = 하트 수·크게 보기, 시험 이미지 = 기능 이름·그 기능으로 이동(하트 없음 — 고객이 올린 것처럼 보이지 않게).
 import { useEffect, useState } from 'react'
 import { trackEvent } from '../../lib/analytics'
 import { fetchGallery, galleryAction, lookLabel, SOURCE_LABEL, thumbFallback, type GalleryPost } from '../../lib/gallery'
-import { JOB_EXAMPLES, jobExampleSrc } from '../../lib/job-card/examples'
+import { JOB_WALL, jobExampleSrc } from '../../lib/job-card/examples'
 import { smImg } from '../../lib/smImage'
 import GalleryLightbox from '../gallery/GalleryLightbox'
 
 interface Test { key: string; img: string; ko: string; en: string; kind: 'job' | 'ideal' }
-const JOB_NAMES: Record<string, [string, string]> = {
-  firefighter: ['소방관', 'Firefighter'], 'white-hacker': ['화이트 해커', 'White Hacker'], 'makeup-artist': ['메이크업 아티스트', 'Makeup Artist'], surgeon: ['외과 의사', 'Surgeon'],
-  'kpop-performer': ['K-pop 퍼포머', 'K-pop Performer'], archmage: ['대마법사', 'Archmage'], pilot: ['파일럿', 'Pilot'], chef: ['셰프', 'Chef'],
-  detective: ['탐정', 'Detective'], racer: ['레이싱 드라이버', 'Racing Driver'], 'tarot-master': ['타로 마스터', 'Tarot Master'], astronaut: ['우주비행사', 'Astronaut'],
-}
-// JOB_NAMES 순서 = 보이는 순서. 위쪽 탭에서 크게 나오지 않는 4장이 앞.
-const JOBS: Test[] = Object.keys(JOB_NAMES).flatMap((id) => {
-  const x = JOB_EXAMPLES.find((j) => j.id === id)
-  return x ? [{ key: `job:${id}`, img: jobExampleSrc(x.file), ko: JOB_NAMES[id][0], en: JOB_NAMES[id][1], kind: 'job' as const }] : []
-})
+const JOBS: Test[] = JOB_WALL.map(([file, ko, en]) => ({ key: `job:${file}`, img: jobExampleSrc(file), ko, en, kind: 'job' }))
 const IDEALS: Test[] = ([
   ['f-wolf-hongdae', '홍대 밤거리', 'Hongdae at night'], ['m-bunny-popup', '팝업 스토어', 'Pop-up store'], ['f-blackcat-amusement', '놀이공원', 'Amusement park'],
   ['m-fox-hanbok', '한복 나들이', 'Hanbok date'], ['m-deer-winter', '겨울 데이트', 'Winter date'], ['f-golden-photobooth', '포토부스', 'Photo booth'],
@@ -39,6 +30,7 @@ function mix(posts: GalleryPost[]): (GalleryPost | Test)[] {
   return out
 }
 const PC_FIRST = 12
+const PC_STEP = 18
 const FRAME = 'aspect-[4/5] w-full rounded-xl object-cover'
 const AI = <span className="absolute right-1.5 top-1.5 rounded-full bg-black/55 px-1.5 py-0.5 text-[10px] font-bold text-white">AI</span>
 
@@ -47,7 +39,7 @@ export default function HomeGalleryStrip({ isEn }: { isEn: boolean }) {
   // 2026-11-17 누르면 크게 보기(갤러리로 이동하지 않고 그 자리에서) + 하트
   const [hearted, setHearted] = useState<string[]>([])
   const [openIdx, setOpenIdx] = useState<number | null>(null)
-  const [more, setMore] = useState(false)
+  const [shown, setShown] = useState(PC_FIRST) // PC 에서만 적용(모바일은 옆으로 넘겨 전부)
   useEffect(() => {
     let off = false
     void fetchGallery({ sort: 'new' }).then((d) => { if (!off) { setAll(d?.posts ?? []); setHearted(d?.hearted ?? []) } })
@@ -73,7 +65,7 @@ export default function HomeGalleryStrip({ isEn }: { isEn: boolean }) {
       </div>
       <ul aria-busy={all === null} className="mt-3 grid auto-cols-[128px] grid-flow-col grid-rows-2 gap-x-2.5 gap-y-3 overflow-x-auto pb-2 -mx-5 px-5 md:mx-0 md:grid-flow-row md:auto-cols-auto md:grid-cols-6 md:grid-rows-none md:gap-x-4 md:gap-y-5 md:overflow-visible md:px-0">
         {items.map((p, i) => {
-          const hide = !more && i >= PC_FIRST ? 'md:hidden' : ''
+          const hide = i >= shown ? 'md:hidden' : ''
           if (!p) return <li key={i} aria-hidden="true"><div className={`${FRAME} bg-white`} /><div className="mt-1.5 h-[34px]" /></li>
           if ('kind' in p) {
             const k = KIND[p.kind]
@@ -106,9 +98,9 @@ export default function HomeGalleryStrip({ isEn }: { isEn: boolean }) {
           )
         })}
       </ul>
-      {!more && items.length > PC_FIRST && (
-        <button type="button" onClick={() => { setMore(true); trackEvent('select_promotion', { creative_slot: 'home_gallery', promotion_id: 'more' }) }} className="mx-auto mt-6 hidden min-h-11 items-center rounded-full border border-ink bg-white px-6 text-[15px] font-semibold hover:bg-accent-soft md:flex">
-          {isEn ? `Show ${items.length - PC_FIRST} more` : `${items.length - PC_FIRST}장 더 보기`}
+      {items.length > shown && (
+        <button type="button" onClick={() => { setShown((n) => n + PC_STEP); trackEvent('select_promotion', { creative_slot: 'home_gallery', promotion_id: 'more' }) }} className="mx-auto mt-6 hidden min-h-11 items-center rounded-full border border-ink bg-white px-6 text-[15px] font-semibold hover:bg-accent-soft md:flex">
+          {isEn ? `Show more (${items.length - shown})` : `더 보기 (${items.length - shown}장)`}
         </button>
       )}
       {openIdx !== null && (
