@@ -306,8 +306,8 @@ export default function ColorFinder() {
             {!photo && <span className="absolute bottom-3 left-3 text-[10.5px] font-semibold text-white drop-shadow">{isEn ? 'Sample model (AI-generated)' : '예시 모델(AI 생성)'}</span>}
             {status === 'ready' && <span className="absolute bottom-3 right-3 rounded-full bg-navy/75 px-2.5 py-1 text-[11px] font-bold text-white">{T.compare}</span>}
             {status === 'loading' && <p className="absolute inset-x-0 bottom-0 bg-navy/80 py-2 text-center text-sm font-bold text-white">{T.loading}</p>}
-            {status === 'noface' && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-navy">{T.noFace}</p>}
-            {status === 'error' && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-navy">{T.engineErr}</p>}
+            {status === 'noface' && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-white">{T.noFace}</p>}
+            {status === 'error' && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-white">{T.engineErr}</p>}
           </div>
 
           {/* 고르기 + 버튼 */}
@@ -491,7 +491,7 @@ function PickSheet({ T, isEn, onClose, onPick, initialHero }: { T: typeof KO; is
           <span className="mr-1 shrink-0 text-[12px] font-extrabold">{T.where}</span>
           {(['lips', 'cheeks', 'eyes'] as Part[]).map((p) => <button key={p} type="button" onClick={() => setHero(p)} className={`flex-1 border py-2 text-[12px] font-extrabold ${hero === p ? 'border-navy bg-navy text-white' : 'border-slate-300'}`}>{T.part[p]}</button>)}
         </div>
-        <button type="button" disabled={!near} onClick={() => near && onPick(near.chip.id, hero)} className="mt-3 w-full bg-primary py-3.5 text-[15px] font-black text-navy disabled:opacity-40">{T.useColor}</button>
+        <button type="button" disabled={!near} onClick={() => near && onPick(near.chip.id, hero)} className="mt-3 w-full bg-primary py-3.5 text-[15px] font-black text-white disabled:opacity-40">{T.useColor}</button>
       </div>
     </div>
   )

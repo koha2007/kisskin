@@ -36,7 +36,7 @@ export default function Head() {
           재신청해서 승인되면 이 한 줄을 되살리고 실제 슬롯을 함께 넣을 것.
           <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5109067049933124" crossOrigin="anonymous" /> */}
       {/* 상단 네비가 bg-navy 라 모바일 브라우저 크롬을 같은 색으로 이어 붙인다.
-          2026-07-23: 브랜드 팔레트를 네이비+핑크로 되돌리면서 #18141a 로 복귀
+          2026-07-23: 브랜드 네이비로 통일 → 2026-12-13 리디자인에서 잉크 #18141a
           (힐다 크림/버밀리언은 /tools/* 본문 전용 — src/index.css 팔레트 2층 구조 참고). */}
       <meta name="theme-color" content="#18141a" />
       <meta name="apple-mobile-web-app-capable" content="yes" />

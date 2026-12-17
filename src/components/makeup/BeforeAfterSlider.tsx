@@ -129,7 +129,7 @@ export default function BeforeAfterSlider({
             onTouchStart={onTouchStartHandle}
           >
             <div className="w-9 h-9 rounded-full bg-white shadow-lg flex items-center justify-center text-navy">
-              <span className="material-symbols-outlined text-lg">unfold_more</span>
+              <span className="material-symbols-outlined rotate-90 text-lg">unfold_more</span>
             </div>
           </div>
         </div>

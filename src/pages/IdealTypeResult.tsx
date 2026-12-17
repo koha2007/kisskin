@@ -128,7 +128,7 @@ export default function IdealTypeResult({ code }: { code: IdealTypeCode }) {
                 <span className="text-[12px] font-bold text-white/70">{isEn ? 'Your makeup for the day you meet them' : '이 사람 만나는 날 내 메이크업'}</span>
                 <strong className="text-[18px] leading-tight">{isEn ? look?.subEn : look?.nameKo}</strong>
                 <span className="text-[13px] leading-snug text-white/80 break-keep">{isEn ? t.lookWhyEn : t.lookWhyKo}</span>
-                <span className="mt-1 text-[13px] font-extrabold" style={{ color: '#d6246e' }}>{isEn ? 'Try it on my selfie →' : '내 셀카로 해 보기 →'}</span>
+                <span className="mt-1 text-[13px] font-extrabold" style={{ color: '#ef6aa0' }}>{isEn ? 'Try it on my selfie →' : '내 셀카로 해 보기 →'}</span>
               </span>
             </a>
           </div>

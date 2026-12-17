@@ -432,7 +432,7 @@ function PriceTable({ isEn, onMode, onFifteen, paying }: { isEn: boolean; onMode
             <ul className={`mb-4 mt-4 space-y-1.5 text-sm ${r.best ? 'text-white/90' : 'text-slate-700'}`}>
               {r.items.map((t) => <li key={t} className="flex gap-1.5"><span className={`material-symbols-outlined text-base ${r.best ? 'text-primary-on-dark' : 'text-primary'}`}>check</span>{t}</li>)}
             </ul>
-            <button type="button" onClick={() => onMode(r.mode)} className={`mt-auto w-full py-3 text-sm font-bold ${r.mode === 'one' ? 'border border-navy' : 'bg-primary text-navy'}`}>{r.cta}</button>
+            <button type="button" onClick={() => onMode(r.mode)} className={`mt-auto w-full py-3 text-sm font-bold ${r.mode === 'one' ? 'border border-navy' : 'bg-primary text-white'}`}>{r.cta}</button>
           </div>
         ))}
       </div>

@@ -20,11 +20,11 @@ import MarketingConsent from '../components/MarketingConsent'
  * 인라인 스타일 덩어리라 Tailwind @theme 이 닿지 않는다. index.css 와 함께 고칠 것.
  */
 const C = {
-  cream: '#f8f6f6',
+  cream: '#faf7f8',
   surface: '#ffffff',
   navy: '#18141a',
-  muted: '#6b6f8c',
-  line: 'rgba(7, 9, 83, 0.16)',
+  muted: '#6e6670',
+  line: 'rgba(24,20,26,0.16)',
   primary: '#d6246e',
   primaryDark: '#b01a5c',
   mustard: '#c79340',

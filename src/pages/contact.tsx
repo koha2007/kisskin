@@ -25,7 +25,7 @@ export default function Contact({ onNavigate }: ContactProps) {
         <div style={{ textAlign: 'center', padding: '20px 0 32px' }}>
           <span className="material-symbols-outlined" style={{ fontSize: 48, color: '#d6246e' }}>mail</span>
           <p style={{ fontSize: 16, color: '#18141a', fontWeight: 600, margin: '12px 0 4px' }}>We'd love to hear from you</p>
-          <p style={{ color: '#6b6f8c', fontSize: 14 }}>Questions, feedback, or support — reach out anytime.</p>
+          <p style={{ color: '#6e6670', fontSize: 14 }}>Questions, feedback, or support — reach out anytime.</p>
         </div>
 
         <h2>General & Support</h2>

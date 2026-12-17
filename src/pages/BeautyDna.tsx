@@ -68,6 +68,7 @@ export default function BeautyDna() {
         <section className="bg-cream border-b border-slate-200">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 md:py-14">
             <SectionHeader
+              level={1}
               eyebrow={isEn ? 'kissinskin · Your own makeup' : 'kissinskin · 나만의 메이크업'}
               title={isEn ? 'I found my makeup' : '나만의 메이크업 찾았다'}
               /* 완성 상태에선 부제(설명문)를 빼고 결과를 바로 보여준다 */

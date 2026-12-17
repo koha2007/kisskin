@@ -64,7 +64,7 @@ export function BeautyRecord({ bare = false }: Props) {
                 padding: '12px 14px',
                 borderRadius: 10,
                 textDecoration: 'none',
-                border: d ? `1px solid ${d.accent}33` : '1px dashed rgba(7,9,83,0.2)',
+                border: d ? `1px solid ${d.accent}33` : '1px dashed rgba(24,20,26,0.2)',
                 background: d ? `${d.accent}0f` : 'transparent',
               }}
             >

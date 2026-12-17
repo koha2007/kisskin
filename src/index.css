@@ -64,7 +64,7 @@
   --color-free-ink: #0f5c36;
 
   /* 기존 이름 → 새 값 */
-  --color-slate-400: #8a828c;
+  --color-slate-400: #746c76; /* 12/17: #8a828c 는 흰 바탕 3.72:1 로 미달이었다. 어두운 바탕에는 slate-300 을 쓸 것 */
   --color-slate-500: #6e6670;
   --color-slate-600: #554e58;
   --color-slate-700: #3a333d;
@@ -313,16 +313,26 @@ summary {
 /* 하단 탭이 있는 화면 — 아래에 고정되는 배너(쿠키·설치)를 탭 위로 올린다 */
 @media (max-width: 1023px) { :root:has(.bottom-nav) { --bottom-nav-h: calc(57px + env(safe-area-inset-bottom)); } }
 
+/* 서랍 메뉴가 열려 있는 동안엔 쿠키·설치 배너를 잠깐 감춘다 — 언어·로그인 버튼을 덮었다(12/17) */
+:root:has(.nav-drawer) .bottom-banner { display: none; }
+
 .rd-section { padding-block: 48px; }
 @media (min-width: 768px) { .rd-section { padding-block: 96px; } }
 .rd-container { margin-inline: auto; max-width: 1200px; padding-inline: 20px; }
 @media (min-width: 768px) { .rd-container { padding-inline: 40px; } }
 
 :focus-visible { outline: 2px solid var(--color-accent-ink); outline-offset: 3px; }
+/* 어두운 판 위에서는 흰 테두리(진한 핑크는 2.7:1 로 안 보인다). 안쪽 흰 카드는 원래 색 */
+:is(.bg-ink, .bg-navy) :focus-visible { outline-color: #fff; }
+:is(.bg-ink, .bg-navy) .bg-white :focus-visible { outline-color: var(--color-accent-ink); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* 한국어 화면 제목은 Pretendard 한 벌 — 글리프 폴백에 맡기면 '2026년 3분기'의 숫자·영문만 얇은 명조(올드스타일 숫자)로 섞인다(12/17) */
+:root:lang(ko) { --font-serif: var(--font-body); }
+:lang(ko) :is(h1, h2, .t-display, .t-h1, .t-h2) { word-break: keep-all; overflow-wrap: break-word; }
 
 /* 리디자인 제목 단계 — 영문은 Cormorant(세리프), 한글은 폴백 Pretendard. 한글은 세리프 대비가 없으니 굵기로 위계를 잡는다. */
 .rd-display { font-family: var(--font-heading); font-size: clamp(2.5rem, 6vw, 4.75rem); line-height: 1.04; letter-spacing: -0.02em; font-weight: 500; font-variant-numeric: lining-nums; word-break: keep-all; }

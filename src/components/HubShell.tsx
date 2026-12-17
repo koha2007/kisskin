@@ -314,7 +314,7 @@ export default function HubShell({
 
 function MetaRow({ item, isEn }: { item: HubItem; isEn: boolean }) {
   return (
-    <div className="flex items-center gap-2 text-[11px] text-slate-400">
+    <div className="flex flex-wrap items-center gap-x-2 whitespace-nowrap text-[11px] text-slate-400">
       <span>{formatDate(item.date)}</span>
       <span className="text-slate-300">·</span>
       <span>{isEn ? `${item.readMinutes} min` : `${item.readMinutes}분`}</span>

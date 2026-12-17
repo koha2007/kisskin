@@ -31,11 +31,11 @@ function safeNext(): string | null {
  * 값을 한 곳에 모아 index.css 의 @theme 과 1:1 로 대응시킨다.
  */
 const C = {
-  cream: '#f8f6f6',
+  cream: '#faf7f8',
   surface: '#ffffff',
   navy: '#18141a',
-  muted: '#6b6f8c',
-  line: 'rgba(7, 9, 83, 0.16)',
+  muted: '#6e6670',
+  line: 'rgba(24,20,26,0.16)',
   primary: '#d6246e',
   primaryDark: '#b01a5c',
   mustard: '#c79340',

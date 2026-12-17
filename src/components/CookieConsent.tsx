@@ -100,7 +100,7 @@ export default function CookieConsent() {
       aria-live="polite"
       aria-label={t.title}
       style={{ bottom: 'var(--bottom-nav-h, 0px)' }}
-      className="fixed inset-x-0 z-[100] p-2 md:p-4 pointer-events-none"
+      className="bottom-banner fixed inset-x-0 z-[100] p-2 md:p-4 pointer-events-none"
     >
       {/* 2026-09-26 압축: 390×844 첫 화면의 약 25%(210px)를 덮고 있었다. 방문의 90%가 신규라
           거의 모든 첫 화면이 이 배너 차지였다 — 네이버에서 제품명으로 검색해 온 사람은

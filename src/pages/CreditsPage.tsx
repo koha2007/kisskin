@@ -10,11 +10,11 @@ import { getFreeStatus, type FreeStatus } from '../lib/freeStatus'
 
 // MyPage 와 같은 팔레트(인라인 스타일 페이지)
 const C = {
-  cream: '#f8f6f6',
+  cream: '#faf7f8',
   surface: '#ffffff',
   navy: '#18141a',
-  muted: '#6b6f8c',
-  line: 'rgba(7, 9, 83, 0.16)',
+  muted: '#6e6670',
+  line: 'rgba(24,20,26,0.16)',
   primary: '#d6246e',
   sage: '#2f6b3f',
 } as const

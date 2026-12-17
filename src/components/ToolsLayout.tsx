@@ -141,7 +141,7 @@ export function ToolsNav() {
 
       {/* Mobile drawer */}
       {open && (
-        <div className="lg:hidden fixed inset-0 z-50">
+        <div className="nav-drawer lg:hidden fixed inset-0 z-50">
           <div
             className="absolute inset-0 bg-navy/70 backdrop-blur-sm"
             onClick={() => setOpen(false)}
@@ -239,7 +239,7 @@ export function ToolsFooter() {
             </div>
             <p className="text-slate-300 text-sm max-w-xs">{t('tools.footer.brandDesc')}</p>
           </>} />
-          <div className="pt-8 border-t border-navy-mid text-center text-slate-400 text-xs space-y-2">
+          <div className="pt-8 border-t border-navy-mid text-center text-slate-300 text-xs space-y-2">
           {/* 한글 브랜드명은 본문 텍스트로 있어야 검색엔진이 잡는다(스키마 alternateName 만으로는 안 잡힘).
               이 푸터는 홈을 제외한 전 페이지에 깔리므로 여기가 병기 지점이다. */}
           <p>

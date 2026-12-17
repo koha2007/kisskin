@@ -38,7 +38,7 @@ export default function HomeFreePass({ isEn }: { isEn: boolean }) {
 
   const prefix = isEn ? '/en' : ''
   const doors = [
-    { pool: 'makeup', href: `${prefix}/makeup/`, label: isEn ? 'AI makeup' : 'AI 메이크업', cls: 'bg-primary text-navy' },
+    { pool: 'makeup', href: `${prefix}/makeup/`, label: isEn ? 'AI makeup' : 'AI 메이크업', cls: 'bg-primary text-white' },
     { pool: 'lucky', href: `${prefix}/lucky-makeup/`, label: isEn ? 'Lucky makeup' : '럭키 메이크업', cls: 'bg-navy text-white' },
     { pool: 'ideal', href: `${prefix}/tools/ideal-type/photo/`, label: isEn ? 'Ideal-type photo' : '이상형 사진', cls: 'bg-white text-navy border-2 border-navy' },
   ]

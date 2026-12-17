@@ -299,7 +299,7 @@ export default function FiveLooksBox({ storeKey, isEn, base, photo, picked, look
           <p className="bg-white/10 py-4 text-center text-sm font-bold">{isEn ? 'Payment done. Checking your looks…' : '결제 확인 중… 들어오면 바로 만들어요'}</p>
         ) : done ? (
           <>
-            <button type="button" onClick={() => void saveAll()} disabled={!files} className={`${btn} bg-primary text-navy`}>{files ? (isEn ? 'Save all 5 images' : '5장 모두 저장') : (isEn ? 'Preparing images…' : '저장 이미지 준비 중…')}</button>
+            <button type="button" onClick={() => void saveAll()} disabled={!files} className={`${btn} bg-primary text-white`}>{files ? (isEn ? 'Save all 5 images' : '5장 모두 저장') : (isEn ? 'Preparing images…' : '저장 이미지 준비 중…')}</button>
             <button type="button" onClick={() => void sendMail()} disabled={!singles || mail === 'sending' || mail === 'sent'} className={`${btn} border border-white/40 text-white`}>
               <span className="material-symbols-outlined text-base">mail</span>
               {mail === 'sending' ? (isEn ? 'Sending…' : '보내는 중…') : mail === 'sent' ? (isEn ? `Sent to ${mailTo}` : `${mailTo} 로 보냈어요`) : (isEn ? 'Email all 5 to me' : '내 메일로 5장 받기')}
@@ -330,17 +330,17 @@ export default function FiveLooksBox({ storeKey, isEn, base, photo, picked, look
               </div>
             )}
             {loggedIn === false ? (
-              <button type="button" disabled={!selfie} onClick={() => void goLogin()} className={`${btn} bg-primary text-navy`}>{isEn ? 'Log in to make all 5' : '로그인하고 5장 만들기'}</button>
+              <button type="button" disabled={!selfie} onClick={() => void goLogin()} className={`${btn} bg-primary text-white`}>{isEn ? 'Log in to make all 5' : '로그인하고 5장 만들기'}</button>
             ) : !free ? (
-              <button type="button" disabled className={`${btn} bg-primary text-navy`}>{isEn ? 'Checking your looks…' : '보유 장수 확인 중…'}</button>
+              <button type="button" disabled className={`${btn} bg-primary text-white`}>{isEn ? 'Checking your looks…' : '보유 장수 확인 중…'}</button>
             ) : enough ? (
-              <button type="button" disabled={!selfie} onClick={() => void make()} className={`${btn} bg-primary text-navy`}>
+              <button type="button" disabled={!selfie} onClick={() => void make()} className={`${btn} bg-primary text-white`}>
                 {started
                   ? (isEn ? `Finish the last ${unfinished.length}${needed === 0 ? ' — no extra charge' : ''}` : `남은 ${unfinished.length}장 이어서 만들기${needed === 0 ? ' (추가 차감 없음)' : ''}`)
                   : (isEn ? 'Make all 5 — uses 5 of your looks' : '보유 5장으로 5장 만들기')}
               </button>
             ) : (
-              <button type="button" disabled={!selfie || paying} onClick={() => void buy()} className={`${btn} bg-primary text-navy`}>{paying ? '…' : (isEn ? 'Buy & make all 5 · $2.99' : '5장 구매하고 만들기 · $2.99')}</button>
+              <button type="button" disabled={!selfie || paying} onClick={() => void buy()} className={`${btn} bg-primary text-white`}>{paying ? '…' : (isEn ? 'Buy & make all 5 · $2.99' : '5장 구매하고 만들기 · $2.99')}</button>
             )}
             {free && <p className="text-center text-[11px] text-white/70">{isEn ? `You have ${credits} looks (incl. free credits)` : `보유 ${credits}장 (가입 무료 크레딧 포함)`}</p>}
             {!selfie && <p className="text-center text-[11px] text-white/60 break-keep">{isEn ? 'All 5 use the same selfie. Front-facing, even light works best.' : '5장 모두 같은 셀카로 만들어요. 정면·고른 조명이면 더 잘 나와요.'}</p>}

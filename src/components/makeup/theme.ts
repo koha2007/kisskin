@@ -21,23 +21,23 @@ export const PRIMARY = '#d6246e'
 
 /** 화면 배경 — 네이비 단색 + 우상단 옅은 핑크 워시 한 겹 */
 export const screenBg = {
-  background: `radial-gradient(95% 48% at 92% -6%, rgba(239, 77, 160,0.13) 0%, transparent 62%), ${NAVY}`,
+  background: `radial-gradient(95% 48% at 92% -6%, rgba(214,36,110,0.16) 0%, transparent 62%), ${NAVY}`,
 }
 
 /** 카드/서피스 — 반투명 유리가 아니라 네이비 한 단계 위의 솔리드 면 */
 export const SURFACE = '#262028'
-export const SURFACE_2 = '#1B2077'
+export const SURFACE_2 = '#332b36'
 export const BORDER = 'rgba(255,255,255,0.13)'
 
 export const surfaceStyle = { background: SURFACE, border: `1px solid ${BORDER}` }
 export const surface2Style = { background: SURFACE_2, border: `1px solid ${BORDER}` }
 
 /** 하단 고정 푸터 스크림 — 장식이 아니라 가독성용(콘텐츠가 CTA 밑으로 지나감) */
-export const footerScrim = { background: `linear-gradient(to top, ${NAVY} 62%, rgba(7,9,83,0))` }
+export const footerScrim = { background: `linear-gradient(to top, ${NAVY} 62%, rgba(24,20,26,0))` }
 
 // ── 버튼 ── 홈 CTA 와 같은 각진 사각. active:scale 같은 통통 튀는 모션은 쓰지 않는다.
 export const btnPrimary =
-  'w-full py-4 text-[15px] font-extrabold text-navy transition-opacity hover:opacity-90 active:opacity-80 disabled:opacity-40'
+  'w-full py-4 text-[15px] font-extrabold text-white transition-opacity hover:opacity-90 active:opacity-80 disabled:opacity-40'
 export const btnPrimaryStyle = { background: PRIMARY }
 export const btnGhost =
   'inline-flex items-center justify-center gap-1.5 px-4 py-3 text-[13px] font-bold text-white border transition-colors hover:bg-white/5'

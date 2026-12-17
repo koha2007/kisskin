@@ -71,7 +71,8 @@ for (const [u, h] of pages) {
   for (const m of body.matchAll(/<a [^>]*href="(\/[^"]*)"/g)) { const l = unesc(m[1]); if (!exists(l)) broken.set(l, u) }
   for (const m of body.matchAll(/<img [^>]*src="(\/[^"]+)"/g)) if (!exists(m[1])) badImg.set(m[1], u)
   if (u.startsWith('/en/')) {
-    for (const m of body.matchAll(/<a [^>]*href="(\/(?:tools|guides|news|reviews|products|looks|class)\/[^"]*)"/g)) leak.set(m[1], u)
+    // 푸터 '한국어로 보기: 한국어' 링크는 일부러 둔 것이라 뺀다
+    for (const m of body.replace(/<a [^>]*>한국어<\/a>/g, '').matchAll(/<a [^>]*href="(\/(?:tools|guides|news|reviews|products|looks|class)\/[^"]*)"/g)) leak.set(m[1], u)
     const n = (body.replace(/<[^>]+>/g, ' ').match(/[\uac00-\ud7a3]/g) || []).length
     if (n > 60) hangul.push(`${u}(${n})`)
   }
