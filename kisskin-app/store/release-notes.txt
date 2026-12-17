@@ -1,0 +1,10 @@
+<ko-KR>
+- 앱 용량을 줄였어요.
+- 태블릿과 가로 화면에서도 볼 수 있어요.
+- 최신 안드로이드에 맞게 화면을 다듬었어요.
+</ko-KR>
+<en-US>
+- Smaller app size.
+- Now works on tablets and in landscape.
+- Screen layout refined for the latest Android.
+</en-US>
