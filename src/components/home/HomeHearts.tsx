@@ -1,6 +1,6 @@
 // 홈 "오늘의 하트" — 2026-12-17 운영자: "콘텐츠마다 샘플로 올린 이미지를 더 다양하고, 더 직관적으로 효과를 볼 수 있게 자리를 만들어줘."
 // 위: 기능을 고르면 같은 모델의 전/후를 끌어서 비교 + 아래 작은 사진으로 다른 결과 바꿔 보기.
-// 아래: 갤러리에 올라온 카드(최신순, 11/17 규칙 그대로). 화면 가까이 왔을 때만 불러온다.
+// 아래: 갤러리 카드(최신순) + 직업 카드·이상형 시험 이미지 모아보기(HomeGalleryStrip). 화면 가까이 왔을 때만 불러온다.
 // 사진은 전부 이미 있는 실제 생성 결과. 전 사진이 없는 직업 카드·이상형은 결과 카드만 보여 준다(가짜 비포 금지).
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { LOOK_HERO } from '../../lib/makeup/lookImages'
@@ -40,6 +40,7 @@ const TABS: Tab[] = [
   { id: 'job', items: [
     job('astronaut-op', '우주비행사', 'Astronaut'), job('pilot-f', '파일럿', 'Pilot'), job('chef-op', '셰프', 'Chef'), job('archmage-black', '대마법사', 'Archmage'),
     job('kpop-performer-west', 'K-pop 퍼포머', 'K-pop Performer'), job('detective-sea', '탐정', 'Detective'), job('tarot-master-f', '타로 마스터', 'Tarot Master'), job('racer-op', '레이싱 드라이버', 'Racing Driver'),
+    job('firefighter-op', '소방관', 'Firefighter'), job('white-hacker-f', '화이트 해커', 'White Hacker'), job('makeup-artist-f', '메이크업 아티스트', 'Makeup Artist'), job('surgeon-op', '외과 의사', 'Surgeon'),
   ] },
   { id: 'ideal-photo', items: [
     ideal('f-golden-photobooth', '포토부스', 'Photo booth'), ideal('m-fox-hanbok', '한복 나들이', 'Hanbok date'), ideal('f-wolf-hongdae', '홍대 밤거리', 'Hongdae at night'), ideal('m-deer-winter', '겨울 데이트', 'Winter date'),
@@ -155,7 +156,7 @@ export default function HomeHearts({ isEn }: { isEn: boolean }) {
       </div>
 
       {/* 자리 높이를 미리 잡아 아래가 밀리지 않게 */}
-      <div ref={cards} className="mt-8 min-h-[232px] md:mt-14 md:min-h-[300px]">
+      <div ref={cards} className="mt-10 min-h-[472px] md:mt-14 md:min-h-[600px]">
         {near && <Suspense fallback={null}><HeartCards isEn={isEn} /></Suspense>}
       </div>
     </Section>

@@ -10,7 +10,7 @@
 //   새 이벤트 home_hero_upload = 사진을 실제로 고른 뒤 이동. 없어진 것: home_hero_free
 // SSR 안전: 첫 렌더는 props·상수만 쓴다(로그인·날짜·window 없음) → React #418 없음.
 import { useState } from 'react'
-import { LOOK_HERO } from '../../lib/makeup/lookImages'
+import { LOOK_HERO, lookThumb } from '../../lib/makeup/lookImages'
 import { MAKEUP_STYLES } from '../../lib/makeup/styles'
 import type { MakeupStyleId } from '../../lib/makeup/styles'
 import { smImg } from '../../lib/smImage'
@@ -198,28 +198,37 @@ function FreeTests({ isEn, prefix }: { isEn: boolean; prefix: string }) {
 
 const chipLink = 'inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-ink'
 
-/* ── 배우기 — 한 줄짜리 입구 + 9룩 방법 링크(검색 유입 페이지로 가는 내부 링크 유지) ── */
+/* ── 배우기 — 글자만 있던 것을 사진 카드로(12/17 운영자) + 9룩 방법 동그라미 ── */
 
 function Learn({ isEn, prefix }: { isEn: boolean; prefix: string }) {
   return (
     <section id="learn" aria-labelledby="home-learn" className="scroll-mt-16 bg-white py-10 md:py-16">
       <div className="rd-container">
         <h2 id="home-learn" className="rd-h2 text-ink">{isEn ? 'Learn the look' : '메이크업 배우기'}</h2>
-        <ul className="mt-5 flex flex-wrap gap-2">
+        <ul className="mt-5 grid grid-cols-3 gap-x-2 gap-y-4 md:mt-8 md:grid-cols-6 md:gap-4">
           {LEARN.map((s) => (
-            <li key={s.id}><a href={serviceHref(s, isEn)} onClick={track(s.slot, s.promo ?? s.path)} className={chipLink}>{isEn ? s.en : s.ko}</a></li>
+            <li key={s.id}>
+              <a href={serviceHref(s, isEn)} onClick={track(s.slot, s.promo ?? s.path)} className="group block text-ink hover:text-accent-ink">
+                <span className="block overflow-hidden rounded-card bg-accent-soft">
+                  <img {...smImg(s.img)} alt="" width={240} height={240} loading="lazy" decoding="async" className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                </span>
+                <span className="mt-2 block text-sm font-bold leading-tight break-keep md:text-base">{isEn ? s.en : s.ko}</span>
+                <span className="mt-1 block text-xs leading-snug text-muted break-keep md:text-[13px]">{isEn ? s.enDesc : s.koDesc}</span>
+              </a>
+            </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm leading-[2] text-muted">
-          {MAKEUP_STYLES.map((s, i) => (
-            <span key={s.id}>
-              {i > 0 && ' · '}
-              <a href={`${prefix}/looks/${s.id}/`} onClick={track('home_look_grid', s.id)} className="underline underline-offset-4 decoration-line hover:text-accent-ink">
-                {isEn ? s.subEn.charAt(0) + s.subEn.slice(1).toLowerCase() : s.nameKo}
+        <h3 className="rd-h3 mt-8 text-ink md:mt-12">{isEn ? 'How to do each look' : '룩별 메이크업 방법'}</h3>
+        <ul className="-mx-5 mt-3 flex gap-3 overflow-x-auto px-5 pb-1 md:mx-0 md:grid md:grid-cols-9 md:gap-4 md:overflow-visible md:px-0">
+          {MAKEUP_STYLES.map((s) => (
+            <li key={s.id} className="w-[76px] shrink-0 md:w-auto">
+              <a href={`${prefix}/looks/${s.id}/`} onClick={track('home_look_grid', s.id)} className="block text-center text-ink hover:text-accent-ink">
+                <img src={lookThumb(s.id)} alt="" width={192} height={192} loading="lazy" decoding="async" className="aspect-square w-full rounded-full bg-accent-soft object-cover" />
+                <span className="mt-2 block text-xs font-semibold leading-tight break-keep md:text-[13px]">{isEn ? s.subEn.charAt(0) + s.subEn.slice(1).toLowerCase() : s.nameKo}</span>
               </a>
-            </span>
+            </li>
           ))}
-        </p>
+        </ul>
       </div>
     </section>
   )

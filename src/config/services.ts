@@ -50,7 +50,7 @@ export const FREE: Service[] = [
 
 export const LEARN: Service[] = [
   { id: 'looks', group: 'learn', path: '/looks/', ko: '메이크업 방법', en: 'Look How-Tos', koDesc: '페이스 차트 단계별', enDesc: 'Face charts, step by step', img: '/looks/charts/autumn-berry.webp', slot: 'home_tile' },
-  { id: 'class', group: 'learn', path: '/class/', ko: '메이크업 클래스', en: 'Makeup Class', koDesc: '처음부터 차근차근', enDesc: 'From the basics up', img: '/looks/charts/winter-frost.webp', slot: 'home_tile' },
+  { id: 'class', group: 'learn', path: '/class/', ko: '메이크업 클래스', en: 'Makeup Class', koDesc: '처음부터 차근차근', enDesc: 'From the basics up', img: '/looks/charts/maximalist-eye.webp', slot: 'home_tile' },
   { id: 'guides', group: 'learn', path: '/guides/', ko: '가이드', en: 'Guides', koDesc: '깊이 읽는 메이크업 글', enDesc: 'In-depth makeup reads', img: TOOL_CARD_IMAGES.guide, slot: 'home_tile' },
   { id: 'products', group: 'learn', path: '/products/', ko: '신제품', en: 'New Products', koDesc: '새로 나온 메이크업 제품', enDesc: 'New makeup launches', img: '/products/clio-pro-eye-palette-air.webp', slot: 'home_tile' },
   { id: 'reviews', group: 'learn', path: '/reviews/', ko: '제품 리뷰', en: 'Reviews', koDesc: '사기 전에 읽어 보기', enDesc: 'Read before you buy', img: '/products/espoir-lip-tint-glaze.webp', slot: 'home_tile' },
