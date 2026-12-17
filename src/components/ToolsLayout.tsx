@@ -116,7 +116,7 @@ export function ToolsNav() {
           {/* Desktop AI CTA */}
           <a
             href={isEn ? '/en/makeup/' : '/makeup/'}
-            className="hidden sm:flex bg-ink hover:bg-accent-ink text-white px-5 py-2.5 rounded-full text-sm font-bold transition-colors items-center gap-1.5"
+            className="hidden sm:flex bg-accent-ink hover:bg-ink text-white px-5 py-2.5 rounded-full text-sm font-bold transition-colors items-center gap-1.5"
           >
             {t('tools.nav.aiMakeup')}
           </a>
@@ -124,7 +124,7 @@ export function ToolsNav() {
           {/* Mobile-only AI button + hamburger */}
           <a
             href={isEn ? '/en/makeup/' : '/makeup/'}
-            className="sm:hidden bg-ink text-white px-3.5 min-h-11 rounded-full text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5"
+            className="sm:hidden bg-accent-ink text-white px-3.5 min-h-11 rounded-full text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5"
           >
             {t('tools.nav.aiMakeup')}
           </a>
@@ -212,7 +212,7 @@ export function ToolsNav() {
               <a
                 href={isEn ? '/en/makeup/' : '/makeup/'}
                 onClick={() => setOpen(false)}
-                className="w-full bg-primary-dark hover:bg-primary-dark transition-colors text-white py-3 rounded-md text-sm font-bold inline-flex items-center justify-center gap-1.5"
+                className="w-full bg-primary-dark hover:bg-primary-dark transition-colors text-white py-3 rounded-full text-sm font-bold inline-flex items-center justify-center gap-1.5"
               >
                 {t('tools.nav.aiMakeup')}
               </a>

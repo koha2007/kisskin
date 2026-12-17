@@ -308,6 +308,10 @@ export default function MakeupFlow() {
       setStyleId(s as MakeupStyleId)
       setPreselected(true)
     }
+    // 홈 첫 화면 업로드(2026-12-17) → ?pick=<id>: 룩만 골라 두고 룩 선택 화면에서 멈춘다.
+    // ?style= 은 사진이 있으면 곧장 생성(로그인 회원은 크레딧 차감)이라 홈에서는 쓰지 않는다.
+    const pick = params.get('pick')
+    if (!hasStyle && pick && MAKEUP_STYLES.some((st) => st.id === pick)) setStyleId(pick as MakeupStyleId)
     // 충전 복귀: 충전 전에 고르던 룩을 선택해 둔다(곧장 생성하진 않는다 — 한 번 눌러 확인).
     if (paidReturnRef.current) {
       try {

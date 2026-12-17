@@ -1,6 +1,6 @@
 import { useI18n } from './i18n/I18nContext'
 import { EmailSubscribe } from './components/EmailSubscribe'
-import { SiteShareBand, SiteShareFooterRow } from './components/SiteShare'
+import { SiteShareFooterRow } from './components/SiteShare'
 import FooterLinks from './components/FooterLinks'
 import { ToolsNav } from './components/ToolsLayout'
 import HomeRedesign from './components/home/HomeRedesign'
@@ -58,7 +58,7 @@ function HomePage() {
       <ToolsNav />
 
       <main>
-      {/* 2026-12-13 리디자인 — 히어로 → 3단계 → 9룩 → 더 해보기 → 무료 → 가격 → 사진 (HomeRedesign). 옛 HomeServices 는 파일만 남김 */}
+      {/* 2026-12-13 리디자인 — 순서는 HomeRedesign.tsx 머리말 참고. 옛 HomeServices 는 파일만 남김 */}
       <HomeRedesign isEn={isEn} />
 
       {/* 메일 구독 — 1단계 목표(구독 1,000) */}
@@ -68,8 +68,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 친구에게 알려주기 — 초대 크레딧 안내(로그인 시 ?ref= 자동) */}
-      <SiteShareBand />
 
       {/* ── About this site — operator transparency (E-E-A-T) ── */}
       <section id="about-this-site" className="rd-section border-t border-line bg-white">

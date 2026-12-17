@@ -239,7 +239,7 @@ export function EmailSubscribe({ source, variant = 'card', className = '', resul
           <button
             type="submit"
             disabled={status === 'sending'}
-            className={`inline-flex items-center justify-center gap-2 px-6 py-3 font-bold text-sm whitespace-nowrap transition-colors disabled:opacity-60 ${
+            className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold text-sm whitespace-nowrap transition-colors disabled:opacity-60 ${
               dark ? 'bg-white text-navy hover:bg-white/90' : 'bg-primary-dark text-white hover:brightness-90'
             }`}
           >

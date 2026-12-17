@@ -13,8 +13,7 @@
 //       배경 = 네이비 단색 + 우상단에 아주 옅은 핑크 워시 한 겹(홈 히어로와 같은 문법).
 //       핑크 = CTA·선택 표시 등 **행동에만**.
 //   · 글래스모피즘(white/10 + backdrop-blur) 제거 → 솔리드 서피스 + 헤어라인 테두리.
-//   · 모서리 언어를 홈과 맞춘다 — 버튼은 각지게, 사진/카드만 둥글게(홈: CTA 각짐,
-//     썸네일 rounded-lg, 히어로 슬라이더 rounded-2xl).
+//   · 모서리 언어를 홈과 맞춘다 — 2026-12-17 리디자인부터 홈과 같은 알약형 버튼.
 
 export const NAVY = '#18141a'
 export const PRIMARY = '#d6246e'
@@ -35,12 +34,12 @@ export const surface2Style = { background: SURFACE_2, border: `1px solid ${BORDE
 /** 하단 고정 푸터 스크림 — 장식이 아니라 가독성용(콘텐츠가 CTA 밑으로 지나감) */
 export const footerScrim = { background: `linear-gradient(to top, ${NAVY} 62%, rgba(24,20,26,0))` }
 
-// ── 버튼 ── 홈 CTA 와 같은 각진 사각. active:scale 같은 통통 튀는 모션은 쓰지 않는다.
+// ── 버튼 ── 홈 CTA 와 같은 알약형(2026-12-17). active:scale 같은 통통 튀는 모션은 쓰지 않는다.
 export const btnPrimary =
-  'w-full py-4 text-[15px] font-extrabold text-white transition-opacity hover:opacity-90 active:opacity-80 disabled:opacity-40'
+  'w-full rounded-full py-4 text-[15px] font-extrabold text-white transition-opacity hover:opacity-90 active:opacity-80 disabled:opacity-40'
 export const btnPrimaryStyle = { background: PRIMARY }
 export const btnGhost =
-  'inline-flex items-center justify-center gap-1.5 px-4 py-3 text-[13px] font-bold text-white border transition-colors hover:bg-white/5'
+  'inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-3 text-[13px] font-bold text-white border transition-colors hover:bg-white/5'
 export const btnGhostStyle = { borderColor: BORDER }
 
 /** 소형 라벨 칩 — 알약(rounded-full) 대신 각진 칩 */

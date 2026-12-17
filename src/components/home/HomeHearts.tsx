@@ -23,7 +23,7 @@ const makeup = (id: keyof typeof LOOK_HERO, ko: string, en: string): Sample => (
 const job = (id: string, ko: string, en: string): Sample => ({ id, ko, en, after: `/job-card/ex/${id}.webp?v=20261204` })
 const ideal = (id: string, ko: string, en: string): Sample => ({ id, ko, en, after: `/ideal-type/samples/ex-${id}.webp?v=20261126` })
 
-// 변화가 가장 크게 보이는 순서. AI 메이크업은 히어로·9룩에 이미 크게 있어 뒤쪽.
+// 변화가 가장 크게 보이는 순서. AI 메이크업은 히어로에 이미 크게 있어 뒤쪽.
 const TABS: Tab[] = [
   { id: 'paint', pos: '50% 35%', items: [
     paint('cherry-blossom', '벚꽃', 'Cherry Blossom'), paint('starry-night', '별이 빛나는 밤', 'Starry Night'), paint('mermaid', '인어 비늘', 'Mermaid Scales'), paint('ice-princess', '아이스 프린세스', 'Ice Princess'),
@@ -105,12 +105,12 @@ export default function HomeHearts({ isEn }: { isEn: boolean }) {
             before={s.before}
             after={s.after}
             pos={tab.pos}
-            className="aspect-[4/5]"
+            className="aspect-square md:aspect-[4/5]"
             altBefore={isEn ? 'AI-generated model, before' : 'AI 생성 모델, 바꾸기 전'}
             altAfter={isEn ? `Same model after ${serviceName}: ${name}` : `같은 모델에 ${serviceName} ${name} 적용`}
           />
         ) : (
-          <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-ink">
+          <div className="relative aspect-square md:aspect-[4/5] overflow-hidden rounded-card bg-ink">
             <img src={s.after} alt={isEn ? `${serviceName} AI result: ${name}` : `${serviceName} AI 결과, ${name}`} width={600} height={900} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain" />
             <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-medium text-ink">{isEn ? 'AI-generated' : 'AI 생성'}</span>
           </div>
@@ -155,7 +155,7 @@ export default function HomeHearts({ isEn }: { isEn: boolean }) {
       </div>
 
       {/* 자리 높이를 미리 잡아 아래가 밀리지 않게 */}
-      <div ref={cards} className="mt-10 min-h-[232px] md:mt-14 md:min-h-[300px]">
+      <div ref={cards} className="mt-8 min-h-[232px] md:mt-14 md:min-h-[300px]">
         {near && <Suspense fallback={null}><HeartCards isEn={isEn} /></Suspense>}
       </div>
     </Section>

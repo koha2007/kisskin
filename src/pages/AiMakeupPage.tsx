@@ -209,7 +209,7 @@ export default function AiMakeupPage() {
     window.location.href = '/analysis/?collection=new'
   }
 
-  const btn = 'flex w-full items-center justify-center gap-1.5 py-3.5 text-[15px] font-bold transition-colors disabled:opacity-60'
+  const btn = 'flex w-full rounded-full items-center justify-center gap-1.5 py-3.5 text-[15px] font-bold transition-colors disabled:opacity-60'
   return (
     <div className="font-display bg-background-light min-h-screen text-navy">
       <ChargeReceiptToast st={charge} onClose={closeCharge} isEn={isEn} />
@@ -228,8 +228,8 @@ export default function AiMakeupPage() {
                 ))}
               </ul>
               <div className="mt-3 grid grid-cols-2 gap-2">
-                <a href="#looks" className="flex items-center justify-center bg-navy py-3.5 text-sm font-bold text-white">{T.pickCta}</a>
-                <a href="#price" className="flex items-center justify-center border border-slate-300 bg-white py-3.5 text-sm font-bold">{T.priceCta}</a>
+                <a href="#looks" className="flex items-center justify-center rounded-full bg-accent-ink py-3.5 text-sm font-bold text-white">{T.pickCta}</a>
+                <a href="#price" className="flex items-center justify-center rounded-full border border-ink bg-white py-3.5 text-sm font-bold">{T.priceCta}</a>
               </div>
               <p className="mt-2 text-center text-[11px] text-slate-500">{T.noSub}</p>
             </div>
@@ -357,7 +357,7 @@ export default function AiMakeupPage() {
               <h2 className="text-xl font-extrabold">{T.nineTitle}</h2>
               <p className="mt-1 text-sm text-slate-600 break-keep">{T.nineDesc}</p>
             </div>
-            <button type="button" onClick={goNine} className="w-full bg-navy px-5 py-3.5 text-sm font-bold text-white sm:w-auto">{T.nineBtn}</button>
+            <button type="button" onClick={goNine} className="w-full rounded-full bg-accent-ink px-5 py-3.5 text-sm font-bold text-white sm:w-auto">{T.nineBtn}</button>
           </div>
 
           <div id="price" className="mt-14 scroll-mt-20">
@@ -371,9 +371,9 @@ export default function AiMakeupPage() {
                   <p className={`mt-2 text-xs font-semibold ${i === 2 ? 'text-white/70' : 'text-slate-500'}`}>{r.s}</p>
                   <ul className="mb-4 mt-4 space-y-1.5 text-sm">{r.i.map((t) => <li key={t} className="break-keep">· {t}</li>)}</ul>
                   <div className="mt-auto">
-                    {i === 0 && <button type="button" onClick={() => changeMode('one', 'looks')} className="block w-full border border-navy py-3 text-center text-sm font-bold">{T.pickCta}</button>}
-                    {i === 1 && <button type="button" onClick={() => changeMode('five', 'looks')} className="w-full bg-primary py-3 text-sm font-bold text-white">{T.pick5}</button>}
-                    {i === 2 && <button type="button" onClick={() => changeMode('nine', 'nine')} className="w-full bg-primary py-3 text-sm font-bold text-white">{T.nineBtn}</button>}
+                    {i === 0 && <button type="button" onClick={() => changeMode('one', 'looks')} className="block w-full rounded-full border border-navy py-3 text-center text-sm font-bold">{T.pickCta}</button>}
+                    {i === 1 && <button type="button" onClick={() => changeMode('five', 'looks')} className="w-full rounded-full bg-primary py-3 text-sm font-bold text-white">{T.pick5}</button>}
+                    {i === 2 && <button type="button" onClick={() => changeMode('nine', 'nine')} className="w-full rounded-full bg-primary py-3 text-sm font-bold text-white">{T.nineBtn}</button>}
                   </div>
                 </div>
               ))}

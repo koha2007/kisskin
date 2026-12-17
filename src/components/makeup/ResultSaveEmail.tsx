@@ -133,7 +133,7 @@ export default function ResultSaveEmail({ image, name, desc, fileName, tag, isEn
             <a href={isEn ? '/en/gallery/' : '/gallery/'} className="font-extrabold text-white underline underline-offset-2">{isEn ? 'heart gallery' : '하트 갤러리'}</a>{isEn ? ' and collect hearts.' : '에 올려 하트를 받을 수 있어요.'}</span>
         </p>
       )}
-      <button type="button" onClick={() => void save('story')} className="flex w-full items-center justify-center gap-1.5 bg-primary-dark py-3.5 text-[15px] font-bold text-white hover:bg-primary transition-colors">
+      <button type="button" onClick={() => void save('story')} className="flex w-full items-center justify-center gap-1.5 rounded-full bg-primary-dark py-3.5 text-[15px] font-bold text-white hover:bg-primary transition-colors">
         <span className="material-symbols-outlined text-base">download</span>{isEn ? 'Save · Story 9:16' : '이미지 저장 · 스토리 9:16'}
       </button>
       <button type="button" onClick={() => void save('feed')} className="flex w-full items-center justify-center gap-1.5 border border-white/60 py-2.5 text-[13px] font-bold text-white">

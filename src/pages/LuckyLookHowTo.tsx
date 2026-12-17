@@ -119,7 +119,7 @@ export default function LuckyLookHowTo({ id }: { id: FortuneLookId }) {
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-on-dark">{isEn ? 'On your own face' : '내 얼굴에 먼저'}</p>
           <p className="mt-1.5 text-xl font-extrabold leading-snug">{isEn ? `See ${name} on your selfie before you buy anything` : `제품 사기 전에 ${name}이 나한테 어울리는지 먼저 보세요`}</p>
           <a href={tryHref} onClick={() => trackEvent('lucky_howto_try', { look: id, at: 'bottom' })}
-            className="mt-4 inline-flex items-center justify-center gap-1.5 bg-primary-dark px-6 py-3.5 text-sm font-bold text-white hover:bg-primary transition-colors">
+            className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-full bg-primary-dark px-6 py-3.5 text-sm font-bold text-white hover:bg-primary transition-colors">
             {isEn ? 'Try it on my selfie' : '내 셀카에 입혀 보기'}<span className="material-symbols-outlined text-base">arrow_forward</span>
           </a>
           <p className="mt-2 text-xs text-white/70">{isEn ? LUCKY_PRICE.lineEn : LUCKY_PRICE.lineKo}</p>
