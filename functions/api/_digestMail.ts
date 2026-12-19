@@ -162,31 +162,6 @@ export interface DigestSections {
   looks: DigestItem[]
 }
 
-// ── 안드로이드 앱 출시 띠 (2026-12-19) ─────────────────────────────
-// 앱 출시 메일을 따로 보내지 않고 12/20(일) 주간 메일 맨 위에 싣는다(운영자 결정 — 같은 날 두 통 방지).
-// 광고 동의자에게만 가는 주간 메일이라 법적 기준(정보통신망법 제50조)을 그대로 따른다.
-// APP_LAUNCH_UNTIL 이 지나면 자동으로 빠진다(이번 회차 한 번만).
-const APP_LAUNCH_UNTIL = Date.parse('2026-12-26T00:00:00+09:00')
-const PLAY_URL = (lang: 'ko' | 'en', campaign: string) =>
-  `https://play.google.com/store/apps/details?id=net.kissinskin.app&hl=${lang}&referrer=${encodeURIComponent(`utm_source=kissinskin&utm_medium=email&utm_campaign=${campaign}`)}`
-export const appLaunchActive = (now = Date.now()) => now < APP_LAUNCH_UNTIL
-
-function appLaunchBlock(lang: 'ko' | 'en', campaign: string, FONT: string): string {
-  const ko = lang === 'ko'
-  return `<tr><td style="padding:0 0 28px;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#1a1626;border-radius:14px;">
-      <tr>
-        <td width="64" valign="middle" style="padding:18px 0 18px 18px;"><img src="${SITE}/icons/icon-192x192-v2.png" width="52" height="52" alt="kissinskin" style="display:block;width:52px;height:52px;border-radius:12px;background:#fff;"/></td>
-        <td valign="middle" style="padding:18px 18px 18px 14px;">
-          <div style="font:700 17px/1.35 ${FONT};color:#fff;">${ko ? '키스인스킨 안드로이드 앱이 나왔어요' : 'kissinskin is now on Google Play'}</div>
-          <div style="font:400 13px/1.55 ${FONT};color:rgba(255,255,255,.72);padding:4px 0 12px;">${ko ? '지금 쓰는 계정으로 로그인하면 크레딧과 기록이 그대로 이어져요. 셀카 올리기부터 저장·공유까지 앱에서 한 번에.' : 'Sign in with the account you already have — your credits and looks carry over. Selfie, makeup, save and share, all in the app.'}</div>
-          <a href="${esc(PLAY_URL(lang, campaign))}" style="display:inline-block;font:700 13px/1 ${FONT};color:#1a1626;background:#fff;text-decoration:none;padding:11px 18px;border-radius:8px;">${ko ? 'Google Play 에서 받기 →' : 'Get it on Google Play →'}</a>
-        </td>
-      </tr>
-    </table>
-  </td></tr>`
-}
-
 export function renderDigest(
   lang: 'ko' | 'en',
   sections: DigestSections,
@@ -195,15 +170,8 @@ export function renderDigest(
 ): { subject: string; html: string } {
   const t = COPY[lang]
   // 클래스 편(label 있음)은 제목 자체가 "쿠션 바르는 법"이라 "~ 메이크업 방법"을 붙이지 않는다
-  const baseSubject = t.subject(sections.products.length, sections.news.length, sections.looks[0]?.name ?? '', !!sections.looks[0]?.label)
+  const subject = t.subject(sections.products.length, sections.news.length, sections.looks[0]?.name ?? '', !!sections.looks[0]?.label)
   const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif"
-  const app = appLaunchActive()
-  // 앱 출시 회차는 제목 앞머리를 앱 소식으로 — "(광고)" 는 여전히 맨 앞
-  const subject = !app
-    ? baseSubject
-    : lang === 'ko'
-      ? baseSubject.replace('(광고) 이번 주 K-뷰티', '(광고) 키스인스킨 앱 출시 · 이번 주 K-뷰티')
-      : `kissinskin app is out · ${baseSubject}`
 
   const renderCards = (items: DigestItem[], kind: 'product' | 'news') =>
     items
@@ -271,7 +239,6 @@ export function renderDigest(
     items.length ? `${sectionTitle(label)}<tr><td>${renderCards(items, kind)}</td></tr>` : ''
 
   const body =
-    (app ? appLaunchBlock(lang, campaign, FONT) : '') +
     block(t.productsTitle, sections.products, 'product') +
     block(t.newsTitle, sections.news, 'news') +
     (sections.looks.length ? `${sectionTitle(t.looksTitle)}<tr><td>${renderLooks(sections.looks)}</td></tr>` : '')
@@ -280,7 +247,7 @@ export function renderDigest(
 <html lang="${lang}"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>${esc(subject)}</title></head>
 <body style="margin:0;background:#f5f4f2;">
-  <span style="display:none!important;opacity:0;color:#f5f4f2;">${esc(app ? (lang === 'ko' ? '안드로이드 앱이 Google Play 에 나왔어요. 지금 계정 그대로 로그인하세요.' : 'kissinskin is on Google Play — sign in with your current account.') : t.preheader)}</span>
+  <span style="display:none!important;opacity:0;color:#f5f4f2;">${esc(t.preheader)}</span>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f4f2;padding:32px 0;">
     <tr><td align="center">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border-radius:16px;padding:32px;">
