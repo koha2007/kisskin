@@ -14,6 +14,7 @@ import { isInternalEmail, markInternal } from '../lib/internalTraffic'
 // created_at 이 방금이면 가입으로 센다.
 const NEW_USER_WINDOW_MS = 2 * 60 * 1000
 const SIGNUP_COUNTED_KEY = 'kisskin_signup_counted'
+export const CONSENT_ASK_KEY = 'kissinskin_consent_ask'
 const counted = new Set<string>()
 
 function methodOf(u: { app_metadata?: { provider?: string } }): string {
@@ -32,6 +33,10 @@ function countSignUp(user: { id: string; app_metadata?: { provider?: string } })
     localStorage.setItem(SIGNUP_COUNTED_KEY, user.id)
   } catch { /* 저장소를 못 쓰면 이 페이지 안에서만 중복을 막는다 */ }
   trackSignUp(methodOf(user))
+  // 가입 직후 화면에 "주간 메일 받으실래요?"(광고 수신 동의)를 한 번 묻는다 — SignupConsentSheet 가 읽는다.
+  // 이메일 확인 링크는 새 탭으로 열리므로 sessionStorage 가 아니라 localStorage 에 둔다.
+  try { localStorage.setItem(CONSENT_ASK_KEY, user.id) } catch { /* 못 쓰면 결과 화면의 동의 카드만 남는다 */ }
+  window.dispatchEvent(new Event('kissinskin-signed-up'))
 }
 
 function countAuth(user: { id: string; created_at?: string; app_metadata?: { provider?: string } } | null): void {

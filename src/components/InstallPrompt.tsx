@@ -59,6 +59,13 @@ export default function InstallPrompt() {
     // 로그인·메이크업 생성 흐름은 방해하지 않는다(전환이 걸려 있는 화면).
     if (/^\/(en\/)?(auth|analysis)(\/|$)/.test(window.location.pathname)) return
 
+    // 가입 직후 동의 시트가 같은 자리(화면 아래)를 쓰는 동안은 양보한다.
+    try {
+      if (window.localStorage.getItem('kissinskin_consent_ask')) return
+    } catch {
+      /* 무시 */
+    }
+
     // 우리 앱(웹뷰) 안 — 이미 앱이다.
     if (isOurApp()) return
 

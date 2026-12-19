@@ -10,12 +10,21 @@
 //
 //   variant="prompt"  — 아직 고르지 않은 회원에게만 뜨는 카드(결정하면 사라짐)
 //   variant="setting" — 마이페이지: 현재 상태 + 켜기/끄기
+//   가입 직후: SignupConsentSheet 가 prompt 를 화면 아래 시트에 담아 한 번 띄운다(2026-12-20).
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
+import { trackEvent } from '../lib/analytics'
 
 type Consent = boolean | null // null = 아직 안 고름
 
-export default function MarketingConsent({ isEn, variant }: { isEn: boolean; variant: 'prompt' | 'setting' }) {
+export default function MarketingConsent({ isEn, variant, onSaved, where }: {
+  isEn: boolean
+  variant: 'prompt' | 'setting'
+  /** 저장이 끝나면 부르는 콜백(가입 직후 시트가 잠시 뒤 닫히는 데 쓴다) */
+  onSaved?: (v: boolean) => void
+  /** GA4 marketing_consent 이벤트의 자리 구분 */
+  where?: string
+}) {
   const [loggedIn, setLoggedIn] = useState(false)
   const [consent, setConsent] = useState<Consent>(null)
   const [busy, setBusy] = useState(false)
@@ -43,7 +52,11 @@ export default function MarketingConsent({ isEn, variant }: { isEn: boolean; var
       data: { marketing_consent: v, marketing_consent_at: now },
     })
     setBusy(false)
-    if (!error) { setConsent(v); setAt(now); setDone(true) }
+    if (!error) {
+      setConsent(v); setAt(now); setDone(true)
+      trackEvent('marketing_consent', { choice: v ? 'yes' : 'no', where: where ?? variant })
+      onSaved?.(v)
+    }
   }
 
   // "kissinskin · 2026.10.20 수신 동의" — 전송자·일시·결과 세 가지를 한 줄로.
