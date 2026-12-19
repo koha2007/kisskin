@@ -28,6 +28,8 @@ import { useChargeReceipt } from '../hooks/useChargeReceipt'
 import FiveLooksBox, { FIVE_COUNT, LookModeTabs, type LookMode } from '../components/makeup/FiveLooksBox'
 import { disarmFive } from '../lib/makeup/fiveStore'
 import LookCompare from '../components/makeup/LookCompare'
+import AppNoCredit from '../components/credits/AppNoCredit'
+import { topupMsg } from '../lib/appPurchase'
 
 type Gen = { k: 'idle' } | { k: 'busy' } | { k: 'done'; image: string; tier: 'free' | 'credit'; balance?: number } | { k: 'error'; e: GenError }
 
@@ -222,16 +224,16 @@ export default function AiMakeupPage() {
               <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-600 md:text-lg break-keep">{T.lead}</p>
             </div>
             <div className="min-w-0 md:w-full md:max-w-sm md:justify-self-end">
-              <ul className="grid grid-cols-3 divide-x divide-slate-200 border border-slate-200 bg-white text-center">
+              <ul className="app-hide grid grid-cols-3 divide-x divide-slate-200 border border-slate-200 bg-white text-center">
                 {T.strip.map(([n, p], i) => (
                   <li key={n}><button type="button" onClick={() => changeMode((['one', 'five', 'nine'] as const)[i], 'looks')} className="block w-full px-2 py-3 hover:bg-cream"><span className="block text-[11px] font-semibold text-slate-500">{n}</span><span className="block text-lg font-extrabold tabular-nums">{p}</span></button></li>
                 ))}
               </ul>
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <a href="#looks" className="flex items-center justify-center rounded-full bg-primary py-3.5 text-sm font-bold text-ink">{T.pickCta}</a>
-                <a href="#price" className="flex items-center justify-center rounded-full border border-ink bg-white py-3.5 text-sm font-bold">{T.priceCta}</a>
+                <a href="#price" className="app-hide flex items-center justify-center rounded-full border border-ink bg-white py-3.5 text-sm font-bold">{T.priceCta}</a>
               </div>
-              <p className="mt-2 text-center text-[11px] text-slate-500">{T.noSub}</p>
+              <p className="app-hide mt-2 text-center text-[11px] text-slate-500">{T.noSub}</p>
             </div>
           </div>
 
@@ -285,7 +287,7 @@ export default function AiMakeupPage() {
             </div>
             <div className="mt-5 space-y-2">
               {err && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{err}</p>}
-              {gen.k === 'error' && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{T.genErr[gen.e]}</p>}
+              {gen.k === 'error' && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{gen.e === 'topup' ? topupMsg(isEn, T.genErr[gen.e]) : T.genErr[gen.e]}</p>}
               {busy ? (
                 <p className="bg-white/10 py-4 text-center text-sm font-bold">{T.generating}</p>
               ) : gen.k === 'done' ? (
@@ -314,7 +316,7 @@ export default function AiMakeupPage() {
                       <p className="text-center text-[11px] text-white/70 break-keep">{T.loginNote}</p>
                     </>
                   ) : none ? (
-                    <button type="button" disabled={paying} onClick={() => void buy(STARTER)} className={`${btn} bg-primary text-ink`}>{T.buy5}</button>
+                    <><button type="button" disabled={paying} onClick={() => void buy(STARTER)} className={`app-hide ${btn} bg-primary text-ink`}>{T.buy5}</button><AppNoCredit isEn={isEn} /></>
                   ) : free && freeLeft > 0 && credits > 0 ? (
                     <div className="grid grid-cols-2 gap-2">
                       <button type="button" disabled={!photo} onClick={() => void generate('free')} className={`${btn} bg-primary text-ink`}>{T.useFree}</button>
@@ -360,7 +362,7 @@ export default function AiMakeupPage() {
             <button type="button" onClick={goNine} className="w-full rounded-full bg-primary px-5 py-3.5 text-sm font-bold text-ink sm:w-auto">{T.nineBtn}</button>
           </div>
 
-          <div id="price" className="mt-14 scroll-mt-20">
+          <div id="price" className="app-hide mt-14 scroll-mt-20">
             <h2 className="text-xl font-extrabold md:text-3xl">{T.priceTitle}</h2>
             <p className="mt-2 text-sm text-slate-600">{T.priceSub}</p>
             <div className="mt-5 grid gap-3 md:grid-cols-3 md:gap-5">
@@ -378,7 +380,7 @@ export default function AiMakeupPage() {
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-slate-500 break-keep">
+            <p className="app-hide mt-3 text-xs leading-relaxed text-slate-500 break-keep">
               {T.tax}{' '}
               <button type="button" disabled={paying} onClick={() => void buy(PLUS)} className="font-bold text-navy underline underline-offset-2">{T.buy15}</button>
             </p>

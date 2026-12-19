@@ -38,6 +38,10 @@ export default function Head() {
       {/* 상단 네비가 bg-navy 라 모바일 브라우저 크롬을 같은 색으로 이어 붙인다.
           2026-07-23: 브랜드 네이비로 통일 → 2026-12-13 리디자인에서 잉크 #18141a
           (힐다 크림/버밀리언은 /tools/* 본문 전용 — src/index.css 팔레트 2층 구조 참고). */}
+      {/* 앱(Expo 웹뷰) 안이면 <html> 에 in-app 을 붙인다 — 결제 버튼을 CSS(.app-hide)로 숨기는 기준.
+          Play 결제 정책: 앱에서는 웹에서 산 크레딧을 쓰기만 한다(src/lib/appPurchase.ts 참고).
+          ReactNativeWebView 는 안드로이드 JS 인터페이스라 첫 스크립트 전에 이미 있다. 그려지기 전에 붙여 깜빡임이 없다. */}
+      <script dangerouslySetInnerHTML={{ __html: `try{if(window.ReactNativeWebView)document.documentElement.classList.add('in-app')}catch(e){}` }} />
       <meta name="theme-color" content="#18141a" />
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

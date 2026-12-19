@@ -507,11 +507,11 @@ export default function MakeupResult({ styleId, beforeSrc, afterSrc, usage, onRe
               </span>
             )}
             {onTopup ? (
-              <button onClick={onTopup} className="font-bold underline underline-offset-2 text-white/85">
+              <button onClick={onTopup} className="app-hide font-bold underline underline-offset-2 text-white/85">
                 {isEn ? 'Top up' : '충전'}
               </button>
             ) : (
-              <a href="/analysis/?topup=1" className="font-bold underline underline-offset-2 text-white/85">
+              <a href="/analysis/?topup=1" className="app-hide font-bold underline underline-offset-2 text-white/85">
                 {isEn ? 'Top up' : '충전'}
               </a>
             )}
@@ -603,7 +603,7 @@ export default function MakeupResult({ styleId, beforeSrc, afterSrc, usage, onRe
           <button
             type="button"
             onClick={() => { gtagEvent('collection_entry', { from: 'result', style: styleId }); onCollection() }}
-            className="mt-4 w-full flex items-center gap-3 p-3 text-left hover:brightness-125 transition"
+            className="app-hide mt-4 w-full flex items-center gap-3 p-3 text-left hover:brightness-125 transition"
             style={{ ...surfaceStyle, borderColor: PRIMARY }}
           >
             <span className="grid grid-cols-3 gap-[2px] h-16 w-14 shrink-0 overflow-hidden rounded-md">

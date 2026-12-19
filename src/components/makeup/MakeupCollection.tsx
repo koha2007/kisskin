@@ -25,6 +25,7 @@ import { dataUrlToFile, saveAllImages, saveOneImage, mailImages, toJpegDataUrl }
 import LongPressSaveViewer from './LongPressSaveViewer'
 import { GalleryShareList } from '../gallery/GalleryShare'
 import { screenBg, surfaceStyle, btnPrimary, btnPrimaryStyle, btnGhost, btnGhostStyle, eyebrow } from './theme'
+import AppNoCredit from '../credits/AppNoCredit'
 
 function gtagEvent(name: string, params?: Record<string, unknown>) {
   const w = window as unknown as { gtag?: (...a: unknown[]) => void }
@@ -447,13 +448,13 @@ export default function MakeupCollection({ isEn, photo, resume, onBack, onRetake
                 {isEn ? `Create with ${needed} credits` : `크레딧 ${needed}개로 9룩 만들기`}
               </button>
             ) : (
-              <button onClick={buy} disabled={busy} className={btnPrimary} style={btnPrimaryStyle}>
+              <><AppNoCredit isEn={isEn} /><button onClick={buy} disabled={busy} className={`app-hide ${btnPrimary}`} style={btnPrimaryStyle}>
                 {busy ? (isEn ? 'Opening checkout…' : '결제창 여는 중…') : (isEn ? `Get my 9 looks · ${COLLECTION_PRICE}` : `9룩 컬렉션 받기 · ${COLLECTION_PRICE}`)}
-              </button>
+              </button></>
             )}
             <p className="text-center text-[11px] text-white/55 break-keep">
               {balance != null && (isEn ? `Balance: ${balance} credit(s) · ` : `현재 잔액 ${balance} 크레딧 · `)}
-              {isEn ? 'Secure checkout via Polar · refund requests within 14 days' : 'Polar 안전 결제 · 영어 결제창 · 해외 결제 되는 카드 · 14일 이내 환불 요청'}
+              <span className="app-hide">{isEn ? 'Secure checkout via Polar · refund requests within 14 days' : 'Polar 안전 결제 · 영어 결제창 · 해외 결제 되는 카드 · 14일 이내 환불 요청'}</span>
             </p>
           </div>
         )}

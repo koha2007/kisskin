@@ -15,6 +15,8 @@ import { clearFive, loadFive, saveFive, type FiveKey, type FiveRun } from '../..
 import { startPackCheckout } from '../../lib/makeup/packCheckout'
 import LongPressSaveViewer from './LongPressSaveViewer'
 import { GalleryShareList } from '../gallery/GalleryShare'
+import AppNoCredit from '../credits/AppNoCredit'
+import { canPurchaseHere } from '../../lib/appPurchase'
 
 export const FIVE_COUNT = 5
 export type LookMode = 'one' | 'five' | 'nine'
@@ -36,7 +38,7 @@ export function LookModeTabs({ mode, isEn, onChange, nineLabel }: { mode: LookMo
         return (
           <button key={t.m} type="button" role="tab" aria-selected={on} onClick={() => onChange(t.m)} className={`px-1 py-2.5 text-center transition-colors ${on ? 'bg-navy text-white' : 'text-navy hover:bg-cream'}`}>
             <span className="block text-sm font-extrabold md:text-base">{t.n}</span>
-            <span className={`block text-[11px] font-semibold tabular-nums ${on ? 'text-white/75' : 'text-slate-500'}`}>{t.p}</span>
+            <span className={`${t.m === 'one' ? '' : 'app-hide '}block text-[11px] font-semibold tabular-nums ${on ? 'text-white/75' : 'text-slate-500'}`}>{t.p}</span>
           </button>
         )
       })}
@@ -176,7 +178,7 @@ export default function FiveLooksBox({ storeKey, isEn, base, photo, picked, look
     setRunning(false)
     onFree()
     if (stop === 'login') { onLoggedOut(); setMsg(isEn ? 'Please log in to continue.' : '로그인하면 이어서 만들어요.'); return }
-    if (stop === 'topup') { setMsg(isEn ? 'Not enough looks to finish. Top up and we’ll carry on.' : '장수가 모자라 멈췄어요. 충전하면 이어서 만들어요.'); return }
+    if (stop === 'topup') { setMsg(!canPurchaseHere() ? (isEn ? 'Not enough looks to finish.' : '장수가 모자라 멈췄어요.') : isEn ? 'Not enough looks to finish. Top up and we’ll carry on.' : '장수가 모자라 멈췄어요. 충전하면 이어서 만들어요.'); return }
     if (failed) { setMsg(isEn ? 'Some looks failed. Tap below to retry — you won’t be charged twice.' : '몇 장이 실패했어요. 아래 버튼을 누르면 추가 차감 없이 다시 만들어요.'); return }
     trackEvent('look5_all_done', { store: storeKey })
   }
@@ -340,14 +342,14 @@ export default function FiveLooksBox({ storeKey, isEn, base, photo, picked, look
                   : (isEn ? 'Make all 5 — uses 5 of your looks' : '보유 5장으로 5장 만들기')}
               </button>
             ) : (
-              <button type="button" disabled={!selfie || paying} onClick={() => void buy()} className={`${btn} bg-primary text-ink`}>{paying ? '…' : (isEn ? 'Buy & make all 5 · $2.99' : '5장 구매하고 만들기 · $2.99')}</button>
+              <><AppNoCredit isEn={isEn} /><button type="button" disabled={!selfie || paying} onClick={() => void buy()} className={`app-hide ${btn} bg-primary text-ink`}>{paying ? '…' : (isEn ? 'Buy & make all 5 · $2.99' : '5장 구매하고 만들기 · $2.99')}</button></>
             )}
             {free && <p className="text-center text-[11px] text-white/70">{isEn ? `You have ${credits} looks (incl. free credits)` : `보유 ${credits}장 (가입 무료 크레딧 포함)`}</p>}
             {!selfie && <p className="text-center text-[11px] text-white/60 break-keep">{isEn ? 'All 5 use the same selfie. Front-facing, even light works best.' : '5장 모두 같은 셀카로 만들어요. 정면·고른 조명이면 더 잘 나와요.'}</p>}
           </>
         )}
       </div>
-      <p className="mt-4 text-[11px] text-white/60">{isEn ? 'One-time payment · no subscription · AI-generated images.' : '한 번 결제 · 구독 없음 · AI가 만든 이미지예요.'}</p>
+      <p className="app-hide mt-4 text-[11px] text-white/60">{isEn ? 'One-time payment · no subscription · AI-generated images.' : '한 번 결제 · 구독 없음 · AI가 만든 이미지예요.'}</p>
       {viewer && singles && <LongPressSaveViewer images={singles} isEn={isEn} onClose={() => setViewer(false)} />}
     </div>
   )

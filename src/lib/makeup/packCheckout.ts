@@ -6,6 +6,7 @@
 import { supabase } from '../supabase'
 import { isNativeApp, nativeOpenExternal } from '../nativePicker'
 import { rememberPendingPack } from '../purchaseTracking'
+import { canPurchaseHere } from '../appPurchase'
 
 function gtagEvent(name: string, params?: Record<string, unknown>) {
   const w = window as unknown as { gtag?: (...a: unknown[]) => void }
@@ -27,6 +28,8 @@ function goLogin(): void {
 
 /** back = 결제 후 돌아올 페이지(서버가 허용한 경로만 — functions/api/checkout.ts LUCKY_BACKS) */
 export async function startPackCheckout(pack: CheckoutPack, back?: string): Promise<CheckoutOutcome> {
+  // 안전망: 앱 안에서는 결제를 열지 않는다(버튼은 CSS .app-hide 로 이미 숨김 — src/lib/appPurchase.ts)
+  if (!canPurchaseHere()) return 'error'
   try {
     const { data: { session } } = await supabase.auth.getSession()
     const token = session?.access_token

@@ -419,6 +419,7 @@ export default function MyPage({ onNavigate, user: userProp, onLogout: onLogoutP
             </span>
           </div>
           <button
+            className="app-hide"
             onClick={() => { window.location.href = '/analysis/?topup=1' }}
             style={{
               padding: '10px 18px', borderRadius: RAD, border: 'none',

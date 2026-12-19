@@ -5,6 +5,7 @@ import type { BeautyDna } from '../../lib/beauty-dna/types'
 import { writeDnaPortrait, encodeDnaCode } from '../../lib/beauty-dna/types'
 import { generateDnaPortrait } from '../../lib/beauty-dna/generate'
 import { getFreeStatus, type PayChoice } from '../../lib/freeStatus'
+import { topupMsg } from '../../lib/appPurchase'
 
 // 새 생성 작업의 차감 멱등 키
 function newJobId(dna: BeautyDna): string {
@@ -194,14 +195,14 @@ export default function DnaPortrait({ dna, cached, readOnly = false }: Props) {
             ) : phase === 'error' ? (
               <div className="mt-5">
                 <p className="text-sm text-slate-600">
-                  {err === 'login' ? L.errLogin : err === 'topup' ? L.errTopup : err === 'unconfigured' ? L.errUnconfigured : err === 'free_used' ? L.errFreeUsed : err === 'choose' ? L.errChoose : L.errRetry}
+                  {err === 'login' ? L.errLogin : err === 'topup' ? topupMsg(isEn, L.errTopup) : err === 'unconfigured' ? L.errUnconfigured : err === 'free_used' ? L.errFreeUsed : err === 'choose' ? L.errChoose : L.errRetry}
                 </p>
                 {err === 'login' ? (
                   <a href={loginHref} className="mt-3 inline-flex items-center gap-2 bg-navy text-white px-6 py-3 text-sm font-bold hover:bg-navy-mid transition-colors">
                     {L.loginCta}
                   </a>
                 ) : err === 'topup' ? (
-                  <a href="/analysis/?topup=1" className="mt-3 inline-flex items-center gap-2 bg-navy text-white px-6 py-3 text-sm font-bold hover:bg-navy-mid transition-colors">
+                  <a href="/analysis/?topup=1" className="app-hide mt-3 inline-flex items-center gap-2 bg-navy text-white px-6 py-3 text-sm font-bold hover:bg-navy-mid transition-colors">
                     {isEn ? 'Top up' : '충전하기'}
                   </a>
                 ) : err === 'retry' ? (

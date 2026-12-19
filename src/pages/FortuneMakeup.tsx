@@ -35,6 +35,8 @@ import FiveLooksBox, { FIVE_COUNT, LookModeTabs, type LookMode } from '../compon
 import { disarmFive } from '../lib/makeup/fiveStore'
 import LookCompare from '../components/makeup/LookCompare'
 import { GalleryShareList } from '../components/gallery/GalleryShare'
+import AppNoCredit from '../components/credits/AppNoCredit'
+import { topupMsg } from '../lib/appPurchase'
 
 const lookImg = luckyLookImg
 type Gen = { k: 'idle' } | { k: 'busy' } | { k: 'done'; image: string; tier: 'free' | 'credit'; balance?: number; freeLeft?: number } | { k: 'error'; e: GenError }
@@ -217,7 +219,7 @@ export default function FortuneMakeup() {
               <p className="mt-4 max-w-lg text-base md:text-lg text-slate-600 leading-relaxed">{T.lead}</p>
             </div>
             <div className="min-w-0 md:justify-self-end md:w-full md:max-w-sm">
-              <ul className="grid grid-cols-3 border border-slate-200 bg-white text-center divide-x divide-slate-200">
+              <ul className="app-hide grid grid-cols-3 border border-slate-200 bg-white text-center divide-x divide-slate-200">
                 {T.priceStrip.map(([n, p], i) => (
                   <li key={n}>
                     <button type="button" onClick={() => changeMode((['one', 'five', 'nine'] as const)[i], 'looks')} className="block w-full px-2 py-3 hover:bg-cream">
@@ -229,9 +231,9 @@ export default function FortuneMakeup() {
               </ul>
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <a href="#looks" onClick={() => trackEvent('lucky_hero_cta', { to: 'looks' })} className="flex items-center justify-center gap-1 bg-navy py-3.5 text-sm font-bold text-white hover:bg-navy-mid transition-colors">{T.ctaStart}<span className="material-symbols-outlined text-base">arrow_downward</span></a>
-                <a href="#price" onClick={() => trackEvent('lucky_hero_cta', { to: 'price' })} className="flex items-center justify-center border border-slate-300 bg-white py-3.5 text-sm font-bold hover:border-navy transition-colors">{T.ctaPrice}</a>
+                <a href="#price" onClick={() => trackEvent('lucky_hero_cta', { to: 'price' })} className="app-hide flex items-center justify-center border border-slate-300 bg-white py-3.5 text-sm font-bold hover:border-navy transition-colors">{T.ctaPrice}</a>
               </div>
-              <p className="mt-2 text-center text-[11px] text-slate-500">{T.noSub}</p>
+              <p className="app-hide mt-2 text-center text-[11px] text-slate-500">{T.noSub}</p>
             </div>
           </div>
 
@@ -303,11 +305,11 @@ export default function FortuneMakeup() {
 
             <div className="mt-5 space-y-2">
               {err && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{err}</p>}
-              {gen.k === 'error' && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{T.genErr[gen.e]}</p>}
+              {gen.k === 'error' && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{gen.e === 'topup' ? topupMsg(isEn, T.genErr[gen.e]) : T.genErr[gen.e]}</p>}
               {busy ? (
                 <p className="bg-white/10 py-4 text-center text-sm font-bold">{T.generating}</p>
               ) : gen.k === 'error' && gen.e === 'topup' ? (
-                <button type="button" disabled={paying} onClick={() => void buyFive()} className={`${btn} bg-white text-navy hover:bg-cream`}>{T.topup}</button>
+                <><button type="button" disabled={paying} onClick={() => void buyFive()} className={`app-hide ${btn} bg-white text-navy hover:bg-cream`}>{T.topup}</button></>
               ) : gen.k === 'done' ? (
                 <>
                   {/* 이미지 저장 · 메일로 받기 — 9종 결과(MakeupResult)와 같은 합성 이미지·같은 경로 */}
@@ -338,7 +340,7 @@ export default function FortuneMakeup() {
                       <p className="text-center text-[11px] text-white/70">{T.loginNote}</p>
                     </>
                   ) : none ? (
-                    <button type="button" disabled={paying} onClick={() => void buyFive()} className={`${btn} bg-white text-navy hover:bg-cream`}>{T.topup}</button>
+                    <><button type="button" disabled={paying} onClick={() => void buyFive()} className={`app-hide ${btn} bg-white text-navy hover:bg-cream`}>{T.topup}</button><AppNoCredit isEn={isEn} /></>
                   ) : free && freeLeft > 0 && credits > 0 ? (
                     <div className="grid grid-cols-2 gap-2">
                       <button type="button" disabled={!photo} onClick={() => void generate('free')} className={`${btn} bg-primary text-ink hover:brightness-95`}>{T.useFree}</button>
@@ -419,7 +421,7 @@ function PriceTable({ isEn, onMode, onFifteen, paying }: { isEn: boolean; onMode
         { mode: 'nine' as const, cta: '9가지 전부 만들기 · $4.99', n: '9가지 운 전부', price: `$${LUCKY_PRICE.nine.usd}`, sub: `9장 · 장당 $${per(LUCKY_PRICE.nine.usd, 9)}`, items: ['셀카 한 장 → 9장 한 번에', '3×3 모아보기 저장·공유', '9가지 방법 + 제품 링크'], best: true },
       ]
   return (
-    <div id="price" className="mt-14 scroll-mt-20">
+    <div id="price" className="app-hide mt-14 scroll-mt-20">
       <h2 className="text-xl md:text-3xl font-extrabold">{isEn ? 'Pricing' : '가격'}</h2>
       <p className="mt-2 text-sm text-slate-600">{isEn ? 'One look = one photo of you in that makeup.' : '1장 = 내 셀카에 그 메이크업을 입힌 사진 한 장이에요.'}</p>
       <div className="mt-5 grid gap-3 md:grid-cols-3 md:gap-5">
@@ -585,7 +587,7 @@ function NineBox({ isEn, base, photo, lacking, order, loggedIn, free, resume, on
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-dark">{isEn ? 'All 9 lucks' : '9가지 운 전부'}</p>
           <h2 className="mt-1 text-xl font-extrabold">{isEn ? 'All 9 looks on my face at once' : '내 얼굴로 9장 한 번에'}</h2>
         </div>
-        <p className="shrink-0 bg-navy px-3 py-2 text-center text-white"><span className="block text-xl font-extrabold leading-none tabular-nums">${LUCKY_PRICE.nine.usd}</span><span className="text-[10px] font-semibold">{isEn ? '9 looks' : '9장'}</span></p>
+        <p className="app-hide shrink-0 bg-navy px-3 py-2 text-center text-white"><span className="block text-xl font-extrabold leading-none tabular-nums">${LUCKY_PRICE.nine.usd}</span><span className="text-[10px] font-semibold">{isEn ? '9 looks' : '9장'}</span></p>
       </div>
       <div className="mt-4 grid grid-cols-3 gap-1.5">
         {order.map((id) => {
@@ -633,11 +635,11 @@ function NineBox({ isEn, base, photo, lacking, order, loggedIn, free, resume, on
           : free && credits >= needed ? <button type="button" onClick={() => void make()} className={`${btn} bg-primary text-ink hover:brightness-95`}>{needed === 0
               ? (isEn ? `Finish the last ${left.length} — no extra charge` : `남은 ${left.length}장 이어서 만들기 (추가 차감 없음)`)
               : (isEn ? `Make ${left.length === 9 ? 'all 9' : `the last ${left.length}`} — uses ${needed} of your looks` : `보유 ${needed}장으로 ${left.length === 9 ? '9장 전부' : `남은 ${left.length}장`} 만들기`)}</button>
-          : <button type="button" disabled={paying || waiting} onClick={() => void pay()} className={`${btn} bg-primary text-ink hover:brightness-95 disabled:opacity-60`}>
+          : <><AppNoCredit isEn={isEn} /><button type="button" disabled={paying || waiting} onClick={() => void pay()} className={`app-hide ${btn} bg-primary text-ink hover:brightness-95 disabled:opacity-60`}>
               {waiting ? (isEn ? 'Checking your payment…' : '결제 확인 중…') : paying ? '…' : (isEn ? `Make all 9 — $${LUCKY_PRICE.nine.usd}` : `$${LUCKY_PRICE.nine.usd}로 9장 전부 만들기`)}
-            </button>}
+            </button></>}
         <p className="text-center text-[11px] text-slate-500">
-          {isEn ? 'One-time payment · no subscription · ' : '한 번 결제 · 구독 없음 · '}
+          <span className="app-hide">{isEn ? 'One-time payment · no subscription · ' : '한 번 결제 · 구독 없음 · '}</span>
           {free ? (isEn ? `You have ${credits} looks` : `보유 ${credits}장`) : (isEn ? `$${(LUCKY_PRICE.nine.usd / 9).toFixed(2)} per look` : `장당 $${(LUCKY_PRICE.nine.usd / 9).toFixed(2)}`)}
         </p>
       </div>

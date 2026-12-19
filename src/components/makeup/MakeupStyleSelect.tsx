@@ -302,7 +302,7 @@ export default function MakeupStyleSelect({ onConfirm, onBack, isEn = false, ini
         {onCollection && !empty && (
           <button
             onClick={() => { gtagEvent('collection_entry', { from: 'style_select' }); onCollection() }}
-            className="mt-2.5 w-full py-3 text-[13px] font-bold text-white transition-colors hover:bg-white/5"
+            className="app-hide mt-2.5 w-full py-3 text-[13px] font-bold text-white transition-colors hover:bg-white/5"
             style={surfaceStyle}
           >
             {isEn ? 'Or get all 9 looks + grid image · $4.99' : '또는 9룩 전부 + 모아보기 받기 · $4.99'}

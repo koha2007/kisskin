@@ -119,14 +119,14 @@ export default function HomeServices({ isEn }: { isEn: boolean }) {
         <h2 id="home-paid" className="mb-2 text-[25px] font-extrabold leading-tight tracking-[-0.04em] md:text-[34px] break-keep">{isEn ? 'First 2 free' : '처음 2장은 무료'}</h2>
         <div className="grid gap-x-10 md:grid-cols-2">
           {plans.map((p) => (
-            <a key={p.id} href={p.href} onClick={() => trackEvent('select_promotion', { creative_slot: 'home_plan', promotion_id: p.id })} className="grid grid-cols-[76px_minmax(0,1fr)_auto] items-center gap-3.5 border-b border-navy py-4 text-navy md:grid-cols-[88px_minmax(0,1fr)_auto]">
+            <a key={p.id} href={p.href} onClick={() => trackEvent('select_promotion', { creative_slot: 'home_plan', promotion_id: p.id })} className={`${p.id === 'free' ? '' : 'app-hide '}grid grid-cols-[76px_minmax(0,1fr)_auto] items-center gap-3.5 border-b border-navy py-4 text-navy md:grid-cols-[88px_minmax(0,1fr)_auto]`}>
               <span className={`flex aspect-square w-full items-center justify-center rounded-[18px] font-extrabold tracking-[-0.05em] md:rounded-[21px] ${p.small ? 'text-2xl' : 'text-[34px]'}`} style={{ background: p.bg, color: p.fg }}>{p.icon}</span>
               <strong className="min-w-0 text-[17px] font-extrabold leading-tight tracking-[-0.03em] break-keep">{p.name}</strong>
               <strong className="text-lg font-extrabold">{p.price}</strong>
             </a>
           ))}
         </div>
-        <p className="mt-2 text-[12px] text-slate-500 break-keep">{isEn ? 'Tax may be added at checkout.' : '결제창에서 세금이 더해질 수 있어요.'}</p>
+        <p className="app-hide mt-2 text-[12px] text-slate-500 break-keep">{isEn ? 'Tax may be added at checkout.' : '결제창에서 세금이 더해질 수 있어요.'}</p>
       </section>
 
       <HomeWeeklyLook isEn={isEn} />
