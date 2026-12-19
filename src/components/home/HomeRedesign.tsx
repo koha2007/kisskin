@@ -247,7 +247,7 @@ function Pricing({ isEn, prefix }: { isEn: boolean; prefix: string }) {
     <Section
       id="paid"
       tone="soft"
-      className="scroll-mt-16"
+      className="app-hide scroll-mt-16"
       titleId="home-paid"
       eyebrow={isEn ? 'Credits' : '크레딧'}
       title={isEn ? `First ${FREE_SIGNUP_CREDITS} looks free` : `처음 ${FREE_SIGNUP_CREDITS}장은 무료`}

@@ -15,6 +15,7 @@
 import { useEffect, useState } from 'react'
 import { getCreditBalance } from '../../lib/credits'
 import { startPackCheckout } from '../../lib/makeup/packCheckout'
+import { canPurchaseHere, noCreditText } from '../../lib/appPurchase'
 import { MAKEUP_STYLES, type MakeupStyleId } from '../../lib/makeup/styles'
 import { lookImage } from '../../lib/makeup/lookImages'
 import { PRIMARY, BORDER, screenBg, surfaceStyle, footerScrim, btnPrimary, btnPrimaryStyle, eyebrow } from './theme'
@@ -88,6 +89,20 @@ export default function MakeupTopUp({ isEn, onBack, resultSrc, doneStyle, photo,
       setErr(isEn ? 'Could not start checkout. Please try again.' : '결제를 시작하지 못했어요. 다시 시도해 주세요.')
       setBusy(false)
     }
+  }
+
+  // 앱(웹뷰) 안: 결제 화면 대신 사실만 알리고 돌아가게 한다(Play 결제 정책 — src/lib/appPurchase.ts).
+  // 이 화면은 사용자 동작 뒤에만 그려지므로(미리 그린 HTML 에 없음) 여기서 갈라도 하이드레이션과 무관하다.
+  if (!canPurchaseHere()) {
+    return (
+      <div className="min-h-[100dvh] font-display text-white flex flex-col items-center justify-center px-6 text-center" style={screenBg}>
+        <span className="material-symbols-outlined text-4xl text-white/70">toll</span>
+        <p className="mt-3 text-lg font-extrabold break-keep">{noCreditText(isEn)}</p>
+        <button onClick={onBack} className={`mt-6 max-w-[260px] ${btnPrimary}`} style={btnPrimaryStyle}>
+          {isEn ? 'Back' : '돌아가기'}
+        </button>
+      </div>
+    )
   }
 
   const hasResult = !!(resultSrc && doneStyle)

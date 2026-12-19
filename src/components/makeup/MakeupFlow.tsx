@@ -25,6 +25,7 @@ import ChargeReceiptToast from '../credits/ChargeReceiptToast'
 import { useChargeReceipt } from '../../hooks/useChargeReceipt'
 import { getFreeStatus, type PayChoice } from '../../lib/freeStatus'
 import { screenBg, btnPrimary, btnPrimaryStyle } from './theme'
+import AppNoCredit from '../credits/AppNoCredit'
 
 function gtagEvent(name: string, params?: Record<string, unknown>) {
   const w = window as unknown as { gtag?: (...a: unknown[]) => void }
@@ -426,12 +427,13 @@ export default function MakeupFlow() {
           </div>
         ) : errAction === 'topup' ? (
           <div className="flex w-full max-w-[260px] flex-col items-center gap-3">
-            <button onClick={() => goTopup('error')} className={btn} style={btnPrimaryStyle}>
+            <button onClick={() => goTopup('error')} className={`app-hide ${btn}`} style={btnPrimaryStyle}>
               {isEn ? 'Top up credits' : '크레딧 충전'}
             </button>
-            <button onClick={regenerate} className="text-xs text-white/60 underline underline-offset-2">
+            <button onClick={regenerate} className="app-hide text-xs text-white/60 underline underline-offset-2">
               {isEn ? 'Already topped up? Try again' : '이미 충전했다면 다시 시도'}
             </button>
+            <AppNoCredit isEn={isEn} className="text-white" />
           </div>
         ) : errAction === 'choose' ? (
           <button onClick={() => { payRef.current = undefined; jobIdRef.current = ''; setStep('style') }} className={btn} style={btnPrimaryStyle}>

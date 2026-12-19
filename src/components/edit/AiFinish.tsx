@@ -9,6 +9,8 @@ import { trackEvent } from '../../lib/analytics'
 import { generateEdit, type EditPool } from '../../lib/makeup/generateEdit'
 import { newJobId, type GenError } from '../../lib/makeup/generateLook'
 import { startPackCheckout, type CheckoutPack } from '../../lib/makeup/packCheckout'
+import AppNoCredit from '../credits/AppNoCredit'
+import { canPurchaseHere, noCreditText, topupMsg } from '../../lib/appPurchase'
 
 const STARTER: CheckoutPack = { id: 'starter', credits: 5, value: 2.99 }
 
@@ -127,6 +129,8 @@ export default function AiFinish({ isEn, base, pool, ready, blockedHint, build, 
   const btn = 'flex w-full items-center justify-center gap-1.5 py-3.5 text-[15px] font-bold transition-colors disabled:opacity-50'
   const noCredit = loggedIn && balance === 0
   if (compact && gen.k !== 'done') {
+    // 앱 안: 결제 대신 '남은 크레딧이 없어요'(balance 는 클라이언트에서만 채워져 미리 그린 HTML 과 어긋나지 않는다)
+    if (noCredit && !canPurchaseHere()) return <p className="rounded-xl bg-primary/20 py-3 text-center text-[13px] font-bold text-navy">{noCreditText(isEn)}</p>
     const label = loggedIn === false ? T.login : noCredit ? T.buy : T.make
     const onTap = () => { if (noCredit) void buy(); else if (!ready) compact.onBlocked?.(); else void make() }
     return (
@@ -140,7 +144,7 @@ export default function AiFinish({ isEn, base, pool, ready, blockedHint, build, 
           </button>
         )}
         {err && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{err}</p>}
-        {gen.k === 'error' && T.err[gen.e] && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{T.err[gen.e]}</p>}
+        {gen.k === 'error' && T.err[gen.e] && !(gen.e === 'topup' && noCredit && !canPurchaseHere()) && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{gen.e === 'topup' ? topupMsg(isEn, T.err[gen.e]) : T.err[gen.e]}</p>}
         {typeof balance === 'number' && loggedIn && <p className="text-center text-[11px] font-semibold text-slate-500">{T.left(balance)}</p>}
       </div>
     )
@@ -173,13 +177,13 @@ export default function AiFinish({ isEn, base, pool, ready, blockedHint, build, 
       )}
       <div className="mt-4 space-y-2">
         {err && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{err}</p>}
-        {gen.k === 'error' && T.err[gen.e] && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{T.err[gen.e]}</p>}
+        {gen.k === 'error' && T.err[gen.e] && !(gen.e === 'topup' && noCredit && !canPurchaseHere()) && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{gen.e === 'topup' ? topupMsg(isEn, T.err[gen.e]) : T.err[gen.e]}</p>}
         {gen.k === 'busy' ? (
           <p className="animate-pulse bg-white/10 py-4 text-center text-sm font-bold">{T.loading}</p>
         ) : loggedIn === false ? (
           <button type="button" disabled={!ready} onClick={() => void make()} className={`${btn} bg-primary text-ink`}>{T.login}</button>
         ) : noCredit ? (
-          <button type="button" disabled={paying} onClick={() => void buy()} className={`${btn} bg-primary text-ink`}>{T.buy}</button>
+          <><button type="button" disabled={paying} onClick={() => void buy()} className={`app-hide ${btn} bg-primary text-ink`}>{T.buy}</button><AppNoCredit isEn={isEn} /></>
         ) : (
           <button type="button" disabled={!ready} onClick={() => void make()} className={`${btn} bg-primary text-ink`}>{gen.k === 'done' ? T.again : T.make}</button>
         )}

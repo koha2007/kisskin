@@ -13,6 +13,7 @@ import { newJobId } from '../../lib/makeup/generateLook'
 import { startPackCheckout } from '../../lib/makeup/packCheckout'
 import { IDEAL_EXAMPLES, IDEAL_PAID_SAMPLES } from '../home/HomeIdealBanner'
 import { SIDE_PLACE_LABEL, type IdealGender, type IdealOutfit, type IdealTypeCode, type SidePlace } from '../../lib/ideal-type/types'
+import { topupMsg } from '../../lib/appPurchase'
 
 type St = { k: 'idle' } | { k: 'busy'; hd: boolean } | { k: 'done'; image: string; hd: boolean } | { k: 'error'; msg: string; action?: 'login' | 'topup' }
 const JOB_KEY = 'kisskin_ideal_side_job'
@@ -75,7 +76,7 @@ export default function IdealSideBySide({ isEn, code, g, place, name, hideSample
         setSt({ k: 'done', image, hd }); return
       }
       if (res.status === 401) { if (photo) keepPendingSelfie(photo); setSt({ k: 'error', msg: isEn ? 'Please log in to get the HD photo.' : '고화질은 로그인 후 받을 수 있어요.', action: 'login' }); return }
-      if (res.status === 402) { if (photo) keepPendingSelfie(photo); setSt({ k: 'error', msg: isEn ? 'No credits left. Top up 5 credits ($2.99) and come right back.' : '크레딧이 없어요. 5개($2.99) 충전하면 바로 이어서 만들어요.', action: 'topup' }); return }
+      if (res.status === 402) { if (photo) keepPendingSelfie(photo); setSt({ k: 'error', msg: topupMsg(isEn, isEn ? 'No credits left. Top up 5 credits ($2.99) and come right back.' : '크레딧이 없어요. 5개($2.99) 충전하면 바로 이어서 만들어요.'), action: 'topup' }); return }
       if (d.error === 'preview_used' || d.error === 'preview_cap') { setSt({ k: 'error', msg: isEn ? 'Your free preview is used. Get the HD photo for 1 credit.' : '무료 맛보기는 이미 썼어요. 고화질은 크레딧 1개로 받을 수 있어요.' }); return }
       setSt({ k: 'error', msg: d.moderation && !solo ? (isEn ? 'This photo could not be used. Try a clear, front-facing selfie.' : '이 사진으로는 만들 수 없어요. 정면이 잘 보이는 셀카로 다시 해 주세요.') : (isEn ? 'Generation failed. Tap again — you won\'t be charged twice.' : '만들지 못했어요. 다시 눌러 주세요. 두 번 차감되지 않아요.') })
     } catch { setSt({ k: 'error', msg: isEn ? 'Network error. Please try again.' : '연결이 끊겼어요. 다시 시도해 주세요.' }) }
@@ -154,7 +155,7 @@ export default function IdealSideBySide({ isEn, code, g, place, name, hideSample
         <div className="mt-4 rounded-2xl bg-white/10 p-3 text-[14px] break-keep" role="alert">
           {st.msg}
           {st.action === 'login' && <a href={'/auth?next=' + encodeURIComponent(backHere())} className="ml-2 font-extrabold underline">{isEn ? 'Log in' : '로그인'}</a>}
-          {st.action === 'topup' && <button type="button" onClick={() => { void startPackCheckout({ id: 'starter', credits: 5, value: 2.99 }, window.location.pathname) }} className="ml-2 font-extrabold underline">{isEn ? 'Top up' : '충전하기'}</button>}
+          {st.action === 'topup' && <button type="button" onClick={() => { void startPackCheckout({ id: 'starter', credits: 5, value: 2.99 }, window.location.pathname) }} className="app-hide ml-2 font-extrabold underline">{isEn ? 'Top up' : '충전하기'}</button>}
         </div>
       )}
       {st.k === 'done' && (

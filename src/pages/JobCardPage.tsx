@@ -18,6 +18,7 @@ import { newJobId } from '../lib/makeup/generateLook'
 import { startPackCheckout } from '../lib/makeup/packCheckout'
 import { composeJobCard } from '../lib/job-card/composeCard'
 import { JOB_BY_ID, JOB_EXAMPLES, MBTI_JOBS, MBTI_NAME, MBTI_TYPES, QUESTIONS, isMbti, jobExampleSrc, traitGrade, type JobGender, type Letter, type Mbti } from '../lib/job-card/jobs'
+import { topupMsg } from '../lib/appPurchase'
 
 const PINK = '#ef4da0'
 const NAVY = '#18141a'
@@ -124,7 +125,7 @@ export default function JobCardPage() {
         set({ k: 'done', image, hd }); return true
       }
       if (res.status === 401) { keepPendingSelfie(photo); set({ k: 'error', msg: isEn ? 'Please log in to get the HD card.' : '고화질은 로그인 후 받을 수 있어요.', action: 'login' }); return false }
-      if (res.status === 402) { keepPendingSelfie(photo); set({ k: 'error', msg: isEn ? 'No credits left. Top up 5 credits ($2.99) and come right back.' : '크레딧이 없어요. 5개($2.99) 충전하면 바로 이어서 만들어요.', action: 'topup' }); return false }
+      if (res.status === 402) { keepPendingSelfie(photo); set({ k: 'error', msg: topupMsg(isEn, isEn ? 'No credits left. Top up 5 credits ($2.99) and come right back.' : '크레딧이 없어요. 5개($2.99) 충전하면 바로 이어서 만들어요.'), action: 'topup' }); return false }
       if (d.error === 'preview_used') markPreviewUsed()
       if (d.error === 'preview_used' || d.error === 'preview_cap') { set({ k: 'error', msg: isEn ? 'Your free preview is used. Get the HD card for 1 credit — sign-up gives you 2 free credits.' : '무료 맛보기는 이미 썼어요. 고화질은 크레딧 1개 — 가입하면 무료 크레딧 2개를 드려요.' }); return false }
       set({ k: 'error', msg: d.moderation ? (isEn ? 'This photo could not be used. Try a clear, front-facing selfie.' : '이 사진으로는 만들 수 없어요. 정면이 잘 보이는 셀카로 다시 해 주세요.') : (isEn ? 'Generation failed. Tap again — you won\'t be charged twice.' : '만들지 못했어요. 다시 눌러 주세요. 두 번 차감되지 않아요.') })
@@ -327,7 +328,7 @@ export default function JobCardPage() {
                       <p className="mt-3 text-[13px] leading-snug break-keep" role="alert">
                         {s.msg}
                         {s.action === 'login' && <a href={'/auth?next=' + encodeURIComponent(backHere())} className="ml-2 font-extrabold underline">{isEn ? 'Log in' : '로그인'}</a>}
-                        {s.action === 'topup' && <button type="button" onClick={() => { void startPackCheckout({ id: 'starter', credits: 5, value: 2.99 }, window.location.pathname) }} className="ml-2 font-extrabold underline">{isEn ? 'Top up' : '충전하기'}</button>}
+                        {s.action === 'topup' && <button type="button" onClick={() => { void startPackCheckout({ id: 'starter', credits: 5, value: 2.99 }, window.location.pathname) }} className="app-hide ml-2 font-extrabold underline">{isEn ? 'Top up' : '충전하기'}</button>}
                       </p>
                     )}
                   </li>

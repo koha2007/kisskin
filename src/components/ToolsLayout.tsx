@@ -107,7 +107,7 @@ export function ToolsNav() {
             </a>
           )}
           {/* 크레딧 충전 — 홈에만 있던 것을 전 페이지로 */}
-          <a href="/analysis/?topup=1" className="hidden lg:inline-flex text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors px-3 py-1.5 rounded-full border border-line items-center gap-1.5">
+          <a href="/analysis/?topup=1" className="app-hide hidden lg:inline-flex text-sm font-medium text-ink-soft hover:text-accent-ink transition-colors px-3 py-1.5 rounded-full border border-line items-center gap-1.5">
             <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>toll</span>
             {isEn ? 'Credits' : '충전하기'}
           </a>

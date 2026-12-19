@@ -100,7 +100,7 @@ export default function CreditsPage() {
             <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>auto_awesome</span>
             {isKo ? 'AI 메이크업 만들기' : 'Make a look'}
           </a>
-          <a href="/analysis/?topup=1" style={btn(false)}>
+          <a href="/analysis/?topup=1" className="app-hide" style={btn(false)}>
             <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>add_circle</span>
             {isKo ? '크레딧 충전' : 'Top up'}
           </a>
