@@ -4,6 +4,8 @@
 //       PC 는 3~4열.
 // ⚠ 접힘은 <details> — 링크가 DOM 에 그대로 있어 크롤러가 읽는다({open && …} 금지 규칙 준수).
 //   PC(열)와 모바일(접힘)을 따로 그린다: <details> 를 PC 에서 강제로 펼치는 CSS 가 아직 브라우저마다 달라서.
+import PlayStoreLink from './PlayStoreLink'
+
 type L = { href: string; ko: string; en: string }
 
 const en = (p: string, isEn: boolean) => (isEn ? `/en${p}` : p)
@@ -69,7 +71,7 @@ export default function FooterLinks({ isEn, brand }: { isEn: boolean; brand: Rea
     <div className="mb-10">
       {/* PC */}
       <div className="hidden md:grid md:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))] md:gap-8">
-        <div className="flex flex-col gap-4">{brand}</div>
+        <div className="flex flex-col gap-4">{brand}<PlayStoreLink isEn={isEn} where="footer" tone="dark" /></div>
         {[...G, { ko: '고객 지원', en: 'Support', links: S }].map((g) => (
           <nav key={g.ko} aria-label={label(g)} className="flex flex-col gap-3">
             <h3 className={H}>{label(g)}</h3>
@@ -82,7 +84,7 @@ export default function FooterLinks({ isEn, brand }: { isEn: boolean; brand: Rea
 
       {/* 모바일 */}
       <div className="md:hidden">
-        <div className="flex flex-col gap-3 mb-6">{brand}</div>
+        <div className="flex flex-col gap-3 mb-6">{brand}<PlayStoreLink isEn={isEn} where="footer" tone="dark" /></div>
         <div className="border-t border-navy-mid">
           {G.map((g) => (
             <details key={g.ko} className="group border-b border-navy-mid">
