@@ -106,3 +106,49 @@ Step-by-step guides for every look (skin, eyes, cheeks, lips) and a new free cla
 ## 그래픽 (store/graphics/, 2026-12-04 실사이트 캡처)
 - 휴대전화 스크린샷 1080×1920: ko-01 ~ ko-08 (홈 4기능 · 럭키 · 직업 카드 · 이상형 · 색으로 찾기 · 페이스 페인팅 · 헤어 컬러 · 9룩 방법)
 - 그래픽 이미지 1024×500: feature-ko.png / feature-en.png (비포·애프터 = 홈 히어로와 같은 운영자 사진)
+
+---
+
+## 검색어별 맞춤 등록정보 (초안 2026-12-19)
+
+Play Console → 스토어 등록정보 → 맞춤 스토어 등록정보 만들기 → 타겟팅 "Google Play 검색어".
+- 앱 이름·자세한 설명은 기본 등록정보를 그대로 쓰고, **간단한 설명 + 자세한 설명 첫 문단 + 스크린샷 순서**만 검색어에 맞춘다.
+- 검색어는 추측이다. 콘솔이 보여 주는 **"추천 검색어"(실제로 우리 앱을 찾은 검색어)와 겹치는 것부터** 쓰고, 없는 건 빼거나 바꾼다.
+- 한국어·영어만. 사이트가 ko/en 뿐이므로 다른 언어 등록정보는 사이트 번역이 생긴 뒤에.
+- 영어 스크린샷이 아직 없다(ko-01~08 만 있음). 영어 맞춤 등록정보는 영어 캡처를 만든 뒤 쓰거나, 그때까지 기본 그래픽 유지.
+- 비교: 2~4주 뒤 맞춤 등록정보별 방문 → 설치 클릭 전환율을 기본 등록정보와 비교. 기본보다 낮으면 끈다.
+
+### EN-1 · 검색어: ai makeup / ai makeup app
+- Short description (≤80): `AI makeup on your own selfie: 9 looks with a before & after slider`
+- 첫 문단: One selfie, nine AI makeup looks on your real face. Natural glow, K-pop idol, blush, metallic and more. Slide to compare before and after.
+- 스크린샷 순서: 9룩(ko-08) → 홈(ko-01) → 색으로 찾기(ko-05) → 나머지
+
+### EN-2 · 검색어: virtual makeup try on / lipstick try on
+- Short description (≤80): `Try lipstick, blush and eye colors on your face before you buy`
+- 첫 문단: Not sure about a new shade? Tap a lip, blush or eye color and see it on your own face first — before you buy, before you apply.
+- 스크린샷 순서: 색으로 찾기(ko-05) → 9룩(ko-08) → 홈(ko-01) → 나머지
+
+### EN-3 · 검색어: hair color changer / try hair color
+- Short description (≤80): `See 16 hair colors on your own photo before you dye`
+- 첫 문단: Thinking of a new hair color? Try 16 shades on your own photo first, then see the full look with AI makeup.
+- 스크린샷 순서: 헤어 컬러(ko-07) → 9룩(ko-08) → 홈(ko-01) → 나머지
+
+### EN-4 · 검색어: face paint / face painting ideas
+- Short description (≤80): `46 face paint designs on your selfie, from tiny stickers to art`
+- 첫 문단: Party, festival or just for fun — try 46 face paint designs on your own selfie, from tiny stickers to masterpiece faces.
+- 스크린샷 순서: 페이스 페인팅(ko-06) → 9룩(ko-08) → 홈(ko-01) → 나머지
+
+### KO-1 · 검색어: AI 메이크업 / 가상 메이크업
+- 간단한 설명 (≤80): `셀카 한 장으로 9가지 AI 메이크업을 내 얼굴에 먼저 입어 보기`
+- 첫 문단: 셀카 한 장이면 9가지 메이크업을 내 얼굴 그대로 입어 볼 수 있어요. 내추럴 글로우부터 K-팝 아이돌까지, 비포·애프터를 밀어서 비교해 보세요.
+- 스크린샷 순서: 9룩(ko-08) → 홈(ko-01) → 색으로 찾기(ko-05) → 나머지
+
+### KO-2 · 검색어: 퍼스널컬러 진단 / 퍼스널컬러 테스트
+- 간단한 설명 (≤80): `무료 퍼스널컬러 진단, 어울리는 립·블러셔 색은 내 얼굴에 대 보기`
+- 첫 문단: 퍼스널컬러 진단은 무료예요. 어울리는 색을 알았다면 "색으로 찾기"에서 립·블러셔 색을 내 얼굴에 대 보고, AI 메이크업으로 전체 룩까지 확인해 보세요.
+- 스크린샷 순서: 색으로 찾기(ko-05) → 홈(ko-01) → 9룩(ko-08) → 나머지
+
+### KO-3 · 검색어: 염색 시뮬레이션 / 헤어 컬러
+- 간단한 설명 (≤80): `염색하기 전에 16가지 헤어 컬러를 내 사진에 먼저 대 보기`
+- 첫 문단: 미용실 가기 전에 16가지 헤어 컬러를 내 사진에 먼저 대 보세요. 마음에 드는 색에 AI 메이크업까지 더해 전체 분위기를 확인할 수 있어요.
+- 스크린샷 순서: 헤어 컬러(ko-07) → 9룩(ko-08) → 홈(ko-01) → 나머지
