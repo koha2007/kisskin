@@ -3,6 +3,7 @@ import { usePageContext } from 'vike-react/usePageContext'
 import { I18nProvider } from '../src/i18n/context'
 import CookieConsent from '../src/components/CookieConsent'
 import InstallPrompt from '../src/components/InstallPrompt'
+import SignupConsentSheet from '../src/components/SignupConsentSheet'
 import MobileBottomNav from '../src/components/home/MobileBottomNav'
 import { hidesBottomNav } from '../src/config/services'
 import { captureRef } from '../src/lib/referral'
@@ -44,6 +45,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <CookieConsent />
       {/* 홈 화면 설치 유도 — 쿠키 배너가 정리된 뒤에만 뜬다(둘 다 화면 아래 고정). */}
       <InstallPrompt />
+      {/* 가입 직후 한 번 — 주간 메일(광고) 수신 동의. 떠 있는 동안 설치 띠는 양보한다. */}
+      <SignupConsentSheet />
     </I18nProvider>
   )
 }
