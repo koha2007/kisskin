@@ -5,6 +5,8 @@ import { usePageContext } from 'vike-react/usePageContext'
 import { alternateUrl } from '../i18n/alternateUrl'
 import { SiteShareButton, SiteShareFooterRow } from './SiteShare'
 import FooterLinks from './FooterLinks'
+import PlayStoreLink from './PlayStoreLink'
+import { isAndroidWeb } from '../lib/playStore'
 import { PriceBadge } from './ui'
 import { STUDIO, FREE, LEARN, GROUP_LABEL, groupOfPath, serviceHref } from '../config/services'
 import type { Service, ServiceGroup } from '../config/services'
@@ -181,6 +183,8 @@ export function ToolsNav() {
               </ul>
             </div>
             <div className="p-4 border-t border-slate-200 space-y-3">
+              {/* 앱 받기 — 안드로이드 브라우저에서만(드로어는 열릴 때 클라이언트에서만 그려지므로 하이드레이션 무관) */}
+              {isAndroidWeb() && <PlayStoreLink isEn={isEn} where="drawer" tone="light" full />}
               <SiteShareButton variant="drawer" />
               <button
                 onClick={() => {

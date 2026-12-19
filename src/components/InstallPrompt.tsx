@@ -15,22 +15,27 @@
 import { useEffect, useState } from 'react'
 import { useI18n } from '../i18n/I18nContext'
 import { trackEvent } from '../lib/analytics'
+import { isOurApp, playStoreUrl, trackPlayClick } from '../lib/playStore'
 
 const DISMISS_KEY = 'kissinskin_install_dismissed'
 const DISMISS_DAYS = 30
+/** Play 앱 띠는 따로 센다 — 예전에 PWA 띠를 닫은 사람에게도 한 번은 보여 준다 */
+const PLAY_DISMISS_KEY = 'kissinskin_play_dismissed'
 /** 쿠키 배너와 같은 자리(화면 아래 고정)다. 배너가 떠 있는 동안은 양보한다. */
 const COOKIE_KEY = 'kissinskin_cookie_consent'
 
-type Mode = 'hidden' | 'prompt' | 'ios'
+// ④ 안드로이드(2026-12-19~) — Play 스토어에 정식 앱(net.kissinskin.app)이 있으니 PWA 대신 Play 로 보낸다.
+//    인앱 브라우저(카카오·인스타)도 play.google.com 링크는 Play 앱으로 넘겨 주므로 띄운다. 우리 앱 안에서는 띄우지 않는다.
+type Mode = 'hidden' | 'prompt' | 'ios' | 'play'
 
 interface DeferredPrompt {
   prompt: () => void
   userChoice: Promise<{ outcome: string }>
 }
 
-function readDismissed(): boolean {
+function readDismissed(key = DISMISS_KEY): boolean {
   try {
-    const at = Number(window.localStorage.getItem(DISMISS_KEY) || 0)
+    const at = Number(window.localStorage.getItem(key) || 0)
     return !!at && Date.now() - at < DISMISS_DAYS * 86400000
   } catch {
     return false
@@ -54,7 +59,11 @@ export default function InstallPrompt() {
     // 로그인·메이크업 생성 흐름은 방해하지 않는다(전환이 걸려 있는 화면).
     if (/^\/(en\/)?(auth|analysis)(\/|$)/.test(window.location.pathname)) return
 
-    if (readDismissed()) return
+    // 우리 앱(웹뷰) 안 — 이미 앱이다.
+    if (isOurApp()) return
+
+    const android = /Android/i.test(navigator.userAgent || '')
+    if (android ? readDismissed(PLAY_DISMISS_KEY) : readDismissed()) return
 
     let consent: string | null = null
     try {
@@ -65,6 +74,10 @@ export default function InstallPrompt() {
     if (consent !== 'granted' && consent !== 'denied') return
 
     const ua = navigator.userAgent || ''
+    if (android) {
+      setMode('play')
+      return
+    }
     // 인앱 브라우저는 홈 화면 추가 메뉴 자체가 없다(AuthPage 의 판정과 같은 기준).
     const inApp =
       /KAKAOTALK|Instagram|FBAN|FBAV|NAVER|Line|DaumApps|everytimeApp/i.test(ua) ||
@@ -110,7 +123,7 @@ export default function InstallPrompt() {
 
   const close = () => {
     try {
-      window.localStorage.setItem(DISMISS_KEY, String(Date.now()))
+      window.localStorage.setItem(mode === 'play' ? PLAY_DISMISS_KEY : DISMISS_KEY, String(Date.now()))
     } catch {
       /* 저장 못 해도 이번 화면에서는 닫힌다 */
     }
@@ -137,6 +150,7 @@ export default function InstallPrompt() {
       style={{ bottom: 'var(--bottom-nav-h, env(safe-area-inset-bottom, 0px))' }}
       role="complementary"
       aria-label={isEn ? 'Install kissinskin' : '키스인스킨 설치'}
+      data-variant={mode}
     >
       <div className="pointer-events-auto mx-auto flex max-w-xl items-center gap-3 rounded-xl bg-navy px-4 py-3 text-white shadow-2xl">
         <img
@@ -148,10 +162,16 @@ export default function InstallPrompt() {
         />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-bold leading-snug">
-            {isEn ? 'Keep kissinskin one tap away' : '키스인스킨을 홈 화면에'}
+            {mode === 'play'
+              ? isEn ? 'kissinskin is on Google Play' : '키스인스킨 앱이 나왔어요'
+              : isEn ? 'Keep kissinskin one tap away' : '키스인스킨을 홈 화면에'}
           </p>
           <p className="mt-0.5 text-[12px] leading-snug text-white/70">
-            {mode === 'ios'
+            {mode === 'play'
+              ? isEn
+                ? 'Same account, same credits.'
+                : '같은 계정·크레딧 그대로 써요.'
+              : mode === 'ios'
               ? isEn
                 ? 'Tap the Share button, then “Add to Home Screen”.'
                 : '공유 버튼을 누르고 “홈 화면에 추가”를 선택하세요.'
@@ -160,6 +180,26 @@ export default function InstallPrompt() {
                 : '앱처럼 바로 열려요. 스토어 설치 없이 한 번이면 됩니다.'}
           </p>
         </div>
+        {mode === 'play' && (
+          <a
+            href={playStoreUrl('banner', isEn)}
+            target="_blank"
+            rel="noopener"
+            onClick={() => {
+              trackPlayClick('banner')
+              // 눌렀으면 30일 동안 다시 묻지 않는다(설치했든 안 했든)
+              try {
+                window.localStorage.setItem(PLAY_DISMISS_KEY, String(Date.now()))
+              } catch {
+                /* 이번 화면에서만 접힌다 */
+              }
+              setMode('hidden')
+            }}
+            className="shrink-0 rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-white/90"
+          >
+            {isEn ? 'Get app' : '앱 받기'}
+          </a>
+        )}
         {mode === 'prompt' && (
           <button
             type="button"
