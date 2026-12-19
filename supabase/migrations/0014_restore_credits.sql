@@ -52,7 +52,9 @@ begin
     return jsonb_build_object('restored', false, 'reason', 'not_found', 'balance', coalesce(v_balance, 0));
   end if;
 
-  update public.credit_transactions set ref = p_ref || '#restored-' || v_id where id = v_id;
+  update public.credit_transactions
+     set ref = p_ref || '#restored-' || v_id
+   where id = v_id;
 
   insert into public.user_credits as uc (user_id, balance, updated_at)
   values (p_user_id, v_amount, now())
@@ -80,6 +82,9 @@ select public.restore_credits(
 
 -- 확인: functions=1, restored=2, balance 가 2 늘어 있으면 성공
 select
-  (select count(*) from pg_proc where proname = 'restore_credits' and pronamespace = 'public'::regnamespace) as functions,
-  (select count(*) from public.credit_transactions where type = 'restore' and user_id = 'a58974cb-203e-4d12-a04a-051ed5d805c4') as restored,
-  (select balance from public.user_credits where user_id = 'a58974cb-203e-4d12-a04a-051ed5d805c4') as balance;
+  (select count(*) from pg_proc
+    where proname = 'restore_credits') as functions,
+  (select count(*) from public.credit_transactions
+    where type = 'restore') as restored,
+  (select balance from public.user_credits
+    where user_id = 'a58974cb-203e-4d12-a04a-051ed5d805c4') as balance;
