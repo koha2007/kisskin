@@ -11,6 +11,7 @@
 // 가입하면 같은 셀카·같은 룩으로 무료권 1장(medium)을 정식으로 만든다 — 기존 흐름 그대로.
 import { MAKEUP_STYLES, promptWholeFace, type MakeupStyleId } from '../../src/lib/makeup/styles'
 import type { UsageStore } from './_freeUsage'
+import { guardAi, type Paid } from './_aiGuard'
 
 interface Env {
   OPENAI_API_KEY?: string
@@ -36,7 +37,7 @@ function dataUrlToBlob(dataUrl: string): Blob {
   return new Blob([arr], { type: 'image/png' })
 }
 
-export async function onRequestPost({ request, env }: { request: Request; env: Env }) {
+async function handlePost({ request, env }: { request: Request; env: Env }, paid: Paid) {
   if (!env.OPENAI_API_KEY && !env.CF_AIG_TOKEN) return json({ error: 'not_configured' }, 500)
   if (!env.MAKEUP_USAGE) return json({ error: 'guard_unconfigured' }, 503)
 
@@ -84,3 +85,5 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
     return json({ error: 'generate_failed' }, 502)
   }
 }
+
+export const onRequestPost = guardAi('makeup-preview', handlePost)

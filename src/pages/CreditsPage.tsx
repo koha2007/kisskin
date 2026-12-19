@@ -59,7 +59,8 @@ export default function CreditsPage() {
   }, [user?.id])
 
   const charged = (rows ?? []).filter((r) => r.type === 'charge' || r.type === 'bonus').reduce((s, r) => s + r.amount, 0)
-  const used = (rows ?? []).filter((r) => r.type === 'deduct' || r.type === 'expire').reduce((s, r) => s + r.amount, 0)
+  // 생성 실패로 돌려준 것(restore)은 사용에서 뺀다
+  const used = (rows ?? []).reduce((s, r) => s + (r.type === 'deduct' || r.type === 'expire' ? r.amount : r.type === 'restore' ? -r.amount : 0), 0)
   const fmt = (iso: string) => new Date(iso).toLocaleString(isKo ? 'ko-KR' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
   const bonus = free?.bonus ?? null
   const until = (iso: string) => { const d = new Date(iso); return isKo ? `${d.getMonth() + 1}월 ${d.getDate()}일까지` : `until ${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}` }
@@ -134,7 +135,7 @@ export default function CreditsPage() {
         ) : (
           <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
             {rows.map((r) => {
-              const plus = r.type === 'charge' || r.type === 'bonus'
+              const plus = r.type === 'charge' || r.type === 'bonus' || r.type === 'restore'
               return (
                 <li key={r.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 0', borderTop: `1px solid ${C.line}` }}>
                   <span className="material-symbols-outlined" aria-hidden style={{ fontSize: '20px', color: plus ? C.sage : C.muted }}>

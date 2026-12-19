@@ -1,3 +1,4 @@
+import { guardAi } from './_aiGuard'
 // Makeup Analysis API v10 — 텍스트 리포트 전용 (메이크업은 온디바이스 MediaPipe)
 // - 메이크업 이미지 생성(Gemini/OpenAI)은 완전히 제거됨. 룩은 브라우저(src/lib/makeup)에서
 //   온디바이스로 합성한다 → Gemini ~117s 이미지 생성으로 인한 524 타임아웃 원천 해소.
@@ -10,6 +11,8 @@ interface Env {
   CF_AIG_TOKEN?: string           // AI Gateway 인증 토큰
   GEMINI_API_KEY?: string
   GEMINI_REPORT_MODEL?: string
+  RESEND_API_KEY?: string          // AI 실패 알림 메일(_aiGuard)
+  GALLERY_ADMIN_EMAILS?: string
 }
 
 interface RequestBody {
@@ -184,7 +187,7 @@ function extractReportJson(raw: string): string {
   return ''
 }
 
-export async function onRequestPost(context: { request: Request; env: Env }) {
+async function handlePost(context: { request: Request; env: Env }) {
   const { request, env } = context
 
   checkModelExpiry(env)
@@ -446,3 +449,5 @@ JSON만 응답 (코드펜스, 마크다운 없이):
     })
   }
 }
+
+export const onRequestPost = guardAi('analyze', handlePost)
