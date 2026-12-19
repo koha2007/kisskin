@@ -11,7 +11,7 @@
 import { supabase } from './supabase'
 
 /** 11/27: bonus = 가입 무료 크레딧 지급, expire = 30일 지나 남은 무료분 회수 (0013) */
-export type CreditTxType = 'charge' | 'deduct' | 'bonus' | 'expire'
+export type CreditTxType = 'charge' | 'deduct' | 'bonus' | 'expire' | 'restore'
 
 export interface CreditTransaction {
   id: number
@@ -118,6 +118,7 @@ export function creditTxLabel(tx: CreditTransaction, isKo: boolean): string {
   const ref = tx.ref || ''
   if (tx.type === 'bonus') return isKo ? `가입 무료 크레딧 (${tx.amount}개)` : `Sign-up free credits (${tx.amount})`
   if (tx.type === 'expire') return isKo ? '무료 크레딧 기한 만료' : 'Free credits expired'
+  if (tx.type === 'restore') return isKo ? '생성 실패 — 크레딧 돌려드림' : 'Generation failed — credit returned'
   if (tx.type === 'charge') {
     if (isReferral(ref)) return isKo ? '친구 초대 보너스' : 'Friend invite bonus'
     return isKo ? `크레딧 충전 (${tx.amount}개)` : `Top-up (${tx.amount} credits)`

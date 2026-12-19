@@ -13,6 +13,7 @@
 // ════════════════════════════════════════════════════════════════════
 import { creditsConfigured, deductCredits, getBalance } from './_credits'
 import { FREE_LIMITS, claimFreePass, ensureSignupBonus, getFreeUsed, resolveTier, verifyUser, type FreeClaim, type UsageStore } from './_freeUsage'
+import { guardAi, type Paid } from './_aiGuard'
 interface Env {
   OPENAI_API_KEY?: string
   OPENAI_BASE_URL?: string
@@ -39,7 +40,7 @@ interface Body {
   pay?: 'free' | 'credit'
 }
 
-export async function onRequestPost({ request, env }: { request: Request; env: Env }) {
+async function handlePost({ request, env }: { request: Request; env: Env }, paid: Paid) {
   if (!env.OPENAI_API_KEY && !env.CF_AIG_TOKEN) return json({ error: 'not_configured' }, 500)
 
   let body: Body
@@ -98,6 +99,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       }
       return json({ error: 'credit_error', message: '크레딧 처리 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.' }, 503)
     }
+    if (!deduct.idempotent) { paid.userId = userId; paid.ref = ref }
     creditBalance = deduct.balance
   }
 
@@ -156,3 +158,5 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   }
   return json({ image: image_out, tier: 'credit', balance: creditBalance, freeLeft: Math.max(0, FREE_LIMIT - used) })
 }
+
+export const onRequestPost = guardAi('dna-portrait', handlePost)

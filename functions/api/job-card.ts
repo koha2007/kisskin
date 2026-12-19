@@ -7,6 +7,7 @@
 import { JOB_BY_ID, buildJobPrompt, type JobGender } from '../../src/lib/job-card/jobs'
 import { creditsConfigured, deductCredits } from './_credits'
 import { ensureSignupBonus, verifyUser, type UsageStore } from './_freeUsage'
+import { guardAi, type Paid } from './_aiGuard'
 
 interface Env {
   OPENAI_API_KEY?: string
@@ -34,7 +35,7 @@ function dataUrlToBlob(dataUrl: string): Blob {
   return new Blob([arr], { type: dataUrl.startsWith('data:image/jpeg') ? 'image/jpeg' : 'image/png' })
 }
 
-export async function onRequestPost({ request, env }: { request: Request; env: Env }) {
+async function handlePost({ request, env }: { request: Request; env: Env }, paid: Paid) {
   if (!env.OPENAI_API_KEY && !env.CF_AIG_TOKEN) return json({ error: 'not_configured' }, 500)
   if (!env.MAKEUP_USAGE) return json({ error: 'guard_unconfigured' }, 503)
 
@@ -72,6 +73,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       return json({ error: 'credit_error' }, 503)
     }
     balance = d.balance
+    if (!d.idempotent) { paid.userId = user.id; paid.ref = `job-card:${jobId}` }
     const attemptKey = `job:${user.id}:job-card:${jobId}`
     const attempts = parseInt((await env.MAKEUP_USAGE.get(attemptKey)) || '0', 10) || 0
     if (attempts >= MAX_JOB_ATTEMPTS) return json({ error: 'job_attempts_exceeded' }, 429)
@@ -104,3 +106,5 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
     return json({ error: 'generate_failed', retryable: true }, 502)
   }
 }
+
+export const onRequestPost = guardAi('job-card', handlePost)

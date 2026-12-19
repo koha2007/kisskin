@@ -13,6 +13,7 @@
 import { creditsConfigured, deductCredits, getBalance } from './_credits'
 import { FREE_LIMITS, claimFreePass, ensureSignupBonus, getFreeUsed, resolveTier, verifyUser, type FreeClaim, type UsageStore } from './_freeUsage'
 import { ELEMENTS, STEMS_HANJA, BRANCHES_HANJA, controls, generates, generatedBy, monthPillarOf, stemElement, type Element } from '../../src/lib/fortune/saju'
+import { guardAi, type Paid } from './_aiGuard'
 
 interface Env {
   OPENAI_API_KEY?: string
@@ -153,7 +154,7 @@ async function callLLM(env: Env, system: string, user: string): Promise<unknown 
   return null
 }
 
-export async function onRequestPost({ request, env }: { request: Request; env: Env }) {
+async function handlePost({ request, env }: { request: Request; env: Env }, paid: Paid) {
   if (!env.OPENAI_API_KEY && !env.CF_AIG_TOKEN) return json({ error: 'not_configured' }, 500)
   let body: Body
   try { body = (await request.json()) as Body } catch { return json({ error: 'bad_json' }, 400) }
@@ -186,6 +187,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       return json({ error: 'credit_error' }, 503)
     }
     balance = d.balance
+    if (!d.idempotent) { paid.userId = user.id; paid.ref = `reading:${jobId}` }
   }
 
   const { system, user: userMsg } = buildPrompt(c)
@@ -210,3 +212,5 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
     freeLeft: picked === 'free' ? Math.max(0, FREE_LIMITS.tool - used - 1) : Math.max(0, FREE_LIMITS.tool - used),
   })
 }
+
+export const onRequestPost = guardAi('fortune-reading', handlePost)

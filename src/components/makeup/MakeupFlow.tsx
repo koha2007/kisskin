@@ -203,8 +203,13 @@ export default function MakeupFlow() {
           setErrMsg(isEn ? 'Service is not ready yet. Please try again shortly.' : '서비스가 아직 준비 중이에요. 잠시 후 다시 시도해 주세요.')
           setErrAction('regenerate')
         } else {
-          // OpenAI 일시 실패 등(retryable) — 크레딧은 이미 차감됐어도 같은 jobId 재시도 = 무료 재호출
-          setErrMsg(isEn ? 'Makeup generation failed. Please try again.' : '메이크업 생성에 실패했어요. 다시 시도해 주세요.')
+          // OpenAI 실패 등 — 12/19부터 서버가 빠진 크레딧을 바로 돌려준다(refunded). 다시 누르면 새로 1개.
+          if ((data as { refunded?: boolean }).refunded) {
+            jobIdRef.current = ''
+            setErrMsg(isEn ? 'Makeup generation failed. Your credit was returned — please try again.' : '메이크업 생성에 실패했어요. 크레딧은 돌려드렸어요. 다시 시도해 주세요.')
+          } else {
+            setErrMsg(isEn ? 'Makeup generation failed. Please try again.' : '메이크업 생성에 실패했어요. 다시 시도해 주세요.')
+          }
           setErrAction('regenerate')
         }
         setStep('error'); return

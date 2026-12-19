@@ -5,6 +5,7 @@
 import { IDEAL_TYPES, IDEAL_ORDER, type IdealTypeCode } from '../../src/lib/ideal-type/types'
 import { IQ_QUESTIONS, decodeAnswers } from '../../src/lib/ideal-type/questions'
 import type { UsageStore } from './_freeUsage'
+import { guardAi, type Paid } from './_aiGuard'
 
 interface Env { OPENAI_API_KEY?: string; OPENAI_BASE_URL?: string; CF_AIG_TOKEN?: string; MAKEUP_USAGE?: UsageStore }
 
@@ -13,7 +14,7 @@ const IP_LIMIT = 20
 const ALL_LIMIT = 3000
 const json = (obj: unknown, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json' } })
 
-export async function onRequestPost({ request, env }: { request: Request; env: Env }) {
+async function handlePost({ request, env }: { request: Request; env: Env }, paid: Paid) {
   let body: { type?: string; g?: string; a?: string; lang?: string }
   try { body = await request.json() } catch { return json({ error: 'bad_json' }, 400) }
   const code = body.type as IdealTypeCode
@@ -55,3 +56,5 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   }
   return json({ fallback: true }, 202)
 }
+
+export const onRequestPost = guardAi('ideal-line', handlePost)

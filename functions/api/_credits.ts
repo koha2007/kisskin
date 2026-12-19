@@ -126,3 +126,18 @@ export async function deductCredits(
     return { success: false, balance: 0, reason: e instanceof Error ? e.message : 'rpc_error' }
   }
 }
+
+/**
+ * 생성 실패 환불(+). 차감 ref 그대로 넘기면 그 차감을 되돌린다(2026-12-19, 0014).
+ * 되돌린 뒤엔 같은 ref 로 다시 차감할 수 있다 → 재시도는 새로 1개(성공 1번 = 1개).
+ * 실패해도 throw 하지 않는다(응답은 원래 오류를 그대로 돌려준다).
+ */
+export async function restoreCredits(env: CreditsEnv, userId: string, ref: string): Promise<boolean> {
+  try {
+    const r = await callRpc<{ restored?: boolean }>(env, 'restore_credits', { p_user_id: userId, p_ref: ref })
+    return !!r?.restored
+  } catch (e) {
+    console.error('[credits] restore failed', ref, e instanceof Error ? e.message : e)
+    return false
+  }
+}
