@@ -74,7 +74,7 @@
           "android": {
             "enableMinifyInReleaseBuilds": true,
             "enableShrinkResourcesInReleaseBuilds": true,
-            "extraProguardRules": "# 웹 <-> 앱 다리(window.ReactNativeWebView.postMessage)\n-keepclassmembers class * {\n  @android.webkit.JavascriptInterface <methods>;\n}\n-keep class com.reactnativecommunity.webview.** { *; }\n"
+            "extraProguardRules": "# 웹 <-> 앱 다리(window.ReactNativeWebView.postMessage)\n-keepclassmembers class * {\n  @android.webkit.JavascriptInterface <methods>;\n}\n-keep class com.reactnativecommunity.webview.** { *; }\n# Expo 레코드 변환은 kotlin-reflect 로 @Field 어노테이션을 읽는다 (R8 full mode 가 지우면 사진 선택이 깨짐, expo/expo#51206)\n-keepattributes RuntimeVisibleAnnotations,RuntimeVisibleParameterAnnotations,AnnotationDefault,Signature,InnerClasses,EnclosingMethod\n-keep @interface expo.modules.kotlin.records.** { *; }\n-keep class kotlin.Metadata { *; }\n-keep class expo.modules.imagepicker.** { *; }\n-keep class expo.modules.medialibrary.** { *; }\n-keep class expo.modules.sharing.** { *; }\n-keep class expo.modules.filesystem.** { *; }\n-keep class expo.modules.notifications.** { *; }\n"
           }
         }
       ],
