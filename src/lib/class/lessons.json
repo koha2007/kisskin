@@ -2954,5 +2954,135 @@
     "chartPrompt": "a realistic pencil chart of a woman's lower face focused on lips. The lips are fully filled with a vivid crimson red shade, featuring a soft velvety matte finish with crisp clean borders and no shine or gloss",
     "videoTitleKo": "안 묻어나는 립",
     "videoTitleEn": "Transfer-Proof Lips"
+  },
+  {
+    "slug": "five-minute-makeup",
+    "publishedAt": "2026-12-19",
+    "introKo": "바쁜 아침에도 단 5분이면 깔끔한 얼굴을 완성할 수 있어요. 쿠션, 컨실러, 브로우, 마스카라, 그리고 멀티 틴트만 있으면 충분합니다.",
+    "introEn": "On busy mornings, five minutes is all you need for a fresh, put-together look. All it takes is cushion foundation, concealer, brow pencil, mascara, and a versatile lip tint.",
+    "minutes": 5,
+    "levelKo": "쉬움",
+    "levelEn": "Easy",
+    "steps": [
+      {
+        "area": "skin",
+        "titleKo": "쿠션으로 빠른 톤 정리",
+        "titleEn": "Quick base with cushion",
+        "bodyKo": "쿠션 퍼프의 양을 조절한 뒤 얼굴 안쪽에서 바깥쪽으로 얇게 두드려 발라요. 6편에서 배운 것처럼 한 번 묻힌 양으로 얼굴 전체의 톤을 균일하게 정돈합니다.",
+        "bodyEn": "Dab excess product off the cushion puff first, then pat thinly from the center of the face outward. As covered in lesson 6, one press is enough to even out your skin tone.",
+        "toolsKo": "쿠션",
+        "toolsEn": "Cushion foundation",
+        "swatches": [
+          "#e8cbb6",
+          "#dec0aa"
+        ],
+        "searchKeywords": "밀착 내추럴 쿠션",
+        "shopEn": "lightweight cushion foundation",
+        "shortKo": "쿠션으로 빠르게 톤 정리",
+        "shortEn": "Quick cushion base"
+      },
+      {
+        "area": "skin",
+        "crop": "underEye",
+        "titleKo": "컨실러로 다크서클과 잡티 커버",
+        "titleEn": "Conceal dark circles and spots",
+        "bodyKo": "7편과 8편 내용처럼 다크서클과 눈에 띄는 잡티 부위에만 소량 올립니다. 손가락 끝이나 미니 스펀지로 경계선만 살살 경쾌하게 풀어주세요.",
+        "bodyEn": "Apply a tiny dot only over dark circles and visible spots, as covered in lessons 7 and 8. Softly blend the edges using a fingertip or a small sponge.",
+        "toolsKo": "리퀴드 컨실러",
+        "toolsEn": "Liquid concealer",
+        "swatches": [
+          "#e0beaa",
+          "#d8b29c"
+        ],
+        "searchKeywords": "촉촉 리퀴드 컨실러",
+        "shopEn": "hydrating liquid concealer",
+        "shortKo": "다크서클과 잡티만 콕콕",
+        "shortEn": "Conceal target spots"
+      },
+      {
+        "area": "brows",
+        "titleKo": "눈썹 빈 곳 채우기",
+        "titleEn": "Fill in eyebrow gaps",
+        "bodyKo": "12편 가이드대로 펜슬을 사용해 빈 곳만 결을 따라 살살 채워주고, 스풀리 브러시로 가볍게 빗어 자연스럽게 정돈해요.",
+        "bodyEn": "Fill in sparse areas with light strokes along the hair direction using a brow pencil as shown in lesson 12, then gently brush through with a spoolie.",
+        "toolsKo": "아이브로우 펜슬 · 스풀리",
+        "toolsEn": "Brow pencil · spoolie",
+        "swatches": [
+          "#6b5142",
+          "#4a382d"
+        ],
+        "searchKeywords": "하드 아이브로우 펜슬",
+        "shopEn": "natural eyebrow pencil",
+        "shortKo": "눈썹 빈 곳만 결 따라",
+        "shortEn": "Fill brow gaps lightly"
+      },
+      {
+        "area": "eyes",
+        "crop": "eyeLid",
+        "titleKo": "뷰러와 마스카라",
+        "titleEn": "Curl lashes and apply mascara",
+        "bodyKo": "아이라인 대신 21편처럼 뷰러로 속눈썹을 바짝 집어 올린 뒤, 마스카라를 뿌리부터 깔끔하게 한 번 발라 또렷한 눈매를 만듭니다.",
+        "bodyEn": "Skip the eyeliner. Curl your lashes from the root as shown in lesson 21, then apply a clean coat of mascara from root to tip to define your eyes.",
+        "toolsKo": "뷰러 · 마스카라",
+        "toolsEn": "Lash curler · mascara",
+        "swatches": [
+          "#2b221e",
+          "#1c1613"
+        ],
+        "searchKeywords": "컬링 깔끔 마스카라",
+        "shopEn": "lifting mascara black",
+        "shortKo": "뷰러 후 깔끔하게 마스카라",
+        "shortEn": "Curl lashes and coat with mascara"
+      },
+      {
+        "area": "cheeks",
+        "crop": "cheekBlend",
+        "titleKo": "틴트로 생기 있는 볼 연출",
+        "titleEn": "Add a flush of tint to cheeks",
+        "bodyKo": "촉촉한 틴트를 양 볼에 두 점씩 찍은 뒤, 23편의 얼굴형별 블러셔 위치를 참고하여 손가락으로 가볍게 두드려 펴 바릅니다.",
+        "bodyEn": "Dot a hydrating lip tint twice on each cheek, then blend gently with your fingertips using the blush placement guide from lesson 23.",
+        "toolsKo": "촉촉한 틴트",
+        "toolsEn": "Hydrating lip tint",
+        "swatches": [
+          "#e27d73",
+          "#d96a60"
+        ],
+        "searchKeywords": "촉촉 글로우 틴트 코랄",
+        "shopEn": "dewy lip tint coral",
+        "shortKo": "틴트로 볼에 생기 더하기",
+        "shortEn": "Dot tint on cheeks"
+      },
+      {
+        "area": "lips",
+        "crop": "lipLine",
+        "titleKo": "같은 틴트로 입술 마무리",
+        "titleEn": "Finish lips with the same tint",
+        "bodyKo": "볼에 바른 틴트를 입술 안쪽에 바른 다음, 29편의 그라데이션 기법처럼 음파 두 번으로 자연스럽게 혈색을 더해 줍니다.",
+        "bodyEn": "Apply the same tint to the inner center of your lips and press them together for a quick gradient look, following the technique in lesson 29.",
+        "toolsKo": "촉촉한 틴트",
+        "toolsEn": "Hydrating lip tint",
+        "swatches": [
+          "#d96a60",
+          "#b84e45"
+        ],
+        "searchKeywords": "촉촉 글로우 틴트 핑크",
+        "shopEn": "dewy lip tint rosy",
+        "shortKo": "동일한 틴트로 입술 완성",
+        "shortEn": "Apply same tint on lips"
+      }
+    ],
+    "tipsKo": [
+      "틴트를 볼에 올릴 때는 점을 찍자마자 바로 펼쳐 발라야 얼룩이 지지 않아요.",
+      "더 높은 지속력이 필요하다면 34편에서 지속력을 높이는 노하우를 확인해보세요."
+    ],
+    "tipsEn": [
+      "Blend cheek dots immediately after applying to prevent uneven staining.",
+      "If you need longer-lasting wear, check out lesson 34 for smudge-proofing tips."
+    ],
+    "mistakeKo": "착색이 강한 틴트를 볼에 얹고 오래 방치하면 경계선 자국이 남을 수 있어요.",
+    "mistakeEn": "Leaving a fast-staining lip tint on the cheeks for too long without blending can leave round stains.",
+    "chartPrompt": "A clean 5-minute everyday makeup look on a pencil face chart: light even skin base with concealed under-eyes, naturally filled brown eyebrows, lifted curled lashes with black mascara, soft coral-pink cream tint blended naturally on the apple of the cheeks, and matching gradient coral-pink tint on the lips.",
+    "videoTitleKo": "5분 데일리 룩",
+    "videoTitleEn": "5-Min Daily Makeup"
   }
 ]
