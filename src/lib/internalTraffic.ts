@@ -30,7 +30,10 @@ const INTERNAL_KEY = 'kisskin_internal'
  * 사용자이므로 버리면 안 된다. 다만 웹과 섞이면 또 판단이 흐려지니, 전환할 때
  * GA4 에 별도 스트림을 만들거나 최소한 user_property 로 web/app 을 갈라 둘 것.
  */
-const APP_TRAFFIC: 'exclude' | 'measure' = 'exclude'
+// 2026-12-19 'measure' 로 전환 — Play 공개(vc3)로 앱 사용자가 진짜 사용자가 됐다.
+// 웹/앱 구분은 GA4 사용자 속성 app_platform(web | android_app), Clarity 태그 app_platform 으로 한다(pages/+config.ts).
+// 운영자·가족은 앱에서도 가족 계정으로 로그인하면 markInternalIfFamily 로 빠진다.
+const APP_TRAFFIC: 'exclude' | 'measure' = 'measure'
 
 
 // 가족·운영자 계정 — 이메일 원문이 아니라 해시만 둔다(scripts/hash-family-emails.mjs 로 생성).

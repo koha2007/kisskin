@@ -10,7 +10,7 @@ import { generateEdit, type EditPool } from '../../lib/makeup/generateEdit'
 import { newJobId, type GenError } from '../../lib/makeup/generateLook'
 import { startPackCheckout, type CheckoutPack } from '../../lib/makeup/packCheckout'
 import AppNoCredit from '../credits/AppNoCredit'
-import { canPurchaseHere, noCreditText, topupMsg } from '../../lib/appPurchase'
+import { canPurchaseHere, noCreditText, topupMsg, trackNoCredit } from '../../lib/appPurchase'
 
 const STARTER: CheckoutPack = { id: 'starter', credits: 5, value: 2.99 }
 
@@ -130,7 +130,7 @@ export default function AiFinish({ isEn, base, pool, ready, blockedHint, build, 
   const noCredit = loggedIn && balance === 0
   if (compact && gen.k !== 'done') {
     // 앱 안: 결제 대신 '남은 크레딧이 없어요'(balance 는 클라이언트에서만 채워져 미리 그린 HTML 과 어긋나지 않는다)
-    if (noCredit && !canPurchaseHere()) return <p className="rounded-xl bg-primary/20 py-3 text-center text-[13px] font-bold text-navy">{noCreditText(isEn)}</p>
+    if (noCredit && !canPurchaseHere()) { trackNoCredit(`ai_finish:${pool}`); return <p className="rounded-xl bg-primary/20 py-3 text-center text-[13px] font-bold text-navy">{noCreditText(isEn)}</p> }
     const label = loggedIn === false ? T.login : noCredit ? T.buy : T.make
     const onTap = () => { if (noCredit) void buy(); else if (!ready) compact.onBlocked?.(); else void make() }
     return (

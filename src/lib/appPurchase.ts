@@ -10,6 +10,7 @@
 // 화면: 결제 버튼에 className "app-hide", 대체 문구는 <AppNoCredit/>(app-only). CSS 는 src/index.css.
 // 다시 켜려면: Play 외부 링크/대체 결제 등록 → APP_PURCHASE_ENABLED = true 와 CSS 두 줄 제거.
 import { isNativeApp } from './nativePicker'
+import { trackEvent } from './analytics'
 
 export const APP_PURCHASE_ENABLED = false
 
@@ -26,5 +27,18 @@ export function noCreditText(isEn: boolean): string {
 
 /** "충전하면 이어서…" 같은 결제 유도 문구를 앱에서는 사실만 남긴 문구로 바꾼다(오류는 사용자 동작 뒤에만 그려지므로 하이드레이션과 무관) */
 export function topupMsg(isEn: boolean, msg: string): string {
-  return canPurchaseHere() ? msg : noCreditText(isEn)
+  if (canPurchaseHere()) return msg
+  trackNoCredit('error_msg')
+  return noCreditText(isEn)
+}
+
+// 앱에서 "크레딧 없음"을 본 횟수 — Play 결제를 붙일 시점을 판단하는 숫자(2026-12-19).
+// GA4 이벤트 app_no_credit { where }. 같은 화면·같은 자리는 페이지당 한 번만 센다(다시 그려질 때 중복 방지).
+const seenNoCredit = new Set<string>()
+export function trackNoCredit(where: string): void {
+  if (typeof window === 'undefined' || canPurchaseHere()) return
+  const key = window.location.pathname + '|' + where
+  if (seenNoCredit.has(key)) return
+  seenNoCredit.add(key)
+  trackEvent('app_no_credit', { where, page: window.location.pathname })
 }

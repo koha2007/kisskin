@@ -41,13 +41,15 @@ export default {
           } catch (e) {}
           var internal = false;
           try { internal = localStorage.getItem('kisskin_internal') === '1'; } catch (e) {}
-          // 우리 Expo 앱의 WebView 안이면 무조건 제외. 앱은 아직 스토어 출시 전이라
+          // (2026-12-19 해제 — 아래 appPlatform 참고) 예전엔 Expo 앱 WebView 안이면 무조건 제외했다. 그땐 스토어 출시 전이라
           // 앱 유입 = 100% 운영자·테스터인데, 위 localStorage 플래그는 앱 WebView 의
           // 분리된 저장소에는 없어서 그동안 전부 외부 트래픽으로 잡혔다(GA4 28일치
           // 주요이벤트의 80%). 판별은 앱만 주입하는 브릿지 전역 하나로만 한다 —
           // ⚠️ UA 의 'wv' 로 거르면 네이버·카카오 인앱 브라우저(우리 최대 유입원)까지
           // 함께 지워진다. 자세한 배경·해제 시점은 src/lib/internalTraffic.ts 참조.
-          if (window.ReactNativeWebView) internal = true;
+          // 2026-12-19 Play 공개 뒤로는 앱 사용자도 진짜 사용자라 제외하지 않는다(src/lib/internalTraffic.ts APP_TRAFFIC='measure').
+          // 대신 app_platform 으로 웹/앱을 가른다.
+          var appPlatform = window.ReactNativeWebView ? 'android_app' : 'web';
           if (internal) {
             window['ga-disable-G-JJ7G39W5T3'] = true; // official GA4 kill switch
             return;
@@ -58,10 +60,11 @@ export default {
           gs.async = true;
           document.head.appendChild(gs);
           gs.onload = function() {
-            window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JJ7G39W5T3');
+            window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('set','user_properties',{app_platform:appPlatform});gtag('config','G-JJ7G39W5T3');
           };
           // Microsoft Clarity
           (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "w5fx3z4rfg");
+          try { window.clarity("set", "app_platform", appPlatform); } catch (e) {}
         }
         if (document.readyState === 'loading') {
           document.addEventListener('DOMContentLoaded', loadAnalytics);

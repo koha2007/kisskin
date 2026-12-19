@@ -15,7 +15,7 @@
 import { useEffect, useState } from 'react'
 import { getCreditBalance } from '../../lib/credits'
 import { startPackCheckout } from '../../lib/makeup/packCheckout'
-import { canPurchaseHere, noCreditText } from '../../lib/appPurchase'
+import { canPurchaseHere, noCreditText, trackNoCredit } from '../../lib/appPurchase'
 import { MAKEUP_STYLES, type MakeupStyleId } from '../../lib/makeup/styles'
 import { lookImage } from '../../lib/makeup/lookImages'
 import { PRIMARY, BORDER, screenBg, surfaceStyle, footerScrim, btnPrimary, btnPrimaryStyle, eyebrow } from './theme'
@@ -62,7 +62,8 @@ export default function MakeupTopUp({ isEn, onBack, resultSrc, doneStyle, photo,
 
   useEffect(() => {
     refreshBalance()
-    gtagEvent('paywall_view', { from, has_result: !!resultSrc })
+    // 앱에서는 결제 화면 대신 '크레딧 없음'을 보여 주므로 paywall_view 가 아니라 app_no_credit 으로 센다
+    if (canPurchaseHere()) gtagEvent('paywall_view', { from, has_result: !!resultSrc })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -94,6 +95,7 @@ export default function MakeupTopUp({ isEn, onBack, resultSrc, doneStyle, photo,
   // 앱(웹뷰) 안: 결제 화면 대신 사실만 알리고 돌아가게 한다(Play 결제 정책 — src/lib/appPurchase.ts).
   // 이 화면은 사용자 동작 뒤에만 그려지므로(미리 그린 HTML 에 없음) 여기서 갈라도 하이드레이션과 무관하다.
   if (!canPurchaseHere()) {
+    trackNoCredit(`topup_screen:${from}`)
     return (
       <div className="min-h-[100dvh] font-display text-white flex flex-col items-center justify-center px-6 text-center" style={screenBg}>
         <span className="material-symbols-outlined text-4xl text-white/70">toll</span>
