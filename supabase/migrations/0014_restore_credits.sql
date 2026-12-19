@@ -20,7 +20,7 @@ alter table public.credit_transactions
     'bonus',
     'expire',
     'restore'
-  ));
+  )) not valid;  -- 기존 줄은 다시 검사하지 않음(12/19 API 로 전부 정상 확인, 새 줄만 검사)
 
 -- ② 환불 함수(서버 전용)
 create or replace function public.restore_credits(
