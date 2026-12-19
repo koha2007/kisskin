@@ -1,7 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import {
-  SafeAreaView,
   StyleSheet,
   Platform,
   BackHandler,
@@ -10,6 +9,7 @@ import {
   Alert,
   Linking,
 } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { WebView, WebViewMessageEvent } from 'react-native-webview';
 import * as ImagePicker from 'expo-image-picker';
 import * as Notifications from 'expo-notifications';
@@ -80,6 +80,12 @@ type BridgeMessage =
   | { type: 'shareImage'; dataUrl: string }   // 결과 이미지를 시스템 공유 시트로
   | { type: 'openExternal'; url: string };    // 결제 등 외부 브라우저로 열기
 
+// 폰 테스트 APK(preview)에서만 실제 오류 내용을 창으로 보여 준다. 정식 빌드에선 아무것도 안 함.
+const SHOW_ERRORS = process.env.EXPO_PUBLIC_SHOW_ERRORS === '1';
+function debugAlert(label: string, err: unknown) {
+  if (SHOW_ERRORS) Alert.alert(`[테스트] ${label} 실패`, String(err));
+}
+
 // 외부 브라우저로 연다. 결제(Polar 호스티드 체크아웃)를 웹뷰 안에서 처리하면
 // Play 정책상 앱 내 디지털상품 구매로 잡히므로, 앱에서는 시스템 브라우저로 넘긴다.
 // http/https 만 허용 — 웹 쪽이 뚫려도 intent:// 같은 스킴으로 넘어가지 않게.
@@ -118,6 +124,7 @@ async function saveImageToGallery(dataUrl: string): Promise<boolean> {
     return true;
   } catch (err) {
     console.warn('[bridge] save failed:', err);
+    debugAlert('저장', err);
     return false;
   }
 }
@@ -132,6 +139,7 @@ async function shareImageFile(dataUrl: string): Promise<boolean> {
     return true;
   } catch (err) {
     console.warn('[bridge] share failed:', err);
+    debugAlert('공유', err);
     return false;
   }
 }
@@ -351,14 +359,17 @@ export default function App() {
       const mime = asset.mimeType || 'image/jpeg';
       sendResult(`data:${mime};base64,${asset.base64}`);
     } catch (err) {
-      Alert.alert('오류', '사진을 불러오지 못했습니다. 다시 시도해 주세요.');
+      const detail = SHOW_ERRORS ? `\n\n${String(err)}` : '';
+      Alert.alert('오류', `사진을 불러오지 못했습니다. 다시 시도해 주세요.${detail}`);
       sendResult(null);
     }
   };
 
   return (
+    // edge-to-edge: 상태바 색을 칠하지 않고, 흰 바탕 위에 상하좌우 안전 영역만큼 띄운다
+    <SafeAreaProvider>
     <SafeAreaView style={styles.container}>
-      <StatusBar style="dark" backgroundColor="#ffffff" />
+      <StatusBar style="dark" />
       {isLoading && (
         <View style={styles.loader}>
           <ActivityIndicator size="large" color="#eb4763" />
@@ -388,6 +399,7 @@ export default function App() {
         cacheEnabled
       />
     </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
