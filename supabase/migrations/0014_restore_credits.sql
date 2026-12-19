@@ -13,7 +13,14 @@
 -- ① 원장 종류 추가: restore(생성 실패 환불)
 alter table public.credit_transactions drop constraint if exists credit_transactions_type_check;
 alter table public.credit_transactions
-  add constraint credit_transactions_type_check check (type in ('charge', 'deduct', 'bonus', 'expire', 'restore'));
+  add constraint credit_transactions_type_check
+  check (type in (
+    'charge',
+    'deduct',
+    'bonus',
+    'expire',
+    'restore'
+  ));
 
 -- ② 환불 함수(서버 전용)
 create or replace function public.restore_credits(
@@ -62,8 +69,14 @@ revoke execute on function public.restore_credits(uuid, text) from public, anon,
 grant  execute on function public.restore_credits(uuid, text) to service_role;
 
 -- ③ 12/19 OpenAI 잔액 0 때 빠진 운영자 계정 2개 돌려주기
-select public.restore_credits('a58974cb-203e-4d12-a04a-051ed5d805c4'::uuid, '21f714a8-9b62-443f-8d1e-747fda99d169');
-select public.restore_credits('a58974cb-203e-4d12-a04a-051ed5d805c4'::uuid, '192be4ba-6c39-4635-be95-c02c1c6d3c3e');
+select public.restore_credits(
+  'a58974cb-203e-4d12-a04a-051ed5d805c4'::uuid,
+  '21f714a8-9b62-443f-8d1e-747fda99d169'
+);
+select public.restore_credits(
+  'a58974cb-203e-4d12-a04a-051ed5d805c4'::uuid,
+  '192be4ba-6c39-4635-be95-c02c1c6d3c3e'
+);
 
 -- 확인: functions=1, restored=2, balance 가 2 늘어 있으면 성공
 select
