@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useI18n } from '../i18n/I18nContext'
 import { withRef } from '../lib/referral'
 import { loadKakaoSdk } from '../lib/kakaoSdk'
+import { trackEvent } from '../lib/analytics'
 
 declare global {
   interface Window {
@@ -55,12 +56,19 @@ export default function ShareBar({
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') setHasNativeShare(true)
   }, [])
 
+  // GA4 — 퀴즈 결과 공유도 사이트 공유(SiteShare)와 같은 share 이벤트로 센다(2026-12-20)
+  const track = (method: string) => {
+    const path = typeof window === 'undefined' ? '' : window.location.pathname
+    trackEvent('share', { method, content_type: 'quiz_result', item_id: path })
+  }
+
   // 친구 초대 — 로그인 회원이면 링크에 내 초대 코드(?ref=)를 붙인다(클릭 때만 계산 → 미리 렌더한 HTML 과 어긋나지 않음)
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(withRef(url))
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1800)
+      track('copy_link')
     } catch {
       /* clipboard blocked — silently ignore */
     }
@@ -70,6 +78,7 @@ export default function ShareBar({
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({ title: shareTitle, text: shareText, url: withRef(url) })
+        track('native')
       } catch {
         /* user cancelled */
       }
@@ -78,6 +87,7 @@ export default function ShareBar({
 
   const kakaoShare = async () => {
     const link = withRef(url)
+    track('kakao')
     if (ensureKakaoReady()) {
       try {
         window.Kakao!.Share.sendDefault({
@@ -161,6 +171,7 @@ export default function ShareBar({
           {/* X (Twitter) */}
           <a
             href={twitterUrl}
+            onClick={() => track('x')}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-black text-white hover:bg-zinc-800 t-caption font-bold transition-colors"
@@ -175,6 +186,7 @@ export default function ShareBar({
           {/* Facebook */}
           <a
             href={facebookUrl}
+            onClick={() => track('facebook')}
             target="_blank"
             rel="noopener noreferrer"
             /* 페이스북 정식 파랑 #1877F2 위의 흰 글자는 4.23:1 로 AA 미달(2026-09-22 실측).
