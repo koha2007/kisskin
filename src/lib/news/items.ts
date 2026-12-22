@@ -2,6 +2,28 @@ import type { NewsItem } from './types'
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    slug: 'pantone-2027-color-aqua-splash-makeup-trend',
+    category: 'trend',
+    title: '팬톤 2027 올해의 컬러 ‘아쿠아 스플래시’ 메이크업 트렌드 확산',
+    summary:
+      '팬톤이 선정한 2027년 올해의 컬러 ‘아쿠아 스플래시’가 메이크업 전반에 영향을 미치며, 여러 브랜드가 이를 반영한 제품을 출시하기 시작했습니다.',
+    body: [
+      '> TLDR: 팬톤 2027 올해의 컬러 | 아쿠아 스플래시 반영 제품 출시 | 메이크업·스킨케어 전반 확산',
+      '팬톤이 2027년 올해의 컬러로 ‘아쿠아 스플래시’를 선언하면서, 이를 반영한 메이크업 제품들이 주목받고 있습니다.',
+      '> DATA: 팬톤 2027 올해의 컬러 ‘아쿠아 스플래시’ 선정된 이후, Tarte·Moira 등 브랜드가 해당 톤을 활용한 메이크업 출시 확인됨',
+      '매체 뷰티 패키징에 따르면, 팬톤의 색상 발표 직후인 12월 초부터 Tarte와 Moira 등 브랜드가 쿨 톤의 블루-그린 컬러를 품은 메이크업 제품들을 선보였으며, 스킨케어 브랜드인 Neocutis도 해당 색을 활용한 패키지를 공개했습니다.',
+      '이처럼 ‘아쿠아 스플래시’는 단순한 컬러 트렌드를 넘어 여러 뷰티 카테고리로 확장되고 있어, 향후 시즌 메이크업 기획에 중요한 방향성을 제시합니다.',
+      '소비자 입장에서는 신선한 컬러 경험을 바탕으로, 트렌디함과 시각적 즐거움을 동시에 누릴 수 있는 기회입니다.',
+    ],
+    date: '2026-12-22',
+    readMinutes: 3,
+    tags: ['팬톤', '컬러트렌드', '메이크업'],
+    image: '/news/pantone-2027-color-aqua-splash-makeup-trend.webp',
+    seoTitle: '2027 팬톤 컬러 ‘아쿠아 스플래시’ 메이크업 트렌드',
+    seoDescription:
+      '팬톤 2027년 색상 ‘아쿠아 스플래시’를 반영한 메이크업 트렌드가 전 세계 브랜드에서 확산되고 있는 소식을 전합니다.',
+  },
+  {
     slug: 'missha-rf-therma-pro-device-launch',
     category: 'global',
     title: '미샤, 첫 RF 홈케어 디바이스 ‘RF THERMA PRO’ 출시하며 K‑뷰티 기기 시장 도전',

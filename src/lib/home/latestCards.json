@@ -1,10 +1,18 @@
 {
   "week": {
-    "ko": "12월 셋째 주",
-    "en": "Third week of December"
+    "ko": "12월 넷째 주",
+    "en": "Fourth week of December"
   },
   "products": {
     "ko": [
+      {
+        "slug": "sol-de-janeiro-cheirosa-hair-body-mist",
+        "brand": "솔 드 자네이로",
+        "name": "Cheirosa Hair & Body Perfume Mist",
+        "category": "fragrance",
+        "image": "/products/sol-de-janeiro-cheirosa-hair-body-mist.webp",
+        "date": "2026-12-22"
+      },
       {
         "slug": "unove-deep-damage-repair-hair-mask",
         "brand": "어노브",
@@ -28,17 +36,17 @@
         "category": "skincare",
         "image": "/products/anua-pdrn-hyaluronan-100-moisture-cream.webp",
         "date": "2026-12-01"
-      },
-      {
-        "slug": "hourglass-ambient-lighting-edit-unlocked-palette",
-        "brand": "아워글래스",
-        "name": "앰비언트 라이팅 에디트 언록드 팔레트",
-        "category": "trend",
-        "image": "/products/hourglass-ambient-lighting-edit-unlocked-palette.webp",
-        "date": "2026-11-24"
       }
     ],
     "en": [
+      {
+        "slug": "sol-de-janeiro-cheirosa-hair-body-mist",
+        "brand": "Sol de Janeiro",
+        "name": "Cheirosa Hair & Body Perfume Mist",
+        "category": "fragrance",
+        "image": "/products/sol-de-janeiro-cheirosa-hair-body-mist.webp",
+        "date": "2026-12-22"
+      },
       {
         "slug": "unove-deep-damage-repair-hair-mask",
         "brand": "unove",
@@ -62,19 +70,18 @@
         "category": "skincare",
         "image": "/products/anua-pdrn-hyaluronan-100-moisture-cream.webp",
         "date": "2026-12-01"
-      },
-      {
-        "slug": "hourglass-ambient-lighting-edit-unlocked-palette",
-        "brand": "Hourglass",
-        "name": "Ambient Lighting Edit Unlocked Palette",
-        "category": "trend",
-        "image": "/products/hourglass-ambient-lighting-edit-unlocked-palette.webp",
-        "date": "2026-11-24"
       }
     ]
   },
   "news": {
     "ko": [
+      {
+        "slug": "pantone-2027-color-aqua-splash-makeup-trend",
+        "title": "팬톤 2027 올해의 컬러 ‘아쿠아 스플래시’ 메이크업 트렌드 확산",
+        "category": "trend",
+        "image": "/news/pantone-2027-color-aqua-splash-makeup-trend.webp",
+        "date": "2026-12-22"
+      },
       {
         "slug": "missha-rf-therma-pro-device-launch",
         "title": "미샤, 첫 RF 홈케어 디바이스 ‘RF THERMA PRO’ 출시하며 K‑뷰티 기기 시장 도전",
@@ -95,16 +102,16 @@
         "category": "global",
         "image": "/news/k-beauty-makeup-exports-q3-2026-growth.webp",
         "date": "2026-12-01"
-      },
-      {
-        "slug": "olive-young-color-ground-hongdae-makeup-store-launch",
-        "title": "CJ 올리브영, 홍대에 메이크업 전문 매장 ‘컬러 그라운드’ 4층 규모 오픈",
-        "category": "global",
-        "image": "/news/olive-young-color-ground-hongdae-makeup-store-launch.webp",
-        "date": "2026-11-24"
       }
     ],
     "en": [
+      {
+        "slug": "pantone-2027-color-aqua-splash-makeup-trend",
+        "title": "Pantone 2027 Color of the Year ‘Aqua Splash’ Drives Makeup Trend Expansion",
+        "category": "trend",
+        "image": "/news/pantone-2027-color-aqua-splash-makeup-trend.webp",
+        "date": "2026-12-22"
+      },
       {
         "slug": "missha-rf-therma-pro-device-launch",
         "title": "MISSHA Launches First RF Homecare Device ‘RF THERMA PRO,’ Entering the K-Beauty Device Market",
@@ -125,13 +132,6 @@
         "category": "global",
         "image": "/news/k-beauty-makeup-exports-q3-2026-growth.webp",
         "date": "2026-12-01"
-      },
-      {
-        "slug": "olive-young-color-ground-hongdae-makeup-store-launch",
-        "title": "CJ Olive Young Opens 4-Story Makeup Specialty Store ‘Color Ground’ in Hongdae",
-        "category": "global",
-        "image": "/news/olive-young-color-ground-hongdae-makeup-store-launch.webp",
-        "date": "2026-11-24"
       }
     ]
   }

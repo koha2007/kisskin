@@ -5,6 +5,44 @@ import type { ProductPost } from './types'
 // top (the generator inserts right after the array-open anchor below).
 export const PRODUCT_ITEMS: ProductPost[] = [
   {
+    slug: 'sol-de-janeiro-cheirosa-hair-body-mist',
+    category: 'fragrance',
+    brand: '솔 드 자네이로',
+    name: 'Cheirosa Hair & Body Perfume Mist',
+    title: 'Sol de Janeiro Cheirosa 헤어 & 바디 미스트 — 디저트 같은 달콤함의 틱톡·아마존 베스트셀러',
+    summary:
+      '달콤한 솔티드 카라멜·피스타치오 향의 디저트 같은 헤어·바디 미스트. 틱톡과 아마존 베스트셀러로 지금 글로벌 시장에서 가장 핫한 향수 중 하나입니다.',
+    highlights: ['디저트 같은 향조', '헤어&바디 복합 사용', '틱톡·아마존 인기'],
+    details: [
+      '솔티드 카라멜, 피스타치오, 바닐라 노트가 조화를 이루는 디저트 향 프로필입니다.',
+      '헤어와 바디 모두에 사용할 수 있는 미스트 제형으로, 가볍고 은은하게 퍼집니다.',
+      '틱톡에서 화제를 모으며 아마존 향수 베스트셀러 1위를 차지했습니다.',
+    ],
+    whoFor:
+      '달콤한 디저트 향을 즐기며 헤어와 바디 향을 가볍게 연출하고 싶은 사람에게 적합합니다. 특히 향수 대신 가볍게 뿌리고 싶은 이들이나 틱톡에서 유행하는 제품에 관심 있는 소비자에게 추천됩니다.',
+    howTo: [
+      '샤워 후나 외출 전 머리카락과 바디에 약 20~30cm 거리에서 고르게 분사하세요.',
+      '은은한 향 확산을 위해 손목이나 목 뒤처럼 맥박이 뛰는 부위에 레이어링 해보세요.',
+    ],
+    pros: [
+      '아마존 Fragrance 카테고리에서 베스트셀러 1위 기록, 리뷰 수 5만 건 이상으로 인기 입증',
+      '디저트 향을 부담 없이 즐길 수 있는 미스트 형식으로 사용이 간편',
+    ],
+    cons: [
+      '강한 단 향은 호불호가 갈릴 수 있음',
+    ],
+    image: '/products/sol-de-janeiro-cheirosa-hair-body-mist.webp',
+    coupangQuery: '솔 드 자네이로 향수 미스트',
+    globalQuery: 'Sol de Janeiro Cheirosa Hair & Body Perfume Mist',
+    clio: false,
+    clioCategory: 'main',
+    date: '2026-12-22',
+    tags: ['디저트향', '헤어바디미스트', '틱톡베스트셀러'],
+    seoTitle: 'Sol de Janeiro Cheirosa 헤어 바디',
+    seoDescription:
+      '틱톡과 아마존에서 폭발적 판매를 기록한 Sol de Janeiro의 Cheirosa Hair & Body Mist.',
+  },
+  {
     slug: 'unove-deep-damage-repair-hair-mask',
     category: 'hair',
     brand: '어노브',

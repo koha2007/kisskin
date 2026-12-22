@@ -3084,5 +3084,98 @@
     "chartPrompt": "A clean 5-minute everyday makeup look on a pencil face chart: light even skin base with concealed under-eyes, naturally filled brown eyebrows, lifted curled lashes with black mascara, soft coral-pink cream tint blended naturally on the apple of the cheeks, and matching gradient coral-pink tint on the lips.",
     "videoTitleKo": "5분 데일리 룩",
     "videoTitleEn": "5-Min Daily Makeup"
+  },
+  {
+    "slug": "makeup-with-glasses",
+    "publishedAt": "2026-12-22",
+    "introKo": "안경을 쓰면 눈 모양이 달라 보여요. 근시, 원시 렌즈에 따라 메이크업 포인트가 달라요. 안경 코받침 자국도 신경 써야 해요.",
+    "introEn": "Glasses change the appearance of your eyes. Nearsighted and farsighted lenses call for different makeup tips. Remember to set the areas where the nose pads touch.",
+    "minutes": 13,
+    "levelKo": "보통",
+    "levelEn": "Medium",
+    "steps": [
+      {
+        "area": "skin",
+        "crop": "underEye",
+        "titleKo": "코받침 자국 파우더 처리",
+        "titleEn": "Powder for nose pad marks",
+        "bodyKo": "베이스 후 코받침이 닿는 콧등과 양옆에 파우더를 얇게 눌러요. 퍼프로 꾹 눌러주면 자국이 덜 남고, 메이크업이 덜 무너져 보여요.",
+        "bodyEn": "After your base, press a thin layer of powder onto the bridge and sides of your nose where the pads rest. Use a puff to press, not swipe—this helps minimize marks and keeps your makeup looking fresh.",
+        "toolsKo": "파우더 · 퍼프",
+        "toolsEn": "Powder · puff",
+        "swatches": [
+          "#f3efe7"
+        ],
+        "searchKeywords": "투명 프레스드 파우더",
+        "shopEn": "translucent pressed powder",
+        "shortKo": "코 옆 파우더로 눌러주기",
+        "shortEn": "Press powder on nose sides"
+      },
+      {
+        "area": "eyes",
+        "crop": "eyeLid",
+        "titleKo": "근시: 진한 아이라인으로 또렷하게",
+        "titleEn": "Nearsighted: bold eyeliner for definition",
+        "bodyKo": "근시 렌즈는 눈이 작아 보이게 해요. 아이라인을 진하게, 점막까지 채워주고, 눈꼬리는 살짝 길게 빼요. 섀도는 너무 진하지 않게, 음영만 살짝 넣어요.",
+        "bodyEn": "Nearsighted lenses make eyes look smaller. Use bold eyeliner, filling in the waterline and slightly extending the outer corner. Keep shadow soft—just a hint of contour, not too dark.",
+        "toolsKo": "젤 아이라이너 · 브러시 · 음영 섀도",
+        "toolsEn": "Gel eyeliner · brush · contour shadow",
+        "swatches": [
+          "#2d2321",
+          "#b49a85"
+        ],
+        "searchKeywords": "진한 젤 아이라이너",
+        "shopEn": "bold gel eyeliner",
+        "shortKo": "라인 진하게, 음영은 연하게",
+        "shortEn": "Strong liner, soft shadow"
+      },
+      {
+        "area": "eyes",
+        "crop": "eyeLid",
+        "titleKo": "원시: 매트·깔끔하게 연출",
+        "titleEn": "Farsighted: matte, clean finish",
+        "bodyKo": "원시 렌즈는 눈이 커 보이게 해요. 매트한 섀도로 눈두덩을 정리하고, 아이라인은 얇고 깔끔하게만 그려요. 펄은 피하고, 언더에는 섀도만 살짝.",
+        "bodyEn": "Farsighted lenses make eyes appear larger. Use matte shadow to softly define the lid, and keep liner thin and neat. Avoid shimmer, and use just a touch of shadow under the eyes.",
+        "toolsKo": "매트 섀도 · 얇은 아이라이너",
+        "toolsEn": "Matte shadow · thin eyeliner",
+        "swatches": [
+          "#e3d7c6",
+          "#4a3b32"
+        ],
+        "searchKeywords": "매트 아이섀도 팔레트",
+        "shopEn": "matte eyeshadow palette",
+        "shortKo": "매트·얇게, 펄은 피하기",
+        "shortEn": "Matte, neat, no shimmer"
+      },
+      {
+        "area": "brows",
+        "titleKo": "눈썹과 안경테 라인 맞추기",
+        "titleEn": "Align brows with frame line",
+        "bodyKo": "눈썹은 안경테 위 라인과 평행하게 정돈해요. 너무 진하게 그리면 인상이 강해 보이니, 결만 살려 자연스럽게 채워요.",
+        "bodyEn": "Shape brows to run parallel with the top of your frames. Don’t make them too dark—just fill in sparse areas and keep the look soft and natural.",
+        "toolsKo": "아이브로우 펜슬 · 스크류브러시",
+        "toolsEn": "Brow pencil · spoolie",
+        "swatches": [
+          "#7a5c48"
+        ],
+        "searchKeywords": "내추럴 아이브로우 펜슬",
+        "shopEn": "natural brow pencil",
+        "shortKo": "테와 평행하게 자연 눈썹",
+        "shortEn": "Natural brows, match frame line"
+      }
+    ],
+    "tipsKo": [
+      "속눈썹은 마스카라로 컬만 살리고 길이 연장은 과하지 않게 해요.",
+      "테가 두꺼우면 눈썹을 더 깔끔하게 정돈해요."
+    ],
+    "tipsEn": [
+      "Use mascara just to curl and define, not for extra length.",
+      "If your frames are thick, keep brows extra tidy."
+    ],
+    "mistakeKo": "파우더 없이 콧등에 베이스만 바르면 코받침 자국이 진하게 남아요.",
+    "mistakeEn": "If you skip powder on the nose bridge, nose pad marks will be more noticeable.",
+    "chartPrompt": "face with glasses: powder shown on nose sides, one eye with bold eyeliner and soft shadow (for nearsighted), other with matte shadow and thin liner (for farsighted), brows softly filled and shaped parallel to top of frames",
+    "videoTitleKo": "안경 메이크업 팁",
+    "videoTitleEn": "Makeup for Glasses Tips"
   }
 ]

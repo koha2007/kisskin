@@ -5,6 +5,44 @@ import type { ProductPost } from './types'
 // language toggle and hreflang map one-to-one). Newest on top.
 export const PRODUCT_ITEMS_EN: ProductPost[] = [
   {
+    slug: 'sol-de-janeiro-cheirosa-hair-body-mist',
+    category: 'fragrance',
+    brand: 'Sol de Janeiro',
+    name: 'Cheirosa Hair & Body Perfume Mist',
+    title: 'Sol de Janeiro Cheirosa Hair & Body Mist — TikTok & Amazon Bestselling Dessert Scent',
+    summary:
+      'A dessert-inspired hair and body mist with sweet salted caramel and pistachio notes. One of the hottest fragrances globally, trending on TikTok and Amazon.',
+    highlights: ['Dessert-like fragrance', 'Multi-use for hair & body', 'Popular on TikTok & Amazon'],
+    details: [
+      'Features a dessert scent profile blending salted caramel, pistachio, and vanilla notes.',
+      'Light mist formula suitable for both hair and body, offering a subtle, airy scent.',
+      'Became a viral sensation on TikTok and ranked #1 in Amazon\'s fragrance bestsellers.',
+    ],
+    whoFor:
+      'Ideal for those who enjoy sweet dessert scents and want a light fragrance for hair and body. Recommended for anyone seeking a trendy, easy-to-wear alternative to traditional perfumes.',
+    howTo: [
+      'Spray evenly on hair and body from a distance of 20–30cm after showering or before going out.',
+      'Layer on pulse points like wrists or behind the ears for a longer-lasting, subtle scent.',
+    ],
+    pros: [
+      'Ranked #1 in Amazon\'s Fragrance category with over 50,000 reviews, proving its popularity',
+      'Easy-to-use mist format lets you enjoy dessert scents without heaviness',
+    ],
+    cons: [
+      'Strong sweetness may not appeal to everyone',
+    ],
+    image: '/products/sol-de-janeiro-cheirosa-hair-body-mist.webp',
+    coupangQuery: '솔 드 자네이로 향수 미스트',
+    globalQuery: 'Sol de Janeiro Cheirosa Hair & Body Perfume Mist',
+    clio: false,
+    clioCategory: 'main',
+    date: '2026-12-22',
+    tags: ['dessert scent', 'hair body mist', 'TikTok bestseller'],
+    seoTitle: 'Sol de Janeiro Cheirosa Mist: TikTok’s Sweet Scent',
+    seoDescription:
+      'Discover Sol de Janeiro Cheirosa Hair & Body Mist, the viral sweet dessert fragrance trending on TikTok and Amazon. See why it\'s a global favorite.',
+  },
+  {
     slug: 'unove-deep-damage-repair-hair-mask',
     category: 'hair',
     brand: 'unove',

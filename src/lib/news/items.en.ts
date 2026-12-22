@@ -5,6 +5,28 @@ import type { NewsItem } from './types'
 // Keep EN_NEWS_SLUGS (enSlugs.ts) in sync with this list.
 export const NEWS_ITEMS_EN: NewsItem[] = [
   {
+    slug: 'pantone-2027-color-aqua-splash-makeup-trend',
+    category: 'trend',
+    title: 'Pantone 2027 Color of the Year ‘Aqua Splash’ Drives Makeup Trend Expansion',
+    summary:
+      'Pantone’s 2027 Color of the Year, ‘Aqua Splash’, is influencing the makeup sector, with multiple brands now launching products inspired by this shade.',
+    body: [
+      '> TLDR: Pantone 2027 Color of the Year | Launch of Aqua Splash-inspired products | Trend spreading across makeup and skincare',
+      'With Pantone declaring ‘Aqua Splash’ as the 2027 Color of the Year, makeup products reflecting this tone are gaining attention.',
+      '> DATA: Since Pantone’s announcement of ‘Aqua Splash’ for 2027, brands like Tarte and Moira have released makeup in this tone',
+      'According to Beauty Packaging, from early December—immediately after Pantone’s color announcement—brands such as Tarte and Moira introduced makeup products featuring cool blue-green hues, while skincare brand Neocutis unveiled packaging in the same color.',
+      '‘Aqua Splash’ is expanding beyond a simple color trend, influencing multiple beauty categories and setting a key direction for upcoming seasonal makeup planning.',
+      'For consumers, this offers a fresh color experience, providing both trendiness and visual enjoyment.',
+    ],
+    date: '2026-12-22',
+    readMinutes: 3,
+    tags: ['Pantone', 'Color Trend', 'Makeup'],
+    image: '/news/pantone-2027-color-aqua-splash-makeup-trend.webp',
+    seoTitle: 'Pantone 2027 Color of the Year ‘Aqua Splash’ Sets Beauty',
+    seoDescription:
+      'Discover how Pantone’s 2027 Color of the Year, ‘Aqua Splash’, is inspiring new makeup and skincare launches and shaping future beauty trends.',
+  },
+  {
     slug: 'missha-rf-therma-pro-device-launch',
     category: 'global',
     title: 'MISSHA Launches First RF Homecare Device ‘RF THERMA PRO,’ Entering the K-Beauty Device Market',
