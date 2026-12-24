@@ -3177,5 +3177,113 @@
     "chartPrompt": "face with glasses: powder shown on nose sides, one eye with bold eyeliner and soft shadow (for nearsighted), other with matte shadow and thin liner (for farsighted), brows softly filled and shaped parallel to top of frames",
     "videoTitleKo": "안경 메이크업 팁",
     "videoTitleEn": "Makeup for Glasses Tips"
+  },
+  {
+    "slug": "oily-skin-long-lasting",
+    "publishedAt": "2026-12-24",
+    "introKo": "지성 피부나 땀이 많이 나는 날에는 제품을 두껍게 올리기보다 얇은 레이어링과 두 번의 파우더 고정이 핵심이에요. 유분이 올라와도 매끈하고 깔끔하게 유지돼 보이는 단계를 알려드릴게요.",
+    "introEn": "For oily skin or humid weather, thin layering and double-powder setting are key. Here is a step-by-step technique to help your makeup look smooth and fresh for longer.",
+    "minutes": 10,
+    "levelKo": "보통",
+    "levelEn": "Medium",
+    "steps": [
+      {
+        "area": "skin",
+        "titleKo": "프라이머는 T존에만 얇게",
+        "titleEn": "Apply primer only on the T-zone",
+        "bodyKo": "유분이 쉽게 올라오는 이마와 코 주변 T존에만 쌀알 크기만큼 덜어 얇게 펼쳐 바릅니다. 얼굴 전체에 바르면 베이스가 오히려 밀려 보일 수 있어요.",
+        "bodyEn": "Take a rice-grain amount of mattifying primer and spread it thinly only over the oily T-zone. Applying it all over can cause your base to pill.",
+        "toolsKo": "피지 조절 프라이머 · 손가락",
+        "toolsEn": "Mattifying primer · fingers",
+        "swatches": [
+          "#f5f3f0"
+        ],
+        "searchKeywords": "피지 조절 세범 프라이머",
+        "shopEn": "mattifying primer",
+        "shortKo": "프라이머는 T존만 얇게",
+        "shortEn": "Apply primer only on T-zone"
+      },
+      {
+        "area": "skin",
+        "crop": "jaw",
+        "titleKo": "베이스는 얇은 레이어로 나누어 바르기",
+        "titleEn": "Layer base in thin coats",
+        "bodyKo": "두껍게 한 번에 올리기보다 얇게 두 번 나누어 두드립니다. 젖은 스펀지로 얇게 밀착시키면 땀이나 유분에도 덜 뭉쳐 보여요.",
+        "bodyEn": "Instead of applying one heavy layer, pat on two thin coats. Pressing down with a damp sponge helps the base adhere firmly so it looks less cakey over time.",
+        "toolsKo": "파운데이션 · 젖은 스펀지",
+        "toolsEn": "Foundation · damp sponge",
+        "swatches": [
+          "#e8cbb6",
+          "#dfbfa8"
+        ],
+        "searchKeywords": "밀착 픽싱 리퀴드 파운데이션",
+        "shopEn": "longwear liquid foundation",
+        "shortKo": "얇게 두 번 나누어 두드리기",
+        "shortEn": "Apply in two thin layers"
+      },
+      {
+        "area": "skin",
+        "crop": "underEye",
+        "titleKo": "1차 파우더로 가볍게 유분 고정",
+        "titleEn": "First powder: Light dusting",
+        "bodyKo": "파운데이션 직후 브러시에 투명 파우더를 살짝 묻혀 얼굴 전체에 가볍게 쓸어줍니다. 베이스의 끈적임을 줄여 매끈해 보이게 해줘요.",
+        "bodyEn": "Right after foundation, dust translucent powder lightly across the entire face with a fluffy brush. This takes away stickiness for a soft, smooth finish.",
+        "toolsKo": "투명 파우더 · 파우더 브러시",
+        "toolsEn": "Translucent powder · powder brush",
+        "swatches": [
+          "#faf8f5"
+        ],
+        "searchKeywords": "노세범 투명 파우더",
+        "shopEn": "translucent setting powder",
+        "shortKo": "투명 파우더로 전체 쓸어주기",
+        "shortEn": "Light powder dust all over"
+      },
+      {
+        "area": "skin",
+        "titleKo": "메이크업 픽서로 층 고정하기",
+        "titleEn": "Lock layers with setting spray",
+        "bodyKo": "얼굴에서 20cm 정도 떨어져 X자와 T자를 그리며 픽서를 뿌립니다. 완전히 마를 때까지 손대지 않고 기다려야 깔끔함이 유지돼 보여요.",
+        "bodyEn": "Hold the spray about 20cm away and mist in an X and T pattern. Let it dry completely without touching so the finish stays neat.",
+        "toolsKo": "메이크업 픽서",
+        "toolsEn": "Setting spray",
+        "swatches": [
+          "#f0f4f7"
+        ],
+        "searchKeywords": "메이크업 고정 픽서 미스트",
+        "shopEn": "makeup setting spray",
+        "shortKo": "픽서 후 건조될 때까지 대기",
+        "shortEn": "Spray fixer and let dry"
+      },
+      {
+        "area": "skin",
+        "crop": "cheekBlend",
+        "titleKo": "2차 파우더로 유분 부위 한번 더",
+        "titleEn": "Second powder: Target oily spots",
+        "bodyKo": "픽서가 마른 후 퍼프에 파우더를 묻혀 콧망울과 이마 중심을 눌러 고정합니다. 유분이 올라와도 베이스가 한결 보완되어 보여요.",
+        "bodyEn": "Once the spray has set, use a powder puff to gently press powder onto the sides of the nose and center of the forehead to seal oily areas.",
+        "toolsKo": "프레스드 파우더 · 퍼프",
+        "toolsEn": "Pressed powder · puff",
+        "swatches": [
+          "#eee6dd"
+        ],
+        "searchKeywords": "기름종이 팩트 투명",
+        "shopEn": "pressed powder compact",
+        "shortKo": "콧망울과 이마 집중 고정",
+        "shortEn": "Press powder on oily areas"
+      }
+    ],
+    "tipsKo": [
+      "퍼프나 브러시에 파우더를 묻힌 뒤 손등에 털어내고 바르면 두꺼워지지 않고 매끈해 보여요.",
+      "베이스 전에 보습제를 너무 듬뿍 바르면 유분이 더 일찍 올라와 보일 수 있으니 가벼운 수분 제품을 선택하세요."
+    ],
+    "tipsEn": [
+      "Tap off excess powder on the back of your hand before applying so it stays sheer and smooth.",
+      "Avoid heavy moisturizers before base makeup; lightweight hydration helps keep skin looking fresh longer."
+    ],
+    "mistakeKo": "픽서를 뿌린 직후에 퍼프나 손으로 얼굴을 문지르면 베이스가 지워지거나 뭉쳐 보여요.",
+    "mistakeEn": "Rubbing or dabbing your face right after using setting spray can smudge and disrupt the base.",
+    "chartPrompt": "a flawless matte-finish base makeup with soft velvety porcelain skin tone, minimal shine on the T-zone and nose sides, clean natural brows, subtle nude lip tint, and translucent powdered finish",
+    "videoTitleKo": "지성 피부 베이스",
+    "videoTitleEn": "Long-Lasting Base"
   }
 ]
