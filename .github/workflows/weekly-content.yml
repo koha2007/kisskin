@@ -1,5 +1,9 @@
 name: Weekly K-beauty content
 
+# ⚠ 2026-12-25 운영자 결정: 뉴스·신제품 자동 발행 중단(방문 8%·매출 연결 없음). 지금은 클래스만 화·목·토 나간다.
+#   이미 나간 글은 지우지 않는다. 다시 켜려면 수동 실행에서 with_news=1, 정기 발행은 두 스텝의 if 를 지울 것.
+#   아래 설명 중 뉴스·제품 부분은 그 전 기록이다.
+#
 # 매주 화요일 06:00 KST:
 #   · 뉴스 1편 (검색 그라운딩 + 무드컷 이미지) + EN 자동번역
 #   · 메이크업 제품 1건 (검색 그라운딩 + 무드컷 이미지) + EN 자동번역
@@ -40,6 +44,10 @@ on:
     - cron: '0 21 * * 2-6' # 수~일 06:00 KST (클래스 목·토 정기 + 보충, 뉴스·제품 보충)
   workflow_dispatch:
     inputs:
+      with_news:
+        description: '1 = 이번 한 번만 뉴스·제품도 발행'
+        required: false
+        default: ''
       count:
         description: '생성할 뉴스 편수'
         required: false
@@ -97,6 +105,7 @@ jobs:
       # 시도하게 두고, 마지막 "발행 결과 판정" 스텝에서 성패를 가린다.
       - name: Generate news article(s) + EN
         id: news
+        if: github.event.inputs.with_news == '1'
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -110,6 +119,7 @@ jobs:
 
       - name: Generate makeup product + EN
         id: product
+        if: github.event.inputs.with_news == '1'
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # 제품 발굴(검색 그라운딩). 막히면 OpenAI 텍스트로 폴백
@@ -220,7 +230,7 @@ jobs:
                 | grep '^+.*<loc>' \
                 | sed -E 's/.*<loc>([^<]+)<\/loc>.*/\1/' \
                 | sort -u)
-          HUBS="https://kissinskin.net/news/ https://kissinskin.net/products/ https://kissinskin.net/en/news/ https://kissinskin.net/en/products/ https://kissinskin.net/class/ https://kissinskin.net/en/class/"
+          HUBS="https://kissinskin.net/class/ https://kissinskin.net/en/class/"
           echo "새 URL:"; echo "$NEW" | sed 's/^/  /'
           # --wait: Cloudflare Pages 배포가 끝나 새 글이 실제로 200 을 줄 때까지 기다린다
           # (배포 전에 알리면 크롤러가 404 를 만나 "없는 페이지"로 학습된다).
@@ -234,8 +244,8 @@ jobs:
         run: |
           echo "news=${{ steps.news.outcome }}  product=${{ steps.product.outcome }}  lesson=${{ steps.lesson.outcome }}  video=${{ steps.classvideo.outcome }}"
           FAIL=""
-          [ "${{ steps.news.outcome }}" = "success" ]    || FAIL="$FAIL 뉴스"
-          [ "${{ steps.product.outcome }}" = "success" ] || FAIL="$FAIL 제품"
+          [ "${{ steps.news.outcome }}" != "failure" ]    || FAIL="$FAIL 뉴스"
+          [ "${{ steps.product.outcome }}" != "failure" ] || FAIL="$FAIL 제품"
           [ "${{ steps.lesson.outcome }}" = "success" ]  || FAIL="$FAIL 클래스"
           [ "${{ steps.classvideo.outcome }}" != "failure" ] || echo "::warning::클래스 JJ 영상 실패 — 글은 발행됨(수·목 보충 실행이 이번 주 편 영상만 다시 시도)"
           if [ -n "$FAIL" ]; then

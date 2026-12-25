@@ -114,6 +114,9 @@ const COPY = {
       // 정보통신망법 제50조 ④ — 광고성 메일은 제목 맨 앞에 (광고)
       return `(광고) 이번 주 K-뷰티 — ${parts.join(' · ')}`
     },
+    // 2026-12-25 신제품·뉴스 자동 발행 중단 — 메이크업 방법만 실린 주의 문구
+    preheaderLook: '이번 주에 따라 해 볼 메이크업 방법 한 가지.',
+    introLook: '이번 주에 따라 해 볼 메이크업 방법이에요. 단계별로 천천히 해 보세요.',
     preheader: '지난 한 주 키스인스킨에 올라온 신제품·뉴스, 그리고 이번 주의 메이크업 방법.',
     heading: '이번 주의 K-뷰티',
     intro: '지난 한 주 동안 키스인스킨에 새로 올라온 제품과 뉴스, 그리고 이번 주에 따라 해 볼 메이크업이에요.',
@@ -132,6 +135,8 @@ const COPY = {
       const parts = [p && `${p} new`, n && `${n} in the news`, look && (isClass ? look.toLowerCase() : `how to do ${look}`)].filter(Boolean)
       return `This week in K-beauty — ${parts.join(', ')}`
     },
+    preheaderLook: 'One makeup how-to to try this week.',
+    introLook: 'One makeup how-to to try this week, step by step.',
     preheader: 'New products and stories from kissinskin, plus this week’s makeup how-to.',
     heading: 'This week in K-beauty',
     intro: 'What was newly added to kissinskin this past week, plus one makeup look to try.',
@@ -169,6 +174,7 @@ export function renderDigest(
   campaign: string = campaignId(),
 ): { subject: string; html: string } {
   const t = COPY[lang]
+  const lookOnly = !sections.products.length && !sections.news.length
   // 클래스 편(label 있음)은 제목 자체가 "쿠션 바르는 법"이라 "~ 메이크업 방법"을 붙이지 않는다
   const subject = t.subject(sections.products.length, sections.news.length, sections.looks[0]?.name ?? '', !!sections.looks[0]?.label)
   const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif"
@@ -247,7 +253,7 @@ export function renderDigest(
 <html lang="${lang}"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>${esc(subject)}</title></head>
 <body style="margin:0;background:#f5f4f2;">
-  <span style="display:none!important;opacity:0;color:#f5f4f2;">${esc(t.preheader)}</span>
+  <span style="display:none!important;opacity:0;color:#f5f4f2;">${esc(lookOnly ? t.preheaderLook : t.preheader)}</span>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f4f2;padding:32px 0;">
     <tr><td align="center">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border-radius:16px;padding:32px;">
@@ -255,7 +261,7 @@ export function renderDigest(
           ${t.heading}
         </td></tr>
         <tr><td style="font:400 14px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#555;padding-bottom:28px;">
-          ${t.intro}
+          ${lookOnly ? t.introLook : t.intro}
         </td></tr>
         ${body}
         <tr><td style="border-top:1px solid #eee;padding-top:20px;font:400 12px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#999;">
