@@ -15,7 +15,7 @@
 // 레이아웃은 열 스팬만 쓴다(행 스팬은 사진 1장 예외). 타일은 행 높이에 맞춰 늘어나며
 // 내용은 위로 정렬된다 — 전형적인 벤토이고, 텍스트 길이가 달라져도 깨지지 않는다.
 
-import { keepEnglish } from '../../lib/makeup/lookLink'
+import { keepLocale } from '../../lib/makeup/lookLink'
 import { useState, type ReactNode } from 'react'
 import { trackToolPromotion } from '../../lib/analytics'
 import { readableInk, tintOver } from '../../lib/a11y/readableInk'
@@ -353,7 +353,7 @@ export function BentoBanner({
    * 규칙은 lib/analytics.ts `trackToolPromotion` 한 곳으로 모았다.
    */
   const trackClick = () => {
-    if (document.documentElement.lang === 'en') keepEnglish(true)
+    if (document.documentElement.lang === 'en') keepLocale(true)
     if (!tool) return
     trackToolPromotion(tool, slug, 'bento_banner')
   }

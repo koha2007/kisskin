@@ -4,7 +4,7 @@
 // 문구 규칙: 가입 없이 1장 미리보기는 사실(makeup-preview, 평생 1장). 가격은 적지 않는다(앱에서 숨겨야 해서).
 import { useI18n } from '../i18n/I18nContext'
 import { LOOK_HERO } from '../lib/makeup/lookImages'
-import { keepEnglish, lookLabel } from '../lib/makeup/lookLink'
+import { keepLocale, lookLabel } from '../lib/makeup/lookLink'
 import { liveLook, type MakeupStyleId } from '../lib/makeup/styles'
 import { smImg } from '../lib/smImage'
 import { trackEvent } from '../lib/analytics'
@@ -17,7 +17,7 @@ export default function TryLookCard({ look, page, slug, slot, titleKo, titleEn, 
   const id = liveLook(look)
   const name = lookLabel(id, isEn)
   const go = () => {
-    keepEnglish(isEn)
+    keepLocale(isEn)
     trackEvent('select_promotion', { promotion_id: `try_${page}_${slug}`, promotion_name: `${page} → AI makeup (${id})`, creative_slot: slot })
   }
   return (

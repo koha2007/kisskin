@@ -17,7 +17,7 @@ import { scanPhoto, toPhoto, type FaceScan } from '../lib/finder/engine'
 import { matchLooks, nextRound, OCCASIONS, readFinder, ROUNDS, saveFinder, SEASON_TIP, seasonOf, SHAPE_TIP, type FinderResult, type Occasion, type Side } from '../lib/finder/match'
 import { buildResultCard } from '../lib/finder/resultCard'
 import { LOOK_HERO } from '../lib/makeup/lookImages'
-import { keepEnglish, lookLabel } from '../lib/makeup/lookLink'
+import { keepLocale, lookLabel } from '../lib/makeup/lookLink'
 import { saveOneImage } from '../lib/makeup/collectionSave'
 import { loadFive, saveFive } from '../lib/makeup/fiveStore'
 import { startPackCheckout } from '../lib/makeup/packCheckout'
@@ -147,7 +147,7 @@ export default function MakeupFinder() {
   }
 
   const makeLook = async (id: string) => {
-    keepEnglish(isEn)
+    keepLocale(isEn)
     trackEvent('select_promotion', { promotion_id: `finder_look_${id}`, creative_slot: 'finder_result' })
     if (photo) await savePendingSelfieFromSrc(photo)
     // 회원은 크레딧이 나가므로 룩 선택 화면에서 한 번 더 확인하고, 비회원은 미리보기 1장을 바로 만든다
@@ -382,8 +382,8 @@ export default function MakeupFinder() {
             <div className="mt-12 rounded-card bg-accent-soft p-5 text-center md:p-8">
               <h2 className="text-xl font-bold break-keep">{t('다른 룩도 내 얼굴로 볼까요?', 'Want to see more looks on your face?')}</h2>
               <div className="mt-4 flex flex-col justify-center gap-2 md:flex-row">
-                <a href="/analysis/" onClick={() => keepEnglish(isEn)} className={buttonClass('primary', 'lg')}>{t('룩 하나 더 만들기', 'Make one more look')}</a>
-                <a href="/analysis/?collection=new" onClick={() => keepEnglish(isEn)} className={buttonClass('secondary', 'lg', 'app-hide')}>{t(`9룩 한 번에 · ${usd(PACKS.collection.usd)}`, `All 9 looks · ${usd(PACKS.collection.usd)}`)}</a>
+                <a href="/analysis/" onClick={() => keepLocale(isEn)} className={buttonClass('primary', 'lg')}>{t('룩 하나 더 만들기', 'Make one more look')}</a>
+                <a href="/analysis/?collection=new" onClick={() => keepLocale(isEn)} className={buttonClass('secondary', 'lg', 'app-hide')}>{t(`9룩 한 번에 · ${usd(PACKS.collection.usd)}`, `All 9 looks · ${usd(PACKS.collection.usd)}`)}</a>
               </div>
             </div>
             <button type="button" className={`${link} mt-4 !px-0`} onClick={() => go('result')}>{t('무료 결과로 돌아가기', 'Back to my result')}</button>

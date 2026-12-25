@@ -1,4 +1,4 @@
-import { keepEnglish } from '../lib/makeup/lookLink'
+import { keepLocale } from '../lib/makeup/lookLink'
 import { useEffect, useSyncExternalStore } from 'react'
 import { useI18n } from '../i18n/I18nContext'
 import { ToolsNav, ToolsFooter } from '../components/ToolsLayout'
@@ -261,7 +261,7 @@ function CompleteView({ dna, isEn, readOnly = false, onReset }: { dna: BeautyDna
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <a
             href="/analysis/"
-            onClick={() => keepEnglish(isEn)}
+            onClick={() => keepLocale(isEn)}
             className="group block rounded-2xl bg-navy text-white p-6 md:p-10 text-center transition-colors hover:bg-navy-mid"
           >
             <h2 className="font-serif text-2xl md:text-[1.9rem] font-semibold tracking-tight leading-tight mb-2">{L.tryTitle}</h2>
