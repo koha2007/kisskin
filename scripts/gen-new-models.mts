@@ -4,18 +4,21 @@
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import sharp from 'sharp'
-import { MAKEUP_STYLES, promptWholeFace } from '../src/lib/makeup/styles'
+import { ALL_MAKEUP_STYLES, promptWholeFace } from '../src/lib/makeup/styles'
 import { FORTUNE_LOOKS } from '../src/lib/fortune/looks'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const OUT = process.argv[2]
 if (!OUT) throw new Error('출력 폴더를 주세요')
 const ONLY = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',')
+// 2026-12-25: --base=<민낯 사진> · --quality=medium(라이브와 같은 화질)
+const BASE = process.argv.find((a) => a.startsWith('--base='))?.slice(7) ?? 'scripts/assets/model-makeup-base.webp'
+const QUALITY = process.argv.find((a) => a.startsWith('--quality='))?.slice(10) ?? 'high'
 const env: Record<string, string> = Object.fromEntries(readFileSync(resolve(ROOT, '.env'), 'utf8').split('\n').filter((l) => l.includes('=') && !l.startsWith('#')).map((l) => { const i = l.indexOf('='); return [l.slice(0, i).trim(), l.slice(i + 1).trim().replace(/^["']|["']$/g, '')] }))
 mkdirSync(OUT, { recursive: true })
 
 const jobs = [
-  ...MAKEUP_STYLES.map((s) => ({ name: `makeup-${s.id}`, id: s.id, base: 'scripts/assets/model-makeup-base.webp', prompt: promptWholeFace(s) })),
+  ...ALL_MAKEUP_STYLES.map((s) => ({ name: `makeup-${s.id}`, id: s.id, base: BASE, prompt: promptWholeFace(s) })),
   ...FORTUNE_LOOKS.map((l) => ({ name: `lucky-${l.id}`, id: l.id, base: 'scripts/assets/model-lucky-base.webp', prompt: promptWholeFace(l) })),
 ].filter((j) => (!ONLY || ONLY.includes(j.id)) && !existsSync(resolve(OUT, `${j.name}.webp`)))
 
@@ -24,7 +27,7 @@ async function run(j: (typeof jobs)[number]) {
   const png = await sharp(resolve(ROOT, j.base)).png().toBuffer()
   const fd = new FormData()
   fd.append('model', 'gpt-image-2'); fd.append('image', new Blob([png], { type: 'image/png' }), 'before.png')
-  fd.append('prompt', j.prompt); fd.append('size', '1024x1536'); fd.append('quality', 'high'); fd.append('n', '1')
+  fd.append('prompt', j.prompt); fd.append('size', '1024x1536'); fd.append('quality', QUALITY); fd.append('n', '1')
   const base = env.OPENAI_BASE_URL?.replace(/\/$/, '')
   const headers: Record<string, string> = {}
   let url = 'https://api.openai.com/v1/images/edits'

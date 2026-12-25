@@ -7,8 +7,8 @@ const SITE = 'https://kissinskin.net'
 export function LooksHubHead({ isEn }: { isEn: boolean }) {
   const title = isEn ? '9 K-Beauty Makeup Looks, Step by Step — How-To Guides | kissinskin' : 'K-뷰티 9룩 메이크업 방법 — 단계별 따라 하기 | 키스인스킨'
   const desc = isEn
-    ? 'Step-by-step K-beauty makeup: seasonal spring, summer, autumn and winter looks, K-pop idol, blood lip, cloud skin and more — skin, eyes, cheeks and lips with shades and tools.'
-    : '봄·여름·가을·겨울 계절 룩부터 K-pop 아이돌·블러드 립·클라우드 스킨까지. 피부·눈·볼·입술 단계별 방법과 색·도구 정리.'
+    ? 'Step-by-step K-beauty makeup: natural glow, K-pop idol, first date, wedding guest, bridal, ID photo, Douyin and smoky berry — skin, eyes, cheeks and lips with shades and tools.'
+    : '내추럴 글로우·K-pop 아이돌부터 소개팅·하객·웨딩·증명사진·도우인 메이크업까지. 피부·눈·볼·입술 단계별 방법과 색·도구 정리.'
   const ko = `${SITE}/looks/`
   const en = `${SITE}/en/looks/`
   const url = isEn ? en : ko

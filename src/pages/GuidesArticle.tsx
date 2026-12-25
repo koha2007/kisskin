@@ -1,6 +1,7 @@
+import { lookForGuide } from '../lib/makeup/lookFor'
 import ArticleShell, { type RelatedItem } from '../components/ArticleShell'
 import { renderBody } from '../components/ArticleBlocks'
-import GuideUpsellCTA from '../components/GuideUpsellCTA'
+import TryLookCard from '../components/TryLookCard'
 import GuideProductBox from '../components/GuideProductBox'
 import { ToolsNav, ToolsFooter } from '../components/ToolsLayout'
 import { GUIDE_POSTS, getGuideBySlug } from '../lib/guides/posts'
@@ -43,6 +44,8 @@ export default function GuidesArticle({ slug }: Props) {
     )
   }
 
+  const blocks = renderBody(post.body)
+  const mid = Math.ceil(blocks.length / 2)
   const meta = getGuideCategoryMeta(post.category)
   const categoryLabel = isEn ? meta.enLabel : meta.koLabel
   const related: RelatedItem[] = pickRelated(posts, post, 3).map((r) => {
@@ -58,6 +61,7 @@ export default function GuidesArticle({ slug }: Props) {
 
   return (
     <ArticleShell
+      tryLook={{ look: lookForGuide(slug), page: 'guide', slug }}
       byline
       hubLabel={isEn ? 'Guides home' : '가이드 홈'}
       hubPath={hubPath}
@@ -73,22 +77,12 @@ export default function GuidesArticle({ slug }: Props) {
       relatedBasePath={hubBase}
     >
       <article className="article-body prose prose-slate max-w-none text-slate-700 leading-[1.8] text-[16px] md:text-[17px] space-y-6">
-        {renderBody(post.body)}
+        {blocks.slice(0, mid)}
+        <TryLookCard look={lookForGuide(slug)} page="guide" slug={slug} slot="mid" titleKo={post.ctaHook} titleEn={post.ctaHook} />
+        {blocks.slice(mid)}
       </article>
 
       <GuideProductBox category={post.category} slug={post.slug} accentColor={meta.color} />
-
-      <GuideUpsellCTA
-        slug={post.slug}
-        accentColor={meta.color}
-        hook={
-          post.ctaHook ??
-          (isEn
-            ? 'See the makeup you just read about — on your own face'
-            : '방금 읽은 메이크업, 내 얼굴로 직접 적용해보세요')
-        }
-        variant="bottom"
-      />
 
       <script
         type="application/ld+json"

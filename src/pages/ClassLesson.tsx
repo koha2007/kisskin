@@ -1,6 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { Fragment, useEffect, useRef } from 'react'
 import { useI18n } from '../i18n/I18nContext'
 import { ToolsNav, ToolsFooter } from '../components/ToolsLayout'
+import TryLookCard from '../components/TryLookCard'
+import { lookForClass } from '../lib/makeup/lookFor'
 import RegionToggle from '../components/RegionToggle'
 import { CropImg, FaceChartMap, ShopLinks, ShopDisclosure, Swatches } from './LookHowTo'
 import { CHART_CROP, AREA_LABEL, COMMON_SAFETY_KO, COMMON_SAFETY_EN } from '../lib/looks/howto'
@@ -80,7 +82,11 @@ export default function ClassLesson({ slug }: { slug: string }) {
             <ShopDisclosure isEn={isEn} />
             <ol className="space-y-5 md:space-y-6">
               {l.steps.map((s, i) => (
-                <li key={i} className="bg-white border border-slate-200 overflow-hidden">
+                <Fragment key={i}>
+                {i === Math.floor(l.steps.length / 2) && (
+                  <li className="list-none"><TryLookCard look={lookForClass(slug)} page="class" slug={slug} slot="mid" /></li>
+                )}
+                <li className="bg-white border border-slate-200 overflow-hidden">
                   <CropImg src={chart} crops={CHART_CROP} area={s.crop ?? s.area}
                     alt={isEn ? `${name} — ${AREA_LABEL[s.area].en} (AI-generated illustration)` : `${name} — ${AREA_LABEL[s.area].ko} (AI 생성 일러스트)`} />
                   <div className="p-5 md:p-6">
@@ -97,8 +103,11 @@ export default function ClassLesson({ slug }: { slug: string }) {
                     <ShopLinks step={s} look={slug} n={i + 1} isEn={isEn} pageType="class" />
                   </div>
                 </li>
+                </Fragment>
               ))}
             </ol>
+
+            <TryLookCard look={lookForClass(slug)} page="class" slug={slug} slot="end" titleKo="배운 메이크업, 내 얼굴에 먼저 입혀 보기" titleEn="See what you just learned on your own face" />
 
             {/* 팁 · 흔한 실수 */}
             <div className="grid sm:grid-cols-2 gap-4">

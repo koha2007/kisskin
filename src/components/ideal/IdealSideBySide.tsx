@@ -3,13 +3,13 @@
 // 본인 사진만(동의 체크) · 상대는 AI 가상 인물 · 결과 이미지에 "AI 생성" 표시를 박는다(AI 기본법 31조).
 // 11/26: 내 얼굴 메이크업 = K-pop 아이돌 고정 · 장소 9곳(SidePlace) · kind 'solo' = 이상형 혼자 스튜디오 컷(셀카 없음).
 // 로그인·충전 왕복: 셀카를 세션에 맡기고 ?side=1#side 로 돌아온다.
+import { newJobId } from '../../lib/makeup/jobId'
 import { useEffect, useRef, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { trackEvent } from '../../lib/analytics'
 import { stampLabel, stampPreview } from '../../lib/aiStamp'
 import { fitPreserveAspect } from '../../lib/makeup/compose'
 import { keepPendingSelfie, takePendingSelfie } from '../../lib/makeup/pendingSelfie'
-import { newJobId } from '../../lib/makeup/generateLook'
 import { startPackCheckout } from '../../lib/makeup/packCheckout'
 import { IDEAL_EXAMPLES, IDEAL_PAID_SAMPLES } from '../home/HomeIdealBanner'
 import { SIDE_PLACE_LABEL, type IdealGender, type IdealOutfit, type IdealTypeCode, type SidePlace } from '../../lib/ideal-type/types'
@@ -61,7 +61,7 @@ export default function IdealSideBySide({ isEn, code, g, place, name, hideSample
     }
     // 같은 작업 재시도 = 같은 jobId(이중 차감 X)
     let jobId = ''
-    if (hd) { try { jobId = sessionStorage.getItem(jobKey) || '' } catch { /* noop */ } if (!jobId) { jobId = newJobId(); try { sessionStorage.setItem(jobKey, jobId) } catch { /* noop */ } } }
+    if (hd) { try { jobId = sessionStorage.getItem(jobKey) || '' } catch { /* noop */ } if (!jobId) { jobId = newJobId('ideal'); try { sessionStorage.setItem(jobKey, jobId) } catch { /* noop */ } } }
     trackEvent(hd ? 'ideal_side_hd' : 'ideal_side_preview', { result_slug: code, place: solo ? 'studio' : place, cut: kind, outfit })
     try {
       const res = await fetch('/api/ideal-side', {

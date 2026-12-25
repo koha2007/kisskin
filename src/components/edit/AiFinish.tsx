@@ -1,13 +1,14 @@
 // AI 완성본(크레딧 1개) — 페이스 페인팅·헤어 컬러 공용 (2026-11-11)
 // 로그인 → 크레딧 확인 → 생성 → 전후 비교 + 저장·메일(ResultSaveEmail). 크레딧이 없으면 5장 $2.99 충전 후 같은 페이지로 복귀(?paid=1).
 // 페이지를 떠나기 전 onStash 로 사진·고른 것을 세션에 맡긴다(로그인·결제 왕복).
+import { newJobId } from '../../lib/makeup/jobId'
 import { useEffect, useRef, useState } from 'react'
 import ResultSaveEmail from '../makeup/ResultSaveEmail'
 import { supabase } from '../../lib/supabase'
 import { getCreditBalance } from '../../lib/credits'
 import { trackEvent } from '../../lib/analytics'
 import { generateEdit, type EditPool } from '../../lib/makeup/generateEdit'
-import { newJobId, type GenError } from '../../lib/makeup/generateLook'
+import { type GenError } from '../../lib/makeup/generateLook'
 import { startPackCheckout, type CheckoutPack } from '../../lib/makeup/packCheckout'
 import AppNoCredit from '../credits/AppNoCredit'
 import { canPurchaseHere, noCreditText, topupMsg, trackNoCredit } from '../../lib/appPurchase'
@@ -102,7 +103,7 @@ export default function AiFinish({ isEn, base, pool, ready, blockedHint, build, 
       return
     }
     const b = build(); if (!b) return
-    if (!jobRef.current) jobRef.current = newJobId()
+    if (!jobRef.current) jobRef.current = newJobId(pool)
     setGen({ k: 'busy' }); setErr(null)
     const r = await generateEdit({ ...b, jobId: jobRef.current, pool })
     if (r.ok) {

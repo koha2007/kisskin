@@ -13,7 +13,7 @@ function gtagEvent(name: string, params?: Record<string, unknown>) {
   if (typeof w.gtag === 'function') w.gtag('event', name, params)
 }
 
-export interface CheckoutPack { id: 'starter' | 'plus' | 'collection'; credits: number; value: number }
+export interface CheckoutPack { id: 'starter' | 'plus' | 'collection' | 'report'; credits: number; value: number }
 
 /**
  * 'redirect' = 결제창으로 이동 중(이 페이지는 곧 떠난다) · 'external' = 앱이 브라우저로 넘김

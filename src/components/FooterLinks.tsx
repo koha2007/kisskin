@@ -16,6 +16,7 @@ function groups(isEn: boolean): { ko: string; en: string; links: L[] }[] {
     {
       ko: '메이크업 해 보기', en: 'Try makeup',
       links: [
+        { href: e('/makeup-finder/'), ko: '내 얼굴 메이크업 찾기', en: 'Find My Makeup' },
         { href: e('/makeup/'), ko: 'AI 메이크업', en: 'AI Makeup' },
         { href: e('/lucky-makeup/'), ko: '럭키 메이크업', en: 'Lucky Makeup' },
         { href: e('/color-finder/'), ko: '컬러 픽', en: 'Color Pick' },
@@ -39,8 +40,10 @@ function groups(isEn: boolean): { ko: string; en: string; links: L[] }[] {
       links: [
         { href: e('/looks/'), ko: '메이크업 방법', en: 'Makeup How-To' },
         { href: e('/class/'), ko: '메이크업 클래스', en: 'Makeup Class' },
-        { href: e('/products/'), ko: '메이크업 제품', en: 'Makeup Products' },
-        { href: e('/news/'), ko: '뉴스', en: 'News' },
+        { href: e('/concerns/'), ko: '고민별 추천', en: 'By Concern' },
+        { href: e('/products/'), ko: '제품 소개', en: 'Product Notes' },
+        { href: e('/reviews/'), ko: '제품 비교', en: 'Product Comparisons' },
+        { href: e('/guides/'), ko: '메이크업 가이드', en: 'Makeup Guides' },
         { href: e('/about-makeup-ai/'), ko: 'K-뷰티 가이드', en: 'K-Beauty Guide' },
       ],
     },

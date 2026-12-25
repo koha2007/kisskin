@@ -69,12 +69,14 @@ if (!historyUsable()) {
 //    (blog 처럼 410 으로 죽인 것과는 전혀 다른 조치. 되돌리는 데 드는 비용이 0 이다.)
 // 다시 켤 때: enabled 를 true 로 → 빌드하면 허브·상세 URL 이 전부 되살아난다. 그 다음
 //    서치콘솔에서 사이트맵 재제출 + 네비/푸터에 링크를 붙여 섬 상태를 먼저 풀 것.
+// 2026-12-25: 다시 켰다. 서치콘솔에서 노출이 가장 많은 글이 여기 있었다(립스틱 비교·쿠션 비교·노메이크업 가이드).
+//    /concerns/ 허브와 푸터가 세 허브를 모두 잇고 있어 더 이상 섬이 아니다.
 const TYPES = [
-  { base: 'news',     enabled: true,  hubFreq: 'weekly', data: 'src/lib/news/items.ts',       enFile: 'src/lib/news/enSlugs.ts',       enConst: 'EN_NEWS_SLUGS' },
-  { base: 'products', enabled: true,  hubFreq: 'daily',  data: 'src/lib/products/items.ts',    enFile: 'src/lib/products/enSlugs.ts',    enConst: 'EN_PRODUCT_SLUGS' },
-  { base: 'guides',   enabled: false, hubFreq: 'weekly', data: 'src/lib/guides/posts.ts',     enFile: 'src/lib/guides/enSlugs.ts',     enConst: 'EN_GUIDE_SLUGS',
+  { base: 'news',     enabled: true,  hubFreq: 'monthly', data: 'src/lib/news/items.ts',       enFile: 'src/lib/news/enSlugs.ts',       enConst: 'EN_NEWS_SLUGS' },
+  { base: 'products', enabled: true,  hubFreq: 'monthly',  data: 'src/lib/products/items.ts',    enFile: 'src/lib/products/enSlugs.ts',    enConst: 'EN_PRODUCT_SLUGS' },
+  { base: 'guides',   enabled: true, hubFreq: 'monthly', data: 'src/lib/guides/posts.ts',     enFile: 'src/lib/guides/enSlugs.ts',     enConst: 'EN_GUIDE_SLUGS',
     enData: 'src/lib/guides/posts.en.ts', enOnlyFile: 'src/lib/guides/enOnlySlugs.ts', enOnlyConst: 'EN_ONLY_GUIDE_SLUGS' },
-  { base: 'reviews',  enabled: false, hubFreq: 'weekly', data: 'src/lib/reviews/posts.ts',    enFile: 'src/lib/reviews/enSlugs.ts',     enConst: 'EN_REVIEW_SLUGS' },
+  { base: 'reviews',  enabled: true, hubFreq: 'monthly', data: 'src/lib/reviews/posts.ts',    enFile: 'src/lib/reviews/enSlugs.ts',     enConst: 'EN_REVIEW_SLUGS' },
 ]
 
 // 데이터 TS 에서 각 아이템의 {slug,date,featured} 추출.
@@ -266,6 +268,8 @@ const PATH_SOURCES = [
   { test: (p) => p === '/tools/beauty-dna/',   files: ['pages/tools/beauty-dna', 'src/pages/BeautyDna.tsx', 'src/lib/beauty-dna', 'src/components/beauty-dna'] },
   { test: (p) => p === '/looks/',              files: ['pages/looks/+Page.tsx', 'src/pages/LooksHub.tsx', 'src/lib/looks', 'public/looks/charts'] },
   { test: (p) => /^\/looks\/[a-z-]+\/$/.test(p),   files: ['pages/looks/@id', 'src/pages/LookHowTo.tsx', 'src/lib/looks', 'public/looks/charts'] },
+  { test: (p) => p === '/makeup-finder/',     files: ['pages/makeup-finder', 'src/pages/MakeupFinder.tsx', 'src/lib/finder', 'src/components/finder'] },
+  { test: (p) => /^\/concerns\/([a-z-]+\/)?$/.test(p), files: ['pages/concerns', 'src/pages/Concerns.tsx', 'src/lib/concerns'] },
   { test: (p) => p === '/news/',               files: ['src/pages/NewsHub.tsx'] },
   { test: (p) => p === '/guides/',             files: ['src/pages/GuidesHub.tsx'] },
   { test: (p) => p === '/reviews/',            files: ['src/pages/ReviewsHub.tsx'] },

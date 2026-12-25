@@ -1,3 +1,5 @@
+import TryLookCard from '../components/TryLookCard'
+import { isMakeupTopic, lookForCategory } from '../lib/makeup/lookFor'
 import ArticleShell, { type RelatedItem } from '../components/ArticleShell'
 import { renderBody } from '../components/ArticleBlocks'
 import { ToolsNav, ToolsFooter } from '../components/ToolsLayout'
@@ -87,6 +89,7 @@ export default function ReviewsArticle({ slug }: Props) {
 
   return (
     <ArticleShell
+      tryLook={{ look: lookForCategory(post.category), page: 'review', slug }}
       hubLabel={isEn ? 'Reviews home' : '리뷰 홈'}
       hubPath={hubPath}
       categoryLabel={categoryLabel}
@@ -108,7 +111,7 @@ export default function ReviewsArticle({ slug }: Props) {
       <RegionToggle pageType="review" className="mb-8" />
 
       <ol className="space-y-8 list-none p-0">
-        {post.products.map((product) => (
+        {post.products.map((product, i) => (
           <li
             key={product.rank}
             className="border-t border-slate-200 pt-7"
@@ -167,6 +170,10 @@ export default function ReviewsArticle({ slug }: Props) {
               pageSlug={post.slug}
               trackCategory={post.category}
             />
+            {/* 세 번째 제품 뒤 = 본문 중간. 색을 고르다 '내 얼굴엔?'이 떠오르는 자리 */}
+            {i === 2 && isMakeupTopic(post.category) && (
+              <TryLookCard look={lookForCategory(post.category)} page="review" slug={post.slug} slot="mid" className="mt-8" titleKo="사기 전에, 내 얼굴로 먼저 보기" titleEn="Before you buy, see it on your own face" />
+            )}
           </li>
         ))}
       </ol>

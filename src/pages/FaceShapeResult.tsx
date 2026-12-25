@@ -36,10 +36,10 @@ interface Props { code: FaceShapeCode }
 //   각을 풀기 · 긴형=가로 블러셔 중심 아이돌 룩 · 하트형=시선을 아래로 내리는 볼드 립.
 const FACE_SHAPE_LOOK: Record<FaceShapeCode, MakeupStyleId> = {
   oval: 'natural-glow',
-  round: 'spring-blush',
-  square: 'cloud-skin',
+  round: 'wedding-guest',
+  square: 'wedding-bride',
   oblong: 'kpop-idol',
-  heart: 'autumn-berry',
+  heart: 'date-soft',
 }
 
 export default function FaceShapeResult({ code }: Props) {
@@ -226,6 +226,9 @@ export default function FaceShapeResult({ code }: Props) {
                 <span className="material-symbols-outlined text-lg transition-transform group-hover:translate-x-0.5">arrow_forward</span>
               </a>
               <p className="mt-3 text-xs text-slate-500 leading-relaxed">{L.heroCtaSub}</p>
+              <a href={`${isEn ? '/en' : ''}/makeup-finder/`} onClick={() => trackToolPromotion('face_shape', t.code, 'hero_finder')} className="mr-5 mt-2 inline-flex min-h-11 items-center gap-1 text-[15px] font-semibold text-accent-ink underline underline-offset-4">
+                {isEn ? 'Find my colors and look too' : '어울리는 색과 룩까지 찾기'}
+              </a>
 
               {/* 다시 진단은 남기되 2차 행동으로 내렸다 — 지우면 오진단한 사람이
                   갈 곳이 없어진다. */}

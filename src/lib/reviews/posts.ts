@@ -25,7 +25,7 @@ export const REVIEW_POSTS: ReviewPost[] = [
         name: 'Lip Sleeping Mask',
         price: '약 22,000원 / $24',
         highlight: '입술 케어 마스크 + 컬러의 결합 — 누적 1억 개 판매',
-        pros: ['바이올렛/베리 컬러 다양', '밤사이 보습 효과', 'BTS V 추천 후 글로벌 매진'],
+        pros: ['바이올렛/베리 컬러 다양', '밤사이 보습 효과', '자는 동안 쓰는 립 케어'],
       },
       {
         rank: 3,
@@ -259,7 +259,7 @@ export const REVIEW_POSTS: ReviewPost[] = [
         brand: '라카 (한국)',
         name: 'Vegan Lip Balm',
         price: '약 14,000원',
-        highlight: 'BTS 사용 — 글로벌 매진',
+        highlight: '비건 포뮬러 컬러 립밤',
         pros: ['100% 비건', '저자극', '컬러 다양'],
       },
       {
@@ -538,16 +538,16 @@ export const REVIEW_POSTS: ReviewPost[] = [
     category: 'mens',
     title: '남성용 화장품 필수 5가지 — K-팝 아이돌도 사용하는 라인',
     summary:
-      '처음 화장품에 도전하는 남성을 위한 필수 5가지. K-팝 아이돌·할리우드 배우들이 일상에서 사용하는 글로벌 베스트.',
+      '처음 화장품에 도전하는 남성을 위한 필수 5가지. 고르는 기준과 쓰는 순서까지.',
     intro:
-      '남성 화장품 시장은 2026년 글로벌에서 가장 빠르게 성장 중입니다(연평균 10.9%). 처음 시도하는 남성을 위한 필수 5가지 글로벌 베스트를 정리합니다. 모두 BTS, BLACKPINK 멤버, 할리우드 배우들이 일상에서 사용하는 검증된 제품입니다.',
+      '남성 화장품 시장은 2026년 글로벌에서 가장 빠르게 성장 중입니다(연평균 10.9%). 처음 시도하는 남성을 위한 필수 5가지 글로벌 베스트를 정리합니다.',
     products: [
       {
         rank: 1,
         brand: '라네즈 (한국)',
         name: 'Lip Sleeping Mask',
         price: '약 22,000원 / $24',
-        highlight: 'BTS V 추천 — 누적 1억 개 판매 글로벌 1위',
+        highlight: '밤에 바르고 자는 립 마스크',
         pros: ['남녀 사용 가능', '입술 케어', '글로벌 매니아'],
       },
       {

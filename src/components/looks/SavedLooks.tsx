@@ -17,7 +17,7 @@ export function SavedLooks() {
     return (
       <div className="flex items-center gap-3">
         <div className="flex -space-x-3 shrink-0" aria-hidden="true">
-          {['blood-lip', 'kpop-idol', 'maximalist-eye'].map((id) => (
+          {['smoky-berry', 'kpop-idol', 'festival-glitter'].map((id) => (
             <span key={id} className="relative block h-14 w-11 overflow-hidden rounded-md border-2 border-white bg-[#f3eee6]">
               <img src={`/looks/charts/${id}.webp`} alt="" loading="lazy" decoding="async"
                 className="absolute left-1/2 top-[-30%] w-[150%] max-w-none -translate-x-1/2" />

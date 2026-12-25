@@ -8,7 +8,7 @@
 //   완전히 별개 상품이다(절대 그쪽 ID 를 여기 넣지 말 것).
 // ════════════════════════════════════════════════════════════════════
 
-export type PackId = 'starter' | 'plus' | 'collection' | 'first'
+export type PackId = 'starter' | 'plus' | 'collection' | 'first' | 'report'
 
 export interface CreditPack {
   id: string // Polar Product ID (UUID)
@@ -29,10 +29,14 @@ export const CREDIT_PACKS: Record<PackId, CreditPack> = {
   //   자격(계정에 충전 이력 0)은 checkout.ts 가 검사. ⚠ id 가 비어 있으면 화면에 안 뜨고 결제도 안 열린다
   //   → Polar 대시보드에서 상품을 만든 뒤 여기에 넣을 것(현재 토큰엔 상품 생성 권한이 없다).
   first: { id: '', credits: 1, price: 0.99 },
+  // 내 얼굴 메이크업 리포트(2026-12-25) — 룩 3장(크레딧 3) + 바르는 위치·색 10개·제품 찾기. 1회 결제.
+  //   소유 여부 = 충전 장부의 ref 'report:<주문id>'(polar-webhook) → face-report.ts 가 읽는다.
+  //   ⚠ id 가 비어 있으면 화면에 구매 버튼이 안 뜬다. Polar 에서 $4.99 일회성 상품을 만든 뒤 여기에 넣을 것.
+  report: { id: '', credits: 3, price: 4.99 },
 }
 
 export function isPackId(v: unknown): v is PackId {
-  return v === 'starter' || v === 'plus' || v === 'collection' || v === 'first'
+  return v === 'starter' || v === 'plus' || v === 'collection' || v === 'first' || v === 'report'
 }
 
 /**

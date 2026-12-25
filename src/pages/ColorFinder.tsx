@@ -95,19 +95,22 @@ const EN: typeof KO = {
 
 // 비슷한 색의 기존 9가지 룩(방법 페이지 /looks/{id}/ 가 있다)
 const LOOKS_BY_FAMILY: Record<string, string[]> = {
-  red: ['bold-lip', 'blood-lip', 'winter-frost'], coral: ['spring-blush', 'summer-glow', 'natural-glow'],
-  orange: ['summer-glow', 'spring-blush', 'natural-glow'], pink: ['kpop-idol', 'blush-draping', 'spring-blush'],
-  rose: ['blush-draping', 'autumn-berry', 'cloud-skin'], nude: ['natural-glow', 'cloud-skin', 'summer-glow'],
-  brown: ['autumn-berry', 'metallic-eye', 'grunge'], plum: ['autumn-berry', 'grunge', 'maximalist-eye'],
+  red: ['douyin', 'bold-lip', 'blood-lip'], coral: ['date-soft', 'natural-glow', 'spring-blush'],
+  orange: ['date-soft', 'summer-glow', 'natural-glow'], pink: ['kpop-idol', 'wedding-bride', 'festival-glitter'],
+  rose: ['wedding-guest', 'wedding-bride', 'date-soft'], nude: ['natural-glow', 'id-photo', 'cloud-skin'],
+  brown: ['id-photo', 'wedding-guest', 'autumn-berry'], plum: ['smoky-berry', 'autumn-berry', 'grunge'],
   // 11/30 눈 전용 계열
-  gold: ['metallic-eye', 'maximalist-eye', 'natural-glow'], khaki: ['grunge', 'metallic-eye', 'natural-glow'],
-  blue: ['maximalist-eye', 'winter-frost', 'grunge'], lavender: ['maximalist-eye', 'winter-frost', 'kpop-idol'], gray: ['grunge', 'metallic-eye', 'winter-frost'],
+  gold: ['wedding-bride', 'metallic-eye', 'natural-glow'], khaki: ['grunge', 'metallic-eye', 'natural-glow'],
+  blue: ['maximalist-eye', 'winter-frost', 'grunge'], lavender: ['festival-glitter', 'winter-frost', 'kpop-idol'], gray: ['grunge', 'metallic-eye', 'winter-frost'],
 }
 const LOOK_NAME: Record<string, [string, string]> = {
   'bold-lip': ['볼드 립', 'Bold Lip'], 'blood-lip': ['블러드 립', 'Blood Lip'], 'winter-frost': ['윈터 프로스트', 'Winter Frost'],
   'spring-blush': ['스프링 블러시', 'Spring Blush'], 'summer-glow': ['썸머 글로우', 'Summer Glow'], 'natural-glow': ['내추럴 글로우', 'Natural Glow'],
   'kpop-idol': ['K-팝 아이돌', 'K-pop Idol'], 'blush-draping': ['블러시 드레이핑', 'Blush Draping'], 'autumn-berry': ['오텀 베리', 'Autumn Berry'],
   'cloud-skin': ['클라우드 스킨', 'Cloud Skin'], 'metallic-eye': ['메탈릭 아이', 'Metallic Eye'], grunge: ['그런지', 'Grunge'], 'maximalist-eye': ['맥시멀 아이', 'Maximalist Eye'],
+  'date-soft': ['소개팅 · 데이트', 'First Date'], 'wedding-guest': ['하객 메이크업', 'Wedding Guest'], 'wedding-bride': ['웨딩 신부', 'Wedding Bride'],
+  'id-photo': ['증명사진 · 면접', 'ID Photo & Interview'], douyin: ['도우인 메이크업', 'Douyin Makeup'], 'smoky-berry': ['스모키 베리 글램', 'Smoky Berry Glam'],
+  'festival-glitter': ['글리터 페스티벌', 'Festival Glitter'],
 }
 
 const loadImg = (src: string) => new Promise<HTMLImageElement>((res, rej) => {

@@ -1,6 +1,5 @@
 // 서비스 카드 — 홈과 /tools/ 전체 보기가 같이 쓴다(2026-12-16).
 // 크레딧 카드(사진 위 글자·어두운 판)와 무료 카드(밝은 판·사진 아래 글자)는 생김새부터 다르게 둔다.
-import { LOOK_HERO } from '../lib/makeup/lookImages'
 import { smImg } from '../lib/smImage'
 import { trackEvent } from '../lib/analytics'
 import { STUDIO, FREE, LEARN, serviceHref } from '../config/services'
@@ -10,23 +9,13 @@ import { PriceBadge } from './ui'
 const go = (s: Service, from: string) => () =>
   trackEvent('select_promotion', { creative_slot: from === 'home' ? s.slot : `${from}_${s.group}`, promotion_id: from === 'home' ? s.promo ?? s.path : s.id })
 
-const COLLAGE = ['autumn-berry', 'kpop-idol', 'spring-blush', 'maximalist-eye'] as const
-
 function StudioCard({ s, isEn, from, big }: { s: Service; isEn: boolean; from: string; big?: boolean }) {
   const tryLabel = isEn ? s.enTry : s.koTry
   return (
-    <a href={serviceHref(s, isEn)} onClick={go(s, from)} className={`group relative block h-full overflow-hidden rounded-card bg-navy-light ${big ? 'aspect-[4/3] md:aspect-auto' : 'aspect-[3/4]'}`}>
-      {big ? (
-        <span className="absolute inset-0 grid grid-cols-3 gap-px md:grid-cols-2 md:grid-rows-2">
-          {COLLAGE.map((id, i) => (
-            <img key={id} {...smImg(LOOK_HERO[id].after)} alt="" width={480} height={720} loading="lazy" decoding="async" className={`h-full min-h-0 w-full object-cover object-[50%_30%] ${i === 3 ? 'hidden md:block' : ''}`} />
-          ))}
-        </span>
-      ) : (
-        <img {...smImg(s.img)} alt="" width={480} height={640} loading="lazy" decoding="async" style={{ objectPosition: s.pos }} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-      )}
+    <a href={serviceHref(s, isEn)} onClick={go(s, from)} className={`group relative block h-full overflow-hidden rounded-card bg-navy-light ${big ? 'aspect-[4/3] md:aspect-[2/1] lg:aspect-auto' : 'aspect-[3/4]'}`}>
+      <img {...smImg(s.img)} alt="" width={big ? 960 : 480} height={640} loading="lazy" decoding="async" style={{ objectPosition: s.pos }} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
       <span className={`absolute inset-x-0 bottom-0 ${big ? 'h-1/2' : 'h-2/3'} bg-gradient-to-t from-black/90 via-black/55 to-transparent`} aria-hidden="true" />
-      <PriceBadge kind="credit" isEn={isEn} className="absolute left-2.5 top-2.5 md:left-3 md:top-3" />
+      <PriceBadge kind={s.free ? 'free' : 'credit'} isEn={isEn} className="absolute left-2.5 top-2.5 md:left-3 md:top-3" />
       <span className={`absolute inset-x-0 bottom-0 flex flex-col items-start ${big ? 'p-4 md:p-6' : 'p-3 md:p-4'}`}>
         {tryLabel && <span className="mb-2 rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-ink">{tryLabel}</span>}
         <span className={`font-bold leading-tight tracking-[-0.02em] text-white break-keep ${big ? 'text-2xl md:text-[32px]' : 'text-base md:text-lg'}`}>{isEn ? s.en : s.ko}</span>
@@ -36,16 +25,35 @@ function StudioCard({ s, isEn, from, big }: { s: Service; isEn: boolean; from: s
   )
 }
 
-/** 크레딧 서비스 7개 — 첫 카드(AI 메이크업)만 크게. 5열 × 2줄이 꽉 찬다. */
+/** 크레딧 서비스 — 큰 칸(내 얼굴 메이크업 찾기) + 앞줄 3개, 놀이 기능 4개는 '더 해보기' 줄로(2026-12-25). */
 export function StudioGrid({ isEn, from }: { isEn: boolean; from: string }) {
+  const front = STUDIO.filter((s) => !s.more)
+  const more = STUDIO.filter((s) => s.more)
   return (
-    <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4 lg:grid-cols-5">
-      {STUDIO.map((s, i) => (
-        <li key={s.id} className={i === 0 ? 'col-span-2 md:col-span-3 md:min-h-[320px] lg:col-span-2 lg:row-span-2' : ''}>
-          <StudioCard s={s} isEn={isEn} from={from} big={i === 0} />
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="grid grid-cols-3 gap-2 md:gap-4 lg:grid-cols-5">
+        {front.map((s, i) => (
+          <li key={s.id} className={i === 0 ? 'col-span-3 lg:col-span-2' : ''}>
+            <StudioCard s={s} isEn={isEn} from={from} big={i === 0} />
+          </li>
+        ))}
+      </ul>
+      <h3 className="mb-3 mt-8 text-lg font-bold text-white md:mt-10">{isEn ? 'More to try' : '더 해보기'}</h3>
+      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
+        {more.map((s) => (
+          <li key={s.id}>
+            <a href={serviceHref(s, isEn)} onClick={go(s, from)} className="group flex h-full items-center gap-3 rounded-card bg-navy-light p-2.5 pr-4 transition-colors hover:bg-white/15">
+              <img {...smImg(s.img)} alt="" width={72} height={72} loading="lazy" decoding="async" style={{ objectPosition: s.pos }} className="h-[72px] w-[72px] shrink-0 rounded-xl object-cover" />
+              <span className="min-w-0">
+                <span className="block text-base font-bold leading-tight text-white break-keep">{isEn ? s.en : s.ko}</span>
+                <span className="mt-1 block text-[13px] leading-snug text-white/80 break-keep">{isEn ? s.enDesc : s.koDesc}</span>
+                {s.koTry && <span className="mt-1 block text-xs font-semibold text-white">{isEn ? s.enTry : s.koTry}</span>}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
   )
 }
 

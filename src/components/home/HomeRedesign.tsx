@@ -15,6 +15,7 @@ import { MAKEUP_STYLES } from '../../lib/makeup/styles'
 import type { MakeupStyleId } from '../../lib/makeup/styles'
 import { smImg } from '../../lib/smImage'
 import { trackEvent } from '../../lib/analytics'
+import { playStoreUrl, trackPlayClick } from '../../lib/playStore'
 import { FREE_CREDIT_DAYS, FREE_SIGNUP_CREDITS, PACKS, perCredit, usd } from '../../config/pricing'
 import { Button, Card, PriceBadge, Section, buttonClass } from '../ui'
 import CompareSlider from '../ui/CompareSlider'
@@ -46,7 +47,7 @@ function HeroCompare({ id, isEn }: { id: MakeupStyleId; isEn: boolean }) {
 }
 
 // 전후 차이가 한눈에 보이는 순서(2026-12-17) — 은은한 룩이 먼저 나오면 "뭐가 달라졌지?"가 된다
-const HERO_LOOKS: MakeupStyleId[] = ['blood-lip', 'maximalist-eye', 'kpop-idol', 'spring-blush', 'autumn-berry']
+const HERO_LOOKS: MakeupStyleId[] = ['smoky-berry', 'douyin', 'festival-glitter', 'kpop-idol', 'wedding-guest', 'date-soft']
 
 /** 첫 화면에서 바로 사진 고르기 → /analysis/ 룩 선택 화면으로(사진은 이 탭에만 잠깐 보관). 생성은 거기서 한 번 더 확인한 뒤. */
 function HeroUpload({ look, isEn }: { look: MakeupStyleId; isEn: boolean }) {
@@ -152,6 +153,30 @@ function Studio({ isEn }: { isEn: boolean }) {
   )
 }
 
+/* ── 안드로이드 앱 설치(12/25 운영자) — 앱 안에서는 숨긴다(.app-hide) ── */
+
+function AppCard({ isEn }: { isEn: boolean }) {
+  return (
+    <section id="app" aria-labelledby="home-app" className="app-hide bg-white py-10 md:py-16">
+      <div className="rd-container">
+        <div className="flex flex-col gap-5 rounded-card bg-accent-soft p-5 md:flex-row md:items-center md:justify-between md:gap-8 md:p-8">
+          <div className="flex min-w-0 items-center gap-4 md:gap-6">
+            <img src="/icons/icon-192x192-v2.png" alt="" width={72} height={72} loading="lazy" decoding="async" className="h-16 w-16 shrink-0 rounded-2xl border border-line bg-white md:h-[72px] md:w-[72px]" />
+            <div className="min-w-0">
+              <h2 id="home-app" className="rd-h3 text-ink break-keep">{isEn ? 'Get the kissinskin app' : '키스인스킨 앱 설치하기'}</h2>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-muted break-keep">{isEn ? 'For Android. Log in with the same account and your credits come with you.' : '안드로이드 앱이에요. 같은 계정으로 로그인하면 크레딧이 그대로 이어져요.'}</p>
+            </div>
+          </div>
+          <a href={playStoreUrl('home', isEn)} target="_blank" rel="noopener" onClick={() => trackPlayClick('home')} className={buttonClass('primary', 'lg', 'w-full shrink-0 md:w-auto')}>
+            <span className="material-symbols-outlined text-[22px]" aria-hidden="true">android</span>
+            {isEn ? 'Install from Google Play' : 'Google Play에서 설치'}
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 /* ── 무료 테스트 — 첫 화면 바로 아래. 검색으로 가장 많이 들어오는 세 가지만 크게, 나머지는 글자 링크 ── */
 
 const TOP_FREE = ['face-shape', 'personal-color', 'mbti']
@@ -205,12 +230,12 @@ function Learn({ isEn, prefix }: { isEn: boolean; prefix: string }) {
     <section id="learn" aria-labelledby="home-learn" className="scroll-mt-16 bg-white py-10 md:py-16">
       <div className="rd-container">
         <h2 id="home-learn" className="rd-h2 text-ink">{isEn ? 'Learn the look' : '메이크업 배우기'}</h2>
-        <ul className="mt-5 grid grid-cols-3 gap-x-2 gap-y-4 md:mt-8 md:grid-cols-6 md:gap-4">
+        <ul className="mt-5 grid grid-cols-3 gap-x-2 gap-y-4 md:mt-8 md:gap-6">
           {LEARN.map((s) => (
             <li key={s.id}>
               <a href={serviceHref(s, isEn)} onClick={track(s.slot, s.promo ?? s.path)} className="group block text-ink hover:text-accent-ink">
                 <span className="block overflow-hidden rounded-card bg-accent-soft">
-                  <img {...smImg(s.img)} alt="" width={240} height={240} loading="lazy" decoding="async" className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                  <img {...smImg(s.img)} alt="" width={240} height={240} loading="lazy" decoding="async" className="aspect-square w-full object-cover md:aspect-[16/10] transition-transform duration-500 group-hover:scale-[1.03]" />
                 </span>
                 <span className="mt-2 block text-sm font-bold leading-tight break-keep md:text-base">{isEn ? s.en : s.ko}</span>
                 <span className="mt-1 block text-xs leading-snug text-muted break-keep md:text-[13px]">{isEn ? s.enDesc : s.koDesc}</span>
@@ -279,6 +304,7 @@ export default function HomeRedesign({ isEn }: { isEn: boolean }) {
       <Hero isEn={isEn} />
       <FreeTests isEn={isEn} prefix={prefix} />
       <Studio isEn={isEn} />
+      <AppCard isEn={isEn} />
       <HomeHearts isEn={isEn} />
       <Pricing isEn={isEn} prefix={prefix} />
       <Learn isEn={isEn} prefix={prefix} />

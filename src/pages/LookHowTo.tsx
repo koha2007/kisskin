@@ -98,7 +98,7 @@ export function FaceChartMap({ src, steps, isEn }: { src: string; steps: HowToSt
  * (공정위 추천·보증 심사지침, 쿠팡 파트너스 고지 문구, FTC). 특정 브랜드를 "추천"하지 않고
  * 단계에 맞는 **제품 종류 검색**으로 보낸다 — 효능·순위 주장이 생기지 않는다.
  */
-export function ShopLinks({ step, look, n, isEn, pageType = 'looks' }: { step: HowToStep; look: string; n: number; isEn: boolean; pageType?: 'looks' | 'class' }) {
+export function ShopLinks({ step, look, n, isEn, pageType = 'looks' }: { step: HowToStep; look: string; n: number; isEn: boolean; pageType?: 'looks' | 'class' | 'finder' }) {
   const [region] = useRegion()
   if (!AFFILIATE_ENABLED) return null
   const cls = 'inline-flex items-center gap-1 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-navy hover:border-navy transition-colors'
@@ -225,6 +225,11 @@ export default function LookHowTo({ id }: { id: MakeupStyleId }) {
               {isEn ? 'Try this look on my selfie' : '이 룩 내 셀카에 입혀보기'}
               <span className="material-symbols-outlined text-base">arrow_forward</span>
             </a>
+            {id === 'festival-glitter' && (
+              <a href={`${prefix}/face-paint/`} onClick={() => trackEvent('select_promotion', { promotion_id: 'face_paint', creative_slot: 'look_howto_glitter' })} className="mt-1 inline-flex min-h-11 items-center text-[15px] font-semibold text-accent-ink underline underline-offset-4">
+                {isEn ? 'Try gems and face painting too' : '보석 스티커와 페이스 페인팅도 해 보기'}
+              </a>
+            )}
           </div>
 
           <div className="space-y-5 md:space-y-6">

@@ -6,6 +6,7 @@
 //   · 5장은 항상 크레딧으로 만든다(무료권은 1장 탭에서 쓴다 — 9장 묶음과 같은 규칙).
 //   · 룩마다 jobId 를 고정한다. 실패·새로고침 후 다시 만들어도 이중 차감 없음(jobId 가 있으면 이미 차감된 것으로 센다).
 //   · 셀카·결과는 이 기기(IndexedDB)에만 둔다(fiveStore.ts).
+import { newJobId } from '../../lib/makeup/jobId'
 import { useEffect, useRef, useState } from 'react'
 import { trackEvent } from '../../lib/analytics'
 import type { FreeStatus } from '../../lib/freeStatus'
@@ -50,7 +51,7 @@ export interface FiveLook { id: string; name: string; desc: string; img: string;
 type GenResult = { ok: true; image: string; balance?: number } | { ok: false; error: 'login' | 'topup' | 'free_used' | 'choose' | 'unavailable' | 'retry' }
 
 export default function FiveLooksBox({ storeKey, isEn, base, photo, picked, looks, loggedIn, free, generate, onPhoto, onClearPhoto, onRestore, onLocked, onReset, onFree, onLoggedOut }: {
-  storeKey: FiveKey
+  storeKey: Exclude<FiveKey, 'report'>
   isEn: boolean
   base: string
   photo: string | null
@@ -154,7 +155,7 @@ export default function FiveLooksBox({ storeKey, isEn, base, photo, picked, look
     const worker = async () => {
       while (queue.length && !stop) {
         const id = queue.shift()!
-        const jobId = runRef.current!.items[id]?.jobId || newJobId()
+        const jobId = runRef.current!.items[id]?.jobId || newJobId(storeKey === 'lucky' ? 'lucky' : 'five')
         setItem(id, { jobId })
         setWorking((w) => [...w, id])
         const r = await generate(id, selfie, jobId)
@@ -355,7 +356,3 @@ export default function FiveLooksBox({ storeKey, isEn, base, photo, picked, look
   )
 }
 
-function newJobId(): string {
-  try { return crypto.randomUUID() } catch { /* secure context 아님 */ }
-  return 'job-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10)
-}

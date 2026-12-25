@@ -12,6 +12,7 @@ const PACK_BACKS = new Set(['/makeup/', '/en/makeup/', ...LUCKY_BACKS,
   // 2026-11-30 색으로 찾기 AI 완성본(크레딧 1개)
   '/color-finder/', '/en/color-finder/'])
 
+const REPORT_BACKS = new Set(['/makeup-finder/', '/en/makeup-finder/'])
 const IDEAL_BACK = /^\/(en\/)?tools\/(ideal-type\/(golden-retriever|black-cat|fox|bunny|teddy-bear|deer|wolf|dino|photo)|job-card)\/$/ // 12/4 직업 카드 추가
 
 interface Env {
@@ -144,6 +145,10 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       // 2026-11-25 이상형 테스트 유형 페이지("이상형 옆에 선 나" 고화질) — 고정 경로 16개만
       if ((body.pack === 'starter' || body.pack === 'plus') && body.back && (PACK_BACKS.has(body.back) || IDEAL_BACK.test(body.back))) {
         checkoutBody.success_url = `${origin}${body.back}?paid=1&checkout_id={CHECKOUT_ID}`
+      }
+      if (body.pack === 'report') {
+        const back = body.back && REPORT_BACKS.has(body.back) ? body.back : '/makeup-finder/'
+        checkoutBody.success_url = `${origin}${back}?paid=1&checkout_id={CHECKOUT_ID}`
       }
     } else {
       checkoutBody.embed_origin = origin

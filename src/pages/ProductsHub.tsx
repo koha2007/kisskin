@@ -45,7 +45,7 @@ export default function ProductsHub() {
   return (
     <HubShell
       eyebrow="kissinskin · Makeup Products"
-      title={isEn ? 'New K-beauty makeup, picked weekly' : '매주 새로 나온 메이크업 제품'}
+      title={isEn ? 'K-beauty makeup, product by product' : '메이크업 제품 모아 보기'}
       subtitle={
         isEn
           ? 'Fresh launches and trending makeup — a quick visual look, with links to buy.'
@@ -54,7 +54,7 @@ export default function ProductsHub() {
       basePath={isEn ? '/en/products' : '/products'}
       items={items}
       categories={categories}
-      totalLabel={isEn ? `${items.length} products` : `${items.length}개 · 매주 업데이트`}
+      totalLabel={isEn ? `${items.length} products` : `${items.length}개`}
     />
   )
 }

@@ -48,8 +48,8 @@ const TABS: Tab[] = [
     ideal('f-blackcat-amusement', '놀이공원', 'Amusement park'), ideal('m-bunny-popup', '팝업 스토어', 'Pop-up store'),
   ] },
   { id: 'makeup', items: [
-    makeup('kpop-idol', 'K-pop 아이돌 메이크업', 'K-pop Idol'), makeup('maximalist-eye', '맥시멀리스트 아이', 'Maximalist Eye'), makeup('blood-lip', '블러드 립', 'Blood Lip'), makeup('winter-frost', '겨울 프로스티 글램', 'Winter Frost'),
-    makeup('spring-blush', '봄 파스텔 블러쉬', 'Spring Blush'), makeup('autumn-berry', '가을 베리 모카', 'Autumn Berry'), makeup('summer-glow', '여름 비치 글로우', 'Summer Glow'), makeup('cloud-skin', '클라우드 스킨', 'Cloud Skin'),
+    makeup('kpop-idol', 'K-pop 아이돌 메이크업', 'K-pop Idol'), makeup('smoky-berry', '스모키 베리 글램', 'Smoky Berry Glam'), makeup('douyin', '도우인 메이크업', 'Douyin Makeup'), makeup('festival-glitter', '글리터 페스티벌', 'Festival Glitter'),
+    makeup('date-soft', '소개팅 · 데이트', 'First Date'), makeup('wedding-guest', '하객 메이크업', 'Wedding Guest'), makeup('wedding-bride', '웨딩 신부', 'Wedding Bride'), makeup('id-photo', '증명사진 · 면접', 'ID Photo & Interview'),
   ] },
 ]
 

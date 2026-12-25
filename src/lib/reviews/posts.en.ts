@@ -36,7 +36,7 @@ export const REVIEW_POSTS_EN: ReviewPost[] = [
         name: 'Lip Sleeping Mask',
         price: '$24 / ~₩22,000',
         highlight: 'A lip-care mask plus color — over 100 million units sold',
-        pros: ['Wide violet/berry range', 'Overnight moisture', 'Sold out globally after BTS V’s pick'],
+        pros: ['Wide violet/berry range', 'Overnight moisture', 'Lip care that works while you sleep'],
       },
       {
         rank: 3,

@@ -11,6 +11,7 @@
 //     달라져 모아보기가 깨진다). 서버도 `collection: true` 면 무료 1회를 건드리지 않는다.
 //   · 룩마다 jobId 를 고정해 둔다 → 실패 재시도·새로고침 후 이어 만들기에도 이중 차감 없음.
 //   · 셀카·결과는 이 기기(IndexedDB)에만 둔다(collectionStore.ts). 서버 업로드 없음.
+import { newJobId } from '../../lib/makeup/jobId'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { getCreditBalance } from '../../lib/credits'
@@ -37,10 +38,6 @@ const COLLECTION_PACK = { id: 'collection' as const, credits: 9, value: 4.99 }
 const CONCURRENCY = 3
 const IDS = MAKEUP_STYLES.map((s) => s.id)
 
-function makeJobId(): string {
-  try { return crypto.randomUUID() } catch { /* secure context 아니면 폴백 */ }
-  return 'job-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10)
-}
 
 function loadImg(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -147,7 +144,7 @@ export default function MakeupCollection({ isEn, photo, resume, onBack, onRetake
     // jobId 먼저 전부 박아 둔다(중간에 닫혀도 다음에 같은 키로 이어간다)
     const base = stateRef.current
     const items = { ...base.items }
-    for (const id of IDS) if (!items[id]) items[id] = { jobId: makeJobId() }
+    for (const id of IDS) if (!items[id]) items[id] = { jobId: newJobId('nine') }
     commit({ ...base, items })
 
     const queue = IDS.filter((id) => !stateRef.current!.items[id]?.image)

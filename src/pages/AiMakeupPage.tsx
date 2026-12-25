@@ -5,6 +5,7 @@
 // 무료권 = makeup 풀 1장(럭키와 별개) · 5장·15장 = 크레딧 충전 후 이 페이지로 복귀 · 9장 = 9룩 컬렉션(/analysis/?collection=new).
 // 11/2 운영자 "5가지는 어떻게 선택해?" → 1가지·5가지·9장 탭. 5가지 = FiveLooksBox(여러 개 골라 한 번에), 9장 = 9룩 컬렉션.
 // 같은 작업 재시도는 같은 jobId(이중 차감 X). 생성 실패 뒤 다른 룩을 골라도 jobId 를 유지한다(이미 낸 1장을 다시 받지 않는다).
+import { newJobId } from '../lib/makeup/jobId'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useI18n } from '../i18n/I18nContext'
 import { ToolsNav, ToolsFooter } from '../components/ToolsLayout'
@@ -19,7 +20,7 @@ import { getFreeStatus, type FreeStatus, type PayChoice } from '../lib/freeStatu
 import { MAKEUP_STYLES, styleById, type MakeupStyleId } from '../lib/makeup/styles'
 import { LOOK_HERO, lookThumb } from '../lib/makeup/lookImages'
 import { lookProducts } from '../lib/makeup/lookProducts'
-import { generateMakeupLook, newJobId, keepPendingStyle, takePendingStyle, type GenError } from '../lib/makeup/generateLook'
+import { generateMakeupLook, keepPendingStyle, takePendingStyle, type GenError } from '../lib/makeup/generateLook'
 import { savePendingSelfieFromSrc, takePendingSelfie, keepPendingSelfie, clearPendingSelfie } from '../lib/makeup/pendingSelfie'
 import { startPackCheckout, type CheckoutPack } from '../lib/makeup/packCheckout'
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
@@ -80,12 +81,12 @@ export default function AiMakeupPage() {
   const isEn = locale === 'en'
   const T = isEn ? EN : KO
   const base = isEn ? '/en/makeup/' : '/makeup/'
-  const [look, setLook] = useState<MakeupStyleId>('autumn-berry')
+  const [look, setLook] = useState<MakeupStyleId>('natural-glow')
   const [mode, setMode] = useState<LookMode>('one')
   const [picked, setPicked] = useState<MakeupStyleId[]>([])
   const [fiveLocked, setFiveLocked] = useState(false)
   const [note, setNote] = useState<string | null>(null)
-  const [preview, setPreview] = useState<MakeupStyleId>('autumn-berry')
+  const [preview, setPreview] = useState<MakeupStyleId>('natural-glow')
   const [photo, setPhoto] = useState<string | null>(null)
   const [err, setErr] = useState<string | null>(null)
   const [gen, setGen] = useState<Gen>({ k: 'idle' })
@@ -146,7 +147,7 @@ export default function AiMakeupPage() {
       window.location.href = '/auth?next=' + encodeURIComponent(`${base}?resume=1`)
       return
     }
-    if (!jobRef.current) jobRef.current = newJobId()
+    if (!jobRef.current) jobRef.current = newJobId('look')
     setGen({ k: 'busy' })
     const r = await generateMakeupLook({ photo, styleId: look, jobId: jobRef.current, pay })
     if (r.ok) {

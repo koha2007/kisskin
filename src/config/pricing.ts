@@ -5,7 +5,7 @@ export const FREE_SIGNUP_CREDITS = 2
 export const FREE_CREDIT_DAYS = 30
 
 export interface DisplayPack {
-  id: 'starter' | 'collection' | 'plus'
+  id: 'starter' | 'collection' | 'plus' | 'report'
   credits: number
   usd: number
 }
@@ -14,6 +14,8 @@ export const PACKS: Record<DisplayPack['id'], DisplayPack> = {
   starter: { id: 'starter', credits: 5, usd: 2.99 },
   collection: { id: 'collection', credits: 9, usd: 4.99 },
   plus: { id: 'plus', credits: 15, usd: 6.99 },
+  /** 내 얼굴 메이크업 리포트 — Polar 상품 ID 가 들어오기 전에는 화면에 안 보인다(functions/api/_packs.ts) */
+  report: { id: 'report', credits: 3, usd: 4.99 },
 }
 
 export const usd = (n: number) => `$${n.toFixed(2)}`

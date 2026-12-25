@@ -30,7 +30,7 @@ const DIR = '/styles/looks'
 // `cache-control: public, max-age=14400`(4시간) 동안 옛 사진을 계속 쓴다. 실제로 9룩을
 // 전부 갈아끼운 날 "반영이 안 된다"는 보고가 나왔다(서버는 새 파일, 브라우저가 옛 파일).
 // **이미지를 재생성할 때마다 이 날짜를 올릴 것.** 그래야 기존 방문자도 즉시 새 사진을 본다.
-const V = '20261102b'
+const V = '20261225'
 const src = (name: string) => `${DIR}/${name}.webp?v=${V}`
 
 export const LOOK_IMAGES: Record<MakeupStyleId, LookImage> = {
@@ -47,6 +47,13 @@ export const LOOK_IMAGES: Record<MakeupStyleId, LookImage> = {
   'summer-glow': { before: src('summer-glow-before'), after: src('summer-glow-after') },
   'autumn-berry': { before: src('autumn-berry-before'), after: src('autumn-berry-after') },
   'winter-frost': { before: src('winter-frost-before'), after: src('winter-frost-after') },
+  'wedding-bride': { before: src('wedding-bride-before'), after: src('wedding-bride-after') },
+  'id-photo': { before: src('id-photo-before'), after: src('id-photo-after') },
+  'wedding-guest': { before: src('wedding-guest-before'), after: src('wedding-guest-after') },
+  'date-soft': { before: src('date-soft-before'), after: src('date-soft-after') },
+  'douyin': { before: src('douyin-before'), after: src('douyin-after') },
+  'smoky-berry': { before: src('smoky-berry-before'), after: src('smoky-berry-after') },
+  'festival-glitter': { before: src('festival-glitter-before'), after: src('festival-glitter-after') },
 }
 
 export const lookImage = (id: MakeupStyleId): LookImage | undefined => LOOK_IMAGES[id]

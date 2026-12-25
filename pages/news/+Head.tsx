@@ -21,7 +21,7 @@ export default function Head() {
       <title>뉴스 · K-뷰티 글로벌 화장품 트렌드 — kissinskin</title>
       <meta
         name="description"
-        content="K-뷰티, 글로벌 화장품, 메이크업·스킨케어 트렌드를 카테고리별로 정리한 산업 인사이트. 매주 업데이트되는 뷰티 뉴스를 한 곳에서 확인하세요."
+        content="K-뷰티, 글로벌 화장품, 메이크업·스킨케어 트렌드를 카테고리별로 정리한 산업 인사이트. 뷰티 뉴스를 한 곳에서 확인하세요."
       />
       <meta property="og:title" content="kissinskin 뉴스 · K-뷰티 글로벌 트렌드" />
       <meta

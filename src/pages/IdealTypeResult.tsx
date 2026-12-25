@@ -54,7 +54,7 @@ export default function IdealTypeResult({ code }: { code: IdealTypeCode }) {
   const place: IdealPlace = placeOverride ?? mine?.place ?? 'picnic'
   const name = isEn ? t.en : t.ko
   const look = styleById(t.look)
-  const lookHref = isEn ? '/en/makeup/' : `/analysis/?style=${t.look}`
+  const lookHref = `/analysis/?style=${t.look}`
 
   // 카드: 닉네임·한 줄(AI 있으면 교체)·해시태그(유형 키워드 2 + 내 답 배지 2)
   const card = useMemo(() => {

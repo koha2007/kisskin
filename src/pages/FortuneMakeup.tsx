@@ -9,6 +9,7 @@
 //     무료권·보유 장수가 둘 다 있으면 버튼 두 개 — MakeupStyleSelect 와 같은 규칙.
 // 11/2 운영자 "5가지는 어떻게 선택해?" → 1가지·5가지·9장 탭. 5가지 = FiveLooksBox(여러 개 골라 한 번에), 9장 = NineBox.
 // 사진은 생성 때만 생성 API 로(기존 AI 메이크업과 동일). 옛 공유 링크(?c=)는 오늘의 운세로 넘긴다.
+import { newJobId } from '../lib/makeup/jobId'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useI18n } from '../i18n/I18nContext'
 import { ToolsNav, ToolsFooter } from '../components/ToolsLayout'
@@ -17,7 +18,7 @@ import { trackEvent } from '../lib/analytics'
 import type { Element } from '../lib/fortune/saju'
 import { FORTUNE_LOOKS, fortuneLookById, ELEMENT_ACCENT, type FortuneLookId, luckyLookImg, LUCKY_BEFORE_IMG } from '../lib/fortune/looks'
 import { loadLast } from '../lib/fortune/state'
-import { generateFortuneMakeup, newJobId, keepPendingLook, takePendingLook, type GenError } from '../lib/fortune/generate'
+import { generateFortuneMakeup, keepPendingLook, takePendingLook, type GenError } from '../lib/fortune/generate'
 import { getFreeStatus, type FreeStatus, type PayChoice } from '../lib/freeStatus'
 import { savePendingSelfieFromSrc, takePendingSelfie, keepPendingSelfie, clearPendingSelfie } from '../lib/makeup/pendingSelfie'
 import { supabase } from '../lib/supabase'
@@ -148,7 +149,7 @@ export default function FortuneMakeup() {
       window.location.href = '/auth?next=' + encodeURIComponent(base + '?resume=1')
       return
     }
-    if (!jobRef.current) jobRef.current = newJobId()
+    if (!jobRef.current) jobRef.current = newJobId('lucky')
     setGen({ k: 'busy' })
     trackEvent('fortune_generate', { look, pay: pay ?? 'auto' })
     const r = await generateFortuneMakeup({ photo: ph, lookId: look, lacking, jobId: jobRef.current, pay })
@@ -495,7 +496,7 @@ function NineBox({ isEn, base, photo, lacking, order, loggedIn, free, resume, on
     trackEvent('lucky9_generate', { n: left.length })
     for (const id of order) {
       if (cur.items[id]?.image) continue
-      const jobId = cur.items[id]?.jobId || newJobId()
+      const jobId = cur.items[id]?.jobId || newJobId('lucky')
       cur = { ...cur, items: { ...cur.items, [id]: { jobId } } }
       setSt(cur); await saveLucky(cur)
       setBusy(id)

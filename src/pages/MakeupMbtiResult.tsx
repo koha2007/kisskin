@@ -3,6 +3,7 @@ import { MAKEUP_MBTI_TYPES, MBTI_ORDER, type MbtiCode } from '../lib/makeup-mbti
 import { computeTypeConfidence, type QuizOption } from '../lib/makeup-mbti/questions'
 import { MAKEUP_MBTI_EN } from '../lib/makeup-mbti/types.en'
 import { MBTI_MOOD } from '../lib/makeup-mbti/moodImages'
+import { liveLook } from '../lib/makeup/styles'
 import { LOOK_NAME_TO_ID, mbtiGroupColor } from '../lib/makeup-mbti/groupColors'
 import { LOOK_IMAGES } from '../lib/makeup/lookImages'
 import type { MakeupStyleId } from '../lib/makeup/styles'
@@ -365,7 +366,7 @@ export default function MakeupMbtiResult({ code }: Props) {
                 title={L.bannerTitle}
                 desc={L.bannerDesc}
                 ctaLabel={L.bannerCta}
-                href={isEn ? '/en/' : '/analysis/'}
+                href={`/analysis/?style=${liveLook((LOOK_NAME_TO_ID[type.recommended.women.primary] ?? 'natural-glow') as MakeupStyleId)}`}
                 tool="mbti"
                 slug={type.code}
                 gradient={type.card.gradient}

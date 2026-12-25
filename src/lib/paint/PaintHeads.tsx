@@ -65,14 +65,29 @@ export function HairColorHead({ isEn }: { isEn: boolean }) {
 // /color-finder/ (2026-11-29) — 검색어: "립 색 추천"·"코랄 립 추천"·"립스틱 색 찾기" / "lipstick color finder", "find lipstick by color"
 export function ColorFinderHead({ isEn }: { isEn: boolean }) {
   return isEn ? (
-    <Base path="/color-finder/" isEn image="/styles/looks/spring-blush-after.webp" schemaName="Color Pick"
+    <Base path="/color-finder/" isEn image="/styles/looks/date-soft-after.webp" schemaName="Color Pick"
       title="Color Pick — Pick a Colour, Get a Lip, Blush & Eye Set | kissinskin"
       desc="Pick any colour from a 40-shade makeup chart or from a photo, and get matching K-beauty lip, blush and eyeshadow as one set. Try it on your selfie free, or make the full AI makeup."
       keywords="lipstick color finder, find lipstick by color, lip color picker, makeup color matcher, blush color finder, k-beauty lip tint" />
   ) : (
-    <Base path="/color-finder/" isEn={false} image="/styles/looks/spring-blush-after.webp" schemaName="컬러 픽"
+    <Base path="/color-finder/" isEn={false} image="/styles/looks/date-soft-after.webp" schemaName="컬러 픽"
       title="컬러 픽 — 립 색 고르면 볼·눈까지 한 세트 추천 | 키스인스킨"
       desc="40가지 메이크업 색상표나 사진에서 원하는 색을 고르면 그 색의 립·블러셔·아이섀도를 한 세트로 찾아 드려요. 내 셀카에 무료로 발라 보고, AI로 풀 메이크업까지."
       keywords="립 색 추천, 립스틱 색 찾기, 코랄 립 추천, 립틴트 색, 블러셔 색 추천, 메이크업 색상표, 키스인스킨" />
+  )
+}
+
+// /makeup-finder/ (2026-12-25) — 검색어: "나에게 어울리는 메이크업"·"얼굴형 메이크업"·"퍼스널컬러 메이크업" / "makeup for my face shape", "what makeup suits me"
+export function MakeupFinderHead({ isEn }: { isEn: boolean }) {
+  return isEn ? (
+    <Base path="/makeup-finder/" isEn image="/finder/og.jpg" schemaName="Find My Makeup"
+      title="What Makeup Suits Me? Find Your Look by Face Shape & Color | kissinskin"
+      desc="Measure your face shape from a selfie, compare warm and cool colors under your face, and get one makeup look for the occasion. Free, no sign-up, and the measuring happens on your device."
+      keywords="what makeup suits me, makeup for my face shape, makeup finder, personal color makeup, color draping online, wedding guest makeup" />
+  ) : (
+    <Base path="/makeup-finder/" isEn={false} image="/finder/og.jpg" schemaName="내 얼굴 메이크업 찾기"
+      title="나에게 어울리는 메이크업 찾기 — 얼굴형·퍼스널컬러 한 번에 | 키스인스킨"
+      desc="셀카로 얼굴형을 재고 따뜻한 색과 차가운 색을 얼굴 아래에 대 보세요. 매일, 하객, 데이트, 면접까지 자리에 맞는 메이크업 하나를 무료로 추천해요. 가입 없이, 측정은 내 기기 안에서."
+      keywords="나에게 어울리는 메이크업, 얼굴형 메이크업, 퍼스널컬러 메이크업, 메이크업 추천, 하객 메이크업, 면접 메이크업, 키스인스킨" />
   )
 }

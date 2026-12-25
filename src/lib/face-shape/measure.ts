@@ -57,9 +57,13 @@ export function features(lm: LM[], w: number, h: number): FaceFeatures {
   const P = (i: number) => ({ x: lm[i].x * w, y: lm[i].y * h })
   const d = (a: number, b: number) => Math.hypot(P(a).x - P(b).x, P(a).y - P(b).y)
   const cheek = d(234, 454)
-  const A0 = P(234), O = P(172), B0 = P(152)
-  const v1 = { x: A0.x - O.x, y: A0.y - O.y }, v2 = { x: B0.x - O.x, y: B0.y - O.y }
-  const angle = (Math.acos((v1.x * v2.x + v1.y * v2.y) / (Math.hypot(v1.x, v1.y) * Math.hypot(v2.x, v2.y))) * 180) / Math.PI
+  const jaw = (cheekPt: number, corner: number) => {
+    const A0 = P(cheekPt), O = P(corner), B0 = P(152)
+    const v1 = { x: A0.x - O.x, y: A0.y - O.y }, v2 = { x: B0.x - O.x, y: B0.y - O.y }
+    return (Math.acos((v1.x * v2.x + v1.y * v2.y) / (Math.hypot(v1.x, v1.y) * Math.hypot(v2.x, v2.y))) * 180) / Math.PI
+  }
+  // 양쪽 턱을 평균낸다 — 한쪽만 재면 좌우 반전된 셀카에서 유형이 바뀐다(2026-12-25)
+  const angle = (jaw(234, 172) + jaw(454, 397)) / 2
   return { L: d(10, 152) / cheek, T: d(54, 284) / d(172, 397), A: angle }
 }
 
@@ -120,7 +124,17 @@ export async function scanFace(img: HTMLImageElement, labels: { length: string; 
   const nose = lm[1].x, l = Math.abs(nose - lm[234].x), r = Math.abs(lm[454].x - nose)
   if (Math.min(l, r) / Math.max(l, r) < 0.6) return 'tilted'
 
+  // 같은 사진을 뒤집어 한 번 더 재고 평균 — 전면 카메라는 좌우를 뒤집어 저장하는 기기가 많다(2026-12-25)
   const f = features(lm, w, h)
+  const fc = document.createElement('canvas')
+  fc.width = w; fc.height = h
+  const fx = fc.getContext('2d')!
+  fx.translate(w, 0); fx.scale(-1, 1); fx.drawImage(img, 0, 0, w, h)
+  const mirrored = lmk.detect(fc).faceLandmarks?.[0]
+  if (mirrored) {
+    const m = features(mirrored, w, h)
+    f.L = (f.L + m.L) / 2; f.T = (f.T + m.T) / 2; f.A = (f.A + m.A) / 2
+  }
   drawOverlay(ctx, lm, w, h, labels)
   // 얼굴 주변만 잘라 작게 저장(세션 저장소 용량)
   const xs = lm.map((p) => p.x * w), ys = lm.map((p) => p.y * h)

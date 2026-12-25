@@ -7,6 +7,7 @@
 //   · 저장본 = 9:16, 맨 밑에 kissinskin 로고 띠 + "AI 생성"(composeCard.ts)
 // 결과는 주소(?m=INTP&g=f)로 남는다 → 결과 링크 공유 = 무료. 로그인·충전 왕복은 셀카를 세션에 맡기고 ?jc=1#result 로 돌아온다.
 // GA4: job_card_start · job_card_result · job_card_preview · job_card_hd · job_card_hd_done · job_card_save · job_card_to_makeup · job_card_example
+import { newJobId } from '../lib/makeup/jobId'
 import { useEffect, useRef, useState } from 'react'
 import { ToolsNav, ToolsFooter } from '../components/ToolsLayout'
 import { supabase } from '../lib/supabase'
@@ -14,7 +15,6 @@ import { trackEvent } from '../lib/analytics'
 import { useI18n } from '../i18n/I18nContext'
 import { fitPreserveAspect } from '../lib/makeup/compose'
 import { keepPendingSelfie, takePendingSelfie } from '../lib/makeup/pendingSelfie'
-import { newJobId } from '../lib/makeup/generateLook'
 import { startPackCheckout } from '../lib/makeup/packCheckout'
 import { composeJobCard } from '../lib/job-card/composeCard'
 import { JOB_BY_ID, JOB_EXAMPLES, MBTI_JOBS, MBTI_NAME, MBTI_TYPES, QUESTIONS, isMbti, jobExampleSrc, traitGrade, type JobGender, type Letter, type Mbti } from '../lib/job-card/jobs'
@@ -109,7 +109,7 @@ export default function JobCardPage() {
     }
     // 같은 작업 재시도 = 같은 jobId(이중 차감 X)
     let jobId = ''
-    if (hd) { const key = JOB_KEY + jobIdName; try { jobId = sessionStorage.getItem(key) || '' } catch { /* noop */ } if (!jobId) { jobId = newJobId(); try { sessionStorage.setItem(key, jobId) } catch { /* noop */ } } }
+    if (hd) { const key = JOB_KEY + jobIdName; try { jobId = sessionStorage.getItem(key) || '' } catch { /* noop */ } if (!jobId) { jobId = newJobId('job'); try { sessionStorage.setItem(key, jobId) } catch { /* noop */ } } }
     trackEvent(hd ? 'job_card_hd' : 'job_card_preview', { job: jobIdName, mbti: shown, gender: g })
     try {
       const res = await fetch('/api/job-card', {

@@ -9,7 +9,7 @@ export default function Head() {
   const list = hubListSchema({
     url: 'https://kissinskin.net/en/products/',
     name: 'kissinskin Makeup Products',
-    description: 'New K-beauty makeup launches, picked daily',
+    description: 'New K-beauty makeup products, one by one',
     locale: 'en',
     items: PRODUCT_ITEMS_EN.map((p) => ({
       url: `https://kissinskin.net/en/products/${p.slug}/`,
@@ -18,12 +18,12 @@ export default function Head() {
   })
   return (
     <>
-      <title>Makeup Products · New K-beauty launches, daily — kissinskin</title>
+      <title>Makeup Products · K-beauty lips, cushions and blush — kissinskin</title>
       <meta
         name="description"
-        content="A daily, photo-led look at new K-beauty makeup — lip, eye, base, cheek and more — with links to buy on Amazon and YesStyle."
+        content="A photo-led look at K-beauty makeup — lip, eye, base, cheek and more — with links to buy on Amazon and YesStyle."
       />
-      <meta property="og:title" content="kissinskin Makeup Products · New K-beauty, daily" />
+      <meta property="og:title" content="kissinskin Makeup Products · K-beauty, one by one" />
       <meta property="og:description" content="New makeup launches at a glance, with links to buy." />
       <meta property="og:type" content="website" />
       <meta property="og:url" content="https://kissinskin.net/en/products/" />

@@ -18,12 +18,12 @@ const TOOLS: Tool[] = [
   {
     key: 'ai-makeup',
     href: '/analysis/',
-    hrefEn: '/en/',
+    hrefEn: '/en/makeup/',
     emoji: '💄',
     titleKo: 'AI 메이크업 시뮬레이터',
     titleEn: 'AI Makeup Simulator',
     descKo: '셀카 한 장으로 9가지 K-뷰티 룩, 가입하면 무료 2장',
-    descEn: '9 K-beauty looks on your selfie — 1st free',
+    descEn: '9 K-beauty looks on your selfie, 2 free with sign-up',
     accent: '#ef4da0', // --color-tool-ai
   },
   {

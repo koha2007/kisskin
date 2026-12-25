@@ -47,12 +47,12 @@ export default function NewsHub() {
       subtitle={
         isEn
           ? 'New launches, market data, and shifting trends — insight, not advertising.'
-          : '신제품, 시장 데이터, 트렌드 변화를 매주 정리합니다. 광고가 아닌 인사이트만.'
+          : '신제품, 시장 데이터, 트렌드 변화를 정리했습니다. 광고가 아닌 인사이트만.'
       }
       basePath={isEn ? '/en/news' : '/news'}
       items={items}
       categories={categories}
-      totalLabel={isEn ? `${items.length} articles` : `${items.length}건 · 매주 업데이트`}
+      totalLabel={isEn ? `${items.length} articles` : `${items.length}건`}
     />
   )
 }

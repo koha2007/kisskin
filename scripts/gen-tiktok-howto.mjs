@@ -15,10 +15,14 @@ const NAMES = {
   'natural-glow': 'NATURAL GLOW', 'cloud-skin': 'CLOUD SKIN', 'blood-lip': 'BLOOD LIP',
   'maximalist-eye': 'MAXIMALIST EYE', 'metallic-eye': 'METALLIC EYE', 'bold-lip': 'BOLD LIP',
   'blush-draping': 'BLUSH DRAPING', grunge: 'GRUNGE', 'kpop-idol': 'K-POP IDOL',
+  'date-soft': 'DATE MAKEUP', 'wedding-guest': 'WEDDING GUEST', 'wedding-bride': 'BRIDAL MAKEUP', 'id-photo': 'ID PHOTO MAKEUP',
+  douyin: 'DOUYIN MAKEUP', 'smoky-berry': 'SMOKY BERRY', 'festival-glitter': 'FESTIVAL GLITTER',
 }
 const ACCENT = {
   'natural-glow': '#e0894f', 'cloud-skin': '#6f93d6', 'blood-lip': '#a3122a', 'maximalist-eye': '#6a3fe0',
   'metallic-eye': '#c9971f', 'bold-lip': '#e5452f', 'blush-draping': '#e05a8c', grunge: '#5e2a4a', 'kpop-idol': '#ec4f8f',
+  'date-soft': '#d9798a', 'wedding-guest': '#b0606a', 'wedding-bride': '#c98a72', 'id-photo': '#8a6a5c',
+  douyin: '#d63a5e', 'smoky-berry': '#6d2348', 'festival-glitter': '#8d6fd6',
 }
 const AREA = { skin: 'SKIN', eyes: 'EYES', cheeks: 'CHEEKS', lips: 'LIPS', hair: 'HAIR' }
 const b64 = (p) => 'data:image/webp;base64,' + readFileSync(p).toString('base64')

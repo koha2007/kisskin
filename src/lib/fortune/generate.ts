@@ -15,11 +15,6 @@ export type GenResult =
   | { ok: true; image: string; tier: 'free' | 'credit'; balance?: number; freeLeft?: number }
   | { ok: false; error: GenError }
 
-export function newJobId(): string {
-  try { return crypto.randomUUID() } catch { /* secure context 아님 */ }
-  return 'job-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10)
-}
-
 /** extra = 덧붙일 포인트 지시문(2027 신년 오복은 newYearAccentPrompt — 부족 오행 포인트를 대신한다) */
 export function fortunePrompt(lookId: FortuneLookId, lacking?: Element, extra?: string): string {
   const look = fortuneLookById(lookId)

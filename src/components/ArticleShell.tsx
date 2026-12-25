@@ -2,6 +2,8 @@ import type { ReactNode } from 'react'
 import { ToolsNav, ToolsFooter } from './ToolsLayout'
 import { useI18n } from '../i18n/I18nContext'
 import { EmailSubscribe } from './EmailSubscribe'
+import TryLookCard from './TryLookCard'
+import type { MakeupStyleId } from '../lib/makeup/styles'
 
 export type RelatedItem = {
   slug: string
@@ -30,8 +32,8 @@ type Props = {
   related?: RelatedItem[]
   relatedLabel?: string
   relatedBasePath?: string
-  ctaTitle?: string
-  ctaSubtitle?: string
+  /** 글 끝 "내 얼굴로 보기" 카드(본문 바로 아래). 옛 맨 아래 회색 CTA 를 대신한다(2026-12-25). */
+  tryLook: { look: MakeupStyleId; page: 'news' | 'guide' | 'review'; slug: string }
 }
 
 function formatDate(iso: string, isEn: boolean) {
@@ -61,17 +63,12 @@ export default function ArticleShell({
   related,
   relatedLabel,
   relatedBasePath,
-  ctaTitle,
-  ctaSubtitle,
+  tryLook,
 }: Props) {
   const { locale } = useI18n()
   const isEn = locale === 'en'
   const aboutPath = isEn ? '/en/about/' : '/about/'
   const contactPath = isEn ? '/en/contact/' : '/contact/'
-  const analysisPath = isEn ? '/en/' : '/analysis/'
-  const resolvedCtaTitle = ctaTitle ?? (isEn ? 'Try your perfect look with AI' : '내게 어울리는 룩, AI로 직접 시뮬레이션')
-  const resolvedCtaSubtitle =
-    ctaSubtitle ?? (isEn ? 'One selfie, 9 K-beauty looks. Sign up and 2 looks are free.' : '셀카 한 장으로 9가지 K-뷰티 룩. 회원가입하면 2장은 무료예요.')
 
   return (
     <div className="font-display bg-white min-h-screen">
@@ -157,6 +154,7 @@ export default function ArticleShell({
         <section className="py-10 md:py-14">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             {children}
+            <TryLookCard {...tryLook} slot="end" className="mt-12" />
 
             {/* Content provenance disclosure — 공개 출처 기반 정보 피드(AI 지원) 표기.
                 ────────────────────────────────────────────────────────────────
@@ -268,28 +266,10 @@ export default function ArticleShell({
 
         {/* 주간 레터 — 글을 끝까지 읽은 사람에게만 권한다. 읽기를 마친 뉴스 독자는
             "이런 소식을 계속 받겠다"가 가장 자연스러운 지점이라 전환이 제일 높다.
-            아래 AI 메이크업 CTA(유료 퍼널)와 목적이 달라 둘 다 둔다 — 순서는 낮은
-            문턱(이메일) → 높은 문턱(도구 시작). */}
+            */}
         <section className="border-t border-slate-200">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-12">
             <EmailSubscribe source="article" />
-          </div>
-        </section>
-
-        {/* CTA — single subtle button */}
-        <section className="border-t border-slate-200 bg-slate-50">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
-            <h2 className="text-lg md:text-xl font-bold text-navy mb-2 tracking-tight">
-              {resolvedCtaTitle}
-            </h2>
-            <p className="text-slate-600 text-sm mb-5">{resolvedCtaSubtitle}</p>
-            <a
-              href={analysisPath}
-              className="inline-flex items-center gap-2 bg-navy text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-navy-mid transition-colors"
-            >
-              {isEn ? 'Start AI Makeup' : 'AI 메이크업 시작'}
-              <span className="material-symbols-outlined text-base">arrow_forward</span>
-            </a>
           </div>
         </section>
 

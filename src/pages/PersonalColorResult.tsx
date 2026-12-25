@@ -30,10 +30,10 @@ import { styleById, type MakeupStyleId } from '../lib/makeup/styles'
 // 시즌 → 결과 화면에서 바로 입혀 볼 추천 룩(2026-10-17, 얼굴형과 같은 방식).
 //   2026-11-02: 계절 룩 도입 — 진단 계절과 같은 계절 룩으로 바로 잇는다. (옛 주석) 겨울 쿨=버건디/레드 립.
 const SEASON_LOOK: Record<SeasonCode, MakeupStyleId> = {
-  spring: 'spring-blush',
-  summer: 'summer-glow',
-  autumn: 'autumn-berry',
-  winter: 'winter-frost',
+  spring: 'date-soft',
+  summer: 'wedding-bride',
+  autumn: 'wedding-guest',
+  winter: 'smoky-berry',
 }
 
 interface Props { code: SeasonCode }
@@ -204,6 +204,9 @@ export default function PersonalColorResult({ code }: Props) {
                     ? `Picked for ${t.enName}. One selfie — free preview, no sign-up.`
                     : `${t.koName}에 어울리는 룩 · 셀카 한 장 · 가입 없이 미리보기`}
                 </p>
+                <a href={`${isEn ? '/en' : ''}/color-finder/`} onClick={() => trackToolPromotion('personal_color', t.code, 'hero_color_pick')} className="mt-2 inline-flex min-h-11 items-center gap-1 text-[15px] font-semibold text-accent-ink underline underline-offset-4">
+                  {isEn ? 'Try my colors on my lips and cheeks' : '맞는 색 발라 보기'}
+                </a>
               </div>
             </div>
 

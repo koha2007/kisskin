@@ -246,7 +246,7 @@ export default function PerfumeTypeResult({ code }: Props) {
                 title={L.bannerTitle}
                 desc={L.bannerDesc}
                 ctaLabel={L.bannerCta}
-                href={isEn ? '/en/' : '/analysis/'}
+                href="/analysis/"
                 tool="perfume_type"
                 slug={t.code}
                 gradient={t.card.gradient}

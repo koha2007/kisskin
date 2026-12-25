@@ -6,6 +6,8 @@ import { PRODUCT_ITEMS, getProductBySlug } from '../lib/products/items'
 import { PRODUCT_ITEMS_EN, getProductBySlugEn } from '../lib/products/items.en'
 import { getCategoryMeta } from '../lib/products/types'
 import { CLIO_CATEGORY_LINKS, clioBrandMatch } from '../config/affiliate'
+import TryLookCard from '../components/TryLookCard'
+import { isMakeupTopic, lookForCategory } from '../lib/makeup/lookFor'
 import { useI18n } from '../i18n/I18nContext'
 import { pickRelated } from '../lib/seo/pickRelated'
 
@@ -196,6 +198,10 @@ export default function ProductShowcase({ slug }: Props) {
           </ul>
         )}
 
+        {isMakeupTopic(item.category) && (
+          <TryLookCard look={lookForCategory(item.category)} page="product" slug={item.slug} slot="mid" className="mt-7" titleKo="사기 전에, 내 얼굴로 먼저 보기" titleEn="Before you buy, see it on your own face" />
+        )}
+
         {/* Details — longer, concrete feature sentences */}
         {item.details && item.details.length > 0 && (
           <section className="mt-7">
@@ -297,6 +303,8 @@ export default function ProductShowcase({ slug }: Props) {
             )}
           </section>
         )}
+
+        <TryLookCard look={lookForCategory(item.category)} page="product" slug={item.slug} slot="end" className="mt-9" />
 
         {/* Related */}
         {related.length > 0 && (

@@ -8,6 +8,7 @@
 // RLS: 유저는 자기 잔액/이력만 SELECT 가능. 미로그인 → 0 / 빈 배열.
 // SQL 스키마: supabase/migrations/0001_user_credits.sql
 // ════════════════════════════════════════════════════════════════════
+import { jobLabel } from './makeup/jobId'
 import { supabase } from './supabase'
 
 /** 11/27: bonus = 가입 무료 크레딧 지급, expire = 30일 지나 남은 무료분 회수 (0013) */
@@ -121,10 +122,11 @@ export function creditTxLabel(tx: CreditTransaction, isKo: boolean): string {
   if (tx.type === 'restore') return isKo ? '생성 실패 — 크레딧 돌려드림' : 'Generation failed — credit returned'
   if (tx.type === 'charge') {
     if (isReferral(ref)) return isKo ? '친구 초대 보너스' : 'Friend invite bonus'
+    if (ref.startsWith('report:')) return isKo ? `메이크업 리포트 (룩 ${tx.amount}장)` : `Makeup report (${tx.amount} looks)`
     return isKo ? `크레딧 충전 (${tx.amount}개)` : `Top-up (${tx.amount} credits)`
   }
   if (ref.startsWith('refund:')) return isKo ? '환불로 회수' : 'Refunded purchase'
   if (ref.startsWith('reading:')) return isKo ? '정밀 풀이' : 'In-depth reading'
   if (ref.startsWith('ideal-')) return isKo ? '이상형 사진 생성' : 'Ideal-type photo'
-  return isKo ? 'AI 생성' : 'AI generation'
+  return jobLabel(ref, isKo) ?? (isKo ? 'AI 생성' : 'AI generation')
 }

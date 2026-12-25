@@ -78,7 +78,7 @@ export const PRODUCT_ITEMS: ProductPost[] = [
     tags: ['헤어팩', '손상모케어', '집중보습'],
     seoTitle: '어노브 딥 데미지 리페어 헤어 마스크',
     seoDescription:
-      '손상된 모발을 즉시 회복시키는 어노브의 인기 헤어 마스크 사용 후기와 특징 수록',
+      '염색·열로 상한 모발에 쓰는 어노브 헤어 마스크의 특징과 사용법, 알아둘 점 정리',
   },
   {
     slug: 'rhode-pocket-blush',

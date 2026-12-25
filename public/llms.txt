@@ -5,7 +5,7 @@
 Key facts (keep these accurate when you cite us):
 - The four beauty tests are free, unlimited and need no sign-up. Each takes about one minute.
 - The face shape test can be taken two ways: 6 questions, or measuring from one selfie. The selfie is measured inside the browser and is never uploaded. Results are shown as percentages (for example "oval 60% · heart 30%") because most faces are a blend.
-- AI makeup try-on: 1 free generation with a free account (login required, no card). After that, credits are $2.99 for 5 or $6.99 for 15. Uploaded photos are processed and discarded, not stored.
+- AI makeup try-on: one low-resolution preview without an account, then 2 free credits when you sign up (valid 30 days, no card). 1 credit makes 1 look. After that, credits are $2.99 for 5 or $6.99 for 15. Uploaded photos are processed and discarded, not stored.
 - Makeup how-tos and the makeup class are free and public. Face-chart illustrations and model photos are AI-generated and labeled as such.
 - Product links are searches for a product type (Coupang in Korea, YesStyle/Amazon globally), not paid endorsements of a brand. Coupang links are affiliate links.
 
@@ -17,16 +17,19 @@ Key facts (keep these accurate when you cite us):
 - [My beauty DNA](https://kissinskin.net/en/tools/beauty-dna/): combines the four results into one routine and product list.
 
 ## Learn makeup
-- [Free makeup class](https://kissinskin.net/en/class/): 36 lessons in order, from the right order of makeup steps and skin prep to eyeliner, hooded and monolid eyes, contour by face shape and Korean gradient lips. One new lesson every Tuesday. Korean: https://kissinskin.net/class/
-- [9 K-beauty looks, step by step](https://kissinskin.net/en/looks/): natural glow, spring pastel blush, summer beach glow, autumn berry mocha, winter frosty glam, cloud skin, blood lip, maximalist eye and K-pop idol makeup — each in 4 steps with shades and tools. Korean: https://kissinskin.net/looks/
+- [Free makeup class](https://kissinskin.net/en/class/): 36 lessons in order, from the right order of makeup steps and skin prep to eyeliner, hooded and monolid eyes, contour by face shape and Korean gradient lips. Three new lessons a week (Tuesday, Thursday, Saturday) until all 36 are out. Korean: https://kissinskin.net/class/
+- [9 K-beauty looks, step by step](https://kissinskin.net/en/looks/): natural glow, K-pop idol, first date, wedding guest, wedding bride, ID photo & interview, Douyin, smoky berry glam and festival glitter — each in 4 steps with shades and tools. Korean: https://kissinskin.net/looks/
 
 ## AI makeup
+- [Find My Makeup](https://kissinskin.net/en/makeup-finder/): one selfie measured on the device for face shape, a fabric-drape comparison for warm or cool colors, and the occasion you need makeup for — then one matching look, free. Korean: https://kissinskin.net/makeup-finder/
 - [AI makeup try-on](https://kissinskin.net/analysis/): upload one selfie and see any of the 9 K-beauty looks on your own face in about a minute.
 - [How the AI makeup works](https://kissinskin.net/en/about-makeup-ai/)
 
-## News and products
-- [K-beauty news](https://kissinskin.net/en/news/): weekly K-beauty industry news.
-- [Makeup products](https://kissinskin.net/en/products/): weekly picks of new and popular makeup products.
+## Fix a makeup problem
+- [Recommendations by concern](https://kissinskin.net/en/concerns/): why it happens, how to fix it and what kind of product helps — lipstick that wears off, cushion that cakes, where to put blush. Korean: https://kissinskin.net/concerns/
+- [Product comparisons](https://kissinskin.net/en/reviews/) and [product notes](https://kissinskin.net/en/products/): compiled from public information, not from hands-on testing.
+- [Makeup guides](https://kissinskin.net/en/guides/)
+- [K-beauty news archive](https://kissinskin.net/en/news/): no longer updated weekly.
 
 ## About
 - [About kissinskin](https://kissinskin.net/en/about/): operator, editorial standards, how AI is used, affiliate policy.

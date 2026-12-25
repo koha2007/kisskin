@@ -10,11 +10,6 @@ export type GenResult =
   | { ok: true; image: string; tier: 'free' | 'credit'; balance?: number; freeLeft?: number }
   | { ok: false; error: GenError }
 
-export function newJobId(): string {
-  try { return crypto.randomUUID() } catch { /* secure context 아님 */ }
-  return 'job-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10)
-}
-
 export async function generateMakeupLook(opts: { photo: string; styleId: MakeupStyleId; jobId: string; pay?: PayChoice }): Promise<GenResult> {
   const { data: { session } } = await supabase.auth.getSession()
   const token = session?.access_token

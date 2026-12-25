@@ -13,6 +13,7 @@ import ResultGrid from '../result-grid/ResultGrid'
 import { ProductGridCard } from '../result-grid/ProductGridCard'
 import BeforeAfterSlider from './BeforeAfterSlider'
 import { styleById, MAKEUP_STYLES, type MakeupStyleId } from '../../lib/makeup/styles'
+import { lookLabel } from '../../lib/makeup/lookLink'
 import { lookImage } from '../../lib/makeup/lookImages'
 import { lookProducts } from '../../lib/makeup/lookProducts'
 import { savePendingSelfieFromSrc } from '../../lib/makeup/pendingSelfie'
@@ -84,10 +85,18 @@ interface Props {
   onCollection?: () => void
   /** 충전 화면으로(셀카·룩을 맡겨 두고 간다 → 결제 복귀 후 이어 만들기). 없으면 링크로 이동. */
   onTopup?: () => void
+  /** 같은 셀카로 다른 룩 — id 를 주면 그 룩을 골라 둔 선택 화면, 없으면 선택 화면만(차감은 거기서 확인 뒤) */
+  onOther?: (id?: MakeupStyleId) => void
   isEn?: boolean
 }
 
-export default function MakeupResult({ styleId, beforeSrc, afterSrc, usage, onRetake, onBack, onCollection, onTopup, isEn = false }: Props) {
+/** 지금 룩 다음 순서로 3개 — 매번 같은 셋만 보이지 않게 */
+const nextLooks = (cur: MakeupStyleId) => {
+  const i = Math.max(0, MAKEUP_STYLES.findIndex((s) => s.id === cur))
+  return [1, 2, 3].map((n) => MAKEUP_STYLES[(i + n) % MAKEUP_STYLES.length])
+}
+
+export default function MakeupResult({ styleId, beforeSrc, afterSrc, usage, onRetake, onBack, onCollection, onTopup, onOther, isEn = false }: Props) {
   const style = styleById(styleId)
   // 실제 메이크업 결과가 아직 없으면(P1-3 미연결) 안전한 "생성 준비 중" 상태만 노출.
   const pending = !afterSrc
@@ -516,6 +525,31 @@ export default function MakeupResult({ styleId, beforeSrc, afterSrc, usage, onRe
               </a>
             )}
           </div>
+        )}
+
+        {/* 두 번째 룩 — 잔액이 남은 사람에게 바로 다음 장을 권한다(12/24: 첫 룩 19명 → 두 번째 1명). 글리터 룩이면 페인팅도 잇는다. */}
+        {!pending && loggedIn && onOther && (balanceNow ?? 0) > 0 && (
+          <section className="mt-5 p-4" style={{ ...surfaceStyle, borderColor: PRIMARY }}>
+            <h2 className="text-[17px] font-extrabold leading-tight tracking-[-0.02em] break-keep">{isEn ? 'See another look on your face' : '다른 룩도 내 얼굴로 보기'}</h2>
+            <p className="mt-1 text-[12px] text-white/70 break-keep">{isEn ? 'Same selfie · 1 credit each · you confirm before we make it' : '같은 셀카로 · 한 장에 크레딧 1개 · 만들기 전에 한 번 더 확인해요'}</p>
+            <ul className="mt-3 grid grid-cols-3 gap-2">
+              {nextLooks(styleId).map((s) => (
+                <li key={s.id}>
+                  <button type="button" onClick={() => onOther(s.id)} className="block w-full text-left">
+                    <img src={lookImage(s.id)?.after} alt="" loading="lazy" decoding="async" className="aspect-[3/4] w-full rounded-md object-cover object-[50%_25%]" />
+                    <span className="mt-1.5 block text-[12px] font-bold leading-tight break-keep">{lookLabel(s.id, isEn)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button type="button" onClick={() => onOther()} className={`mt-3 ${btnPrimary}`} style={btnPrimaryStyle}>{isEn ? 'Choose another look' : '다른 룩 고르기'}</button>
+          </section>
+        )}
+        {!pending && styleId === 'festival-glitter' && (
+          <a href={isEn ? '/en/face-paint/' : '/face-paint/'} onClick={() => gtagEvent('select_promotion', { promotion_id: 'face_paint', creative_slot: 'result_glitter' })} className="mt-3 flex min-h-11 items-center justify-between gap-3 px-4 py-3 text-[14px] font-bold" style={surfaceStyle}>
+            {isEn ? 'Add stars and gems with Face Painting' : '별·큐빅 스티커도 붙여 보기 · 페이스 페인팅'}
+            <span className="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+          </a>
         )}
 
         {/* 남은 럭키 무료권 — 결제 제안보다 먼저. 카드 없이 한 장 더 만들어 보는 것이 첫 룩 다음 단계다. */}

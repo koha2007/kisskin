@@ -4,7 +4,7 @@
 // 크레딧 충전(P1-5 4단계): order.created 가 크레딧 팩 상품이면, checkout 에서 실어보낸
 //   metadata.user_id 로 chargeCredits(ref=order.id) 호출. charge_credits RPC 가 ref 멱등
 //   처리 → 웹훅 재시도에도 한 번만 충전. 기존 orders 기록·구독 로직은 그대로 둔다.
-import { creditsForProduct } from './_packs'
+import { CREDIT_PACKS, creditsForProduct } from './_packs'
 import { chargeCredits, deductCredits, getBalance } from './_credits'
 import { REFERRAL_BONUS, REFERRAL_CAP } from './referral'
 
@@ -316,7 +316,8 @@ async function handleOrderEvent(
         // 충전 실패는 위로 던져 웹훅을 500 으로 돌려준다 — 돈을 받고 크레딧이 안 들어간 채 끝나면 안 된다.
         const balance = await chargeCredits(
           { SUPABASE_SERVICE_ROLE_KEY: serviceKey, VITE_SUPABASE_URL: supabaseUrl },
-          userId, credits, order.id,
+          // 리포트는 ref 에 표시해 둔다 — face-report.ts 가 이 줄로 '샀는지'를 판단한다
+          userId, credits, productId === CREDIT_PACKS.report.id ? `report:${order.id}` : order.id,
         )
         console.log(`[polar-webhook] Charged ${credits} credits → ${userId} (order ${order.id}), balance=${balance}`)
         try {

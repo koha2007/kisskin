@@ -25,17 +25,12 @@ import ChargeReceiptToast from '../credits/ChargeReceiptToast'
 import { useChargeReceipt } from '../../hooks/useChargeReceipt'
 import { getFreeStatus, type PayChoice } from '../../lib/freeStatus'
 import { screenBg, btnPrimary, btnPrimaryStyle } from './theme'
+import { newJobId } from '../../lib/makeup/jobId'
 import AppNoCredit from '../credits/AppNoCredit'
 
 function gtagEvent(name: string, params?: Record<string, unknown>) {
   const w = window as unknown as { gtag?: (...a: unknown[]) => void }
   if (typeof w.gtag === 'function') w.gtag('event', name, params)
-}
-
-// 차감 멱등 키. 같은 생성 작업(재시도 포함)은 같은 jobId → 서버에서 이중차감 방지.
-function makeJobId(): string {
-  try { return crypto.randomUUID() } catch { /* secure context 아니면 폴백 */ }
-  return 'job-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10)
 }
 
 // 로그인 후 이 화면으로 되돌아오게 한다(?style= 등 현재 쿼리 유지). 로그인 성공 후
@@ -171,7 +166,7 @@ export default function MakeupFlow() {
         if (st && st.makeup.left > 0 && st.balance > 0) { setStep('style'); return }
         if (st) payRef.current = st.makeup.left > 0 ? 'free' : 'credit'
       }
-      if (!jobIdRef.current) jobIdRef.current = makeJobId()   // 재시도면 기존 키 유지(이중차감 방지)
+      if (!jobIdRef.current) jobIdRef.current = newJobId('look')   // 재시도면 기존 키 유지(이중차감 방지)
       const res = await fetch('/api/makeup-edit', {
         method: 'POST',
         headers: {
@@ -539,6 +534,7 @@ export default function MakeupFlow() {
       onRetake={reset}
       onCollection={() => { setCollectionMode(true); setStep('collection') }}
       onTopup={() => goTopup('result')}
+      onOther={selfie ? (id) => { gtagEvent('result_other_look', { style: styleId, next: id ?? 'choose' }); if (id) setStyleId(id); setStep('style') } : undefined}
     />
     </>
   )

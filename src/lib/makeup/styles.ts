@@ -39,6 +39,14 @@ export type MakeupStyleId =
   | 'summer-glow'
   | 'autumn-berry'
   | 'winter-frost'
+  // 2026-12-25 쓰는 날이 분명한 룩 — 현재 라인업
+  | 'wedding-bride'
+  | 'id-photo'
+  | 'wedding-guest'
+  | 'date-soft'
+  | 'douyin'
+  | 'smoky-berry'
+  | 'festival-glitter'
 
 /** 마스크/편집 대상 얼굴 부위 (P1-2 maskBuilder 가 소비)
  * - 'skin'      : 얼굴 전체 윤곽 마스크(드리프트 위험 → 사용 금지, 디버그/레거시용)
@@ -365,21 +373,129 @@ export const ALL_MAKEUP_STYLES: MakeupStyle[] = [
         'cool, crisp and wintry — unmistakably made-up, never identical to the bare face, and the skin must keep ' +
         'its own healthy warmth, never grey or lifeless.',
   },
+  // ── 2026-12-25 운영자: 인기 2종(내추럴·K-팝)만 남기고 7종을 '쓰는 날이 분명한 룩'으로 교체. 밀려난 7종은 보관. ──
+  {
+    id: 'wedding-bride',
+    nameKo: '웨딩 신부',
+    subEn: 'WEDDING BRIDE',
+    descKo: '맑은 윤광 피부, 샴페인 펄 눈가, 로즈 립. 사진에 오래 남는 신부 메이크업',
+    descEn: 'Clear luminous skin, champagne-pearl lids and a rose lip — bridal makeup made for photos',
+    mood: 'linear-gradient(150deg, #fff7f0 0%, #ecc9c4 100%)',
+    accent: '#d79a97',
+    maskAreas: ['skinInner', 'eyes', 'cheeks', 'lips'],
+    glow: 0.26,
+    hair: '',
+    prompt:
+      'the signature of this look is PHOTO-READY BRIDAL RADIANCE — clearly visible at a glance. Skin: flawless, even and softly luminous with a refined satin glow on the tops of the cheekbones, the bridge of the nose and the cupid\'s bow. Eyes: a bright, highly reflective champagne-pearl shimmer that visibly lights up the whole eyelid and the inner corners, a warm rose-brown shade clearly deepening the crease and outer corners, a defined soft-black liner with a small lifted flick and long, full, separated bridal lashes — the eyes must read clearly even in a small thumbnail. Cheeks: a fresh rose-pink blush, clearly visible, on the apples blended up to the cheekbones with a pearly highlight above it. Lips: a full-coverage satin rose-pink lipstick, clearly brighter and pinker than the bare lips, that keeps the exact original lip shape and outline. Overall: elegant, romantic and timeless — unmistakably made-up, never identical to the bare face. Do not add a veil, jewellery, flowers or a dress.',
+  },
+  {
+    id: 'id-photo',
+    nameKo: '증명사진 · 면접',
+    subEn: 'ID PHOTO & INTERVIEW',
+    descKo: '매트하게 정돈한 피부, 또렷한 눈썹과 눈매, MLBB 립. 단정하고 믿음직한 인상',
+    descEn: 'Soft-matte skin, defined brows and eyes, an MLBB lip — neat and trustworthy',
+    mood: 'linear-gradient(150deg, #f3efe9 0%, #c8b3a4 100%)',
+    accent: '#a98a78',
+    maskAreas: ['skinInner', 'brows', 'eyes', 'cheeks', 'lips'],
+    glow: 0.08,
+    hair: '',
+    prompt:
+      'the signature of this look is a NEAT, WELL-DEFINED FACE with strong BROWS — clearly visible at a glance. Skin: an even soft-matte base with no shine on the forehead or nose. Brows: fully filled in with a deep neutral brown so they look clearly darker, denser and cleaner than the bare brows, along their own natural shape. Eyes: a matte mid-taupe-brown shadow clearly visible across the lid that deepens at the outer corner, a crisp dark-brown line right along the upper lashes and neatly curled lashes; no shimmer at all. Cheeks: a barely-there neutral beige-rose. Lips: a muted brick-rose lipstick, clearly deeper than the bare lips, with an even matte-satin finish that keeps the exact original lip shape and outline. Overall: polished, calm and professional — unmistakably made-up, never identical to the bare face, and with no glitter, no gloss and no bold colour.',
+  },
+  {
+    id: 'wedding-guest',
+    nameKo: '하객 메이크업',
+    subEn: 'WEDDING GUEST',
+    descKo: '은은한 새틴 피부, 로즈 브라운 눈가, 말린 장미 립. 튀지 않게 화사한 하객룩',
+    descEn: 'Satin skin, rose-brown eyes and a dried-rose lip — polished but never upstaging',
+    mood: 'linear-gradient(150deg, #f8e6e1 0%, #c98f8a 100%)',
+    accent: '#b97672',
+    maskAreas: ['skinInner', 'eyes', 'cheeks', 'lips'],
+    glow: 0.16,
+    hair: '',
+    prompt:
+      'the signature of this look is a DRIED-ROSE TONE-ON-TONE face — eyes, cheeks and lips in one muted rose family, clearly visible at a glance. Skin: a smooth satin finish. Eyes: a muted rose-brown shadow across the whole eyelid, a deeper mauve-brown along the outer third and lower lash line, with a touch of fine rose-gold pearl in the centre of the lid. Cheeks: a dusty rose blush swept softly along the cheekbones. Lips: a clearly visible dried-rose colour, deeper than the bare lips, with a velvety satin finish that keeps the exact original lip shape and outline. Overall: graceful, festive and refined — unmistakably made-up, never identical to the bare face.',
+  },
+  {
+    id: 'date-soft',
+    nameKo: '소개팅 · 데이트',
+    subEn: 'FIRST DATE',
+    descKo: '복숭아빛 볼, 애교살, 촉촉한 코랄 핑크 립. 부드럽고 다정한 인상',
+    descEn: 'Peachy cheeks, soft under-eye glow and a juicy coral-pink lip — warm and approachable',
+    mood: 'linear-gradient(150deg, #fff0ea 0%, #ffb5a5 100%)',
+    accent: '#f08f80',
+    maskAreas: ['skinInner', 'eyes', 'cheeks', 'lips'],
+    glow: 0.22,
+    hair: 'a soft warm chestnut brown with gentle natural shine.',
+    prompt:
+      'the signature of this look is SOFT PEACHY CHEEKS with a JUICY CORAL-PINK LIP — both clearly visible at a glance. Skin: fresh and dewy. Eyes: a light peach-beige wash on the lids, a soft puppy-style brown liner that follows the eye line, fine champagne pearl on the under-eye area (aegyo-sal) and naturally curled lashes. Cheeks: a sheer peach-coral blush placed on the centre of the cheeks and fully blended with no hard edge. Lips: a glossy, juicy coral-pink tint, stronger in the centre and softly diffused, that keeps the exact original lip shape and outline. Overall: warm, sweet and approachable — unmistakably made-up, never identical to the bare face, never sunburnt or feverish.',
+  },
+  {
+    id: 'douyin',
+    nameKo: '도우인 메이크업',
+    subEn: 'DOUYIN MAKEUP',
+    descKo: '가닥가닥 속눈썹, 반짝이는 애교살, 또렷한 립. 인형처럼 화려한 눈매',
+    descEn: 'Manga-style lashes, sparkling under-eyes and a crisp lip — doll-like, high-impact eyes',
+    mood: 'linear-gradient(150deg, #ffe6ee 0%, #d9839c 100%)',
+    accent: '#cf6f8d',
+    maskAreas: ['skinInner', 'eyes', 'cheeks', 'lips'],
+    glow: 0.24,
+    hair: 'a deep espresso brown with high gloss.',
+    prompt:
+      'the signature of this look is DOLL-LIKE DOUYIN EYES — clearly visible at a glance even in a small thumbnail. Eyes: very long, spiky, clustered manga-style false lashes on the upper lash line and long separated spikes drawn along the lower lash line, a sharp black winged liner extended well past the outer corner, a saturated dusty-pink to mauve shadow over the lid and around the outer corner and lower lash line, and dense wet-look pink-champagne glitter along the whole under-eye area and the centre of the lid. Skin: porcelain-smooth with a bright refined highlight on the bridge and tip of the nose. Cheeks: a vivid cool pink blush placed high under the eyes. Lips: a crisp, saturated, glossy cherry-red colour, unmistakably red, that keeps the exact original lip shape and outline. Do not enlarge or reshape the eyes; only add makeup. Overall: glamorous, polished and camera-ready — unmistakably made-up, never identical to the bare face. Keep the original skin tone; do not lighten it.',
+  },
+  {
+    id: 'smoky-berry',
+    nameKo: '스모키 베리 글램',
+    subEn: 'SMOKY BERRY GLAM',
+    descKo: '번지듯 깊은 플럼 스모키, 블랙 베리 립. 저녁 약속을 위한 강한 룩',
+    descEn: 'A diffused plum smoky eye and a black-berry lip — full glam for the evening',
+    mood: 'linear-gradient(150deg, #6b2a4a 0%, #21111d 100%)',
+    accent: '#6b2546',
+    maskAreas: ['skinInner', 'eyes', 'cheeks', 'lips'],
+    glow: 0.1,
+    hair: 'a glossy near-black with a warm deep-wine sheen.',
+    prompt:
+      'the signature of this look is a DEEP PLUM SMOKY EYE with a BLACK-BERRY LIP — both dramatic and clearly visible at a glance even in a small thumbnail. Eyes: a saturated deep plum and charcoal-black shadow smoked over the whole eyelid, past the crease and out toward the temples, equally smoked along the lower lash line, with black kohl liner, a metallic burgundy sheen in the centre of the lid and full dramatic lashes. Lips: a very deep blackened-berry colour with a glossy vinyl finish that keeps the exact original lip shape and outline. Cheeks: a sculpted plum-brown contour-blush under the cheekbones. Skin: velvety and even. Overall: bold, sultry evening glamour, much darker and stronger than an everyday look — unmistakably made-up, never identical to the bare face.',
+  },
+  {
+    id: 'festival-glitter',
+    nameKo: '글리터 페스티벌',
+    subEn: 'FESTIVAL GLITTER',
+    descKo: '눈가와 광대를 수놓은 글리터, 큐빅 포인트, 글로시 핑크 립. 공연과 파티를 위한 룩',
+    descEn: 'Glitter and gems over eyes and cheekbones with a glossy pink lip — made for shows and parties',
+    mood: 'linear-gradient(150deg, #ffd9f2 0%, #a98bff 55%, #6fd0ff 100%)',
+    accent: '#a274e8',
+    maskAreas: ['skinInner', 'eyes', 'cheeks', 'lips'],
+    glow: 0.28,
+    hair: 'a bright rose-brown with a soft pink cast.',
+    prompt:
+      'the signature of this look is HOLOGRAPHIC GLITTER AND FACE GEMS — impossible to miss even in a small thumbnail. Eyes: chunky holographic pink-lilac-silver glitter packed on the eyelids and swept out over the tops of the cheekbones toward the temples like a scattering of stars, with a clean black winged liner and full lashes. Gems: a neat arc of small clear and pearl face gems placed just under the outer half of each eye. Cheeks: a bright pink blush beneath the glitter. Lips: a high-shine glossy pink with fine sparkle that keeps the exact original lip shape and outline. Skin: glowing and fresh. Overall: joyful, sparkling concert-and-festival makeup — unmistakably made-up, never identical to the bare face.',
+  },
 ]
 
-/** 현재 라인업 9종(순서 = 화면 순서). 빠진 4종(메탈릭 아이·볼드 립·블러쉬 드레이핑·그런지)은 ALL_MAKEUP_STYLES 에
+/** 현재 라인업 9종(순서 = 화면 순서). 2026-12-25 인기 2종(내추럴·K-팝)을 앞에 두고 나머지 7종을 교체. 빠진 11종은 ALL_MAKEUP_STYLES 에
  *  남아 있다 — /looks/{id}/ 색인과 옛 링크(?style=)를 지키기 위해서다. */
-const CURRENT_IDS: MakeupStyleId[] = ['natural-glow', 'spring-blush', 'summer-glow', 'autumn-berry', 'winter-frost', 'cloud-skin', 'blood-lip', 'maximalist-eye', 'kpop-idol']
+const CURRENT_IDS: MakeupStyleId[] = ['natural-glow', 'kpop-idol', 'date-soft', 'wedding-guest', 'wedding-bride', 'id-photo', 'douyin', 'smoky-berry', 'festival-glitter']
 export const MAKEUP_STYLES: MakeupStyle[] = CURRENT_IDS.map((id) => ALL_MAKEUP_STYLES.find((s) => s.id === id)!)
 export const ARCHIVED_STYLES: MakeupStyle[] = ALL_MAKEUP_STYLES.filter((s) => !CURRENT_IDS.includes(s.id))
 
-/** 보관 룩의 옛 링크(?style=)는 같은 계열의 계절 룩으로 보낸다. */
+/** 보관 룩의 옛 링크(?style=)·추천은 같은 계열의 지금 룩으로 보낸다. 값은 반드시 CURRENT_IDS 안의 룩(한 단계만 따라간다). */
 export const ARCHIVED_SUCCESSOR: Partial<Record<MakeupStyleId, MakeupStyleId>> = {
-  'blush-draping': 'spring-blush',
-  'bold-lip': 'summer-glow',
-  grunge: 'autumn-berry',
-  'metallic-eye': 'winter-frost',
+  'blush-draping': 'date-soft',
+  'spring-blush': 'date-soft',
+  'summer-glow': 'natural-glow',
+  'cloud-skin': 'id-photo',
+  'autumn-berry': 'wedding-guest',
+  'winter-frost': 'wedding-bride',
+  'metallic-eye': 'festival-glitter',
+  'maximalist-eye': 'festival-glitter',
+  'bold-lip': 'douyin',
+  'blood-lip': 'smoky-berry',
+  grunge: 'smoky-berry',
 }
+/** 어떤 룩 id 가 와도 지금 고를 수 있는 룩으로 */
+export const liveLook = (id: MakeupStyleId): MakeupStyleId => (CURRENT_IDS.includes(id) ? id : ARCHIVED_SUCCESSOR[id] ?? 'natural-glow')
 
 export const styleById = (id: MakeupStyleId): MakeupStyle =>
   ALL_MAKEUP_STYLES.find((s) => s.id === id) ?? MAKEUP_STYLES[0]

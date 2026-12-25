@@ -1,3 +1,4 @@
+import { lookForCategory } from '../lib/makeup/lookFor'
 import ArticleShell, { type RelatedItem } from '../components/ArticleShell'
 import { renderBody } from '../components/ArticleBlocks'
 import { ToolsNav, ToolsFooter } from '../components/ToolsLayout'
@@ -59,6 +60,7 @@ export default function NewsArticle({ slug }: Props) {
 
   return (
     <ArticleShell
+      tryLook={{ look: lookForCategory(item.category), page: 'news', slug }}
       byline
       hubLabel={isEn ? 'News home' : '뉴스 홈'}
       hubPath={hubPath}

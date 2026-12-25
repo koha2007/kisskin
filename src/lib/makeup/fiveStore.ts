@@ -2,7 +2,7 @@
 // ────────────────────────────────────────────────────────────────────
 // 9룩 컬렉션(collectionStore)·럭키 9장(luckyStore)과 같은 이유: 결제하러 나갔다 오거나 창을 닫아도
 // 고른 룩·셀카·완성본·차감 멱등 키(jobId)가 살아 있어야 한다. 서버로는 보내지 않는다.
-export type FiveKey = 'makeup' | 'lucky'
+export type FiveKey = 'makeup' | 'lucky' | 'report'
 
 export interface FiveItem { jobId: string; image?: string }
 export interface FiveRun {
