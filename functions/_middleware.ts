@@ -31,6 +31,7 @@ const RATE_LIMITS: Record<string, { maxRequests: number; windowMs: number }> = {
   // 15 per minute. 9룩 결제자는 한 번에 9장을 3개씩 요청한다 — 6이면 결제 후 일부가 429 로 실패했다.
   // 비용은 로그인·무료권·크레딧과 작업당 재시도 제한(makeup-edit.ts)이 막는다.
   '/api/makeup-edit': { maxRequests: 15, windowMs: 60_000 },
+  '/api/photo-studio': { maxRequests: 8, windowMs: 60_000 }, // 장당 비용이 커서 낮게(2026-12-26)
   '/api/register-push-token': { maxRequests: 10, windowMs: 60_000 }, // 10 per minute (앱 토큰 등록 스팸 방지)
 }
 

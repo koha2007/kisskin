@@ -22,6 +22,8 @@ function groups(isEn: boolean): { ko: string; en: string; links: L[] }[] {
         { href: e('/color-finder/'), ko: '컬러 픽', en: 'Color Pick' },
         { href: e('/face-paint/'), ko: '페이스 페인팅', en: 'Face Painting' },
         { href: e('/hair-color/'), ko: '헤어 컬러', en: 'Hair Color' },
+        { href: e('/sticker-photo/'), ko: '스티커 사진', en: 'Photo Booth' },
+        { href: e('/caricature/'), ko: '캐리커처', en: 'Caricature' },
       ],
     },
     {

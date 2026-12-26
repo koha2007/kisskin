@@ -50,7 +50,7 @@ export default function ToolsHub() {
         <div className="rd-container pb-5 pt-8 md:pb-8 md:pt-14">
           <h1 className="rd-h2 text-ink">{isEn ? 'Every beauty tool, in one place' : '뷰티 테스트와 AI 메이크업 전체 보기'}</h1>
           <p className="mt-3 max-w-[52ch] text-base leading-relaxed text-muted break-keep">
-            {isEn ? 'Tests are free with no sign-up. AI results use 1 credit each.' : '테스트는 가입 없이 무료, AI로 만드는 결과는 1장에 크레딧 1개예요.'}
+            {isEn ? 'Tests are free with no sign-up. AI results start at 1 credit.' : '테스트는 가입 없이 무료, AI로 만드는 결과는 크레딧 1개부터예요.'}
           </p>
         </div>
 

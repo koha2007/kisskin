@@ -3,7 +3,7 @@
 // EN: "face paint ideas", "face paint filter" / "hair color try on", "hair color simulator"
 const ORIGIN = 'https://kissinskin.net'
 
-function Base({ path, title, desc, keywords, image, isEn, schemaName }: { path: string; title: string; desc: string; keywords: string; image: string; isEn: boolean; schemaName: string }) {
+export function Base({ path, title, desc, keywords, image, isEn, schemaName }: { path: string; title: string; desc: string; keywords: string; image: string; isEn: boolean; schemaName: string }) {
   const url = `${ORIGIN}${isEn ? '/en' : ''}${path}`
   return (
     <>
