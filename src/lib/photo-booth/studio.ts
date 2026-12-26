@@ -1,5 +1,5 @@
 // AI 사진 놀이 4종 — 코드·크레딧·프롬프트 한 곳 (2026-12-26 운영자 확정)
-//   caricature 캐리커처 1 · emotion 표정 스티커 8개 1 · cells 칸마다 다른 메이크업 2 · crew 얼굴 사진으로 모이기 2
+//   caricature 캐리커처 1 · emotion 표정 이모티콘 16개 1 · cells 칸마다 다른 메이크업 2 · crew 얼굴 사진으로 모이기 2
 // 서버(functions/api/photo-studio.ts)와 화면이 같이 쓴다. 화면은 코드만 보내고 프롬프트는 서버가 만든다.
 import type { MakeupStyleId } from '../makeup/styles'
 
@@ -15,15 +15,30 @@ export const CARI_LEVELS: { id: CariLevel; ko: string; en: string }[] = [
   { id: 'cute', ko: '귀엽게', en: 'Cute' }, { id: 'fun', ko: '재밌게', en: 'Funny' }, { id: 'wild', ko: '확 과장', en: 'Extreme' },
 ]
 
-export const EMOTIONS: { ko: string; en: string; capKo: string; capEn: string }[] = [
-  { ko: '빵 터짐', en: 'Laughing', capKo: 'ㅋㅋㅋ', capEn: 'LOL' },
-  { ko: '사랑해', en: 'Love you', capKo: '사랑해', capEn: 'Love you' },
-  { ko: '고마워', en: 'Thank you', capKo: '고마워', capEn: 'Thank you' },
-  { ko: '최고', en: 'Thumbs up', capKo: '최고!', capEn: 'The best!' },
-  { ko: '깜짝', en: 'Shocked', capKo: '헐!', capEn: 'OMG!' },
-  { ko: '엉엉', en: 'Crying', capKo: '엉엉', capEn: 'Boohoo' },
-  { ko: '부글부글', en: 'Angry', capKo: '부글부글', capEn: 'Grrr' },
-  { ko: '졸려', en: 'Sleepy', capKo: '졸려', capEn: 'Sleepy' },
+// 표정 16개 (2026-12-26 운영자: 내 사진으로 이모티콘 16개). 문구 근거 = 카카오 임티연구소 "최근 6개월간 자주 쓰인 키워드 100개"(2022-11 글):
+//   가장 큰 말 ㅋㅋ·사랑해·고맙습니다·ㅠㅠ·잘자 → 다음 네·후덜덜·굿모닝·오케이·흥칫뿡·생일·엄지척·화이팅. '아 네…' = 2026 카카오 연말결산 키워드 '시큰둥'.
+// 글씨는 AI 가 틀리므로 그리게 하지 않고 화면·저장 때 우리 글꼴로 얹는다. act = 그림 지시(느낌표만).
+export type EmoStyle = 'photo' | 'toon'
+export const EMO_STYLES: { id: EmoStyle; ko: string; en: string }[] = [
+  { id: 'photo', ko: '사진 그대로', en: 'Real photo' }, { id: 'toon', ko: '만화', en: 'Cartoon' },
+]
+export const EMOTIONS: { capKo: string; capEn: string; act: string }[] = [
+  { capKo: '굿모닝!', capEn: 'Good morning!', act: 'good morning: big friendly wave, bright fresh smile, a small smiling yellow sun beside the head' },
+  { capKo: 'ㅋㅋㅋ', capEn: 'LOL', act: 'bursting out laughing, eyes shut, tears of joy flying, yellow burst lines' },
+  { capKo: '사랑해', capEn: 'Love you', act: 'love: finger heart hand, three floating pink hearts' },
+  { capKo: '고맙습니다', capEn: 'Thank you', act: 'thank you: polite bow with both palms together, face still visible with a grateful smile, small sparkles' },
+  { capKo: '넵!', capEn: 'Yes!', act: 'yes sir: crisp salute, wide alert eyes, short yellow shine lines' },
+  { capKo: '최고!', capEn: 'The best!', act: 'thumbs up with a proud wink, yellow shine lines' },
+  { capKo: '생일 축하해', capEn: 'Happy birthday', act: 'happy birthday: holding a small cake with one lit candle, falling confetti, delighted smile' },
+  { capKo: '화이팅!', capEn: 'You got this!', act: 'cheering on: raised fist, determined eyes, small orange flame' },
+  { capKo: '후덜덜', capEn: 'Eek!', act: 'trembling with shock: wide eyes, open wobbly mouth, both hands on cheeks, blue shiver lines on both sides, blue sweat drops' },
+  { capKo: 'ㅠㅠ', capEn: 'Boohoo', act: 'crying hard: wavy streams of tears, splashing drops' },
+  { capKo: '미안해', capEn: 'Sorry', act: 'sorry: palms pressed together in front of the face, one eye closed, one big blue sweat drop' },
+  { capKo: '아 네…', capEn: 'Oh. Okay.', act: 'unimpressed: blank deadpan half-closed eyes, flat mouth, three grey dots beside the head' },
+  { capKo: '흥칫뿡', capEn: 'Hmph!', act: 'sulking: arms crossed, puffed cheeks, looking away, white steam puffs and a red cross-shaped anger vein mark' },
+  { capKo: '오케이!', capEn: 'OK!', act: 'okay: big OK hand sign held up next to one eye, cheerful grin, small green check mark' },
+  { capKo: '퇴근!', capEn: 'Off work!', act: 'off work: both arms thrown up in joy, a work bag flying beside, yellow burst lines' },
+  { capKo: '잘 자', capEn: 'Good night', act: 'good night: sleeping with the head on a pillow, small moon and blue Z Z Z' },
 ]
 
 export type CrewMood = 'fun' | 'cute' | 'cool'
@@ -48,7 +63,13 @@ const CARI_BASE = 'Draw an original caricature of the adult in the reference pho
 
 export const caricaturePrompt = (s: CariStyle, l: CariLevel) => `${CARI_BASE} ${CARI_LEVEL_PROMPT[l]} ${CARI_STYLE_PROMPT[s]}`
 
-export const emotionPrompt = () => `${CARI_BASE} Make ONE messenger sticker sheet: exactly 8 separate stickers in a strict grid of 2 columns and 4 rows, every one the SAME person as a cute big-head cartoon bust, clearly recognizable in all 8, same clothes. The face and hand gesture are big and readable at thumbnail size. Each sticker also has bold comic emotion marks drawn close to the head: 1) bursting out laughing with eyes shut, tears of joy flying and yellow burst lines; 2) love: finger heart hand with three floating pink hearts; 3) thank you: both palms pressed together, grateful smile, small sparkles and a tiny flower; 4) thumbs up, proud grin, yellow shine lines around the thumb; 5) shocked, wide eyes and open mouth, hand on cheek, two red exclamation marks and blue sweat drops; 6) crying hard with wavy streams of tears and splashing drops; 7) angry pout, puffed cheeks, white steam puffs on both sides and a red cross-shaped anger vein mark; 8) sleepy, cheek on hand, a snot bubble and blue Z Z Z. Bold clean outlines, flat bright colors, thick white die-cut border around each sticker including its marks, wide empty margins, no overlap, nothing cropped, every sticker centered in its own cell, plain solid light lavender background (#d3bcf8) with no shadow. No words or letters except the Zs. Real adult age, not a child.`
+const EMO_LIKE = 'LIKENESS comes from this person’s own traits: hairstyle, hair texture and hairline, eye shape, brows, smile, jaw, glasses, facial hair, freckles or moles if they have them, skin tone and real adult age. Do not turn them into a generic pretty face.'
+const EMO_STYLE_PROMPT: Record<EmoStyle, string> = {
+  photo: `Make photo stickers from the adult in the reference photo. ${EMO_LIKE} STYLE: real photograph look, real skin and hair, like cut-out studio photos of this same person acting out each emotion with a big funny expression, slightly enlarged head, bust only. Only the emotion marks are drawn, as flat bright comic doodles. The face is a photo, not a drawing.`,
+  toon: `Turn the adult in the reference photo into a cute messenger emoticon character. ${EMO_LIKE} STYLE: big-head cartoon bust, bold clean dark outlines, flat bright colors, big readable face, comic acting. Do not copy any existing character or artist.`,
+}
+/** 16개 = 8개짜리 시트 2장(half 0 · 1). 한 장에 16개를 넣으면 얼굴이 작아져 닮음이 떨어진다 */
+export const emotionPrompt = (style: EmoStyle, half: 0 | 1) => `${EMO_STYLE_PROMPT[style]} Make ONE sticker sheet: exactly 8 separate stickers in a strict grid of 2 columns and 4 rows, the SAME person in all 8, same clothes, in reading order: ${EMOTIONS.slice(half * 8, half * 8 + 8).map((e, i) => `${i + 1}) ${e.act}`).join('; ')}. Emotion marks sit close to the head. Thick white die-cut border around each sticker including its marks, wide empty margins, no overlap, nothing cropped, every sticker centered in its own cell, plain solid light lavender background (#d3bcf8) with no shadow. Fully clothed. No words or letters except the Zs.`
 
 // 칸마다 메이크업 — 9룩의 특징을 한 줄로(작은 칸에서도 차이가 보이게)
 const LOOK_LINE: Partial<Record<MakeupStyleId, string>> = {

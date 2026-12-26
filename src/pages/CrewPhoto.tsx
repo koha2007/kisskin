@@ -58,9 +58,9 @@ export default function CrewPhoto() {
     setBusy(true); setErr(null); setMsg(null)
     await put({ job })
     trackEvent('studio_start', { kind: 'crew', n, mood: s.mood, bg: s.bg })
-    const r = await callStudio({ kind: 'crew', mode: 'credit', jobId: job, images: s.photos, mood: s.mood, bg: s.bg })
+    const r = await callStudio({ kind: 'crew', jobId: job, images: s.photos, mood: s.mood, bg: s.bg })
     setBusy(false)
-    if (r.ok && r.image) { await put({ image: r.image, job: undefined }); trackEvent('studio_done', { kind: 'crew', n }); top.current?.scrollIntoView({ block: 'start' }) } else if (!r.ok) setErr(r.err)
+    if (r.ok) { await put({ image: r.images[0], job: undefined }); trackEvent('studio_done', { kind: 'crew', n }); top.current?.scrollIntoView({ block: 'start' }) } else setErr(r.err)
   }
 
   return (

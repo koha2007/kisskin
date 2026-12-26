@@ -87,9 +87,9 @@ export default function CellMakeup() {
     setBusy(true); setErr(null); setMsg(null); setSwap(false)
     await put({ job })
     trackEvent('studio_start', { kind: 'cells', n: s.mode })
-    const r = await callStudio({ kind: 'cells', mode: 'credit', jobId: job, images: (me ? [s.photos[0]] : s.photos.slice(0, n)) as string[], looks, single: me })
+    const r = await callStudio({ kind: 'cells', jobId: job, images: (me ? [s.photos[0]] : s.photos.slice(0, n)) as string[], looks, single: me })
     setBusy(false)
-    if (r.ok && r.image) { await put({ image: r.image, made: looks, job: undefined }); trackEvent('studio_done', { kind: 'cells', n: s.mode }); top.current?.scrollIntoView({ block: 'start' }) } else if (!r.ok) setErr(r.err)
+    if (r.ok) { await put({ image: r.images[0], made: looks, job: undefined }); trackEvent('studio_done', { kind: 'cells', n: s.mode }); top.current?.scrollIntoView({ block: 'start' }) } else setErr(r.err)
   }
 
   return (

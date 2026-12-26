@@ -244,7 +244,7 @@ export default function StickerPhoto() {
   const more = cells - order.length
 
   const NEXT = [
-    { to: 'emotion', href: `${prefix}/caricature/#emotion`, img: '/caricature/ex/emo-1.webp', title: t('내 표정 스티커 8개', '8 stickers of my face'), desc: t('캐리커처로 채팅에 써요', 'Cartoon stickers for chats'), c: 1 },
+    { to: 'emotion', href: `${prefix}/caricature/#emotion`, img: '/caricature/ex/emo/golden-photo-2.webp', title: t('내 이모티콘 16개', '16 stickers of me'), desc: t('내 사진으로 만들어 채팅에 써요', 'Made from your photo, for chats'), c: 1 },
     { to: 'cells', href: `${prefix}/sticker-photo/makeup/`, img: '/sticker-photo/ex/mk4.webp', title: t('칸마다 다른 메이크업', 'A new look in every photo'), desc: t('혼자서도, 친구 6명까지', 'Solo or up to 6 friends'), c: 2 },
     { to: 'crew', href: `${prefix}/sticker-photo/friends/`, img: '/sticker-photo/ex/crew4.webp', title: t('얼굴 사진으로 모이기', 'Group shot from selfies'), desc: t('멀리 있는 친구도 한 컷에', 'Friends who aren’t here, too'), c: 2 },
   ]
@@ -277,7 +277,7 @@ export default function StickerPhoto() {
               </a>
             </div>
             <div className="mt-4 grid gap-3 md:mt-6 md:grid-cols-2 [&>*]:min-w-0 md:gap-6">
-              {[NEXT[1], { ...NEXT[0], href: `${prefix}/caricature/`, img: '/caricature/ex/bob-toon-fun.webp', title: t('캐리커처', 'Caricature'), desc: t('첫 그림은 무료 맛보기', 'First preview is free'), to: 'caricature' }].map((n) => <NextCard key={n.to} n={n} isEn={isEn} />)}
+              {[NEXT[1], { ...NEXT[0], href: `${prefix}/caricature/`, img: '/caricature/ex/golden-toon-fun.webp', title: t('캐리커처', 'Caricature'), desc: t('유화·만화·선화로 그려요', 'Oil, cartoon or ink'), to: 'caricature' }].map((n) => <NextCard key={n.to} n={n} isEn={isEn} />)}
             </div>
             <p className="mt-4 text-[13px] text-muted">{t('예시 사진 속 인물은 모두 AI로 만든 모델이에요.', 'Everyone in the example photos is an AI-generated model.')}</p>
           </div>
@@ -416,9 +416,9 @@ export default function StickerPhoto() {
                         {emo.map((e, i) => <button key={i} type="button" aria-label={t(`표정 ${i + 1}`, `Face ${i + 1}`)} onClick={() => add('img', e)} className="aspect-square rounded-2xl bg-[#f7f4f6] p-1 hover:bg-accent-soft"><img src={e} alt="" className="h-full w-full object-contain" /></button>)}
                       </div>
                       <div className={emo.length ? 'hidden' : 'flex items-center gap-4'}>
-                        <img src="/caricature/ex/emo-0.webp" alt="" loading="lazy" className="h-24 w-24 rounded-2xl bg-[#e6dafc] object-contain" />
-                        <div><p className="text-[15px] font-bold break-keep">{t('내 얼굴로 만든 표정 스티커를 붙여요.', 'Stick on cartoon faces of you.')}</p>
-                          <Button className="mt-2" variant="secondary" onClick={() => void leaveForEmo()}>{t('표정 8개 만들기', 'Make 8 faces')} <PriceBadge kind="credit" isEn={isEn} /></Button></div>
+                        <img src="/caricature/ex/emo/golden-photo-1.webp" alt="" loading="lazy" className="h-24 w-24 rounded-2xl bg-[#e6dafc] object-contain" />
+                        <div><p className="text-[15px] font-bold break-keep">{t('내 얼굴로 만든 이모티콘을 붙여요.', 'Stick on cartoon faces of you.')}</p>
+                          <Button className="mt-2" variant="secondary" onClick={() => void leaveForEmo()}>{t('이모티콘 16개 만들기', 'Make 16 stickers')} <PriceBadge kind="credit" isEn={isEn} /></Button></div>
                       </div>
                     </div>
                   </div>

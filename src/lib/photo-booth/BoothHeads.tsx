@@ -43,13 +43,13 @@ export function CellMakeupHead({ isEn }: { isEn: boolean }) {
 export function CaricatureHead({ isEn }: { isEn: boolean }) {
   return isEn ? (
     <Base path="/caricature/" isEn image="/caricature/og.jpg" schemaName="AI Caricature"
-      title="AI Caricature Maker — Free Preview + 8 Stickers of You | kissinskin"
-      desc="Turn a selfie into a caricature in oil, cartoon or ink, from cute to extreme. Your first preview is free. Then make 8 stickers of your own face for your chats."
+      title="AI Caricature Maker + 16 Chat Stickers of Your Face | kissinskin"
+      desc="Turn a selfie into a caricature in oil, cartoon or ink, from cute to extreme. Then make 16 chat stickers from your own photo, from good morning to good night. New members get 2 free credits."
       keywords="ai caricature, caricature maker, photo to caricature, cartoon yourself, make stickers of my face, ai stickers" />
   ) : (
     <Base path="/caricature/" isEn={false} image="/caricature/og.jpg" schemaName="AI 캐리커처"
-      title="AI 캐리커처 만들기 — 무료 맛보기 + 내 얼굴 이모티콘 8개 | 키스인스킨"
-      desc="셀카 한 장이 유화, 만화, 선화 캐리커처로. 귀엽게, 재밌게, 확 과장 중에 골라 첫 맛보기는 무료로 그려요. 내 얼굴 표정 스티커 8개도 만들어 채팅에 써 보세요."
+      title="AI 캐리커처 만들기 — 내 사진으로 이모티콘 16개까지 | 키스인스킨"
+      desc="셀카 한 장이 유화, 만화, 선화 캐리커처로. 귀엽게, 재밌게, 확 과장 중에 골라요. 내 사진으로 굿모닝, ㅋㅋㅋ, 넵, 잘 자까지 채팅 이모티콘 16개도 만들어요. 가입하면 크레딧 2개 무료."
       keywords="캐리커처, AI 캐리커처, 캐리커처 만들기, 사진 캐리커처, 내 얼굴 이모티콘, 이모티콘 만들기, 키스인스킨" />
   )
 }

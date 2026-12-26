@@ -5,6 +5,7 @@ export async function sliceEmotions(sheet: string, size = 512): Promise<string[]
   const img = await loadImg(sheet), W = img.naturalWidth, H = img.naturalHeight
   const c = document.createElement('canvas'); c.width = W; c.height = H
   const ctx = c.getContext('2d', { willReadFrequently: true })!
+  ctx.fillStyle = '#d3bcf8'; ctx.fillRect(0, 0, W, H) // 투명으로 온 시트도 같은 방식으로 자른다
   ctx.drawImage(img, 0, 0)
   const id = ctx.getImageData(0, 0, W, H), d = id.data
   const isBg = (i: number) => { const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2]; return b > 200 && b - g > 14 && r - g > 4 && g > 140 }

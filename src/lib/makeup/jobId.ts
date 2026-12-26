@@ -12,7 +12,7 @@ const LABEL: Record<JobKind, [string, string]> = {
   look: ['AI 메이크업', 'AI makeup'], nine: ['9룩 컬렉션', '9-look set'], five: ['5가지 메이크업', '5-look set'], lucky: ['럭키 메이크업', 'Lucky makeup'],
   paint: ['페이스 페인팅', 'Face painting'], hair: ['헤어 컬러', 'Hair color'], color: ['컬러 픽', 'Color Pick'], report: ['메이크업 리포트 룩', 'Makeup report look'],
   job: ['직업 카드', 'Job card'], 'job-card': ['직업 카드', 'Job card'], ideal: ['이상형 사진', 'Ideal-type photo'],
-  caricature: ['캐리커처', 'Caricature'], emotion: ['표정 스티커 8개', '8 face stickers'], cells: ['칸마다 다른 메이크업', 'Makeup photo sheet'], crew: ['얼굴 사진으로 모이기', 'Group shot from selfies'],
+  caricature: ['캐리커처', 'Caricature'], emotion: ['내 이모티콘 16개', '16 face stickers'], cells: ['칸마다 다른 메이크업', 'Makeup photo sheet'], crew: ['얼굴 사진으로 모이기', 'Group shot from selfies'],
 }
 export function jobLabel(ref: string, isKo: boolean): string | null {
   const l = LABEL[ref.split(':')[0] as JobKind]
