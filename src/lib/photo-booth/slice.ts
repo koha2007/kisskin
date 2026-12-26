@@ -83,10 +83,14 @@ export async function finishEmotion(png: string, caption: string | null, isEn: b
   const font = '"Pretendard Variable", Pretendard, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'
   g.textAlign = 'center'; g.textBaseline = 'middle'
   if (caption) {
-    const f = S * 0.13
+    // 영문은 길어서(Good morning!) 상자가 그림 밖으로 잘린다 → 폭 90% 안에 들어올 때까지 글씨를 줄인다
+    let f = S * 0.13
+    g.font = `800 ${f}px ${font}`
+    f *= Math.min(1, (S * 0.9) / (g.measureText(caption).width + f * 1.2))
     g.font = `800 ${f}px ${font}`
     const w = g.measureText(caption).width + f * 1.2, h = f * 1.5
-    g.save(); g.translate(S / 2, S - h / 2 - 6); g.rotate(-0.05)
+    g.save(); g.translate(S / 2, S - h / 2 - 4 - w * 0.025) // 기울인 만큼 올린다
+    g.rotate(-0.05)
     g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h / 2); g.fill()
     g.lineWidth = 3; g.strokeStyle = '#18141a'; g.stroke()
     g.fillStyle = '#18141a'; g.fillText(caption, 0, f * 0.05); g.restore()
