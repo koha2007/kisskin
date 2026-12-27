@@ -3,7 +3,7 @@
 // 흐름: 시작 → 몇 명 → 연속 촬영(웹 카메라) 또는 사진첩 → 고르기 → 배경 → 꾸미기 → 완성
 // 화면 단계는 주소의 #해시로 둔다 — 휴대폰 뒤로 가기를 눌러도 찍은 사진이 사라지지 않게.
 // 앱(웹뷰)은 연속 촬영 권한이 없어 기존 카메라 다리로 한 장씩 찍는다.
-// GA4: booth_start{people,via} · booth_shots{n} · booth_bg{bg,mode} · booth_done{layout,frame,items} · booth_save{via} · booth_next{to}
+// GA4: booth_start{people,via} · booth_shots{n} · booth_bg{bg,mode} · booth_done{layout,frame,items} · booth_save{via} · booth_next{to} · booth_signup_view
 import { useCallback, useEffect, useRef, useState } from 'react'
 import CameraShoot from '../components/booth/CameraShoot'
 import DecoCanvas from '../components/booth/DecoCanvas'
@@ -19,6 +19,7 @@ import { cutout, loadSegmenter, type Cut } from '../lib/photo-booth/cutout'
 import { fileToPhoto, pickPhotos, saveImages, shareImage } from '../lib/photo-booth/image'
 import { getBooth, putBooth, takeBooth } from '../lib/photo-booth/store'
 import { PHRASES, VEC, VEC_IDS } from '../lib/photo-booth/stickers'
+import { supabase } from '../lib/supabase'
 import { FRAMES, LAYOUT, drawStrip, renderBase, type Item, type Layout, type Shot } from '../lib/photo-booth/strip'
 
 type Step = 'home' | 'people' | 'pick' | 'bg' | 'deco' | 'done'
@@ -58,8 +59,12 @@ export default function StickerPhoto() {
   const [cutting, setCutting] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [viewer, setViewer] = useState<string[] | null>(null)
+  const [invite, setInvite] = useState(false) // 저장·공유한 뒤, 로그아웃 상태일 때만 가입 안내(12/27) — 찍고 저장하는 건 가입 없이 그대로
   const nextId = useRef(1)
   const topRef = useRef<HTMLDivElement>(null)
+  const inviteRef = useRef<HTMLDivElement>(null)
+  // 폰에서는 안내가 저장 버튼 아래로 가려진다 → 뜰 때 보이는 곳까지 내린다
+  useEffect(() => { if (invite) inviteRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }) }, [invite])
   const cuts = useRef(new Map<number, Cut | null>())
   const ready = useRef({ shots: false, picked: false })
 
@@ -210,11 +215,29 @@ export default function StickerPhoto() {
     trackEvent('booth_save', { via: how })
     if (how === 'viewer') setViewer([result])
     else if (how !== 'cancel') setMsg('saved')
+    if (how !== 'cancel') await offerSignup()
   }
   const share = async () => {
     if (!result) return
     trackEvent('booth_save', { via: 'share_button' })
-    if (!(await shareImage(result, NAME, t('스티커 사진', 'Photo strip')))) await save()
+    if (await shareImage(result, NAME, t('스티커 사진', 'Photo strip'))) await offerSignup()
+    else await save()
+  }
+  const offerSignup = async () => {
+    const { data } = await supabase.auth.getSession()
+    if (data.session || invite) return
+    setInvite(true)
+    trackEvent('booth_signup_view')
+  }
+  // 혼자 찍은 4컷이면 첫 사진을 캐리커처 화면에 넣어 둔다(이 기기 안에서만). 확인 칸은 거기서 본인이 직접 누른다
+  const face = layout === 'quad' && !imported ? shots.find((s) => s.id === order[0])?.src : undefined
+  const goSignup = async () => {
+    trackEvent('booth_next', { to: 'signup' })
+    if (face) {
+      const cur = await getBooth<{ art?: string }>('caricature')
+      if (!cur?.art) await putBooth('caricature', { style: 'toon', level: 'fun', ...cur, photo: face, job: undefined, emoJob: undefined })
+    }
+    window.location.assign('/auth?next=' + encodeURIComponent(`${prefix}/caricature/`))
   }
 
   const POSES: Record<string, string[]> = {
@@ -445,6 +468,16 @@ export default function StickerPhoto() {
                   <Button size="lg" variant="secondary" className="flex-1 !px-4" onClick={() => void share()}>{t('공유하기', 'Share')}</Button>
                 </div>
                 {note}
+                {invite && (
+                  <div ref={inviteRef} className="mt-4 flex items-center gap-4 rounded-card bg-accent-soft p-4">
+                    <img src="/caricature/ex/golden-toon-fun.webp" alt={t('AI 모델 캐리커처 예시', 'Caricature example of an AI model')} className="h-[104px] w-[78px] shrink-0 rounded-xl bg-white object-cover object-top" />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[17px] font-extrabold leading-snug break-keep">{face ? t('이 얼굴로 캐리커처도 만들어 보세요', 'Now turn this face into a caricature') : t('내 얼굴 캐리커처도 만들어 보세요', 'Now try a caricature of you')}</p>
+                      <p className="mt-1 text-[14px] text-muted break-keep">{t('가입하면 크레딧 2개를 무료로 드려요.', 'Sign up and get 2 free credits.')}</p>
+                      <Button className="mt-3 w-full !px-3" onClick={() => void goSignup()}>{t('무료로 가입하기', 'Sign up free')}</Button>
+                    </div>
+                  </div>
+                )}
                 <h2 className="mt-7 text-[21px] font-extrabold">{t('더 해볼까요?', 'Try one more?')}</h2>
                 <div className="mt-3 grid gap-3">{NEXT.map((n) => <NextCard key={n.to} n={n} isEn={isEn} />)}</div>
                 <button type="button" className={buttonClass('ghost', 'md', 'mt-3')} onClick={() => { setShots([]); setOrder([]); setItems([]); setImported(undefined); setLayout('quad'); cuts.current.clear(); go('people') }}>{t('새로 찍기', 'Take new photos')}</button>
