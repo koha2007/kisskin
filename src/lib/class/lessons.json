@@ -3285,5 +3285,97 @@
     "chartPrompt": "a flawless matte-finish base makeup with soft velvety porcelain skin tone, minimal shine on the T-zone and nose sides, clean natural brows, subtle nude lip tint, and translucent powdered finish",
     "videoTitleKo": "지성 피부 베이스",
     "videoTitleEn": "Long-Lasting Base"
+  },
+  {
+    "slug": "makeup-touch-up",
+    "publishedAt": "2026-12-26",
+    "introKo": "무너진 메이크업 위에 베이스를 그냥 덧바르면 기름과 화장이 엉켜 더 지저분해 보여요. 수정 화장의 핵심은 '덧바르기 전 정리'예요. 유분 정리부터 립 마무리까지 4단계로 깔끔하게 살려볼게요.",
+    "introEn": "Adding cushion directly over worn-off makeup mixes oil with pigment, making it look heavy and cakey. The secret to a fresh touch-up is clearing away excess oil first. Here is a 4-step guide to reset your look cleanly.",
+    "minutes": 5,
+    "levelKo": "쉬움",
+    "levelEn": "Easy",
+    "steps": [
+      {
+        "area": "skin",
+        "titleKo": "1단계: 기름종이로 겉유분 걷어내기",
+        "titleEn": "Step 1: Blot excess oil with paper",
+        "bodyKo": "기름종이나 휴지로 콧볼, 이마, 턱의 번들거리는 유분을 지그시 눌러 닦아내요. 비비지 말고 가볍게 누르는 것이 포인트예요. 9편에서 다룬 파우더처럼 유분을 먼저 잡아야 뭉치지 않아요.",
+        "bodyEn": "Gently press an oil blotting paper or tissue onto the T-zone and chin. Press softly without rubbing. Just like using powder in Lesson 9, removing excess oil first prevents patchiness.",
+        "toolsKo": "기름종이 또는 티슈",
+        "toolsEn": "Blotting paper or tissue",
+        "swatches": [
+          "#f5ede6"
+        ],
+        "searchKeywords": "마 기름종이 파우더 타입",
+        "shopEn": "oil blotting paper",
+        "shortKo": "비비지 말고 눌러서 유분 제거",
+        "shortEn": "Press softly to remove oil"
+      },
+      {
+        "area": "skin",
+        "crop": "cheekTemple",
+        "titleKo": "2단계: 무너진 곳만 쿠션 소량 재정비",
+        "titleEn": "Step 2: Touch up broken-down areas with a small amount of cushion",
+        "bodyKo": "퍼프에 쿠션을 아주 조금만 묻혀 뚜껑 안쪽에서 덜어내요. 6편의 쿠션 규칙대로 다크서클이나 볼 중앙처럼 얼룩진 부분에만 가볍게 두드려 펴 발라요. 얼굴 전체에 다시 바르면 두꺼워 보여요.",
+        "bodyEn": "Pick up a tiny amount of cushion on the puff and dab off the excess on the inner lid. Following Lesson 6, target only uneven areas like the cheeks or under-eyes. Reapplying all over makes the base look heavy.",
+        "toolsKo": "쿠션 파운데이션",
+        "toolsEn": "Cushion foundation",
+        "swatches": [
+          "#ebcbb3",
+          "#e2bfb0"
+        ],
+        "searchKeywords": "가벼운 밀착 수정 쿠션",
+        "shopEn": "lightweight touch up cushion",
+        "shortKo": "무너진 부위만 소량 두드리기",
+        "shortEn": "Tap tiny amount on patchy areas"
+      },
+      {
+        "area": "skin",
+        "crop": "underEye",
+        "titleKo": "3단계: 얇은 파우더로 유분 재고정",
+        "titleEn": "Step 3: Reset with light powder",
+        "bodyKo": "수정한 유분 부위와 눈가, 콧망울 옆에 투명 파우더를 가볍게 얹어줘요. 34편에서 배운 땀·유분 방지 테크닉처럼 얇게 써야 새로 바른 쿠션이 고정되면서 매끈해 보여요.",
+        "bodyEn": "Dust a thin coat of translucent powder over touched-up spots, around the eyes, and beside the nose. As covered in Lesson 34, applying a light veil sets the cushion and keeps skin smooth without caking.",
+        "toolsKo": "투명 파우더 · 브러시",
+        "toolsEn": "Translucent powder · brush",
+        "swatches": [
+          "#faf4ef"
+        ],
+        "searchKeywords": "노세범 투명 프레스드 파우더",
+        "shopEn": "translucent pressed powder",
+        "shortKo": "투명 파우더로 얇게 고정",
+        "shortEn": "Lock with thin clear powder"
+      },
+      {
+        "area": "lips",
+        "crop": "lipLine",
+        "titleKo": "4단계: 입술 착색 정리 후 립 재발라주기",
+        "titleEn": "Step 4: Clean lip borders and reapply color",
+        "bodyKo": "면봉이나 티슈로 입술 테두리에 남은 얼룩을 먼저 정리해요. 29편의 그라데이션 기법이나 31편의 밀착 규칙대로 입술 안쪽부터 부드럽게 채워 바르면 방금 화장한 듯 생기 있어 보여요.",
+        "bodyEn": "Clean up smudged edges with a tissue or cotton swab. Following the gradient technique in Lesson 29 or the adhesion rules in Lesson 31, blend color smoothly from the inner lips outward for a fresh, vibrant finish.",
+        "toolsKo": "면봉 · 립스틱 또는 틴트",
+        "toolsEn": "Cotton swab · lipstick or tint",
+        "swatches": [
+          "#c85e68",
+          "#b84d57"
+        ],
+        "searchKeywords": "촉촉한 벨벳 립 틴트",
+        "shopEn": "velvet lip tint",
+        "shortKo": "테두리 정리 후 립 새로 바르기"
+      }
+    ],
+    "tipsKo": [
+      "쿠션을 새로 바르기 전 수분 미스트를 퍼프에 살짝 뿜어 사용하면 들뜸이 줄어 보여요.",
+      "눈 밑에 떨어진 마스카라 번짐은 건조한 면봉보다 로션을 조금 묻힌 면봉으로 닦으면 깔끔해요."
+    ],
+    "tipsEn": [
+      "Spritzing mist onto the puff before touching up helps the base glide on smoothly without flaking.",
+      "Mascara smudges under the eyes wipe off much cleaner when using a cotton swab moistened with a drop of lotion."
+    ],
+    "mistakeKo": "기름종이로 유분을 제거하지 않고 바로 쿠션을 올려 베이스가 뭉치고 겉도는 현상",
+    "mistakeEn": "Applying cushion directly over oily skin without blotting first, causing the base to cake up and slide around.",
+    "chartPrompt": "front view of a woman with a clean Korean touch-up makeup look, smooth semi-matte skin around the cheeks and T-zone, clear eyes with subtle brown liner, and a soft velvet rosy lip tint in the center of the lips",
+    "videoTitleKo": "수정 화장",
+    "videoTitleEn": "Touch Up Makeup"
   }
 ]
