@@ -1,6 +1,6 @@
 // 홈 본문 — 2026-12-13 리디자인 (docs/redesign-benchmark.md)
 // Glossier(여백·한 줄 카피·CTA 1개) + YouCam(비포/애프터 → 바로 다른 룩) + Glow Recipe(밝은 핑크 포인트).
-// 순서(12/17 재평가): 히어로(사진 올리기) → 무료 테스트 → AI 스튜디오(크레딧) → 오늘의 하트(기능별 전후) → 가격 → 배우기
+// 순서(12/27): 히어로(사진 올리기) → 스티커 사진(무료) + AI 사진 놀이 → 무료 테스트 → AI 스튜디오(크레딧) → 오늘의 하트(기능별 전후) → 가격 → 배우기
 //   뺀 것: 9룩 그리드·3단계·사진 처리 섹션(첫 화면과 반복) — 룩별 방법 링크는 배우기에, 사진 안내는 히어로에 한 줄로.
 //   서비스 목록은 src/config/services.ts
 //
@@ -179,11 +179,60 @@ function AppCard({ isEn }: { isEn: boolean }) {
 
 /* ── 무료 테스트 — 첫 화면 바로 아래. 검색으로 가장 많이 들어오는 세 가지만 크게, 나머지는 글자 링크 ── */
 
+/* ── 스티커 사진(무료) → AI 사진 놀이(크레딧) — 2026-12-27 ──
+   무료로 끝까지 되는 것을 크게, 거기서 이어지는 유료 넷을 옆에 작게. 크레딧 수는 누르기 전에 보인다.
+   근거: docs/BOOTH_PLACEMENT.md (Photoroom · Meitu · SNOW). GA4 select_promotion creative_slot=home_booth */
+
+const PHOTO_PLAY = [
+  { id: 'emotion', path: '/caricature/#emotion', ko: '내 이모티콘 16개', en: '16 stickers of me', koDesc: '내 사진으로 만들어 채팅에', enDesc: 'Made from your photo', img: '/caricature/ex/emo/golden-photo-2.webp', c: 1 },
+  { id: 'caricature', path: '/caricature/', ko: '캐리커처', en: 'Caricature', koDesc: '유화 · 만화 · 선화', enDesc: 'Oil, cartoon or ink', img: '/caricature/ex/golden-toon-fun.webp', c: 1 },
+  { id: 'cells', path: '/sticker-photo/makeup/', ko: '칸마다 다른 메이크업', en: 'A new look per photo', koDesc: '혼자서도, 친구 6명까지', enDesc: 'Solo or up to 6 friends', img: '/sticker-photo/ex/mk4.webp', c: 2 },
+  { id: 'crew', path: '/sticker-photo/friends/', ko: '얼굴 사진으로 모이기', en: 'Group shot', koDesc: '멀리 있는 친구도 한 컷에', enDesc: 'From everyone’s selfies', img: '/sticker-photo/ex/crew4.webp', c: 2 },
+]
+
+function PhotoPlay({ isEn, prefix }: { isEn: boolean; prefix: string }) {
+  return (
+    <section id="photo" aria-labelledby="home-photo" className="scroll-mt-16 border-t border-line bg-white py-10 md:py-16">
+      <div className="rd-container">
+        <h2 id="home-photo" className="rd-h2 text-ink">{isEn ? 'Free photo booth' : '스티커 사진'}</h2>
+        <p className="mt-2 text-[15px] leading-relaxed text-muted md:text-base break-keep">{isEn ? 'Shoot, swap the background, save. No sign‑up.' : '찍고, 배경 바꾸고, 저장까지. 가입 없이 돼요.'}</p>
+        <div className="mt-5 grid gap-3 md:mt-8 md:grid-cols-2 md:gap-6 [&>*]:min-w-0">
+          <a href={`${prefix}/sticker-photo/`} onClick={track('home_booth', 'booth')} className="group flex flex-col overflow-hidden rounded-card border border-line bg-white transition-colors hover:border-ink">
+            <span className="relative block overflow-hidden md:flex-1">
+              <img src="/sticker-photo/ex/hero.webp" width={1000} height={620} loading="lazy" decoding="async" alt={isEn ? 'Four AI-model photos with sky, red curtain, airplane and cherry blossom backgrounds' : '하늘색, 레드 커튼, 비행기, 벚꽃길로 배경을 바꾼 AI 모델 네 컷'} className="aspect-[100/62] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] md:h-full" />
+              <PriceBadge kind="free" isEn={isEn} className="absolute left-2.5 top-2.5" />
+            </span>
+            <span className="flex items-center justify-between gap-3 p-4 md:p-5">
+              <span className="min-w-0"><strong className="block text-lg font-bold leading-tight break-keep md:text-xl">{isEn ? 'Take a photo strip' : '스티커 사진 찍기'}</strong><span className="mt-1 block text-sm text-muted break-keep">{isEn ? '16 backgrounds, 1 to 8 people' : '배경 16가지, 1~8명'}</span></span>
+              <span className="material-symbols-outlined shrink-0 text-2xl" aria-hidden="true">chevron_right</span>
+            </span>
+          </a>
+          <div>
+            <h3 className="mb-2.5 mt-3 text-base font-bold text-ink md:mt-0">{isEn ? 'Go further with AI' : 'AI로 더 해보기'}</h3>
+            <ul className="grid gap-2.5 md:gap-3">
+              {PHOTO_PLAY.map((s) => (
+                <li key={s.id}>
+                  <a href={`${prefix}${s.path}`} onClick={track('home_booth', s.id)} className="flex items-center gap-3 rounded-card border border-line p-2.5 pr-3 transition-colors hover:border-ink md:p-3">
+                    <img src={s.img} alt="" width={72} height={72} loading="lazy" decoding="async" className="h-[72px] w-[72px] shrink-0 rounded-xl bg-accent-soft object-cover object-top" />
+                    <span className="min-w-0 flex-1"><strong className="block text-base font-bold leading-tight break-keep">{isEn ? s.en : s.ko}</strong><span className="mt-1 block text-[13px] leading-snug text-muted break-keep">{isEn ? s.enDesc : s.koDesc}</span></span>
+                    <PriceBadge kind="credit" credits={s.c} isEn={isEn} className="shrink-0" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="mt-4 text-[13px] text-muted break-keep">{isEn ? 'People in the photos are AI-generated.' : '사진 속 인물은 AI로 만든 모델이에요.'}</p>
+      </div>
+    </section>
+  )
+}
+
 const TOP_FREE = ['face-shape', 'personal-color', 'mbti']
 
 function FreeTests({ isEn, prefix }: { isEn: boolean; prefix: string }) {
   const top = TOP_FREE.map((id) => FREE.find((s) => s.id === id)).filter((s) => s !== undefined)
-  const rest = FREE.filter((s) => !TOP_FREE.includes(s.id))
+  const rest = FREE.filter((s) => !TOP_FREE.includes(s.id) && s.id !== 'booth')
   const tap = (s: Service) => track(s.slot, s.promo ?? s.path)
   return (
     <section id="free" aria-labelledby="home-free" className="scroll-mt-16 bg-accent-soft py-10 md:py-16">
@@ -302,6 +351,7 @@ export default function HomeRedesign({ isEn }: { isEn: boolean }) {
   return (
     <>
       <Hero isEn={isEn} />
+      <PhotoPlay isEn={isEn} prefix={prefix} />
       <FreeTests isEn={isEn} prefix={prefix} />
       <Studio isEn={isEn} />
       <AppCard isEn={isEn} />

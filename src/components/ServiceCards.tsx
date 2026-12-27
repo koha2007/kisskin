@@ -39,7 +39,7 @@ export function StudioGrid({ isEn, from }: { isEn: boolean; from: string }) {
         ))}
       </ul>
       <h3 className="mb-3 mt-8 text-lg font-bold text-white md:mt-10">{isEn ? 'More to try' : '더 해보기'}</h3>
-      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
+      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
         {more.map((s) => (
           <li key={s.id}>
             <a href={serviceHref(s, isEn)} onClick={go(s, from)} className="group flex h-full items-center gap-3 rounded-card bg-navy-light p-2.5 pr-4 transition-colors hover:bg-white/15">

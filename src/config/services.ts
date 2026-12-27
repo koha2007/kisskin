@@ -37,7 +37,6 @@ export const STUDIO: Service[] = [
   { id: 'makeup', group: 'studio', path: '/makeup/', ko: 'AI 메이크업', en: 'AI Makeup', koDesc: '셀카 한 장으로 K-뷰티 9룩', enDesc: 'Nine K-beauty looks from one selfie', koTry: '무료 체험', enTry: 'Free try', img: LOOK_HERO['smoky-berry'].after, pos: '50% 30%', slot: 'home_studio_makeup' },
   { id: 'lucky', group: 'studio', path: '/lucky-makeup/', ko: '럭키 메이크업', en: 'Lucky Makeup', koDesc: '운을 부르는 메이크업 9가지', enDesc: 'Nine looks to call in luck', img: luckyLookImg('wealth'), pos: '50% 20%', slot: 'home_hero_lucky' },
   { id: 'color', group: 'studio', path: '/color-finder/', ko: '컬러 픽', en: 'Color Pick', koDesc: '맞는 색을 내 입술·볼에', enDesc: 'Your shades on your lips and cheeks', koTry: '무료 체험', enTry: 'Free try', img: LOOK_HERO['douyin'].after, pos: '50% 45%', slot: 'home_ideal_banner', promo: 'color_pick' },
-  { id: 'booth', group: 'studio', more: true, path: '/sticker-photo/', ko: '스티커 사진', en: 'Photo Booth', koDesc: '배경 16가지, 8명까지', enDesc: '16 backgrounds, up to 8 people', free: true, koTry: '무료', enTry: 'Free', img: '/sticker-photo/ex/tile.webp', pos: '50% 20%', slot: 'home_studio', promo: 'booth' },
   { id: 'caricature', group: 'studio', more: true, path: '/caricature/', ko: '캐리커처', en: 'Caricature', koDesc: '내 얼굴 그림과 이모티콘 16개', enDesc: 'Your face, drawn, plus 16 stickers', img: '/caricature/ex/golden-toon-fun.webp', pos: '50% 20%', slot: 'home_studio', promo: 'caricature' },
   { id: 'hair', group: 'studio', more: true, path: '/hair-color/', ko: '헤어 컬러', en: 'Hair Color', koDesc: '염색 전에 16가지 색', enDesc: '16 shades before you dye', koTry: '무료 체험', enTry: 'Free try', img: '/hair/jj/pink-front.webp?v=20261111b', pos: '50% 25%', slot: 'home_hero_hair' },
   { id: 'paint', group: 'studio', more: true, path: '/face-paint/', ko: '페이스 페인팅', en: 'Face Painting', koDesc: '진주 스티커부터 명화까지', enDesc: 'Pearls, gems and art', koTry: '무료 체험', enTry: 'Free try', img: '/paint/samples/cherry-blossom.webp?v=20261111c', pos: '50% 25%', slot: 'home_hero_paint' },
@@ -46,6 +45,8 @@ export const STUDIO: Service[] = [
 ]
 
 export const FREE: Service[] = [
+  // 2026-12-27 스튜디오 → 무료 묶음으로. 가입·크레딧 없이 끝까지 되는 기능이라 하단 '무료' 탭에서 바로 보여야 한다(무료·유료 섞지 않기 원칙).
+  { id: 'booth', group: 'free', path: '/sticker-photo/', ko: '스티커 사진', en: 'Photo Booth', koDesc: '배경 16가지 · 8명까지', enDesc: '16 backgrounds · up to 8', img: '/sticker-photo/ex/tile.webp', pos: '50% 20%', slot: 'home_tile', promo: 'booth' },
   { id: 'personal-color', group: 'free', path: '/tools/personal-color/', ko: '퍼스널컬러', en: 'Personal Color', koDesc: '6문항 · 약 1분', enDesc: '6 questions · ~1 min', img: TOOL_CARD_IMAGES.personalColor, slot: 'home_tile' },
   { id: 'face-shape', group: 'free', path: '/tools/face-shape/', ko: '얼굴형', en: 'Face Shape', koDesc: '6문항 · 약 1분', enDesc: '6 questions · ~1 min', img: TOOL_CARD_IMAGES.faceShape, slot: 'home_tile' },
   { id: 'mbti', group: 'free', path: '/tools/makeup-mbti/', ko: '메이크업 MBTI', en: 'Makeup MBTI', koDesc: '8문항 · 약 2분', enDesc: '8 questions · ~2 min', img: TOOL_CARD_IMAGES.mbti, slot: 'home_tile' },
@@ -63,7 +64,7 @@ export const LEARN: Service[] = [
 
 export const GROUP_LABEL: Record<ServiceGroup, { ko: string; en: string }> = {
   studio: { ko: 'AI 스튜디오', en: 'AI Studio' },
-  free: { ko: '무료 테스트', en: 'Free Tests' },
+  free: { ko: '무료로 해보기', en: 'Try Free' },
   learn: { ko: '배우기', en: 'Learn' },
 }
 
@@ -75,6 +76,8 @@ export function groupOfPath(pathname: string): ServiceGroup | null {
   // 메뉴에서 뺀 글 묶음도 '배우기'로 표시
   if (/^\/(guides|products|reviews|news)(\/|$)/.test(p)) return 'learn'
   if (p.startsWith('/tools/beauty-dna')) return 'free'
+  // 스티커 사진 안의 AI 화면 두 개는 크레딧을 쓴다
+  if (/^\/sticker-photo\/(friends|makeup)(\/|$)/.test(p)) return 'studio'
   const hit = [...STUDIO, ...FREE, ...LEARN].sort((a, b) => b.path.length - a.path.length).find((s) => p.startsWith(s.path.replace(/\/$/, '')))
   return hit?.group ?? null
 }
