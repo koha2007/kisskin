@@ -21,7 +21,7 @@ const KO: Record<Page, QA[]> = {
     ['친구 사진을 써도 되나요?', '만 18세 이상이고 허락한 친구만 넣어 주세요. 사진은 만든 뒤 바로 버리고 저장하지 않아요.'],
   ],
   caricature: [
-    ['무료로 해 볼 수 있어요?', '가입하면 크레딧 2개를 무료로 드려요. 캐리커처 1장과 이모티콘 16개를 만들 수 있어요. 가입 전에는 모델 샘플로 비교해 보세요.'],
+    ['무료로 해 볼 수 있어요?', '가입하면 크레딧 2개를 무료로 드려요. 이모티콘 16개 한 세트(크레딧 2) 또는 캐리커처 2장(1장에 크레딧 1)을 만들 수 있어요. 가입 전에는 모델 샘플로 비교해 보세요.'],
     ['이모티콘 16개는 어떻게 써요?', '배경이 투명한 그림 16장으로 저장돼요. 채팅방에 사진처럼 보내거나, 스티커 사진의 "내 표정"에서 붙일 수 있어요. 카카오톡 이모티콘 목록에 등록되지는 않아요.'],
     ['내 사진은 저장되나요?', '그림을 그리는 데만 쓰고 바로 버려요. 완성한 그림은 사용하는 기기에만 남아요.'],
     ['얼마나 과장돼요?', '귀엽게, 재밌게, 확 과장 중에서 골라요. 어느 쪽이든 놀리는 그림이 아니라 닮고 기분 좋은 그림이 되게 그려요.'],
@@ -47,7 +47,7 @@ const EN: Record<Page, QA[]> = {
     ['Can I use my friends’ photos?', 'Only friends who are 18 or older and said yes. Photos are discarded right after the picture is made.'],
   ],
   caricature: [
-    ['Can I try it for free?', 'New members get 2 free credits, enough for one caricature and a set of 16 stickers. Before that, compare the model samples.'],
+    ['Can I try it for free?', 'New members get 2 free credits, enough for one set of 16 stickers (2 credits) or two caricatures (1 credit each). Before that, compare the model samples.'],
     ['How do I use the 16 stickers?', 'They save as 16 pictures with clear backgrounds. Send them in chats, or add them to a photo strip under “My faces”.'],
     ['Do you keep my photo?', 'It’s used only to draw your picture, then discarded. Finished pictures stay on your device.'],
     ['How exaggerated does it get?', 'Pick cute, funny or extreme. All three aim for a likeness that makes you smile, never a mean one.'],

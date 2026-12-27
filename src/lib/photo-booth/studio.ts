@@ -1,10 +1,10 @@
 // AI 사진 놀이 4종 — 코드·크레딧·프롬프트 한 곳 (2026-12-26 운영자 확정)
-//   caricature 캐리커처 1 · emotion 표정 이모티콘 16개 1 · cells 칸마다 다른 메이크업 2 · crew 얼굴 사진으로 모이기 2
+//   caricature 캐리커처 1 · emotion 표정 이모티콘 16개 2(12/28 운영자, 1→2) · cells 칸마다 다른 메이크업 2 · crew 얼굴 사진으로 모이기 2
 // 서버(functions/api/photo-studio.ts)와 화면이 같이 쓴다. 화면은 코드만 보내고 프롬프트는 서버가 만든다.
 import type { MakeupStyleId } from '../makeup/styles'
 
 export type StudioKind = 'caricature' | 'emotion' | 'cells' | 'crew'
-export const STUDIO_COST: Record<StudioKind, number> = { caricature: 1, emotion: 1, cells: 2, crew: 2 }
+export const STUDIO_COST: Record<StudioKind, number> = { caricature: 1, emotion: 2, cells: 2, crew: 2 }
 
 export type CariStyle = 'paint' | 'toon' | 'ink'
 export type CariLevel = 'cute' | 'fun' | 'wild'

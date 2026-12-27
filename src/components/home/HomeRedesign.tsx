@@ -184,7 +184,7 @@ function AppCard({ isEn }: { isEn: boolean }) {
    근거: docs/BOOTH_PLACEMENT.md (Photoroom · Meitu · SNOW). GA4 select_promotion creative_slot=home_booth */
 
 const PHOTO_PLAY = [
-  { id: 'emotion', path: '/caricature/#emotion', ko: '내 이모티콘 16개', en: '16 stickers of me', koDesc: '내 사진으로 만들어 채팅에', enDesc: 'Made from your photo', img: '/caricature/ex/emo/golden-photo-2.webp', c: 1 },
+  { id: 'emotion', path: '/caricature/#emotion', ko: '내 이모티콘 16개', en: '16 stickers of me', koDesc: '내 사진으로 만들어 채팅에', enDesc: 'Made from your photo', img: '/caricature/ex/emo/golden-photo-2.webp', c: 2 },
   { id: 'caricature', path: '/caricature/', ko: '캐리커처', en: 'Caricature', koDesc: '유화 · 만화 · 선화', enDesc: 'Oil, cartoon or ink', img: '/caricature/ex/golden-toon-fun.webp', c: 1 },
   { id: 'cells', path: '/sticker-photo/makeup/', ko: '칸마다 다른 메이크업', en: 'A new look per photo', koDesc: '혼자서도, 친구 6명까지', enDesc: 'Solo or up to 6 friends', img: '/sticker-photo/ex/mk4.webp', c: 2 },
   { id: 'crew', path: '/sticker-photo/friends/', ko: '얼굴 사진으로 모이기', en: 'Group shot', koDesc: '멀리 있는 친구도 한 컷에', enDesc: 'From everyone’s selfies', img: '/sticker-photo/ex/crew4.webp', c: 2 },

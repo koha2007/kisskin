@@ -267,7 +267,7 @@ export default function StickerPhoto() {
   const more = cells - order.length
 
   const NEXT = [
-    { to: 'emotion', href: `${prefix}/caricature/#emotion`, img: '/caricature/ex/emo/golden-photo-2.webp', title: t('내 이모티콘 16개', '16 stickers of me'), desc: t('내 사진으로 만들어 채팅에 써요', 'Made from your photo, for chats'), c: 1 },
+    { to: 'emotion', href: `${prefix}/caricature/#emotion`, img: '/caricature/ex/emo/golden-photo-2.webp', title: t('내 이모티콘 16개', '16 stickers of me'), desc: t('내 사진으로 만들어 채팅에 써요', 'Made from your photo, for chats'), c: 2 },
     { to: 'cells', href: `${prefix}/sticker-photo/makeup/`, img: '/sticker-photo/ex/mk4.webp', title: t('칸마다 다른 메이크업', 'A new look in every photo'), desc: t('혼자서도, 친구 6명까지', 'Solo or up to 6 friends'), c: 2 },
     { to: 'crew', href: `${prefix}/sticker-photo/friends/`, img: '/sticker-photo/ex/crew4.webp', title: t('얼굴 사진으로 모이기', 'Group shot from selfies'), desc: t('멀리 있는 친구도 한 컷에', 'Friends who aren’t here, too'), c: 2 },
   ]
@@ -441,7 +441,7 @@ export default function StickerPhoto() {
                       <div className={emo.length ? 'hidden' : 'flex items-center gap-4'}>
                         <img src="/caricature/ex/emo/golden-photo-1.webp" alt="" loading="lazy" className="h-24 w-24 rounded-2xl bg-[#e6dafc] object-contain" />
                         <div><p className="text-[15px] font-bold break-keep">{t('내 얼굴로 만든 이모티콘을 붙여요.', 'Stick on cartoon faces of you.')}</p>
-                          <Button className="mt-2" variant="secondary" onClick={() => void leaveForEmo()}>{t('이모티콘 16개 만들기', 'Make 16 stickers')} <PriceBadge kind="credit" isEn={isEn} /></Button></div>
+                          <Button className="mt-2" variant="secondary" onClick={() => void leaveForEmo()}>{t('이모티콘 16개 만들기', 'Make 16 stickers')} <PriceBadge kind="credit" credits={2} isEn={isEn} /></Button></div>
                       </div>
                     </div>
                   </div>

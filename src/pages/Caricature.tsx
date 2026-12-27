@@ -1,5 +1,5 @@
 // 캐리커처 + 표정 이모티콘 16개 — /caricature/ · /en/caricature/ (2026-12-26)
-// 둘 다 크레딧 1. 무료 맛보기 대신 이상형 모델 샘플을 원본과 나란히 보여 준다(운영자 12/26). 가입하면 무료 크레딧 2개.
+// 캐리커처 크레딧 1 · 이모티콘 16개 크레딧 2. 무료 맛보기 대신 이상형 모델 샘플을 원본과 나란히 보여 준다(운영자 12/26). 가입하면 무료 크레딧 2개.
 // 셀카·그림은 이 기기(IndexedDB)에만 둔다. 서버는 저장하지 않는다.
 // GA4: caricature_start{kind,style,level} · caricature_done{…} · caricature_save{kind,n}
 import { useEffect, useRef, useState } from 'react'
@@ -16,7 +16,7 @@ import { callStudio, cameBack, newStudioJob, type StudioErr } from '../lib/photo
 import { fileToPhoto, saveImages, shareImage } from '../lib/photo-booth/image'
 import { finishEmotion, sliceEmotions } from '../lib/photo-booth/slice'
 import { getBooth, putBooth } from '../lib/photo-booth/store'
-import { CARI_LEVELS, CARI_STYLES, EMOTIONS, EMO_STYLES, type CariLevel, type CariStyle, type EmoStyle } from '../lib/photo-booth/studio'
+import { CARI_LEVELS, CARI_STYLES, EMOTIONS, EMO_STYLES, STUDIO_COST, type CariLevel, type CariStyle, type EmoStyle } from '../lib/photo-booth/studio'
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
 import { supabase } from '../lib/supabase'
 
@@ -261,9 +261,9 @@ export default function Caricature() {
                 <div className={emo.length ? 'mt-6 border-t border-[#cbb8ec] pt-5' : 'mt-5'}>
                   {consentBox}
                   {note(['consent2', 'slice'])}
-                  <Button size="lg" variant={emo.length ? 'secondary' : 'primary'} className="mt-4 w-full" disabled={!!busy} onClick={mainEmo}>{busy === 'emo' ? t('그리는 중…', 'Drawing…') : emo.length ? t('새로 16개 만들기', 'Make a new set') : st.photo ? t('이모티콘 16개 만들기', 'Make my 16 stickers') : t('셀카 올리고 16개 만들기', 'Upload a selfie, make 16')}<span className="rounded-full bg-white px-2.5 py-1 text-[13px] font-bold text-ink">{t('크레딧 1', '1 credit')}</span></Button>
+                  <Button size="lg" variant={emo.length ? 'secondary' : 'primary'} className="mt-4 w-full" disabled={!!busy} onClick={mainEmo}>{busy === 'emo' ? t('그리는 중…', 'Drawing…') : emo.length ? t('새로 16개 만들기', 'Make a new set') : st.photo ? t('이모티콘 16개 만들기', 'Make my 16 stickers') : t('셀카 올리고 16개 만들기', 'Upload a selfie, make 16')}<span className="rounded-full bg-white px-2.5 py-1 text-[13px] font-bold text-ink">{t(`크레딧 ${STUDIO_COST.emotion}`, `${STUDIO_COST.emotion} credits`)}</span></Button>
                   {bonus}
-                  <StudioNotice err={err?.at === 'emo' ? err.e : null} isEn={isEn} cost={1} path={path} onLeave={() => put({})} />
+                  <StudioNotice err={err?.at === 'emo' ? err.e : null} isEn={isEn} cost={STUDIO_COST.emotion} path={path} onLeave={() => put({})} />
                 </div>
               </div>
             </div>
