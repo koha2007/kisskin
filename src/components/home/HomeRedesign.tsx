@@ -143,7 +143,7 @@ function Studio({ isEn }: { isEn: boolean }) {
         <div className="mb-6 md:mb-10">
           <h2 id="home-studio" className="rd-h2">{isEn ? 'AI Studio' : 'AI 스튜디오'}</h2>
           <p className="mt-3 text-base leading-relaxed text-white/80 break-keep">
-            {isEn ? `1 credit makes 1 result. Sign up and get ${FREE_SIGNUP_CREDITS} credits free.` : `크레딧 1개로 결과 1장. 가입하면 ${FREE_SIGNUP_CREDITS}개를 무료로 드려요.`}
+            {isEn ? `From 1 credit each. Sign up and get ${FREE_SIGNUP_CREDITS} credits free.` : `크레딧 1개부터 만들 수 있어요. 가입하면 ${FREE_SIGNUP_CREDITS}개를 무료로 드려요.`}
           </p>
         </div>
         <StudioGrid isEn={isEn} from="home" />
