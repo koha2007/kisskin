@@ -438,8 +438,8 @@ export default function MyPage({ onNavigate, user: userProp, onLogout: onLogoutP
         </div>
         <p style={{ fontSize: '12px', color: C.muted, margin: '12px 0 0', lineHeight: 1.5 }}>
           {isKo
-            ? '크레딧 1개 = 생성 1번(AI 메이크업·럭키·페인팅·헤어·이상형 사진 등 어디든). 가입 무료 크레딧 2개는 받은 날부터 30일 동안 써요.'
-            : '1 credit = 1 creation (AI makeup, lucky, face paint, hair, ideal-type photo and more). Your 2 sign-up free credits last 30 days.'}
+            ? '생성 1번에 크레딧 1~2개를 써요(기능마다 만들기 전에 표시돼요). 가입 무료 크레딧 2개는 받은 날부터 30일 동안 써요.'
+            : 'Each creation takes 1–2 credits, shown before you create. Your 2 sign-up free credits last 30 days.'}
         </p>
         <a
           href="/mypage/credits/"

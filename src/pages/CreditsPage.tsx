@@ -82,7 +82,7 @@ export default function CreditsPage() {
           <span style={{ fontSize: '15px', color: C.navy, fontWeight: 700 }}>{isKo ? '개' : balance === 1 ? 'credit' : 'credits'}</span>
         </div>
         <p style={{ fontSize: '13px', color: C.muted, margin: '0 0 4px', lineHeight: 1.5 }}>
-          {isKo ? '크레딧 1개 = 생성 1번 — AI 메이크업·럭키·페이스 페인팅·헤어·이상형 사진·뷰티 DNA·정밀 풀이 어디든 (9룩 모음은 9개)' : '1 credit = 1 creation — any AI makeup, lucky, face paint, hair, ideal-type photo, Beauty DNA or reading (9-look set = 9)'}
+          {isKo ? '생성 1번에 크레딧 1~2개 — AI 메이크업·럭키·페이스 페인팅·헤어·이상형 사진·캐리커처·뷰티 DNA·정밀 풀이는 1개, 이모티콘 16개·칸마다 다른 메이크업·얼굴 사진으로 모이기는 2개 (9룩 모음은 9개)' : '1–2 credits per creation — 1 for AI makeup, lucky, face paint, hair, ideal-type photo, caricature, Beauty DNA or a reading; 2 for 16 face stickers, the makeup photo sheet or a group shot (9-look set = 9)'}
         </p>
         {/* 11/27 가입 무료 크레딧(30일) — 위 잔액에 이미 들어 있음. 남은 무료분·기한만 따로 안내 */}
         {bonus && bonus.granted > 0 && (
