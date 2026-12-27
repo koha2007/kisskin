@@ -113,6 +113,24 @@ const LOOK_NAME: Record<string, [string, string]> = {
   'festival-glitter': ['글리터 페스티벌', 'Festival Glitter'],
 }
 
+// 12/27 모바일에서 턱·입술이 잘리던 것 — 세로 사진을 가로로 긴 칸에 꽉 채우면 절반만 보였다.
+// 얼굴(이마~턱)이 칸 안에 항상 들어오게 크기·위치를 정한다. 얼굴이 칸보다 크면 줄이고, 남는 옆은 같은 사진을 흐리게 깐다.
+interface FaceBox { top: number; bottom: number; cx: number }
+const DEMO_FACE: FaceBox = { top: 0.21, bottom: 0.73, cx: 0.5 }
+const GUESS_FACE: FaceBox = { top: 0.1, bottom: 0.8, cx: 0.5 } // 얼굴을 찾기 전
+const faceBoxOf = (lm: LM[]): FaceBox => {
+  const xs = lm.map((p) => p.x), ys = lm.map((p) => p.y)
+  const top = Math.min(...ys), bottom = Math.max(...ys), h = bottom - top
+  return { top: Math.max(0, top - h * 0.12), bottom: Math.min(1, bottom + h * 0.1), cx: (Math.min(...xs) + Math.max(...xs)) / 2 }
+}
+/** 칸(W×H)에 사진(w×h)을 놓을 자리(px) */
+function framePhoto(W: number, H: number, w: number, h: number, f: FaceBox) {
+  const s = Math.min(Math.max(W / w, H / h), H / ((f.bottom - f.top) * h))
+  const dw = w * s, dh = h * s
+  const place = (box: number, d: number, c: number) => (d <= box ? (box - d) / 2 : Math.min(0, Math.max(box - d, box / 2 - c * d)))
+  return { width: dw, height: dh, left: place(W, dw, f.cx), top: place(H, dh, (f.top + f.bottom) / 2) }
+}
+
 const loadImg = (src: string) => new Promise<HTMLImageElement>((res, rej) => {
   const im = new Image(); im.crossOrigin = 'anonymous'
   im.onload = () => res(im); im.onerror = () => rej(new Error('img')); im.src = src
@@ -163,6 +181,9 @@ export default function ColorFinder() {
   const [aiLip, setAiLip] = useState<{ hex: string; pct: number } | null>(null)
   const engRef = useRef<Promise<Engine> | null>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const frameRef = useRef<HTMLDivElement>(null)
+  const [frame, setFrame] = useState<{ w: number; h: number } | null>(null)
+  const [face, setFace] = useState<{ img: HTMLImageElement; box: FaceBox } | null>(null)
   const aiRef = useRef<HTMLDivElement>(null)
   const lmRef = useRef<{ img: HTMLImageElement; lm: LM[] | null } | null>(null)
 
@@ -203,6 +224,13 @@ export default function ColorFinder() {
     return () => { off = true }
   }, [photo])
 
+  useEffect(() => {
+    const el = frameRef.current; if (!el) return
+    const ro = new ResizeObserver(() => setFrame({ w: el.clientWidth, h: el.clientHeight }))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
   // 무료 미리보기 렌더
   useEffect(() => {
     const c = canvasRef.current; if (!c || !img) return
@@ -211,7 +239,11 @@ export default function ColorFinder() {
     engRef.current?.then((eng) => {
       if (off) return
       // 12/1 자연스러운 미리보기 — 원래 입술·볼의 명암·결·광택은 두고 색만 옮긴다(realTint)
-      if (lmRef.current?.img !== img) lmRef.current = { img, lm: eng.faceLandmarker.detect(img).faceLandmarks?.[0] ?? null }
+      if (lmRef.current?.img !== img) {
+        const found = eng.faceLandmarker.detect(img).faceLandmarks?.[0] ?? null
+        lmRef.current = { img, lm: found }
+        if (found && photo) setFace({ img, box: faceBoxOf(found) })
+      }
       const lm = lmRef.current.lm
       const w = img.naturalWidth, h = img.naturalHeight
       c.width = w; c.height = h
@@ -221,7 +253,7 @@ export default function ColorFinder() {
       tintLips(ctx, lm, w, h, set.lips.hex)
     })
     return () => { off = true }
-  }, [img, status, peek, set, hero])
+  }, [img, status, peek, set, hero, photo])
 
   const pick = (id: string, from: string, on: Part = hero) => {
     const c = chipById(id)
@@ -285,6 +317,7 @@ export default function ColorFinder() {
   })
   const looks = LOOKS_BY_FAMILY[chip.family] ?? []
   const peekOff = () => setPeek(false)
+  const spot = img && frame ? framePhoto(frame.w, frame.h, img.naturalWidth, img.naturalHeight, face?.img === img ? face.box : photo ? GUESS_FACE : DEMO_FACE) : null
 
   return (
     <div className="font-display bg-background-light min-h-screen text-navy">
@@ -298,16 +331,19 @@ export default function ColorFinder() {
 
         <div className="mt-3 grid gap-3 md:mt-4 md:grid-cols-[minmax(0,440px)_minmax(0,1fr)] md:items-start md:gap-8">
           {/* 얼굴 — 누르고 있으면 원래 얼굴 */}
-          <div className="relative h-[36vh] max-h-[560px] min-h-[250px] select-none overflow-hidden rounded-2xl bg-slate-200 md:h-[600px] md:max-h-none"
+          <div ref={frameRef} className="relative h-[38vh] max-h-[560px] min-h-[260px] select-none overflow-hidden rounded-2xl bg-slate-200 md:h-[600px] md:max-h-none"
             style={{ WebkitTouchCallout: 'none' }}
             onPointerDown={() => status === 'ready' && setPeek(true)} onPointerUp={peekOff} onPointerLeave={peekOff} onPointerCancel={peekOff} onContextMenu={(e) => e.preventDefault()}>
-            <canvas ref={canvasRef} className="block h-full w-full object-cover" style={{ objectPosition: 'center 28%' }} />
-            <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[12.5px] font-extrabold shadow-sm">
+            <img src={photo ?? DEMO} alt="" aria-hidden="true" draggable={false} className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl" />
+            <canvas ref={canvasRef} className={`absolute max-w-none ${spot ? '' : 'invisible'}`} style={spot ?? undefined} />
+            <div className="absolute inset-x-2.5 top-2.5 flex flex-wrap items-start justify-between gap-1.5">
+            <span className="flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[12.5px] font-extrabold shadow-sm">
               <Swatch hex={heroHex} size="h-3.5 w-3.5" round />{peek ? (isEn ? 'Original' : '원래 얼굴') : `${T.partName[hero]} · ${heroName}`}
             </span>
-            {hero === 'eyes' && !peek && <span className="absolute left-3 top-12 rounded-full bg-navy/80 px-2.5 py-1 text-[11px] font-bold text-white">{T.eyesNote}</span>}
+            {status === 'ready' && <span className="rounded-full bg-navy/75 px-2.5 py-1.5 text-[11px] font-bold text-white">{T.compare}</span>}
+            {hero === 'eyes' && !peek && <span className="rounded-full bg-navy/80 px-2.5 py-1 text-[11px] font-bold text-white">{T.eyesNote}</span>}
+            </div>
             {!photo && <span className="absolute bottom-3 left-3 text-[10.5px] font-semibold text-white drop-shadow">{isEn ? 'Sample model (AI-generated)' : '예시 모델(AI 생성)'}</span>}
-            {status === 'ready' && <span className="absolute bottom-3 right-3 rounded-full bg-navy/75 px-2.5 py-1 text-[11px] font-bold text-white">{T.compare}</span>}
             {status === 'loading' && <p className="absolute inset-x-0 bottom-0 bg-navy/80 py-2 text-center text-sm font-bold text-white">{T.loading}</p>}
             {status === 'noface' && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-ink">{T.noFace}</p>}
             {status === 'error' && <p className="absolute inset-x-0 bottom-0 bg-primary py-2 text-center text-sm font-bold text-ink">{T.engineErr}</p>}

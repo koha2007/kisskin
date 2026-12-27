@@ -36,7 +36,7 @@ export default function MobileBottomNav() {
   return (
     <nav
       className="bottom-nav fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white lg:hidden"
-      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      style={{ paddingBottom: 'var(--safe-b)' }}
       aria-label={isEn ? 'Bottom navigation' : '하단 메뉴'}
     >
       <ul className="grid grid-cols-5">
