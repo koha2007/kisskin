@@ -58,7 +58,7 @@ export default function MakeupSelfieUpload({ onNext, onBack, isEn = false, hintL
   return (
     <div className="min-h-[100dvh] flex flex-col font-display text-white" style={screenBg}>
       {/* 상단 */}
-      <header className="px-5 pt-5 flex items-center gap-3 max-w-xl w-full mx-auto">
+      <header className="sticky top-0 z-30 bg-[#18141a] px-5 py-3.5 flex items-center gap-3 max-w-xl w-full mx-auto">
         <button
           onClick={onBack}
           aria-label={isEn ? 'Back' : '뒤로'}

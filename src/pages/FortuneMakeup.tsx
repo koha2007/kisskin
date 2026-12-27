@@ -29,6 +29,7 @@ import { startPackCheckout } from '../lib/makeup/packCheckout'
 import { loadLucky, saveLucky, type LuckyState } from '../lib/fortune/luckyStore'
 import { LUCKY_PRICE } from '../lib/fortune/pricing'
 import { buildMakeupComposite } from '../lib/makeup/composite'
+import { buildCollectionGrid } from '../lib/makeup/collectionGrid'
 import { dataUrlToFile, saveAllImages, saveOneImage, mailImages } from '../lib/makeup/collectionSave'
 import ResultSaveEmail from '../components/makeup/ResultSaveEmail'
 import LongPressSaveViewer from '../components/makeup/LongPressSaveViewer'
@@ -542,7 +543,7 @@ function NineBox({ isEn, base, photo, lacking, order, loggedIn, free, resume, on
     let off = false
     setBoard(null); setSingles(null); setFiles(null); setMail('idle')
     ;(async () => {
-      const u = await renderNineBoard(order.map((id) => images[id] ?? lookImg(id)), order, isEn)
+      const u = (await buildCollectionGrid(order.map((id) => ({ name: isEn ? fortuneLookById(id).nameEn : fortuneLookById(id).fortuneKo, image: images[id] ?? lookImg(id) })), isEn, isEn ? 'MY 9 LUCKY LOOKS' : 'LUCKY MAKEUP · 나의 럭키 9')).toDataURL('image/jpeg', 0.92)
       if (off) return
       setBoard(u)
       const branded: string[] = []
@@ -649,33 +650,6 @@ function NineBox({ isEn, base, photo, lacking, order, loggedIn, free, resume, on
   )
 }
 
-async function renderNineBoard(srcs: string[], ids: FortuneLookId[], isEn: boolean): Promise<string> {
-  const W = 360, H = 480, G = 12, P = 36, TOP = 150
-  const cv = document.createElement('canvas')
-  cv.width = P * 2 + W * 3 + G * 2; cv.height = TOP + H * 3 + G * 2 + 90
-  const ctx = cv.getContext('2d')!
-  const SANS = '"Pretendard", "Apple SD Gothic Neo", sans-serif'
-  ctx.fillStyle = '#f8f6f6'; ctx.fillRect(0, 0, cv.width, cv.height)
-  ctx.fillStyle = '#18141a'; ctx.font = `900 64px ${SANS}`; ctx.textAlign = 'center'
-  ctx.fillText(isEn ? 'MY 9 LUCKY LOOKS' : '나의 럭키 메이크업 9', cv.width / 2, 96)
-  const imgs = await Promise.all(srcs.map((src) => new Promise<HTMLImageElement>((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src })))
-  imgs.forEach((im, k) => {
-    const x = P + (k % 3) * (W + G), y = TOP + Math.floor(k / 3) * (H + G)
-    // object-cover — 얼굴 쪽(위 28%)에 맞춰 자른다
-    const sr = im.width / im.height, dr = W / H
-    let sw = im.width, sh = im.height, sx = 0, sy = 0
-    if (sr > dr) { sw = im.height * dr; sx = (im.width - sw) / 2 } else { sh = im.width / dr; sy = (im.height - sh) * 0.28 }
-    ctx.drawImage(im, sx, sy, sw, sh, x, y, W, H)
-    ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(x, y + H - 52, W, 52)
-    const l = fortuneLookById(ids[k])
-    ctx.fillStyle = '#fff'; ctx.font = `800 28px ${SANS}`
-    ctx.fillText(isEn ? l.nameEn : l.fortuneKo, x + W / 2, y + H - 16)
-    ctx.strokeStyle = '#18141a'; ctx.lineWidth = 4; ctx.strokeRect(x, y, W, H)
-  })
-  ctx.fillStyle = '#18141a'; ctx.font = `700 30px ${SANS}`
-  ctx.fillText(isEn ? 'kissinskin.net/en/lucky-makeup · AI simulation' : 'kissinskin.net/lucky-makeup · AI 시뮬레이션', cv.width / 2, cv.height - 34)
-  return cv.toDataURL('image/jpeg', 0.9)
-}
 // ── 설명 + 9가지 방법 링크(검색·내부 링크용 — 항상 그린다) ──
 function IntroSeo({ isEn, base, fortuneHref }: { isEn: boolean; base: string; fortuneHref: string }) {
   return (

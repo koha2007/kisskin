@@ -142,7 +142,7 @@ export default function MakeupStyleSelect({ onConfirm, onBack, isEn = false, ini
   return (
     <div className="min-h-[100dvh] flex flex-col font-display text-white" style={screenBg}>
       {/* 상단: 뒤로 + 타이틀 + 진행 점 (스타일→셀카→결과) */}
-      <header className="px-5 pt-5 flex items-center gap-3 max-w-xl w-full mx-auto">
+      <header className="sticky top-0 z-30 bg-[#18141a] px-5 py-3.5 flex items-center gap-3 max-w-xl w-full mx-auto">
         <button
           onClick={onBack}
           aria-label={isEn ? 'Back' : '뒤로'}

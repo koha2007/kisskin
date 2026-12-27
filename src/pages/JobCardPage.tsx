@@ -4,7 +4,7 @@
 //   · 상반신 카드 · 키 입력 없음 · 시작 화면 예시 = 직업 12종 눌러 넘기는 슬라이드
 //   · 무료 = 직업 TOP 3 결과·링크 공유 + 1위 카드 맛보기 1장(가입 X·평생 1회·저화질·PREVIEW 워터마크)
 //   · 고화질 = 1장 크레딧 1개(3장 = 3개), 가입 무료 크레딧 2개로 2장. 벤치마크: 16Personalities(결과 무료)·Snapchat Dreams(첫 묶음 무료)·HeyGen(무료 워터마크)
-//   · 저장본 = 9:16, 맨 밑에 kissinskin 로고 띠 + "AI 생성"(composeCard.ts)
+//   · 저장본 = 9:16, 맨 밑에 kissinskin 로고 띠 + "AI 생성"(makeup/composite.ts — 12/27 전 기능 공통 카드)
 // 결과는 주소(?m=INTP&g=f)로 남는다 → 결과 링크 공유 = 무료. 로그인·충전 왕복은 셀카를 세션에 맡기고 ?jc=1#result 로 돌아온다.
 // GA4: job_card_start · job_card_result · job_card_preview · job_card_hd · job_card_hd_done · job_card_save · job_card_to_makeup · job_card_example
 import { newJobId } from '../lib/makeup/jobId'
@@ -16,7 +16,7 @@ import { useI18n } from '../i18n/I18nContext'
 import { fitPreserveAspect } from '../lib/makeup/compose'
 import { keepPendingSelfie, takePendingSelfie } from '../lib/makeup/pendingSelfie'
 import { startPackCheckout } from '../lib/makeup/packCheckout'
-import { composeJobCard } from '../lib/job-card/composeCard'
+import { resultCardUrl } from '../lib/makeup/composite'
 import { JOB_BY_ID, JOB_EXAMPLES, MBTI_JOBS, MBTI_NAME, MBTI_TYPES, QUESTIONS, isMbti, jobExampleSrc, traitGrade, type JobGender, type Letter, type Mbti } from '../lib/job-card/jobs'
 import { topupMsg } from '../lib/appPurchase'
 
@@ -119,7 +119,7 @@ export default function JobCardPage() {
       })
       const d = (await res.json().catch(() => ({}))) as { image?: string; error?: string; moderation?: boolean }
       if (res.ok && d.image) {
-        const image = await composeJobCard(d.image, { job, mbti: shown, isEn, preview: !hd })
+        const image = await resultCardUrl({ kind: 'job', afterSrc: d.image, styleName: isEn ? job.en : job.ko, styleDesc: isEn ? 'What job suits me?' : '나에게 맞는 직업은?', stats: [['TYPE', shown], ...job.traits.map(([ko, en, l]): [string, string] => [isEn ? en : ko, traitGrade(shown, l)])], isEn, preview: !hd })
         if (hd) { try { sessionStorage.removeItem(JOB_KEY + jobIdName) } catch { /* noop */ } trackEvent('job_card_hd_done', { job: jobIdName }) }
         if (!hd) markPreviewUsed()
         set({ k: 'done', image, hd }); return true

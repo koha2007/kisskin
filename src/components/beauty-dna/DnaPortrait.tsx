@@ -6,6 +6,8 @@ import { writeDnaPortrait, encodeDnaCode } from '../../lib/beauty-dna/types'
 import { generateDnaPortrait } from '../../lib/beauty-dna/generate'
 import { getFreeStatus, type PayChoice } from '../../lib/freeStatus'
 import { topupMsg } from '../../lib/appPurchase'
+import { resultCardUrl } from '../../lib/makeup/composite'
+import { dataUrlToFile, saveOneImage } from '../../lib/makeup/collectionSave'
 
 // 새 생성 작업의 차감 멱등 키
 function newJobId(dna: BeautyDna): string {
@@ -54,6 +56,13 @@ export default function DnaPortrait({ dna, cached, readOnly = false }: Props) {
   const { user, loading: authLoading } = useAuth()
   const [phase, setPhase] = useState<Phase>(cached ? 'done' : 'idle')
   const [img, setImg] = useState<string | null>(cached ?? null)
+  const [card, setCard] = useState<string | null>(null) // 저장용 공통 카드(로고·AI 표시) — 예전엔 원본이 그대로 저장됐다(12/27)
+  useEffect(() => {
+    if (!img) return
+    let off = false
+    void resultCardUrl({ kind: 'dna', afterSrc: img, styleName: isEn ? 'My Beauty DNA' : '나의 뷰티 DNA', styleDesc: isEn ? 'A model made from my type combination' : '내 유형 조합으로 만든 모델', isEn }).then((v) => { if (!off) setCard(v) })
+    return () => { off = true }
+  }, [img, isEn])
   const [err, setErr] = useState<ErrKind | null>(null)
   const [tier, setTier] = useState<'free' | 'credit' | null>(null)
   // 새 생성마다 새 jobId(차감), 에러 재시도는 같은 jobId(멱등) — makeup-edit 패턴
@@ -164,14 +173,15 @@ export default function DnaPortrait({ dna, cached, readOnly = false }: Props) {
         {phase === 'done' && img ? (
           <figure className="text-center">
             <img
-              src={img}
+              src={card ?? img}
               alt={L.label}
               className="mx-auto w-full max-w-sm rounded-2xl border border-slate-200"
-              width={512}
-              height={768}
+              width={1080}
+              height={1920}
             />
             <figcaption className="mt-2 text-[11px] text-slate-400">{L.label}</figcaption>
             <p className="mt-1 text-xs text-slate-500">{L.save}</p>
+            <button type="button" disabled={!card} onClick={() => card && saveOneImage(dataUrlToFile(card, 'kissinskin-beauty-dna.jpg'))} className="mt-3 min-h-11 rounded-full bg-navy px-6 text-sm font-bold text-white disabled:opacity-50">{isEn ? 'Save image' : '이미지 저장하기'}</button>
             {tier && (
               <p className="mt-1 text-[11px] text-slate-400">{tier === 'free' ? L.tierFree : L.tierCredit}</p>
             )}

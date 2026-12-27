@@ -117,7 +117,7 @@ export default function MakeupTopUp({ isEn, onBack, resultSrc, doneStyle, photo,
 
   return (
     <div className="min-h-[100dvh] font-display text-white" style={screenBg}>
-      <header className="px-5 pt-5 flex items-center gap-3 max-w-md w-full mx-auto">
+      <header className="sticky top-0 z-30 bg-[#18141a] px-5 py-3.5 flex items-center gap-3 max-w-md w-full mx-auto">
         <button onClick={onBack} disabled={busy} aria-label={isEn ? 'Back' : '뒤로'} className="shrink-0 -ml-1 p-1 text-white/80 hover:text-white disabled:opacity-50">
           <span className="material-symbols-outlined">arrow_back</span>
         </button>

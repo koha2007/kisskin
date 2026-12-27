@@ -341,11 +341,17 @@ export async function renderIdentityCardCanvas(
   }
 
   // 7) 워터마크
+  // 2026-12-27 다른 결과 카드와 같은 로고 + kissinskin
   ctx.font = `800 38px ${FONT_STACK}`
   ctx.fillStyle = INK
-  try { ctx.letterSpacing = '2px' } catch { /* noop */ }
-  ctx.fillText('kissinskin.net', cx, CARD_H - 92)
-  try { ctx.letterSpacing = '0px' } catch { /* noop */ }
+  const brandW = ctx.measureText('kissinskin').width
+  let logo: HTMLImageElement | null = null
+  try { logo = await loadImage('/logo.png') } catch { /* 로고 없이 */ }
+  const bx = cx - (brandW + (logo ? 58 : 0)) / 2
+  if (logo) ctx.drawImage(logo, bx, CARD_H - 127, 46, 46)
+  ctx.textAlign = 'left'
+  ctx.fillText('kissinskin', bx + (logo ? 58 : 0), CARD_H - 92)
+  ctx.textAlign = 'center'
   // 2026-11-25 AI 기본법 31조 — 일러스트가 AI 생성이면 저장 카드에도 표시(예술 예외라도 표시해 둔다)
   if (drewArt) {
     ctx.font = `700 24px ${FONT_STACK}`

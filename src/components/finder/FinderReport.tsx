@@ -10,6 +10,7 @@ import { lookLabel } from '../../lib/makeup/lookLink'
 import { newJobId } from '../../lib/makeup/jobId'
 import { generateMakeupLook } from '../../lib/makeup/generateLook'
 import { loadFive, saveFive, type FiveRun } from '../../lib/makeup/fiveStore'
+import { resultCardUrl } from '../../lib/makeup/composite'
 import { dataUrlToFile, saveOneImage, toJpegDataUrl } from '../../lib/makeup/collectionSave'
 import { LOOK_HERO } from '../../lib/makeup/lookImages'
 import type { MakeupStyleId } from '../../lib/makeup/styles'
@@ -83,7 +84,7 @@ export default function FinderReport({ r, isEn, photo, autoStart, onNeedPhoto }:
             const image = run?.items[id]?.image
             return (
               <li key={id}>
-                <button type="button" disabled={!image} onClick={() => image && saveOneImage(dataUrlToFile(image, `kissinskin-report-${id}.jpg`))} className="relative block w-full overflow-hidden rounded-card bg-accent-soft text-left" aria-label={image ? (isEn ? `Save ${lookLabel(id, isEn)}` : `${lookLabel(id, isEn)} 저장`) : lookLabel(id, isEn)}>
+                <button type="button" disabled={!image} onClick={() => { if (image) void resultCardUrl({ kind: 'finder', afterSrc: image, styleName: lookLabel(id, isEn), styleDesc: `${isEn ? shape.enName : shape.koName} · ${isEn ? season.enName : season.koName}`, isEn }).then((v) => saveOneImage(dataUrlToFile(v, `kissinskin-report-${id}.jpg`))) }} className="relative block w-full overflow-hidden rounded-card bg-accent-soft text-left" aria-label={image ? (isEn ? `Save ${lookLabel(id, isEn)}` : `${lookLabel(id, isEn)} 저장`) : lookLabel(id, isEn)}>
                   <img {...(image ? { src: image } : smImg(LOOK_HERO[id].after))} alt="" className={`aspect-[3/4] w-full object-cover object-[50%_25%] ${image ? '' : 'opacity-40'}`} />
                   {busy === id && <span className="absolute inset-0 flex items-center justify-center"><span className="h-8 w-8 animate-spin rounded-full border-[3px] border-ink/20 border-t-ink" /></span>}
                   {image && <span className="material-symbols-outlined absolute right-2 top-2 rounded-full bg-white p-1.5 text-lg text-ink" aria-hidden="true">download</span>}

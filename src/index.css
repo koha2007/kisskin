@@ -171,7 +171,7 @@
 
 html {
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: hidden; /* 가로 넘침은 여기 한 곳에서만 hidden. body 까지 hidden 이면 상단 바 sticky 가 풀린다(12/27) */
   -webkit-text-size-adjust: 100%;
 }
 
@@ -216,13 +216,13 @@ body {
   min-width: 320px;
   min-height: 100vh;
   min-height: 100dvh;
-  overflow-x: hidden;
+  overflow-x: clip; /* hidden 이면 상단 바 sticky 가 풀린다(12/27) */
 }
 
 #root {
   width: 100%;
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip; /* hidden 이면 상단 바 sticky 가 풀린다(12/27) */
 }
 
 button,

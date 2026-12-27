@@ -1,18 +1,17 @@
 // AI 단체 사진·칸별 메이크업 결과 — 저장 · 공유 · 스티커 사진으로 가져가 꾸미기
 import { useEffect, useState, type ReactNode } from 'react'
-import { stampLabel } from '../../lib/aiStamp'
+import { resultCardUrl } from '../../lib/makeup/composite'
 import { trackEvent } from '../../lib/analytics'
 import { saveImages, shareImage } from '../../lib/photo-booth/image'
 import { putBooth } from '../../lib/photo-booth/store'
-import type { StudioKind } from '../../lib/photo-booth/studio'
 import { Button } from '../ui'
 import { SaveViewer } from './StudioNotice'
 
-export default function StudioResult({ kind, image, isEn, title, children, onAgain }: { kind: StudioKind; image: string; isEn: boolean; title: string; children?: ReactNode; onAgain: () => void }) {
+export default function StudioResult({ kind, image, isEn, title, name: cardName, desc, children, onAgain }: { kind: 'cells' | 'crew'; image: string; isEn: boolean; title: string; /** 저장 카드에 적는 이름·설명 */ name: string; desc: string; children?: ReactNode; onAgain: () => void }) {
   const [out, setOut] = useState(image)
   const [viewer, setViewer] = useState<string[] | null>(null)
   const [saved, setSaved] = useState(false)
-  useEffect(() => { let off = false; void stampLabel(image, isEn).then((s) => { if (!off) setOut(s) }); return () => { off = true } }, [image, isEn])
+  useEffect(() => { let off = false; void resultCardUrl({ kind, afterSrc: image, styleName: cardName, styleDesc: desc, isEn, ratio: 'auto' }).then((s) => { if (!off) setOut(s) }); return () => { off = true } }, [image, isEn, kind, cardName, desc])
   const name = `kissinskin-${kind}`
   const save = async () => {
     const how = await saveImages([out], name, title)

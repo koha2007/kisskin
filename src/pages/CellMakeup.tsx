@@ -100,7 +100,7 @@ export default function CellMakeup() {
         <section className="rd-container max-w-[1080px] pb-12 pt-6 md:pt-12">
           <h1 className="rd-display text-ink">{t('칸마다 다른 메이크업', 'A new look in every photo')}</h1>
           {s.image && (
-            <StudioResult kind="cells" image={s.image} isEn={isEn} title={t('칸마다 다른 메이크업 완성', 'Every photo, its own look')} onAgain={() => void put({ image: undefined })}>
+            <StudioResult kind="cells" image={s.image} isEn={isEn} title={t('칸마다 다른 메이크업 완성', 'Every photo, its own look')} name={t('칸마다 다른 메이크업', 'A new look in every photo')} desc={(s.made ?? []).map((l) => lookLabel(l, isEn)).join(' · ')} onAgain={() => void put({ image: undefined })}>
               <ul className="mt-3 grid grid-cols-2 gap-2">
                 {(s.made ?? []).map((l, i) => <li key={i}><a href={`${isEn ? '/en' : ''}/looks/${l}/`} className="flex min-h-11 items-center gap-2 text-[15px] font-semibold underline-offset-4 hover:underline"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[13px] font-bold">{i + 1}</span>{lookLabel(l, isEn)}</a></li>)}
               </ul>

@@ -18,7 +18,7 @@ import { getCreditBalance } from '../../lib/credits'
 import { MAKEUP_STYLES, promptWholeFace, type MakeupStyleId } from '../../lib/makeup/styles'
 import { lookImage } from '../../lib/makeup/lookImages'
 import { fitPreserveAspect } from '../../lib/makeup/compose'
-import { buildCollectionGrid } from '../../lib/makeup/collectionGrid'
+import { buildCollectionGrid, gridName } from '../../lib/makeup/collectionGrid'
 import { buildMakeupComposite } from '../../lib/makeup/composite'
 import { loadCollection, saveCollection, type CollectionState } from '../../lib/makeup/collectionStore'
 import { startPackCheckout } from '../../lib/makeup/packCheckout'
@@ -234,7 +234,7 @@ export default function MakeupCollection({ isEn, photo, resume, onBack, onRetake
     let cancelled = false
     ;(async () => {
       const looks = MAKEUP_STYLES.map((style) => ({ style, image: state.items[style.id]!.image! }))
-      const canvas = await buildCollectionGrid(looks, isEn)
+      const canvas = await buildCollectionGrid(looks.map((l) => ({ name: gridName(l.style, isEn), image: l.image })), isEn)
       const gridUrl = canvas.toDataURL('image/jpeg', 0.92)
       if (cancelled) return
       setGrid(gridUrl)
@@ -287,7 +287,7 @@ export default function MakeupCollection({ isEn, photo, resume, onBack, onRetake
 
   // ── 렌더
   const header = (
-    <header className="px-5 pt-5 flex items-center gap-3 max-w-xl w-full mx-auto">
+    <header className="sticky top-0 z-30 bg-[#18141a] px-5 py-3.5 flex items-center gap-3 max-w-xl w-full mx-auto">
       <button onClick={onBack} aria-label={isEn ? 'Back' : '뒤로'} className="shrink-0 -ml-1 p-1 text-white/80 hover:text-white">
         <span className="material-symbols-outlined">arrow_back</span>
       </button>

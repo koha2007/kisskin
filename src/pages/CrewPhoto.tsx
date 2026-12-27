@@ -70,7 +70,7 @@ export default function CrewPhoto() {
         <div ref={top} className="scroll-mt-16" />
         <section className="rd-container max-w-[1080px] pb-12 pt-6 md:pt-12">
           <h1 className="rd-display text-ink">{t('얼굴 사진으로 모이기', 'Group shot from selfies')}</h1>
-          {s.image && <StudioResult kind="crew" image={s.image} isEn={isEn} title={t('한자리에 모였어요', 'You’re all together')} onAgain={() => void put({ image: undefined })} />}
+          {s.image && <StudioResult kind="crew" image={s.image} isEn={isEn} title={t('한자리에 모였어요', 'You’re all together')} name={t('우리 다 모였다', 'All of us, together')} desc={t('각자 찍은 얼굴 사진으로 만든 단체 사진', 'A group shot made from separate selfies')} onAgain={() => void put({ image: undefined })} />}
           <div className={s.image ? 'hidden' : ''}>
             <p className="mt-2 text-[15px] text-muted md:text-lg break-keep">{t('멀리 있는 친구도 얼굴 사진만 있으면 한 컷에 담아요. 2명부터 8명까지.', 'No need to be in the same place. Add 2 to 8 face photos and get one shoot.')}</p>
             <div className="mt-5 grid gap-6 md:mt-9 md:grid-cols-2 [&>*]:min-w-0 md:gap-12">

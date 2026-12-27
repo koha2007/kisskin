@@ -67,7 +67,7 @@ export default function CreditsPage() {
 
   return (
     <div style={{ minHeight: '100dvh', background: C.cream, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '20px 16px' }}>
-      <div style={{ width: '100%', maxWidth: '440px', display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
+      <div style={{ position: 'sticky', top: 0, zIndex: 30, background: C.cream, width: '100%', maxWidth: '440px', display: 'flex', alignItems: 'center', gap: '12px', margin: '-20px 0 10px', padding: '14px 0' }}>
         <a href="/mypage/" aria-label={isKo ? '마이페이지로' : 'Back to My Page'} style={{ color: C.navy, padding: '4px', display: 'flex' }}>
           <span className="material-symbols-outlined" style={{ fontSize: '24px' }}>arrow_back</span>
         </a>

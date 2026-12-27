@@ -9,6 +9,7 @@ import { ToolsFooter, ToolsNav } from '../components/ToolsLayout'
 import { Button } from '../components/ui'
 import { useI18n } from '../i18n/I18nContext'
 import { stampLabel } from '../lib/aiStamp'
+import { resultCardUrl } from '../lib/makeup/composite'
 import { trackEvent } from '../lib/analytics'
 import { pickImage } from '../lib/nativePicker'
 import { callStudio, cameBack, newStudioJob, type StudioErr } from '../lib/photo-booth/api'
@@ -19,7 +20,7 @@ import { CARI_LEVELS, CARI_STYLES, EMOTIONS, EMO_STYLES, type CariLevel, type Ca
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
 import { supabase } from '../lib/supabase'
 
-interface Saved { photo?: string; art?: string; style: CariStyle; level: CariLevel; emoStyle?: EmoStyle; job?: string; emoJob?: string }
+interface Saved { photo?: string; art?: string; made?: { style: CariStyle; level: CariLevel }; style: CariStyle; level: CariLevel; emoStyle?: EmoStyle; job?: string; emoJob?: string }
 type Who = 'deer' | 'golden' | 'dino' | 'wolf'
 // AI 이상형 테스트의 실사 모델(전부 AI 생성). 이모티콘 샘플은 앞의 세 명
 const WHO: Who[] = ['deer', 'golden', 'dino', 'wolf']
@@ -55,6 +56,7 @@ export default function Caricature() {
   const [emoWho, setEmoWho] = useState<Who>('golden')
   const [out, setOut] = useState(false) // 로그아웃 상태(가입 안내용, 첫 렌더엔 모름)
   const [stamped, setView] = useState<string | null>(null) // AI 표시를 박은 내 그림
+  const [card, setCard] = useState<string | null>(null)
   const view = st.art ? stamped : null
   const [consent, setConsent] = useState(false)
   const [busy, setBusy] = useState<'art' | 'emo' | null>(null)
@@ -89,8 +91,11 @@ export default function Caricature() {
     let off = false
     if (!st.art) return
     void stampLabel(st.art, isEn).then((v) => { if (!off) setView(v) })
+    const label = (l: { id: string; ko: string; en: string }[], id?: string) => { const x = l.find((v) => v.id === id); return x ? (isEn ? x.en : x.ko) : '' }
+    // 저장·공유는 다른 기능과 같은 카드로(12/27). 공유 창은 누른 즉시 열어야 해서 미리 만든다
+    void resultCardUrl({ kind: 'caricature', afterSrc: st.art, styleName: isEn ? 'My caricature' : '내 얼굴 캐리커처', styleDesc: [label(CARI_STYLES, st.made?.style), label(CARI_LEVELS, st.made?.level)].filter(Boolean).join(' · '), isEn }).then((v) => { if (!off) setCard(v) })
     return () => { off = true }
-  }, [st.art, isEn])
+  }, [st.art, st.made, isEn])
 
   const choose = (after?: (photo: string) => void) => {
     if (!consent) { setMsg('consent'); return }
@@ -117,7 +122,7 @@ export default function Caricature() {
     const r = await callStudio({ kind: 'caricature', jobId: job, images: [photo], style, level })
     setBusy(null)
     if (r.ok) {
-      await put({ art: r.images[0], job: undefined })
+      await put({ art: r.images[0], made: { style, level }, job: undefined })
       trackEvent('caricature_done', { kind: 'art', style, level })
       artRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })
     } else setErr({ at: 'art', e: r.err })
@@ -149,11 +154,12 @@ export default function Caricature() {
 
   const TITLE = t('캐리커처', 'Caricature')
   const saveArt = async (share: boolean) => {
-    if (!view) return
+    const out = card ?? view
+    if (!out) return
     trackEvent('caricature_save', { kind: 'art', n: 1 })
-    if (share && (await shareImage(view, 'kissinskin-caricature', TITLE))) return
-    const how = await saveImages([view], 'kissinskin-caricature', TITLE)
-    if (how === 'viewer') setViewer([view]); else if (how !== 'cancel') setMsg('saved')
+    if (share && (await shareImage(out, 'kissinskin-caricature', TITLE))) return
+    const how = await saveImages([out], 'kissinskin-caricature', TITLE)
+    if (how === 'viewer') setViewer([out]); else if (how !== 'cancel') setMsg('saved')
   }
   const saveEmo = async (all: boolean) => {
     const pick = all ? emo.map((_, i) => i) : [on]

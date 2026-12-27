@@ -36,6 +36,11 @@
 //     사진은 카드 안에서 contain(원본 비율 그대로, 한 픽셀도 안 잘림)으로 최대한 크게.
 //     남는 공간은 흰 여백으로 둔다.
 //   · 라벨·설명·브랜드 록업은 크기·위치 규칙 그대로(카드 아래 가운데).
+//
+// 2026-12-27 — **모든 기능의 결과 카드가 이 파일 하나를 쓴다**(운영자: "결과물 카드 전부 다 통일").
+//   캐리커처·칸마다 메이크업·모이기·이상형·직업 카드·뷰티 DNA·내 얼굴 메이크업 찾기(저장·유료 리포트)·컬러 픽까지.
+//   새 기능을 만들면 CardKind 와 BADGE 에 한 줄 추가하고 buildMakeupComposite 를 부를 것 — 따로 카드를 그리지 말 것.
+//   예외(형태가 다른 상품): 스티커 사진 스트립 · 투명 이모티콘 · 무료 테스트 유형 포스터(cardToPng). 9장 모아보기는 collectionGrid.
 
 interface CompositeOpts {
   /** gpt-image 결과 data URL(afterSrc) */
@@ -45,17 +50,25 @@ interface CompositeOpts {
   isEn?: boolean
   /** 어느 기능 결과인지 — 카드 왼쪽 위 배지(2026-11-11 네 기능 카드 통일). 기본 makeup */
   kind?: CardKind
-  /** 'story' = 1080×1920(9:16, 스토리·릴스·틱톡) · 'feed' = 1080×1350(4:5, 인스타 피드) */
-  ratio?: CardRatio
+  /** 설명 아래 능력치 줄(직업 카드) */
+  stats?: [label: string, value: string][]
+  /** 무료 맛보기 — 사진 위에 PREVIEW 사선 글씨 */
+  preview?: boolean
+  /** 'AI 생성' 대신 쓸 말(예: 사진 속 사람이 AI 모델일 때) */
+  aiLabel?: string
+  /** 설명 최대 줄 수(기본 2) */
+  maxLines?: number
+  /** 'story' = 1080×1920(9:16, 스토리·릴스·틱톡) · 'feed' = 1080×1350(4:5, 인스타 피드) · 'auto' = 가로 사진이면 feed */
+  ratio?: CardRatio | 'auto'
 }
 
-export type CardKind = 'makeup' | 'lucky' | 'paint' | 'hair'
+export type CardKind = 'makeup' | 'lucky' | 'paint' | 'hair' | 'color' | 'finder' | 'caricature' | 'cells' | 'crew' | 'ideal' | 'job' | 'dna'
 export type CardRatio = 'story' | 'feed'
-const BADGE: Record<CardKind, string> = { makeup: '9 LOOKS', lucky: 'LUCKY MAKEUP', paint: 'FACE PAINT', hair: 'HAIR COLOR' }
+const BADGE: Record<CardKind, string> = { makeup: '9 LOOKS', lucky: 'LUCKY MAKEUP', paint: 'FACE PAINT', hair: 'HAIR COLOR', color: 'COLOR PICK', finder: 'MY MAKEUP', caricature: 'CARICATURE', cells: 'MAKEUP STRIP', crew: 'GROUP PHOTO', ideal: 'IDEAL TYPE', job: 'JOB CARD', dna: 'BEAUTY DNA' }
 /** GA4 tag('paint:pearl-corner' 등) 앞부분으로 기능을 고른다 */
 export function kindOfTag(tag: string): CardKind {
   const k = tag.split(':')[0]
-  return k === 'lucky' || k === 'paint' || k === 'hair' ? k : 'makeup'
+  return k === 'lucky' || k === 'paint' || k === 'hair' || k === 'color' ? k : 'makeup'
 }
 
 /** 인스타 스토리·릴스·틱톡 세로 풀사이즈(9:16). 피드용 4:5 로 돌리려면 5 / 4. */
@@ -71,11 +84,12 @@ const FONT = 'Paperlogy, "Pretendard Variable", Pretendard, system-ui, sans-seri
 // 사진 카드도 흰색이라 이제 한 장의 흰 종이로 읽힌다. 카드 경계는 아래 그림자가 맡는다.
 const BG = '#ffffff'
 const CARD_BG = '#ffffff'
-const INK = '#070953'
-const MUTED = '#475569'
+const INK = '#18141a' // 12/27 옛 남색(#070953) → 사이트 글자색
+const MUTED = '#6e6670'
+const ACCENT = '#c4177c' // 흰 바탕 위 핑크 글자(대비 규칙)
 
 /** 워터마크/라벨/브랜딩을 얹은 합성 캔버스를 반환. afterSrc 로드 실패 시 throw. */
-export async function buildMakeupComposite({ afterSrc, styleName, styleDesc, isEn, kind = 'makeup', ratio = 'story' }: CompositeOpts): Promise<HTMLCanvasElement> {
+export async function buildMakeupComposite({ afterSrc, styleName, styleDesc, isEn, kind = 'makeup', ratio: want = 'story', stats, preview, aiLabel, maxLines = MAX_DESC_LINES }: CompositeOpts): Promise<HTMLCanvasElement> {
   const img = new Image()
   img.crossOrigin = 'anonymous'
   await new Promise<void>((resolve, reject) => {
@@ -84,6 +98,7 @@ export async function buildMakeupComposite({ afterSrc, styleName, styleDesc, isE
     img.src = afterSrc
   })
 
+  const ratio: CardRatio = want === 'auto' ? (img.naturalWidth > img.naturalHeight ? 'feed' : 'story') : want
   const W = OUT_W
   const H = OUT_H[ratio]
 
@@ -127,9 +142,10 @@ export async function buildMakeupComposite({ afterSrc, styleName, styleDesc, isE
   const brandRowH = logo ? logoSize : Math.round(brandFont * 1.3)
 
   ctx.font = `400 ${fontDesc}px ${FONT}`
-  const descLines = wrapLines(ctx, styleDesc, textMaxW).slice(0, MAX_DESC_LINES)
+  const descLines = wrapLines(ctx, styleDesc, textMaxW).slice(0, maxLines)
+  const statsH = stats?.length ? Math.round(W * 0.105) : 0
 
-  const textBlockH = gapCardName + nameRowH + descLines.length * lineH + gapDescBrand + brandRowH + bottomPad
+  const textBlockH = gapCardName + nameRowH + descLines.length * lineH + statsH + gapDescBrand + brandRowH + bottomPad
 
   // ── ② 흰 카드 — 캡션 위로 남는 높이를 전부 쓴다
   const cardH = H - cardTop - textBlockH
@@ -142,7 +158,7 @@ export async function buildMakeupComposite({ afterSrc, styleName, styleDesc, isE
 
   // ── ④ 사진 카드
   ctx.save()
-  ctx.shadowColor = 'rgba(7,9,40,0.10)'
+  ctx.shadowColor = 'rgba(24,20,26,0.10)'
   ctx.shadowBlur = Math.round(W * 0.022)
   ctx.shadowOffsetY = Math.round(W * 0.006)
   roundRect(ctx, cardX, cardTop, cardW, cardH, cardR)
@@ -160,6 +176,17 @@ export async function buildMakeupComposite({ afterSrc, styleName, styleDesc, isE
   const fw = Math.round(nw * fit)
   const fh = Math.round(nh * fit)
   ctx.drawImage(img, cardX + Math.round((cardW - fw) / 2), cardTop + Math.round((cardH - fh) / 2), fw, fh)
+  const en = isEn ?? (typeof document !== 'undefined' && document.documentElement.lang?.toLowerCase().startsWith('en'))
+  if (preview) {
+    ctx.translate(W / 2, cardTop + cardH / 2)
+    ctx.rotate(-24 * Math.PI / 180)
+    ctx.font = `800 46px ${FONT}`
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillStyle = 'rgba(255,255,255,0.42)'
+    const line = en ? 'PREVIEW · kissinskin · AI-generated' : 'PREVIEW · kissinskin · AI 생성'
+    for (let i = -5; i <= 5; i++) ctx.fillText(line, 0, i * 150)
+  }
   ctx.restore()
 
   // 기능 배지 — 네 기능(9가지·럭키·페인팅·헤어) 카드를 한 형식으로
@@ -183,8 +210,7 @@ export async function buildMakeupComposite({ afterSrc, styleName, styleDesc, isE
   // 결과물에는 AI 생성 사실을 표시, 실제 사람(내 셀카)을 닮은 사진은 눈에 보이는 표시가 원칙.
   // 사진 위(카드 오른쪽 아래)에 얹어 캡션을 잘라내도 남게 한다. isEn 을 안 넘기는 호출부는 문서 언어로.
   {
-    const en = isEn ?? (typeof document !== 'undefined' && document.documentElement.lang?.toLowerCase().startsWith('en'))
-    const label = en ? 'AI-generated' : 'AI 생성'
+    const label = aiLabel ?? (en ? 'AI-generated' : 'AI 생성')
     const af = Math.round(W * 0.02)                  // 22
     ctx.font = `700 ${af}px ${FONT}`
     const padX = Math.round(af * 0.6), ah = Math.round(af * 1.6)
@@ -192,7 +218,7 @@ export async function buildMakeupComposite({ afterSrc, styleName, styleDesc, isE
     const m = Math.round(W * 0.022)
     const ax = cardX + cardW - aw - m, ay = cardTop + cardH - ah - m
     roundRect(ctx, ax, ay, aw, ah, ah / 2)
-    ctx.fillStyle = 'rgba(7,9,40,0.62)'
+    ctx.fillStyle = 'rgba(24,20,26,0.62)'
     ctx.fill()
     ctx.fillStyle = '#ffffff'
     ctx.textAlign = 'left'
@@ -215,6 +241,19 @@ export async function buildMakeupComposite({ afterSrc, styleName, styleDesc, isE
   for (const line of descLines) {
     ctx.fillText(line, W / 2, y + lineH / 2)
     y += lineH
+  }
+  if (stats?.length) {
+    const cw = textMaxW / stats.length
+    stats.forEach(([label, value], i) => {
+      const x = (W - textMaxW) / 2 + cw * (i + 0.5)
+      ctx.fillStyle = MUTED
+      ctx.font = `600 26px ${FONT}`
+      ctx.fillText(label, x, y + 26, cw - 16)
+      ctx.fillStyle = i ? ACCENT : INK
+      ctx.font = `800 48px ${FONT}`
+      ctx.fillText(value, x, y + 74, cw - 16)
+    })
+    y += statsH
   }
   y += gapDescBrand
 
@@ -266,4 +305,9 @@ function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxW: number): s
   }
   if (line) lines.push(line)
   return lines
+}
+
+/** 결과 카드 → JPEG data URL. 카드를 못 그리면 원본을 돌려준다(결과를 잃지 않게) */
+export async function resultCardUrl(opts: CompositeOpts): Promise<string> {
+  try { return (await buildMakeupComposite(opts)).toDataURL('image/jpeg', 0.92) } catch { return opts.afterSrc }
 }

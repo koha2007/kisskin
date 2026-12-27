@@ -9,7 +9,6 @@
 //
 // 칸 = 3:4 세로. 결과는 셀카 비율을 따르므로(size=auto) 칸에는 cover 로 채우고, 얼굴이
 // 위쪽에 있는 셀카가 많아 크롭 기준을 위로 올린다(FOCUS_Y). 전부 캔버스 로컬 연산 — 비용 0.
-import type { MakeupStyle } from './styles'
 
 const W = 1080
 const H = 1920
@@ -22,8 +21,8 @@ const FOCUS_Y = 0.3
 
 // 2026-11-16 사이트 글꼴이 Paperlogy 로 바뀌었는데 카드만 Pretendard(미로드)를 찾아 기기 기본 글꼴로 그려졌다 → Paperlogy 먼저
 const FONT = 'Paperlogy, "Pretendard Variable", Pretendard, system-ui, sans-serif'
-const INK = '#070953'
-const MUTED = '#475569'
+const INK = '#18141a'
+const MUTED = '#6e6670'
 const PINK = '#c4177c' // primary-dark — 흰 바탕 위 글자는 원색 대신 진한 쪽(대비 규칙)
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -37,8 +36,10 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 }
 
 export async function buildCollectionGrid(
-  looks: { style: MakeupStyle; image: string }[],
+  looks: { name: string; image: string }[],
   isEn: boolean,
+  /** 머리글 한 줄 — 럭키 9장도 같은 카드를 쓴다(2026-12-27) */
+  badge = isEn ? 'MY 9 LOOKS' : 'MY 9 LOOKS · 나의 9룩',
 ): Promise<HTMLCanvasElement> {
   const imgs = await Promise.all(looks.map((l) => loadImage(l.image)))
   let logo: HTMLImageElement | null = null
@@ -59,7 +60,7 @@ export async function buildCollectionGrid(
   ctx.textBaseline = 'middle'
   ctx.fillStyle = PINK
   ctx.font = `800 30px ${FONT}`
-  ctx.fillText(isEn ? 'MY 9 LOOKS' : 'MY 9 LOOKS · 나의 9룩', W / 2, 118)
+  ctx.fillText(badge, W / 2, 118)
   ctx.fillStyle = INK
   ctx.font = `800 66px ${FONT}`
   ctx.fillText(isEn ? 'Which one suits me?' : '나한테 제일 어울리는 건?', W / 2, 198, W - PAD * 2)
@@ -86,13 +87,13 @@ export async function buildCollectionGrid(
 
     // 이름 띠 — 아래쪽 어둡게 깔고 흰 글자
     const g = ctx.createLinearGradient(0, y + TILE_H - 110, 0, y + TILE_H)
-    g.addColorStop(0, 'rgba(7,9,40,0)')
-    g.addColorStop(1, 'rgba(7,9,40,0.78)')
+    g.addColorStop(0, 'rgba(24,20,26,0)')
+    g.addColorStop(1, 'rgba(24,20,26,0.78)')
     ctx.fillStyle = g
     ctx.fillRect(x, y + TILE_H - 110, TILE_W, 110)
     ctx.restore()
 
-    const name = isEn ? titleCase(looks[i].style.subEn.replace(/ MAKEUP$/i, '').replace(/ & LAYERING$/i, '')) : looks[i].style.nameKo.replace(/ 메이크업$/, '').replace(/ & 레이어링$/, '')
+    const name = looks[i].name
     ctx.fillStyle = '#ffffff'
     ctx.font = `700 26px ${FONT}`
     ctx.textAlign = 'center'
@@ -128,9 +129,10 @@ export async function buildCollectionGrid(
   return canvas
 }
 
-function titleCase(s: string): string {
-  return s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
-}
+/** 칸 이름 — 짧게 */
+export const gridName = (st: { subEn: string; nameKo: string }, isEn: boolean) => isEn
+  ? st.subEn.replace(/ MAKEUP$/i, '').replace(/ & LAYERING$/i, '').toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
+  : st.nameKo.replace(/ 메이크업$/, '').replace(/ & 레이어링$/, '')
 
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath()

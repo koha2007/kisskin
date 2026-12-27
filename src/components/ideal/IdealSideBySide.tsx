@@ -7,7 +7,7 @@ import { newJobId } from '../../lib/makeup/jobId'
 import { useEffect, useRef, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { trackEvent } from '../../lib/analytics'
-import { stampLabel, stampPreview } from '../../lib/aiStamp'
+import { resultCardUrl } from '../../lib/makeup/composite'
 import { fitPreserveAspect } from '../../lib/makeup/compose'
 import { keepPendingSelfie, takePendingSelfie } from '../../lib/makeup/pendingSelfie'
 import { startPackCheckout } from '../../lib/makeup/packCheckout'
@@ -71,7 +71,7 @@ export default function IdealSideBySide({ isEn, code, g, place, name, hideSample
       })
       const d = (await res.json().catch(() => ({}))) as { image?: string; error?: string; moderation?: boolean }
       if (res.ok && d.image) {
-        const image = hd ? await stampLabel(d.image, isEn) : await stampPreview(d.image, isEn)
+        const image = await resultCardUrl({ kind: 'ideal', afterSrc: d.image, styleName: solo ? (isEn ? 'My ideal type' : '나만의 이상형') : (isEn ? 'Me & my ideal type' : '이상형 옆에 선 나'), styleDesc: solo ? name : `${name} · ${isEn ? SIDE_PLACE_LABEL[place].en : SIDE_PLACE_LABEL[place].ko}`, isEn, preview: !hd })
         if (hd) { try { sessionStorage.removeItem(jobKey) } catch { /* noop */ } trackEvent('ideal_side_hd_done', { result_slug: code, cut: kind }) }
         setSt({ k: 'done', image, hd }); return
       }

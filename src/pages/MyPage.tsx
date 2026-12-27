@@ -342,7 +342,7 @@ export default function MyPage({ onNavigate, user: userProp, onLogout: onLogoutP
       padding: '20px 16px',
     }}>
       {/* Header */}
-      <div style={{ width: '100%', maxWidth: '440px', display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
+      <div style={{ position: 'sticky', top: 0, zIndex: 30, background: C.cream, width: '100%', maxWidth: '440px', display: 'flex', alignItems: 'center', gap: '12px', margin: '-20px 0 10px', padding: '14px 0' }}>
         <button
           onClick={() => nav('home')}
           style={{ background: 'none', border: 'none', color: C.navy, cursor: 'pointer', padding: '4px' }}
