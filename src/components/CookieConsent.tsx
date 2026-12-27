@@ -67,6 +67,7 @@ export default function CookieConsent() {
     }
     applyConsent(decision)
     setVisible(false)
+    window.dispatchEvent(new Event('kissinskin-cookie-decided')) // 같은 자리에서 기다리던 가입 직후 시트가 이어 뜬다
   }
 
   if (!visible) return null

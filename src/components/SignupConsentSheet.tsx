@@ -30,8 +30,11 @@ export default function SignupConsentSheet() {
     const check = async () => {
       if (SKIP_PATH.test(window.location.pathname)) return
       let ask: string | null = null
-      try { ask = localStorage.getItem(CONSENT_ASK_KEY) } catch { return }
+      let cookie: string | null = null
+      try { ask = localStorage.getItem(CONSENT_ASK_KEY); cookie = localStorage.getItem('kissinskin_cookie_consent') } catch { return }
       if (!ask) return
+      // 쿠키 안내와 같은 자리라 겹치면 동의 버튼이 가려 눌리지 않는다(12/27) → 쿠키를 고른 뒤에 띄운다
+      if (cookie !== 'granted' && cookie !== 'denied') return
       const { data } = await supabase.auth.getSession()
       const u = data.session?.user
       if (cancelled || !u) return
@@ -43,7 +46,12 @@ export default function SignupConsentSheet() {
     void check()
     const onSignedUp = () => { void check() }
     window.addEventListener('kissinskin-signed-up', onSignedUp)
-    return () => { cancelled = true; window.removeEventListener('kissinskin-signed-up', onSignedUp) }
+    window.addEventListener('kissinskin-cookie-decided', onSignedUp)
+    return () => {
+      cancelled = true
+      window.removeEventListener('kissinskin-signed-up', onSignedUp)
+      window.removeEventListener('kissinskin-cookie-decided', onSignedUp)
+    }
   }, [])
 
   if (!show) return null
