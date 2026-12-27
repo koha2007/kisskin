@@ -312,7 +312,10 @@ summary {
    2026-12-13 리디자인 공통 — 섹션 여백(8px 그리드) · 포커스 · 모션 끄기
    ───────────────────────────────────────────────────────────────────────── */
 /* 하단 탭이 있는 화면 — 아래에 고정되는 배너(쿠키·설치)를 탭 위로 올린다 */
-@media (max-width: 1023px) { :root:has(.bottom-nav) { --bottom-nav-h: calc(57px + env(safe-area-inset-bottom)); } }
+/* 앱(Expo)은 SafeAreaView 로 이미 아래를 띄운다 → 웹에서 또 띄우면 탭 아래에 빈 줄이 생긴다(12/27 실기기 캡처) */
+:root { --safe-b: env(safe-area-inset-bottom, 0px); }
+html.in-app { --safe-b: 0px; }
+@media (max-width: 1023px) { :root:has(.bottom-nav) { --bottom-nav-h: calc(57px + var(--safe-b)); } }
 
 /* 서랍 메뉴가 열려 있는 동안엔 쿠키·설치 배너를 잠깐 감춘다 — 언어·로그인 버튼을 덮었다(12/17) */
 :root:has(.nav-drawer) .bottom-banner { display: none; }
