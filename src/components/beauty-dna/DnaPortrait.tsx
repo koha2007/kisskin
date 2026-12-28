@@ -7,7 +7,7 @@ import { generateDnaPortrait } from '../../lib/beauty-dna/generate'
 import { getFreeStatus, type PayChoice } from '../../lib/freeStatus'
 import { topupMsg } from '../../lib/appPurchase'
 import { resultCardUrl } from '../../lib/makeup/composite'
-import { dataUrlToFile, saveOneImage } from '../../lib/makeup/collectionSave'
+import { dataUrlToFile, saveFailText, saveOneImage } from '../../lib/makeup/collectionSave'
 
 // 새 생성 작업의 차감 멱등 키
 function newJobId(dna: BeautyDna): string {
@@ -64,6 +64,7 @@ export default function DnaPortrait({ dna, cached, readOnly = false }: Props) {
     return () => { off = true }
   }, [img, isEn])
   const [err, setErr] = useState<ErrKind | null>(null)
+  const [saveFail, setSaveFail] = useState(false)
   const [tier, setTier] = useState<'free' | 'credit' | null>(null)
   // 새 생성마다 새 jobId(차감), 에러 재시도는 같은 jobId(멱등) — makeup-edit 패턴
   const jobIdRef = useRef<string | null>(null)
@@ -181,7 +182,8 @@ export default function DnaPortrait({ dna, cached, readOnly = false }: Props) {
             />
             <figcaption className="mt-2 text-[11px] text-slate-400">{L.label}</figcaption>
             <p className="mt-1 text-xs text-slate-500">{L.save}</p>
-            <button type="button" disabled={!card} onClick={() => card && saveOneImage(dataUrlToFile(card, 'kissinskin-beauty-dna.jpg'))} className="mt-3 min-h-11 rounded-full bg-navy px-6 text-sm font-bold text-white disabled:opacity-50">{isEn ? 'Save image' : '이미지 저장하기'}</button>
+            <button type="button" disabled={!card} onClick={() => { if (card) void saveOneImage(dataUrlToFile(card, 'kissinskin-beauty-dna.jpg')).then((ok) => setSaveFail(!ok)) }} className="mt-3 min-h-11 rounded-full bg-navy px-6 text-sm font-bold text-white disabled:opacity-50">{isEn ? 'Save image' : '이미지 저장하기'}</button>
+            {saveFail && <p role="alert" className="mt-2 text-[13px] font-semibold text-ink break-keep">{saveFailText(isEn)}</p>}
             {tier && (
               <p className="mt-1 text-[11px] text-slate-400">{tier === 'free' ? L.tierFree : L.tierCredit}</p>
             )}

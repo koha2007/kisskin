@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from 'react'
 import { trackEvent } from '../../lib/analytics'
 import type { FreeStatus } from '../../lib/freeStatus'
 import { buildMakeupComposite } from '../../lib/makeup/composite'
-import { dataUrlToFile, mailImages, saveAllImages, saveOneImage, toJpegDataUrl } from '../../lib/makeup/collectionSave'
+import { dataUrlToFile, mailImages, saveAllImages, saveFailText, saveOneImage, toJpegDataUrl } from '../../lib/makeup/collectionSave'
 import { clearFive, loadFive, saveFive, type FiveKey, type FiveRun } from '../../lib/makeup/fiveStore'
 import { startPackCheckout } from '../../lib/makeup/packCheckout'
 import LongPressSaveViewer from './LongPressSaveViewer'
@@ -250,6 +250,8 @@ export default function FiveLooksBox({ storeKey, isEn, base, photo, picked, look
     if (!files || !singles) return
     const method = await saveAllImages(files, singles, isEn ? 'My 5 looks' : '나의 5가지 메이크업')
     if (method === 'cancel') return
+    setMsg(method === 'failed' ? saveFailText(isEn) : null)
+    if (method === 'failed') return
     if (method === 'viewer') setViewer(true)
     trackEvent('look5_save', { store: storeKey, method: method === 'viewer' ? 'longpress' : method })
   }
@@ -287,7 +289,7 @@ export default function FiveLooksBox({ storeKey, isEn, base, photo, picked, look
           return (
             <li key={i} className="min-w-0">
               {files && id
-                ? <button type="button" onClick={() => saveOneImage(files[i])} aria-label={(isEn ? 'Save ' : '저장 ') + (l?.name ?? '')} className="relative block w-full overflow-hidden bg-white/5">{tile}</button>
+                ? <button type="button" onClick={() => { void saveOneImage(files[i]).then((ok) => setMsg(ok ? null : saveFailText(isEn))) }} aria-label={(isEn ? 'Save ' : '저장 ') + (l?.name ?? '')} className="relative block w-full overflow-hidden bg-white/5">{tile}</button>
                 : <div className="relative overflow-hidden bg-white/5">{tile}</div>}
             </li>
           )

@@ -10,6 +10,7 @@ import { Button } from '../components/ui'
 import { useI18n } from '../i18n/I18nContext'
 import { stampLabel } from '../lib/aiStamp'
 import { resultCardUrl } from '../lib/makeup/composite'
+import { saveFailText } from '../lib/makeup/collectionSave'
 import { trackEvent } from '../lib/analytics'
 import { pickImage } from '../lib/nativePicker'
 import { callStudio, cameBack, newStudioJob, type StudioErr } from '../lib/photo-booth/api'
@@ -25,6 +26,8 @@ type Who = 'deer' | 'golden' | 'dino' | 'wolf'
 // AI 이상형 테스트의 실사 모델(전부 AI 생성). 이모티콘 샘플은 앞의 세 명
 const WHO: Who[] = ['deer', 'golden', 'dino', 'wolf']
 const FACE = (w: Who) => `/caricature/ex/${w}-face.webp`
+const EMO_BG = '#d9c6fb' // JPG 바탕 = 미리보기 바탕
+const CHECKER = { backgroundColor: '#ffffff', backgroundImage: 'conic-gradient(#ece6f3 25%, transparent 0 50%, #ece6f3 0 75%, transparent 0)', backgroundSize: '28px 28px' }
 const emoEx = (w: Who, s: EmoStyle, i: number) => `/caricature/ex/emo/${w}-${s}-${i}.webp`
 const ex = (w: Who, s: string, l: string) => `/caricature/ex/${w}-${s}-${l}.webp`
 
@@ -65,6 +68,7 @@ export default function Caricature() {
   const [emo, setEmo] = useState<string[]>([])
   const [on, setOn] = useState(0)
   const [cap, setCap] = useState<'mark' | 'text'>('text')
+  const [file, setFile] = useState<'png' | 'jpg'>('png') // 저장 파일: 배경 없음 / 배경 있음
   const [viewer, setViewer] = useState<string[] | null>(null)
   const [hasDraft, setHasDraft] = useState(false)
   const emoRef = useRef<HTMLElement>(null)
@@ -105,7 +109,7 @@ export default function Caricature() {
       setMsg(null); setErr(null)
       try {
         const photo = await fileToPhoto(f, 1024)
-        await put({ photo, art: undefined, job: undefined, emoJob: undefined })
+        await put({ photo, art: undefined }) // 작업 번호는 결과를 못 받았을 때만 남는다 → 사진을 바꿔도 유지(두 번 차감 X)
         after?.(photo)
       } catch { setMsg('file') }
     })
@@ -125,7 +129,7 @@ export default function Caricature() {
       await put({ art: r.images[0], made: { style, level }, job: undefined })
       trackEvent('caricature_done', { kind: 'art', style, level })
       artRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })
-    } else setErr({ at: 'art', e: r.err })
+    } else { setErr({ at: 'art', e: r.err }); if (r.over) await put({ job: undefined }) }
   }
   const main = () => { if (!consent) { setMsg('consent'); return } if (st.photo) void draw(st.photo); else choose((p) => void draw(p)) }
 
@@ -147,7 +151,7 @@ export default function Caricature() {
         trackEvent('caricature_done', { kind: 'emotion', style: emoStyle })
         emoRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
       } catch { setMsg('slice') } // 작업 번호를 남겨 두면 다시 눌러도 크레딧이 더 빠지지 않는다
-    } else setErr({ at: 'emo', e: r.err })
+    } else { setErr({ at: 'emo', e: r.err }); if (r.over) await put({ emoJob: undefined }) }
     setBusy(null)
   }
   const mainEmo = () => { if (!consent) { setMsg('consent2'); return } if (st.photo) void makeEmo(st.photo); else choose((p) => void makeEmo(p)) }
@@ -159,14 +163,14 @@ export default function Caricature() {
     trackEvent('caricature_save', { kind: 'art', n: 1 })
     if (share && (await shareImage(out, 'kissinskin-caricature', TITLE))) return
     const how = await saveImages([out], 'kissinskin-caricature', TITLE)
-    if (how === 'viewer') setViewer([out]); else if (how !== 'cancel') setMsg('saved')
+    if (how === 'viewer') setViewer([out]); else if (how !== 'cancel') setMsg(how === 'failed' ? 'fail' : 'saved')
   }
   const saveEmo = async (all: boolean) => {
     const pick = all ? emo.map((_, i) => i) : [on]
-    const out = await Promise.all(pick.map((i) => finishEmotion(emo[i], cap === 'text' ? t(EMOTIONS[i].capKo, EMOTIONS[i].capEn) : null, isEn)))
-    trackEvent('caricature_save', { kind: 'emotion', n: out.length })
+    const out = await Promise.all(pick.map((i) => finishEmotion(emo[i], cap === 'text' ? t(EMOTIONS[i].capKo, EMOTIONS[i].capEn) : null, isEn, file === 'jpg' ? EMO_BG : undefined)))
+    trackEvent('caricature_save', { kind: 'emotion', n: out.length, file })
     const how = await saveImages(out, `kissinskin-sticker${all ? '' : `-${on + 1}`}`, t('표정 이모티콘', 'Stickers'))
-    if (how === 'viewer') setViewer(out); else if (how !== 'cancel') setMsg('saved2')
+    if (how === 'viewer') setViewer(out); else if (how !== 'cancel') setMsg(how === 'failed' ? 'fail2' : 'saved2')
   }
 
   const MSG: Record<string, string> = {
@@ -174,7 +178,7 @@ export default function Caricature() {
     consent2: t('아래 확인 칸을 먼저 눌러 주세요.', 'Please tick the box below first.'),
     file: t('이 사진은 열 수 없어요. JPG나 PNG 사진으로 넣어 주세요.', 'That photo couldn’t be opened. Try JPG or PNG.'),
     slice: t('스티커를 나누지 못했어요. 다시 누르면 크레딧 없이 새로 그려요.', 'We couldn’t separate the stickers. Tap again to redraw at no extra cost.'),
-    saved: t('저장했어요.', 'Saved.'), saved2: t('저장했어요.', 'Saved.'),
+    saved: t('저장했어요.', 'Saved.'), saved2: t('저장했어요.', 'Saved.'), fail: saveFailText(isEn), fail2: saveFailText(isEn),
   }
   const note = (keys: string[]) => msg && keys.includes(msg) && <p role="status" className="mt-3 rounded-xl bg-accent-soft px-4 py-3 text-[14px] text-ink break-keep">{MSG[msg]}</p>
   const consentBox = <Consent checked={consent} onChange={(v) => { setConsent(v); setMsg(null) }}>{t('만 18세 이상이고, 본인이거나 허락받은 사람의 사진이에요', 'This is me, or someone who said yes, and they’re 18 or older')}</Consent>
@@ -209,13 +213,13 @@ export default function Caricature() {
               <div className={view ? 'hidden' : 'mb-5'}><h2 className="mb-2 text-[16px] font-bold">{t('샘플 모델', 'Sample model')}</h2><Faces list={WHO} value={who} onPick={setWho} isEn={isEn} /></div>
               <div className={view ? 'mb-7' : 'hidden'}>
                 <div className="flex gap-2"><Button size="lg" className="flex-1 !px-4" onClick={() => void saveArt(false)}>{t('저장하기', 'Save')}</Button><Button size="lg" variant="secondary" className="flex-1 !px-4" onClick={() => void saveArt(true)}>{t('공유하기', 'Share')}</Button></div>
-                {note(['saved'])}
+                {note(['saved', 'fail'])}
               </div>
 
               <h2 className="mb-2 text-[16px] font-bold">{t('그림체', 'Style')}</h2>
-              <div className="grid grid-cols-3 gap-2.5">{CARI_STYLES.map((s) => <PickCard key={s.id} img={ex(who, s.id, st.level)} label={t(s.ko, s.en)} active={st.style === s.id} onPick={() => void put({ style: s.id, job: undefined })} />)}</div>
+              <div className="grid grid-cols-3 gap-2.5">{CARI_STYLES.map((s) => <PickCard key={s.id} img={ex(who, s.id, st.level)} label={t(s.ko, s.en)} active={st.style === s.id} onPick={() => void put({ style: s.id })} />)}</div>
               <h2 className="mb-2 mt-5 text-[16px] font-bold">{t('과장', 'How far')}</h2>
-              <div className="grid grid-cols-3 gap-2.5">{CARI_LEVELS.map((l) => <PickCard key={l.id} img={ex(who, st.style, l.id)} label={t(l.ko, l.en)} active={st.level === l.id} onPick={() => void put({ level: l.id, job: undefined })} />)}</div>
+              <div className="grid grid-cols-3 gap-2.5">{CARI_LEVELS.map((l) => <PickCard key={l.id} img={ex(who, st.style, l.id)} label={t(l.ko, l.en)} active={st.level === l.id} onPick={() => void put({ level: l.id })} />)}</div>
 
               <div className={`mt-5 items-center gap-3 ${st.photo ? 'flex' : 'hidden'}`}>
                 <img src={st.photo} alt={t('내 셀카', 'My selfie')} className="h-14 w-14 rounded-full object-cover" />
@@ -235,27 +239,28 @@ export default function Caricature() {
         <section ref={emoRef} id="emotion" className="scroll-mt-16 bg-[#ece2fd]">
           <div className="rd-container max-w-[1080px] py-10 md:py-16">
             <h2 className="rd-h2">{emo.length ? t('내 이모티콘 16개', 'My 16 stickers') : t('내 사진으로 이모티콘 16개', '16 stickers from your photo')}</h2>
-            <p className="mt-2 text-[15px] text-[#554c57] md:text-lg break-keep">{t('굿모닝부터 잘 자까지, 채팅에서 자주 쓰는 말로 골랐어요. 배경이 투명해서 바로 보내요.', 'From good morning to good night: everyday replies with clear backgrounds for your chats.')}</p>
+            <p className="mt-2 text-[15px] text-[#554c57] md:text-lg break-keep">{t('굿모닝부터 잘 자까지, 채팅에서 자주 쓰는 말로 골랐어요. 배경 없는 PNG, 배경 있는 JPG 중에 골라 저장해요.', 'From good morning to good night: everyday replies for your chats. Save them with or without a background.')}</p>
             <div className="mt-5 grid gap-6 md:grid-cols-2 [&>*]:min-w-0 md:gap-12">
-              <div className="relative flex aspect-square max-h-[460px] w-full items-center justify-center rounded-card bg-[#d9c6fb]">
+              <div className="relative flex aspect-square max-h-[460px] w-full items-center justify-center rounded-card" style={emo.length && file === 'png' ? CHECKER : { backgroundColor: EMO_BG }}>
                 <img key={bigEmo} src={bigEmo} alt={t(e.capKo, e.capEn)} className={`h-[88%] w-[88%] object-contain ${busy === 'emo' ? 'opacity-30' : ''}`} />
                 <span className={`absolute bottom-4 -rotate-3 rounded-full border-2 border-ink bg-white px-5 py-1.5 text-[24px] font-extrabold ${cap === 'text' ? '' : 'hidden'}`}>{t(e.capKo, e.capEn)}</span>
                 <span className="absolute right-3 top-3 rounded-full bg-ink/85 px-3 py-1 text-[12px] font-semibold text-white">{emo.length ? t('AI 생성', 'AI-generated') : t('예시 · AI 모델', 'Example · AI model')}</span>
                 <p role="status" className={`absolute inset-x-0 top-1/2 text-center ${busy === 'emo' ? '' : 'hidden'}`}><span className="rounded-full bg-ink px-5 py-3 text-[15px] font-bold text-white">{t('16개 만드는 중… 약 40초', 'Making 16… about 40 sec')}</span></p>
               </div>
               <div>
-                <div className="mb-3"><Seg label={t('이모티콘 그림체', 'Sticker style')} cols={2} value={emoStyle} onPick={(v) => void put({ emoStyle: v, emoJob: undefined })} items={EMO_STYLES.map((x) => ({ id: x.id, label: t(x.ko, x.en) }))} /></div>
+                <div className="mb-3"><Seg label={t('이모티콘 그림체', 'Sticker style')} cols={2} value={emoStyle} onPick={(v) => void put({ emoStyle: v })} items={EMO_STYLES.map((x) => ({ id: x.id, label: t(x.ko, x.en) }))} /></div>
                 <div className={emo.length ? 'hidden' : 'mb-3'}><Faces list={WHO.slice(0, 3)} value={emoWho} onPick={setEmoWho} isEn={isEn} /></div>
                 <div className="grid grid-cols-4 gap-2">
                   {EMOTIONS.map((x, i) => <button key={x.capEn} type="button" aria-pressed={on === i} aria-label={t(x.capKo, x.capEn)} onClick={() => setOn(i)} className={`aspect-square rounded-2xl bg-white p-1.5 ${on === i ? 'ring-[3px] ring-ink' : ''}`}><img src={emo[i] ?? demoEmo(i)} alt="" loading="lazy" className="h-full w-full object-contain" /></button>)}
                 </div>
                 <div className="mt-3"><Seg label={t('글씨', 'Caption')} cols={2} value={cap} onPick={setCap} items={[{ id: 'mark', label: t('느낌표만', 'Marks only') }, { id: 'text', label: t('글씨도 넣기', 'Add words') }]} /></div>
-                <div className={emo.length ? 'mt-5' : 'hidden'}>
+                <div className={emo.length ? 'mt-3' : 'hidden'}>
+                  <div className="mb-5"><Seg label={t('저장 파일', 'File type')} cols={2} value={file} onPick={(v) => { setFile(v); setMsg(null) }} items={[{ id: 'png', label: t('배경 없음 · PNG', 'Clear · PNG') }, { id: 'jpg', label: t('배경 있음 · JPG', 'Background · JPG') }]} /></div>
                   <div className="flex gap-2">
                     <Button size="lg" className="flex-1 !px-4" onClick={() => void saveEmo(true)}>{t('16개 모두 저장', 'Save all 16')}</Button>
                     <Button size="lg" variant="secondary" className="flex-1 !px-4" onClick={() => void saveEmo(false)}>{t('이것만 저장', 'Save this one')}</Button>
                   </div>
-                  {note(['saved2'])}
+                  {note(['saved2', 'fail2'])}
                   <a href={`${isEn ? '/en' : ''}/sticker-photo/?emo=1`} className="mt-2 flex min-h-12 items-center justify-center rounded-full bg-white font-bold text-accent-ink">{hasDraft ? t('내 스티커 사진에 붙이기', 'Add to my photo strip') : t('스티커 사진 찍고 붙이기', 'Use them on a photo strip')}</a>
                 </div>
                 <div className={emo.length ? 'mt-6 border-t border-[#cbb8ec] pt-5' : 'mt-5'}>

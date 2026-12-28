@@ -22,7 +22,7 @@ import { buildCollectionGrid, gridName } from '../../lib/makeup/collectionGrid'
 import { buildMakeupComposite } from '../../lib/makeup/composite'
 import { loadCollection, saveCollection, type CollectionState } from '../../lib/makeup/collectionStore'
 import { startPackCheckout } from '../../lib/makeup/packCheckout'
-import { dataUrlToFile, saveAllImages, saveOneImage, mailImages, toJpegDataUrl } from '../../lib/makeup/collectionSave'
+import { dataUrlToFile, saveAllImages, saveFailText, saveOneImage, mailImages, toJpegDataUrl } from '../../lib/makeup/collectionSave'
 import LongPressSaveViewer from './LongPressSaveViewer'
 import { GalleryShareList } from '../gallery/GalleryShare'
 import { screenBg, surfaceStyle, btnPrimary, btnPrimaryStyle, btnGhost, btnGhostStyle, eyebrow } from './theme'
@@ -266,6 +266,8 @@ export default function MakeupCollection({ isEn, photo, resume, onBack, onRetake
     if (!files || !grid || !state) return
     const method = await saveAllImages(files, [grid, ...(singles ?? [])], isEn ? 'My 9 looks' : '나의 9룩')
     if (method === 'cancel') return
+    setMsg(method === 'failed' ? saveFailText(isEn) : null)
+    if (method === 'failed') return
     if (method === 'viewer') { setViewer(true); gtagEvent('collection_save', { method: 'longpress' }); return }
     gtagEvent('collection_save', { method })
   }
@@ -343,7 +345,7 @@ export default function MakeupCollection({ isEn, photo, resume, onBack, onRetake
           <p className={`${eyebrow} mt-8 mb-3 text-white/55`}>{isEn ? 'Each look' : '낱장'}</p>
           <div className="grid grid-cols-3 gap-2">
             {MAKEUP_STYLES.map((s, i) => (
-              <button key={s.id} type="button" onClick={() => files && saveOneImage(files[i + 1])}
+              <button key={s.id} type="button" onClick={() => { if (files) void saveOneImage(files[i + 1]).then((ok) => setMsg(ok ? null : saveFailText(isEn))) }}
                 className="relative aspect-[3/4] overflow-hidden rounded-lg bg-white/5" aria-label={(isEn ? 'Save ' : '저장 ') + (isEn ? s.subEn : s.nameKo)}>
                 <img src={state!.items[s.id]!.image} alt="" className="absolute inset-0 w-full h-full object-cover object-[50%_30%]" />
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-1.5 pb-1.5 pt-5 text-[10px] font-bold leading-tight">

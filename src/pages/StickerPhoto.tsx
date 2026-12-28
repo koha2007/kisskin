@@ -16,6 +16,7 @@ import { trackEvent } from '../lib/analytics'
 import { isNativeApp, pickImage } from '../lib/nativePicker'
 import { BOOTH_BGS, ORIG, bgSrc } from '../lib/photo-booth/backgrounds'
 import { cutout, loadSegmenter, type Cut } from '../lib/photo-booth/cutout'
+import { saveFailText } from '../lib/makeup/collectionSave'
 import { fileToPhoto, pickPhotos, saveImages, shareImage } from '../lib/photo-booth/image'
 import { getBooth, putBooth, takeBooth } from '../lib/photo-booth/store'
 import { PHRASES, VEC, VEC_IDS } from '../lib/photo-booth/stickers'
@@ -214,8 +215,8 @@ export default function StickerPhoto() {
     const how = await saveImages([result], NAME, t('스티커 사진', 'Photo strip'))
     trackEvent('booth_save', { via: how })
     if (how === 'viewer') setViewer([result])
-    else if (how !== 'cancel') setMsg('saved')
-    if (how !== 'cancel') await offerSignup()
+    else if (how !== 'cancel') setMsg(how === 'failed' ? 'saveFail' : 'saved')
+    if (how !== 'cancel' && how !== 'failed') await offerSignup()
   }
   const share = async () => {
     if (!result) return
@@ -235,7 +236,7 @@ export default function StickerPhoto() {
     trackEvent('booth_next', { to: 'signup' })
     if (face) {
       const cur = await getBooth<{ art?: string }>('caricature')
-      if (!cur?.art) await putBooth('caricature', { style: 'toon', level: 'fun', ...cur, photo: face, job: undefined, emoJob: undefined })
+      if (!cur?.art) await putBooth('caricature', { style: 'toon', level: 'fun', ...cur, photo: face })
     }
     window.location.assign('/auth?next=' + encodeURIComponent(`${prefix}/caricature/`))
   }
@@ -251,7 +252,7 @@ export default function StickerPhoto() {
     model: t('배경 지우는 도구를 불러오지 못했어요. 지금은 찍은 배경 그대로 쓸 수 있어요.', 'The background tool didn’t load. You can keep the original background for now.'),
     noone: t('사람을 찾지 못한 사진은 찍은 배경 그대로 두었어요.', 'We couldn’t find a person in one photo, so it keeps its own background.'),
     draw: t('그림을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', 'A picture didn’t load. Check your connection.'),
-    saved: t('저장했어요.', 'Saved.'),
+    saved: t('저장했어요.', 'Saved.'), saveFail: saveFailText(isEn),
     emo: t('표정 스티커를 넣어 뒀어요. 사진을 찍고 꾸미기의 "내 표정"에서 붙이세요.', 'Your stickers are ready. Take photos, then find them under “My faces” when you decorate.'),
   }
   const note = msg && (

@@ -37,7 +37,7 @@ export default function CellMakeup() {
   const [msg, setMsg] = useState<string | null>(null)
   const top = useRef<HTMLDivElement>(null)
   const put = (p: Partial<Saved>) => { ref.current = { ...ref.current, ...p }; setS(ref.current); return putBooth('cells', ref.current) }
-  const change = (p: Partial<Saved>) => { setErr(null); setMsg(null); void put({ ...p, job: undefined }) }
+  const change = (p: Partial<Saved>) => { setErr(null); setMsg(null); void put(p) } // job 은 결과를 못 받았을 때만 남는다 → 바꿔도 유지(두 번 차감 X)
 
   useEffect(() => {
     void trackCheckoutReturn()
@@ -89,7 +89,7 @@ export default function CellMakeup() {
     trackEvent('studio_start', { kind: 'cells', n: s.mode })
     const r = await callStudio({ kind: 'cells', jobId: job, images: (me ? [s.photos[0]] : s.photos.slice(0, n)) as string[], looks, single: me })
     setBusy(false)
-    if (r.ok) { await put({ image: r.images[0], made: looks, job: undefined }); trackEvent('studio_done', { kind: 'cells', n: s.mode }); top.current?.scrollIntoView({ block: 'start' }) } else setErr(r.err)
+    if (r.ok) { await put({ image: r.images[0], made: looks, job: undefined }); trackEvent('studio_done', { kind: 'cells', n: s.mode }); top.current?.scrollIntoView({ block: 'start' }) } else { setErr(r.err); if (r.over) await put({ job: undefined }) }
   }
 
   return (

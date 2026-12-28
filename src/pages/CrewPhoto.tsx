@@ -31,8 +31,8 @@ export default function CrewPhoto() {
   const [msg, setMsg] = useState<string | null>(null)
   const top = useRef<HTMLDivElement>(null)
   const put = (p: Partial<Saved>) => { ref.current = { ...ref.current, ...p }; setS(ref.current); return putBooth('crew', ref.current) }
-  // 고른 것이 바뀌면 새 작업이다(옛 작업 번호로 만들면 무료 재시도가 되어 버린다)
-  const change = (p: Partial<Saved>) => { setErr(null); setMsg(null); void put({ ...p, job: undefined }) }
+  // 작업 번호(job)는 결과를 못 받았을 때만 남아 있다 → 사진·분위기를 바꿔도 그대로 써서 두 번 차감하지 않는다
+  const change = (p: Partial<Saved>) => { setErr(null); setMsg(null); void put(p) }
 
   useEffect(() => {
     void trackCheckoutReturn()
@@ -60,7 +60,7 @@ export default function CrewPhoto() {
     trackEvent('studio_start', { kind: 'crew', n, mood: s.mood, bg: s.bg })
     const r = await callStudio({ kind: 'crew', jobId: job, images: s.photos, mood: s.mood, bg: s.bg })
     setBusy(false)
-    if (r.ok) { await put({ image: r.images[0], job: undefined }); trackEvent('studio_done', { kind: 'crew', n }); top.current?.scrollIntoView({ block: 'start' }) } else setErr(r.err)
+    if (r.ok) { await put({ image: r.images[0], job: undefined }); trackEvent('studio_done', { kind: 'crew', n }); top.current?.scrollIntoView({ block: 'start' }) } else { setErr(r.err); if (r.over) await put({ job: undefined }) }
   }
 
   return (

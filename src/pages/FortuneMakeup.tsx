@@ -30,7 +30,7 @@ import { loadLucky, saveLucky, type LuckyState } from '../lib/fortune/luckyStore
 import { LUCKY_PRICE } from '../lib/fortune/pricing'
 import { buildMakeupComposite } from '../lib/makeup/composite'
 import { buildCollectionGrid } from '../lib/makeup/collectionGrid'
-import { dataUrlToFile, saveAllImages, saveOneImage, mailImages } from '../lib/makeup/collectionSave'
+import { dataUrlToFile, saveAllImages, saveFailText, saveOneImage, mailImages } from '../lib/makeup/collectionSave'
 import ResultSaveEmail from '../components/makeup/ResultSaveEmail'
 import LongPressSaveViewer from '../components/makeup/LongPressSaveViewer'
 import FiveLooksBox, { FIVE_COUNT, LookModeTabs, type LookMode } from '../components/makeup/FiveLooksBox'
@@ -564,6 +564,8 @@ function NineBox({ isEn, base, photo, lacking, order, loggedIn, free, resume, on
     if (!files || !board || !singles) return
     const method = await saveAllImages(files, [board, ...singles], isEn ? 'My 9 lucky looks' : '나의 럭키 메이크업 9')
     if (method === 'cancel') return
+    setMsg(method === 'failed' ? saveFailText(isEn) : null)
+    if (method === 'failed') return
     if (method === 'viewer') setViewer(true)
     trackEvent('lucky9_save', { method: method === 'viewer' ? 'longpress' : method })
   }
@@ -605,7 +607,7 @@ function NineBox({ isEn, base, photo, lacking, order, loggedIn, free, resume, on
           )
           // 다 만들면 낱장을 눌러 한 장씩 저장(9룩 컬렉션과 같다)
           return files ? (
-            <button key={id} type="button" onClick={() => { saveOneImage(files[k + 1]); trackEvent('lucky9_save', { method: 'one', look: id }) }}
+            <button key={id} type="button" onClick={() => { void saveOneImage(files[k + 1]).then((ok) => setMsg(ok ? null : saveFailText(isEn))); trackEvent('lucky9_save', { method: 'one', look: id }) }}
               aria-label={(isEn ? 'Save ' : '저장 ') + (isEn ? l.nameEn : l.fortuneKo)} className="relative block overflow-hidden bg-cream">{tile}</button>
           ) : <figure key={id} className="relative overflow-hidden bg-cream">{tile}</figure>
         })}

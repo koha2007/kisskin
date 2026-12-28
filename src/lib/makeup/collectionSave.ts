@@ -21,14 +21,17 @@ const ua = () => (typeof navigator === 'undefined' ? '' : navigator.userAgent)
 const isInApp = () => /KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\/|musical_ly|BytedanceWebview|TikTok|Snapchat/i.test(ua())
 const isIOS = () => /iPhone|iPad|iPod/.test(ua()) || (/Macintosh/.test(ua()) && typeof document !== 'undefined' && 'ontouchend' in document)
 
-/** 'viewer' = 호출한 화면이 "꾹 눌러 저장" 보기를 열어야 한다 / 'cancel' = 공유 창을 닫음 */
-export type SaveAllMethod = 'native' | 'viewer' | 'share' | 'download' | 'cancel'
+/** 'viewer' = 호출한 화면이 "꾹 눌러 저장" 보기를 열어야 한다 / 'cancel' = 공유 창을 닫음 / 'failed' = 앱이 갤러리에 못 넣음(권한 거부 등) → saveFailText 를 보여 준다 */
+export type SaveAllMethod = 'native' | 'viewer' | 'share' | 'download' | 'cancel' | 'failed'
+
+export const saveFailText = (isEn: boolean) => (isEn ? 'Couldn’t save. Allow photo access for the app in your phone settings, then try again.' : '저장하지 못했어요. 폰 설정에서 앱의 사진 권한을 허용한 뒤 다시 눌러 주세요.')
 
 /** files 와 dataUrls 는 같은 순서(앱은 data URL 로 갤러리 저장) */
 export async function saveAllImages(files: File[], dataUrls: string[], title: string): Promise<SaveAllMethod> {
   const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean }
   if (isNativeApp()) {
-    for (const u of dataUrls) await nativeSaveImage(u)
+    // 한 장이라도 실패하면 멈춘다(권한 거부면 나머지도 다 실패한다)
+    for (const u of dataUrls) if (!(await nativeSaveImage(u))) return 'failed'
     return 'native'
   }
   if (isInApp()) return 'viewer'
@@ -52,17 +55,21 @@ export async function saveAllImages(files: File[], dataUrls: string[], title: st
   return 'download'
 }
 
-export function saveOneImage(file: File) {
+/** 낱장 저장. 앱이 갤러리에 못 넣었으면 false */
+export async function saveOneImage(file: File): Promise<boolean> {
   if (isNativeApp()) {
-    const r = new FileReader()
-    r.onload = () => { void nativeSaveImage(String(r.result)) }
-    r.readAsDataURL(file)
-    return
+    const url = await new Promise<string>((res) => {
+      const r = new FileReader()
+      r.onload = () => res(String(r.result)); r.onerror = () => res('')
+      r.readAsDataURL(file)
+    })
+    return !!url && nativeSaveImage(url)
   }
   const a = document.createElement('a')
   a.href = URL.createObjectURL(file)
   a.download = file.name
   document.body.appendChild(a); a.click(); a.remove()
+  return true
 }
 
 /** 결과 PNG(장당 수 MB) → JPEG. 메일은 JPEG 만 받고, 기기 보관도 가벼워진다 */

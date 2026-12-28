@@ -18,7 +18,7 @@ import { matchLooks, nextRound, OCCASIONS, readFinder, ROUNDS, saveFinder, SEASO
 import { resultCardUrl } from '../lib/makeup/composite'
 import { LOOK_HERO } from '../lib/makeup/lookImages'
 import { keepLocale, lookLabel } from '../lib/makeup/lookLink'
-import { dataUrlToFile, saveOneImage } from '../lib/makeup/collectionSave'
+import { dataUrlToFile, saveFailText, saveOneImage } from '../lib/makeup/collectionSave'
 import { loadFive, saveFive } from '../lib/makeup/fiveStore'
 import { startPackCheckout } from '../lib/makeup/packCheckout'
 import { savePendingSelfieFromSrc } from '../lib/makeup/pendingSelfie'
@@ -175,7 +175,8 @@ export default function MakeupFinder() {
     if (!result) return
     trackEvent('finder_save', { look: looks[0] })
     try {
-      saveOneImage(dataUrlToFile(await resultCardUrl({ kind: 'finder', afterSrc: LOOK_HERO[looks[0]].after, styleName: lookLabel(looks[0], isEn), styleDesc: `${title}. ${isEn ? SHAPE_TIP[result.shape].en : SHAPE_TIP[result.shape].ko}`, maxLines: 4, isEn, aiLabel: t('AI 모델', 'AI-generated model') }), 'kissinskin-my-makeup.jpg'))
+      const ok = await saveOneImage(dataUrlToFile(await resultCardUrl({ kind: 'finder', afterSrc: LOOK_HERO[looks[0]].after, styleName: lookLabel(looks[0], isEn), styleDesc: `${title}. ${isEn ? SHAPE_TIP[result.shape].en : SHAPE_TIP[result.shape].ko}`, maxLines: 4, isEn, aiLabel: t('AI 모델', 'AI-generated model') }), 'kissinskin-my-makeup.jpg'))
+      if (!ok) setToast(saveFailText(isEn))
     } catch { setToast(t('저장하지 못했어요. 다시 눌러 주세요.', 'Couldn’t save. Please try again.')) }
   }
   const share = async () => {
