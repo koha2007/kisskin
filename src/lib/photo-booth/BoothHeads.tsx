@@ -43,13 +43,27 @@ export function CellMakeupHead({ isEn }: { isEn: boolean }) {
 export function CaricatureHead({ isEn }: { isEn: boolean }) {
   return isEn ? (
     <Base path="/caricature/" isEn image="/caricature/og.jpg" schemaName="AI Caricature"
-      title="AI Caricature Maker + 16 Chat Stickers of Your Face | kissinskin"
-      desc="Turn a selfie into a caricature in oil, cartoon or ink, from cute to extreme. Then make 16 chat stickers from your own photo, from good morning to good night. New members get 2 free credits."
-      keywords="ai caricature, caricature maker, photo to caricature, cartoon yourself, make stickers of my face, ai stickers" />
+      title="AI Caricature Maker — Turn a Selfie Into Oil, Cartoon or Ink | kissinskin"
+      desc="Turn a selfie into a caricature in oil, cartoon or ink, from cute to extreme. Compare samples first, then draw your own in about 20 seconds. New members get 2 free credits."
+      keywords="ai caricature, caricature maker, photo to caricature, cartoon yourself, selfie to cartoon" />
   ) : (
     <Base path="/caricature/" isEn={false} image="/caricature/og.jpg" schemaName="AI 캐리커처"
-      title="AI 캐리커처 만들기 — 내 사진으로 이모티콘 16개까지 | 키스인스킨"
-      desc="셀카 한 장이 유화, 만화, 선화 캐리커처로. 귀엽게, 재밌게, 확 과장 중에 골라요. 내 사진으로 굿모닝, ㅋㅋㅋ, 넵, 잘 자까지 채팅 이모티콘 16개도 만들어요. 가입하면 크레딧 2개 무료."
-      keywords="캐리커처, AI 캐리커처, 캐리커처 만들기, 사진 캐리커처, 내 얼굴 이모티콘, 이모티콘 만들기, 키스인스킨" />
+      title="AI 캐리커처 만들기 — 셀카 한 장으로 유화·만화·선화 | 키스인스킨"
+      desc="셀카 한 장이 유화, 만화, 선화 캐리커처로. 귀엽게, 재밌게, 확 과장 중에 골라요. 샘플로 먼저 비교하고 약 20초면 완성돼요. 가입하면 크레딧 2개 무료."
+      keywords="캐리커처, AI 캐리커처, 캐리커처 만들기, 사진 캐리커처, 내 얼굴 캐리커처, 키스인스킨" />
+  )
+}
+// 이모티콘 전용(2026-12-28) — "이모티콘 만들기"·"내 얼굴 이모티콘"·"움직이는 이모티콘 만들기" / "make stickers of my face"·"animated sticker maker"
+export function FaceStickersHead({ isEn }: { isEn: boolean }) {
+  return isEn ? (
+    <Base path="/face-stickers/" isEn image="/caricature/og-stickers.jpg" schemaName="Face Sticker Maker"
+      title="Make Stickers of Your Face — 16 AI Chat Stickers & GIFs | kissinskin"
+      desc="Turn one selfie into 16 chat stickers of your own face, from LOL to good night. Real-photo or cartoon style. Save as moving GIFs, clear PNGs or JPGs. New members get 2 free credits, enough for a full set."
+      keywords="make stickers of my face, ai sticker maker, photo to sticker, animated sticker maker, face stickers, selfie to gif sticker" />
+  ) : (
+    <Base path="/face-stickers/" isEn={false} image="/caricature/og-stickers.jpg" schemaName="내 얼굴 이모티콘 만들기"
+      title="내 사진으로 이모티콘 만들기 — 움직이는 GIF까지 16개 | 키스인스킨"
+      desc="셀카 한 장으로 굿모닝, ㅋㅋㅋ, 넵, 퇴근, 잘 자까지 내 얼굴 이모티콘 16개를 만들어요. 사진 그대로도 만화로도, 움직이는 GIF와 배경 없는 PNG로 저장. 가입 무료 크레딧 2개로 한 세트를 만들 수 있어요."
+      keywords="이모티콘 만들기, 내 얼굴 이모티콘, 사진으로 이모티콘 만들기, 움직이는 이모티콘 만들기, AI 이모티콘, 얼굴 이모티콘, 키스인스킨" />
   )
 }

@@ -74,13 +74,9 @@ export async function sliceEmotions(sheet: string, size = 512): Promise<string[]
   return out
 }
 
-/** 저장용 — 글씨(선택)와 작은 "AI" 표시를 얹는다. bg 가 없으면 투명 PNG, 있으면 그 색을 깐 JPG */
-export async function finishEmotion(png: string, caption: string | null, isEn: boolean, bg?: string): Promise<string> {
-  const img = await loadImg(png), S = img.naturalWidth
-  const c = document.createElement('canvas'); c.width = S; c.height = S
-  const g = c.getContext('2d')!
-  if (bg) { g.fillStyle = bg; g.fillRect(0, 0, S, S) }
-  g.drawImage(img, 0, 0)
+/** 글씨(선택)와 작은 "AI" 표시 */
+export function drawCaption(g: CanvasRenderingContext2D, caption: string | null, isEn: boolean) {
+  const S = g.canvas.width
   const font = '"Pretendard Variable", Pretendard, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'
   g.textAlign = 'center'; g.textBaseline = 'middle'
   if (caption) {
@@ -101,5 +97,15 @@ export async function finishEmotion(png: string, caption: string | null, isEn: b
   const w = g.measureText(label).width + f
   g.fillStyle = 'rgba(24,20,26,0.66)'; g.beginPath(); g.roundRect(S - w - 4, 4, w, f * 1.6, f * 0.8); g.fill()
   g.fillStyle = '#ffffff'; g.fillText(label, S - w / 2 - 4, 4 + f * 0.84)
+}
+
+/** 저장용 — bg 가 없으면 투명 PNG, 있으면 그 색을 깐 JPG */
+export async function finishEmotion(png: string, caption: string | null, isEn: boolean, bg?: string): Promise<string> {
+  const img = await loadImg(png), S = img.naturalWidth
+  const c = document.createElement('canvas'); c.width = S; c.height = S
+  const g = c.getContext('2d')!
+  if (bg) { g.fillStyle = bg; g.fillRect(0, 0, S, S) }
+  g.drawImage(img, 0, 0)
+  drawCaption(g, caption, isEn)
   return bg ? c.toDataURL('image/jpeg', 0.93) : c.toDataURL('image/png')
 }

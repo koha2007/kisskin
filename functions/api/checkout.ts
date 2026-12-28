@@ -12,7 +12,7 @@ const PACK_BACKS = new Set(['/makeup/', '/en/makeup/', ...LUCKY_BACKS,
   // 2026-11-30 색으로 찾기 AI 완성본(크레딧 1개)
   '/color-finder/', '/en/color-finder/',
   // 2026-12-26 AI 사진 놀이(캐리커처·칸마다 메이크업·모이기)
-  '/caricature/', '/en/caricature/', '/sticker-photo/friends/', '/en/sticker-photo/friends/', '/sticker-photo/makeup/', '/en/sticker-photo/makeup/'])
+  '/caricature/', '/en/caricature/', '/face-stickers/', '/en/face-stickers/', '/sticker-photo/friends/', '/en/sticker-photo/friends/', '/sticker-photo/makeup/', '/en/sticker-photo/makeup/'])
 
 const REPORT_BACKS = new Set(['/makeup-finder/', '/en/makeup-finder/'])
 const IDEAL_BACK = /^\/(en\/)?tools\/(ideal-type\/(golden-retriever|black-cat|fox|bunny|teddy-bear|deer|wolf|dino|photo)|job-card)\/$/ // 12/4 직업 카드 추가

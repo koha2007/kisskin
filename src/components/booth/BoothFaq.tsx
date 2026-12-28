@@ -1,5 +1,5 @@
 // 네 화면 공통 "자주 묻는 것" — 항상 DOM 에 있다(<details>). 검색엔진도 읽는다.
-type Page = 'booth' | 'crew' | 'cells' | 'caricature'
+type Page = 'booth' | 'crew' | 'cells' | 'caricature' | 'stickers'
 type QA = [string, string]
 const KO: Record<Page, QA[]> = {
   booth: [
@@ -21,10 +21,17 @@ const KO: Record<Page, QA[]> = {
     ['친구 사진을 써도 되나요?', '만 18세 이상이고 허락한 친구만 넣어 주세요. 사진은 만든 뒤 바로 버리고 저장하지 않아요.'],
   ],
   caricature: [
-    ['무료로 해 볼 수 있어요?', '가입하면 크레딧 2개를 무료로 드려요. 이모티콘 16개 한 세트(크레딧 2) 또는 캐리커처 2장(1장에 크레딧 1)을 만들 수 있어요. 가입 전에는 모델 샘플로 비교해 보세요.'],
-    ['이모티콘 16개는 어떻게 써요?', '그림 16장으로 저장돼요. 배경 없는 PNG와 배경 있는 JPG 중에 고를 수 있어요. 채팅방에 사진처럼 보내거나, 스티커 사진의 "내 표정"에서 붙일 수 있어요. 카카오톡 이모티콘 목록에 등록되지는 않아요.'],
+    ['무료로 해 볼 수 있어요?', '가입하면 크레딧 2개를 무료로 드려요. 캐리커처 2장(1장에 크레딧 1)을 만들 수 있어요. 가입 전에는 모델 샘플로 비교해 보세요.'],
     ['내 사진은 저장되나요?', '그림을 그리는 데만 쓰고 바로 버려요. 완성한 그림은 사용하는 기기에만 남아요.'],
     ['얼마나 과장돼요?', '귀엽게, 재밌게, 확 과장 중에서 골라요. 어느 쪽이든 놀리는 그림이 아니라 닮고 기분 좋은 그림이 되게 그려요.'],
+  ],
+  stickers: [
+    ['카카오톡에서 쓸 수 있어요?', '저장한 그림을 채팅방에 사진처럼 보내면 돼요. 카카오톡 이모티콘 목록에 등록되는 것은 아니에요.'],
+    ['움직이는 이모티콘은 어떻게 만들어요?', '16개를 만든 뒤 "움직이는 GIF"를 고르면 표정마다 다른 움직임이 들어가요. 크레딧이 더 들지 않아요. 키스인스킨 앱에서는 아직 멈춘 그림으로만 저장돼요.'],
+    ['GIF를 보냈는데 멈춰 있어요', '채팅 앱이나 폰 설정에 따라 그림을 눌러야 움직이기도 해요. 배경이 검게 보이면 "배경 있음"으로 저장해 보세요.'],
+    ['무료로 만들 수 있어요?', '한 세트 16개에 크레딧 2개가 들어요. 가입하면 무료 크레딧 2개를 드려서 한 세트를 만들 수 있어요.'],
+    ['이모티콘으로 팔 수 있나요?', '메신저마다 AI로 만든 그림을 제한하기도 하니 등록 전에 그곳의 기준을 확인해 주세요. 친구, 가족과의 채팅에 쓰기 좋게 만든 기능이에요.'],
+    ['내 사진은 저장되나요?', '그림을 그리는 데만 쓰고 바로 버려요. 완성한 이모티콘은 사용하는 기기에만 남아요.'],
   ],
 }
 const EN: Record<Page, QA[]> = {
@@ -47,10 +54,17 @@ const EN: Record<Page, QA[]> = {
     ['Can I use my friends’ photos?', 'Only friends who are 18 or older and said yes. Photos are discarded right after the picture is made.'],
   ],
   caricature: [
-    ['Can I try it for free?', 'New members get 2 free credits, enough for one set of 16 stickers (2 credits) or two caricatures (1 credit each). Before that, compare the model samples.'],
-    ['How do I use the 16 stickers?', 'They save as 16 pictures, as PNG with no background or JPG with one. Send them in chats, or add them to a photo strip under “My faces”.'],
+    ['Can I try it for free?', 'New members get 2 free credits, enough for two caricatures (1 credit each). Before that, compare the model samples.'],
     ['Do you keep my photo?', 'It’s used only to draw your picture, then discarded. Finished pictures stay on your device.'],
     ['How exaggerated does it get?', 'Pick cute, funny or extreme. All three aim for a likeness that makes you smile, never a mean one.'],
+  ],
+  stickers: [
+    ['Can I use them in WhatsApp, iMessage or KakaoTalk?', 'Yes. Save them and send them like photos or GIFs. They aren’t added to an app’s own sticker store.'],
+    ['How do I make moving stickers?', 'Make your 16, then pick “Moving GIF”. Each mood gets its own motion at no extra cost. The kissinskin app saves still pictures only for now.'],
+    ['Why isn’t my GIF moving?', 'Some chat apps play a GIF only after a tap. If the background looks black, save it with a background instead.'],
+    ['Is it free?', 'A set of 16 takes 2 credits. New members get 2 free credits, enough for one set.'],
+    ['Can I sell them as a sticker pack?', 'Some stores limit AI-made art, so check their rules first. These are made for chats with friends and family.'],
+    ['Do you keep my photo?', 'It’s used only to draw your stickers, then discarded. Finished stickers stay on your device.'],
   ],
 }
 

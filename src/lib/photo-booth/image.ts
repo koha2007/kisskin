@@ -35,16 +35,18 @@ export function pickPhotos(max: number): Promise<File[]> {
   })
 }
 
+const extOf = (url: string) => (url.startsWith('data:image/png') ? 'png' : url.startsWith('data:image/gif') ? 'gif' : 'jpg')
+
 /** 여러 장 저장. 'viewer' 면 호출한 화면이 "꾹 눌러 저장" 보기를 연다(인앱 브라우저) */
 export function saveImages(urls: string[], name: string, title: string) {
-  const ext = urls[0].startsWith('data:image/png') ? 'png' : 'jpg'
+  const ext = extOf(urls[0])
   return saveAllImages(urls.map((u, i) => dataUrlToFile(u, `${name}${urls.length > 1 ? `-${i + 1}` : ''}.${ext}`)), urls, title)
 }
 
 /** 공유 창. 지원하지 않는 브라우저면 false → 저장으로 대신한다 */
 export async function shareImage(url: string, name: string, title: string): Promise<boolean> {
   if (isNativeApp()) return nativeShareImage(url)
-  const file = dataUrlToFile(url, `${name}.${url.startsWith('data:image/png') ? 'png' : 'jpg'}`)
+  const file = dataUrlToFile(url, `${name}.${extOf(url)}`)
   const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean }
   if (typeof nav.share !== 'function' || !nav.canShare?.({ files: [file] })) return false
   try { await nav.share({ files: [file], title }); return true } catch (e) { return (e as Error).name === 'AbortError' }

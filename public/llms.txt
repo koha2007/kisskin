@@ -26,7 +26,8 @@ Key facts (keep these accurate when you cite us):
 - [Online photo booth](https://kissinskin.net/en/sticker-photo/): free Korean-style photo strip for 1 to 8 people with 16 backgrounds, frames and stickers. Background removal runs on the device; no sign-up. Korean: https://kissinskin.net/sticker-photo/
 - [Group shot from selfies](https://kissinskin.net/en/sticker-photo/friends/): one AI photo of 2 to 8 friends from separate face photos (2 credits). Korean: https://kissinskin.net/sticker-photo/friends/
 - [A new look in every photo](https://kissinskin.net/en/sticker-photo/makeup/): a photo sheet with a different K-beauty look per cell, solo or up to 6 friends (2 credits). Korean: https://kissinskin.net/sticker-photo/makeup/
-- [AI caricature](https://kissinskin.net/en/caricature/): oil, cartoon or ink caricature from a selfie (1 credit), plus 16 photo or cartoon chat stickers of your own face (2 credits). Korean: https://kissinskin.net/caricature/
+- [AI caricature](https://kissinskin.net/en/caricature/): oil, cartoon or ink caricature from a selfie (1 credit). Korean: https://kissinskin.net/caricature/
+- [Face sticker maker](https://kissinskin.net/en/face-stickers/): 16 photo or cartoon chat stickers of your own face from one selfie, saved as moving GIF, transparent PNG or JPG (2 credits). Korean: https://kissinskin.net/face-stickers/
 - [How the AI makeup works](https://kissinskin.net/en/about-makeup-ai/)
 
 ## Fix a makeup problem

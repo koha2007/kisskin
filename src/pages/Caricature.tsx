@@ -1,10 +1,10 @@
-// 캐리커처 + 표정 이모티콘 16개 — /caricature/ · /en/caricature/ (2026-12-26)
-// 캐리커처 크레딧 1 · 이모티콘 16개 크레딧 2. 무료 맛보기 대신 이상형 모델 샘플을 원본과 나란히 보여 준다(운영자 12/26). 가입하면 무료 크레딧 2개.
+// 캐리커처 — /caricature/ · /en/caricature/ (2026-12-26). 이모티콘 16개는 12/28 전용 페이지(FaceStickers)로 옮겼다. 셀카·저장 칸(IndexedDB 'caricature')은 같이 쓴다.
+// 크레딧 1. 무료 맛보기 대신 이상형 모델 샘플을 원본과 나란히 보여 준다(운영자 12/26). 가입하면 무료 크레딧 2개.
 // 셀카·그림은 이 기기(IndexedDB)에만 둔다. 서버는 저장하지 않는다.
 // GA4: caricature_start{kind,style,level} · caricature_done{…} · caricature_save{kind,n}
 import { useEffect, useRef, useState } from 'react'
 import { BoothFaq } from '../components/booth/BoothFaq'
-import { Consent, SaveViewer, Seg, StudioNotice } from '../components/booth/StudioNotice'
+import { Consent, SaveViewer, StudioNotice } from '../components/booth/StudioNotice'
 import { ToolsFooter, ToolsNav } from '../components/ToolsLayout'
 import { Button } from '../components/ui'
 import { useI18n } from '../i18n/I18nContext'
@@ -15,9 +15,8 @@ import { trackEvent } from '../lib/analytics'
 import { pickImage } from '../lib/nativePicker'
 import { callStudio, cameBack, newStudioJob, type StudioErr } from '../lib/photo-booth/api'
 import { fileToPhoto, saveImages, shareImage } from '../lib/photo-booth/image'
-import { finishEmotion, sliceEmotions } from '../lib/photo-booth/slice'
 import { getBooth, putBooth } from '../lib/photo-booth/store'
-import { CARI_LEVELS, CARI_STYLES, EMOTIONS, EMO_STYLES, STUDIO_COST, type CariLevel, type CariStyle, type EmoStyle } from '../lib/photo-booth/studio'
+import { CARI_LEVELS, CARI_STYLES, type CariLevel, type CariStyle, type EmoStyle } from '../lib/photo-booth/studio'
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
 import { supabase } from '../lib/supabase'
 
@@ -26,9 +25,6 @@ type Who = 'deer' | 'golden' | 'dino' | 'wolf'
 // AI 이상형 테스트의 실사 모델(전부 AI 생성). 이모티콘 샘플은 앞의 세 명
 const WHO: Who[] = ['deer', 'golden', 'dino', 'wolf']
 const FACE = (w: Who) => `/caricature/ex/${w}-face.webp`
-const EMO_BG = '#d9c6fb' // JPG 바탕 = 미리보기 바탕
-const CHECKER = { backgroundColor: '#ffffff', backgroundImage: 'conic-gradient(#ece6f3 25%, transparent 0 50%, #ece6f3 0 75%, transparent 0)', backgroundSize: '28px 28px' }
-const emoEx = (w: Who, s: EmoStyle, i: number) => `/caricature/ex/emo/${w}-${s}-${i}.webp`
 const ex = (w: Who, s: string, l: string) => `/caricature/ex/${w}-${s}-${l}.webp`
 
 function PickCard({ img, label, active, onPick }: { img: string; label: string; active: boolean; onPick: () => void }) {
@@ -53,25 +49,19 @@ export default function Caricature() {
   const isEn = locale === 'en'
   const t = (ko: string, en: string) => (isEn ? en : ko)
   const path = isEn ? '/en/caricature/' : '/caricature/'
+  const stickers = isEn ? '/en/face-stickers/' : '/face-stickers/'
 
   const [who, setWho] = useState<Who>('deer')
   const [st, setSt] = useState<Saved>({ style: 'toon', level: 'fun' })
-  const [emoWho, setEmoWho] = useState<Who>('golden')
   const [out, setOut] = useState(false) // 로그아웃 상태(가입 안내용, 첫 렌더엔 모름)
   const [stamped, setView] = useState<string | null>(null) // AI 표시를 박은 내 그림
   const [card, setCard] = useState<string | null>(null)
   const view = st.art ? stamped : null
   const [consent, setConsent] = useState(false)
-  const [busy, setBusy] = useState<'art' | 'emo' | null>(null)
-  const [err, setErr] = useState<{ at: 'art' | 'emo'; e: StudioErr } | null>(null)
+  const [busy, setBusy] = useState<'art' | null>(null)
+  const [err, setErr] = useState<StudioErr | null>(null)
   const [msg, setMsg] = useState<string | null>(null)
-  const [emo, setEmo] = useState<string[]>([])
-  const [on, setOn] = useState(0)
-  const [cap, setCap] = useState<'mark' | 'text'>('text')
-  const [file, setFile] = useState<'png' | 'jpg'>('png') // 저장 파일: 배경 없음 / 배경 있음
   const [viewer, setViewer] = useState<string[] | null>(null)
-  const [hasDraft, setHasDraft] = useState(false)
-  const emoRef = useRef<HTMLElement>(null)
   const artRef = useRef<HTMLDivElement>(null)
   const stRef = useRef(st)
 
@@ -86,10 +76,9 @@ export default function Caricature() {
       stRef.current = s; setSt(s)
       if (returned) setConsent(true) // 나가기 전에 이미 체크한 사람
     })
-    void getBooth<string[]>('emotion').then((e) => { if (e?.length) setEmo(e) })
-    void getBooth('draft').then((d) => setHasDraft(!!d))
-    if (window.location.hash === '#emotion') requestAnimationFrame(() => emoRef.current?.scrollIntoView({ block: 'start' }))
-  }, [])
+    // 예전 이모티콘 자리로 온 링크 → 전용 페이지
+    if (window.location.hash === '#emotion') window.location.replace(stickers + window.location.search)
+  }, [stickers])
 
   useEffect(() => {
     let off = false
@@ -129,32 +118,9 @@ export default function Caricature() {
       await put({ art: r.images[0], made: { style, level }, job: undefined })
       trackEvent('caricature_done', { kind: 'art', style, level })
       artRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })
-    } else { setErr({ at: 'art', e: r.err }); if (r.over) await put({ job: undefined }) }
+    } else { setErr(r.err); if (r.over) await put({ job: undefined }) }
   }
   const main = () => { if (!consent) { setMsg('consent'); return } if (st.photo) void draw(st.photo); else choose((p) => void draw(p)) }
-
-  const emoStyle: EmoStyle = st.emoStyle ?? 'photo'
-  const makeEmo = async (photo: string) => {
-    if (busy) return
-    const job = stRef.current.emoJob || newStudioJob('emotion')
-    setBusy('emo'); setErr(null); setMsg(null)
-    await put({ emoJob: job })
-    trackEvent('caricature_start', { kind: 'emotion', style: emoStyle })
-    const r = await callStudio({ kind: 'emotion', jobId: job, images: [photo], style: stRef.current.emoStyle ?? 'photo' })
-    if (r.ok) {
-      try {
-        const all: string[] = []
-        for (const sheet of r.images) all.push(...(await sliceEmotions(sheet)))
-        setEmo(all); setOn(0)
-        await putBooth('emotion', all)
-        await put({ emoJob: undefined })
-        trackEvent('caricature_done', { kind: 'emotion', style: emoStyle })
-        emoRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
-      } catch { setMsg('slice') } // 작업 번호를 남겨 두면 다시 눌러도 크레딧이 더 빠지지 않는다
-    } else { setErr({ at: 'emo', e: r.err }); if (r.over) await put({ emoJob: undefined }) }
-    setBusy(null)
-  }
-  const mainEmo = () => { if (!consent) { setMsg('consent2'); return } if (st.photo) void makeEmo(st.photo); else choose((p) => void makeEmo(p)) }
 
   const TITLE = t('캐리커처', 'Caricature')
   const saveArt = async (share: boolean) => {
@@ -165,20 +131,10 @@ export default function Caricature() {
     const how = await saveImages([out], 'kissinskin-caricature', TITLE)
     if (how === 'viewer') setViewer([out]); else if (how !== 'cancel') setMsg(how === 'failed' ? 'fail' : 'saved')
   }
-  const saveEmo = async (all: boolean) => {
-    const pick = all ? emo.map((_, i) => i) : [on]
-    const out = await Promise.all(pick.map((i) => finishEmotion(emo[i], cap === 'text' ? t(EMOTIONS[i].capKo, EMOTIONS[i].capEn) : null, isEn, file === 'jpg' ? EMO_BG : undefined)))
-    trackEvent('caricature_save', { kind: 'emotion', n: out.length, file })
-    const how = await saveImages(out, `kissinskin-sticker${all ? '' : `-${on + 1}`}`, t('표정 이모티콘', 'Stickers'))
-    if (how === 'viewer') setViewer(out); else if (how !== 'cancel') setMsg(how === 'failed' ? 'fail2' : 'saved2')
-  }
-
   const MSG: Record<string, string> = {
     consent: t('아래 확인 칸을 먼저 눌러 주세요.', 'Please tick the box below first.'),
-    consent2: t('아래 확인 칸을 먼저 눌러 주세요.', 'Please tick the box below first.'),
     file: t('이 사진은 열 수 없어요. JPG나 PNG 사진으로 넣어 주세요.', 'That photo couldn’t be opened. Try JPG or PNG.'),
-    slice: t('스티커를 나누지 못했어요. 다시 누르면 크레딧 없이 새로 그려요.', 'We couldn’t separate the stickers. Tap again to redraw at no extra cost.'),
-    saved: t('저장했어요.', 'Saved.'), saved2: t('저장했어요.', 'Saved.'), fail: saveFailText(isEn), fail2: saveFailText(isEn),
+    saved: t('저장했어요.', 'Saved.'), fail: saveFailText(isEn),
   }
   const note = (keys: string[]) => msg && keys.includes(msg) && <p role="status" className="mt-3 rounded-xl bg-accent-soft px-4 py-3 text-[14px] text-ink break-keep">{MSG[msg]}</p>
   const consentBox = <Consent checked={consent} onChange={(v) => { setConsent(v); setMsg(null) }}>{t('만 18세 이상이고, 본인이거나 허락받은 사람의 사진이에요', 'This is me, or someone who said yes, and they’re 18 or older')}</Consent>
@@ -187,9 +143,6 @@ export default function Caricature() {
   const drawLabel = busy === 'art' ? t('그리는 중… 약 20초', 'Drawing… about 20 sec') : !st.photo ? t('셀카 올리고 그리기', 'Upload a selfie') : st.art ? t('이 그림체로 새로 그리기', 'Draw in this style') : t('그리기', 'Draw it')
   const pill = <span className="rounded-full bg-white px-2.5 py-1 text-[13px] font-bold text-ink">{t('크레딧 1', '1 credit')}</span>
   const bonus = <p className={`mt-2 text-center text-[14px] font-semibold text-accent-ink ${out ? '' : 'hidden'}`}>{t('가입하면 크레딧 2개를 무료로 드려요', 'Sign up and get 2 free credits')}</p>
-  const demoEmo = (i: number) => emoEx(emoWho, emoStyle, i)
-  const bigEmo = emo.length ? emo[on] : demoEmo(on)
-  const e = EMOTIONS[on]
 
   return (
     <div className="palette-brand min-h-screen bg-white font-display text-ink">
@@ -229,49 +182,20 @@ export default function Caricature() {
               {note(['consent', 'file'])}
               <Button size="lg" variant={view ? 'secondary' : 'primary'} className="mt-4 w-full" disabled={!!busy} onClick={main}>{drawLabel}{pill}</Button>
               {bonus}
-              <StudioNotice err={err?.at === 'art' ? err.e : null} isEn={isEn} cost={1} path={path} onLeave={() => put({})} />
+              <StudioNotice err={err} isEn={isEn} cost={1} path={path} onLeave={() => put({})} />
               <p className="mt-3 text-[13px] leading-relaxed text-muted break-keep">{t('사진은 그림을 그리는 데만 쓰고 바로 버려요. 만들기에 실패하면 크레딧은 돌려드려요.', 'Your photo is used only to draw this, then discarded. If it fails, your credit comes back.')}</p>
             </div>
           </div>
         </section>
 
-        {/* ── 표정 이모티콘 16개 ── */}
-        <section ref={emoRef} id="emotion" className="scroll-mt-16 bg-[#ece2fd]">
-          <div className="rd-container max-w-[1080px] py-10 md:py-16">
-            <h2 className="rd-h2">{emo.length ? t('내 이모티콘 16개', 'My 16 stickers') : t('내 사진으로 이모티콘 16개', '16 stickers from your photo')}</h2>
-            <p className="mt-2 text-[15px] text-[#554c57] md:text-lg break-keep">{t('굿모닝부터 잘 자까지, 채팅에서 자주 쓰는 말로 골랐어요. 배경 없는 PNG, 배경 있는 JPG 중에 골라 저장해요.', 'From good morning to good night: everyday replies for your chats. Save them with or without a background.')}</p>
-            <div className="mt-5 grid gap-6 md:grid-cols-2 [&>*]:min-w-0 md:gap-12">
-              <div className="relative flex aspect-square max-h-[460px] w-full items-center justify-center rounded-card" style={emo.length && file === 'png' ? CHECKER : { backgroundColor: EMO_BG }}>
-                <img key={bigEmo} src={bigEmo} alt={t(e.capKo, e.capEn)} className={`h-[88%] w-[88%] object-contain ${busy === 'emo' ? 'opacity-30' : ''}`} />
-                <span className={`absolute bottom-4 -rotate-3 rounded-full border-2 border-ink bg-white px-5 py-1.5 text-[24px] font-extrabold ${cap === 'text' ? '' : 'hidden'}`}>{t(e.capKo, e.capEn)}</span>
-                <span className="absolute right-3 top-3 rounded-full bg-ink/85 px-3 py-1 text-[12px] font-semibold text-white">{emo.length ? t('AI 생성', 'AI-generated') : t('예시 · AI 모델', 'Example · AI model')}</span>
-                <p role="status" className={`absolute inset-x-0 top-1/2 text-center ${busy === 'emo' ? '' : 'hidden'}`}><span className="rounded-full bg-ink px-5 py-3 text-[15px] font-bold text-white">{t('16개 만드는 중… 약 40초', 'Making 16… about 40 sec')}</span></p>
-              </div>
-              <div>
-                <div className="mb-3"><Seg label={t('이모티콘 그림체', 'Sticker style')} cols={2} value={emoStyle} onPick={(v) => void put({ emoStyle: v })} items={EMO_STYLES.map((x) => ({ id: x.id, label: t(x.ko, x.en) }))} /></div>
-                <div className={emo.length ? 'hidden' : 'mb-3'}><Faces list={WHO.slice(0, 3)} value={emoWho} onPick={setEmoWho} isEn={isEn} /></div>
-                <div className="grid grid-cols-4 gap-2">
-                  {EMOTIONS.map((x, i) => <button key={x.capEn} type="button" aria-pressed={on === i} aria-label={t(x.capKo, x.capEn)} onClick={() => setOn(i)} className={`aspect-square rounded-2xl bg-white p-1.5 ${on === i ? 'ring-[3px] ring-ink' : ''}`}><img src={emo[i] ?? demoEmo(i)} alt="" loading="lazy" className="h-full w-full object-contain" /></button>)}
-                </div>
-                <div className="mt-3"><Seg label={t('글씨', 'Caption')} cols={2} value={cap} onPick={setCap} items={[{ id: 'mark', label: t('느낌표만', 'Marks only') }, { id: 'text', label: t('글씨도 넣기', 'Add words') }]} /></div>
-                <div className={emo.length ? 'mt-3' : 'hidden'}>
-                  <div className="mb-5"><Seg label={t('저장 파일', 'File type')} cols={2} value={file} onPick={(v) => { setFile(v); setMsg(null) }} items={[{ id: 'png', label: t('배경 없음 · PNG', 'Clear · PNG') }, { id: 'jpg', label: t('배경 있음 · JPG', 'Background · JPG') }]} /></div>
-                  <div className="flex gap-2">
-                    <Button size="lg" className="flex-1 !px-4" onClick={() => void saveEmo(true)}>{t('16개 모두 저장', 'Save all 16')}</Button>
-                    <Button size="lg" variant="secondary" className="flex-1 !px-4" onClick={() => void saveEmo(false)}>{t('이것만 저장', 'Save this one')}</Button>
-                  </div>
-                  {note(['saved2', 'fail2'])}
-                  <a href={`${isEn ? '/en' : ''}/sticker-photo/?emo=1`} className="mt-2 flex min-h-12 items-center justify-center rounded-full bg-white font-bold text-accent-ink">{hasDraft ? t('내 스티커 사진에 붙이기', 'Add to my photo strip') : t('스티커 사진 찍고 붙이기', 'Use them on a photo strip')}</a>
-                </div>
-                <div className={emo.length ? 'mt-6 border-t border-[#cbb8ec] pt-5' : 'mt-5'}>
-                  {consentBox}
-                  {note(['consent2', 'slice'])}
-                  <Button size="lg" variant={emo.length ? 'secondary' : 'primary'} className="mt-4 w-full" disabled={!!busy} onClick={mainEmo}>{busy === 'emo' ? t('그리는 중…', 'Drawing…') : emo.length ? t('새로 16개 만들기', 'Make a new set') : st.photo ? t('이모티콘 16개 만들기', 'Make my 16 stickers') : t('셀카 올리고 16개 만들기', 'Upload a selfie, make 16')}<span className="rounded-full bg-white px-2.5 py-1 text-[13px] font-bold text-ink">{t(`크레딧 ${STUDIO_COST.emotion}`, `${STUDIO_COST.emotion} credits`)}</span></Button>
-                  {bonus}
-                  <StudioNotice err={err?.at === 'emo' ? err.e : null} isEn={isEn} cost={STUDIO_COST.emotion} path={path} onLeave={() => put({})} />
-                </div>
-              </div>
-            </div>
+        {/* 이모티콘은 전용 페이지로(2026-12-28) — 같은 셀카가 그대로 이어진다 */}
+        <section className="bg-[#ece2fd]">
+          <div className="rd-container max-w-[1080px] py-10 md:py-14">
+            <a href={stickers} onClick={() => trackEvent('caricature_next', { to: 'emotion' })} className="flex items-center gap-4 rounded-card bg-white p-4 md:gap-6 md:p-6">
+              <img src="/caricature/ex/emo/golden-toon-1.webp" alt="" width={112} height={112} loading="lazy" className="h-24 w-24 shrink-0 object-contain md:h-28 md:w-28" />
+              <span className="min-w-0 flex-1"><strong className="block text-[19px] font-extrabold leading-tight md:text-2xl break-keep">{t('내 얼굴로 움직이는 이모티콘', 'Moving stickers of your face')}</strong><span className="mt-1.5 block text-[15px] text-muted break-keep">{t('셀카 한 장으로 16개를 한 번에', '16 at once from one selfie')}</span></span>
+              <span className="material-symbols-outlined shrink-0" aria-hidden="true">chevron_right</span>
+            </a>
           </div>
         </section>
         <BoothFaq isEn={isEn} page="caricature" />

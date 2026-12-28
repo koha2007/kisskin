@@ -271,6 +271,7 @@ const PATH_SOURCES = [
   { test: (p) => p === '/sticker-photo/',     files: ['pages/sticker-photo/+Page.tsx', 'src/pages/StickerPhoto.tsx', 'src/lib/photo-booth', 'src/components/booth'] },
   { test: (p) => p === '/sticker-photo/friends/', files: ['pages/sticker-photo/friends', 'src/pages/CrewPhoto.tsx'] },
   { test: (p) => p === '/sticker-photo/makeup/', files: ['pages/sticker-photo/makeup', 'src/pages/CellMakeup.tsx'] },
+  { test: (p) => p === '/face-stickers/',     files: ['pages/face-stickers', 'src/pages/FaceStickers.tsx', 'src/lib/photo-booth/motion.ts'] },
   { test: (p) => p === '/caricature/',        files: ['pages/caricature', 'src/pages/Caricature.tsx', 'public/caricature'] },
   { test: (p) => p === '/makeup-finder/',     files: ['pages/makeup-finder', 'src/pages/MakeupFinder.tsx', 'src/lib/finder', 'src/components/finder'] },
   { test: (p) => /^\/concerns\/([a-z-]+\/)?$/.test(p), files: ['pages/concerns', 'src/pages/Concerns.tsx', 'src/lib/concerns'] },

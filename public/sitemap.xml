@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/analysis/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/analysis/" />
@@ -251,7 +251,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/color-finder/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/color-finder/" />
@@ -260,7 +260,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/en/color-finder/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/color-finder/" />
@@ -269,7 +269,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/lucky-makeup/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/lucky-makeup/" />
@@ -278,7 +278,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/en/lucky-makeup/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/lucky-makeup/" />
@@ -467,7 +467,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/tools/beauty-dna/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/beauty-dna/" />
@@ -476,7 +476,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/en/tools/beauty-dna/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/beauty-dna/" />
@@ -552,20 +552,20 @@
   <!-- Ideal Type Test -->
   <url>
     <loc>https://kissinskin.net/tools/ideal-type/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
-  <url><loc>https://kissinskin.net/tools/job-card/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://kissinskin.net/tools/ideal-type/photo/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://kissinskin.net/tools/ideal-type/golden-retriever/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://kissinskin.net/tools/ideal-type/black-cat/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://kissinskin.net/tools/ideal-type/fox/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://kissinskin.net/tools/ideal-type/bunny/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://kissinskin.net/tools/ideal-type/teddy-bear/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://kissinskin.net/tools/ideal-type/deer/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://kissinskin.net/tools/ideal-type/wolf/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://kissinskin.net/tools/ideal-type/dino/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kissinskin.net/tools/job-card/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kissinskin.net/tools/ideal-type/photo/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kissinskin.net/tools/ideal-type/golden-retriever/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kissinskin.net/tools/ideal-type/black-cat/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kissinskin.net/tools/ideal-type/fox/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kissinskin.net/tools/ideal-type/bunny/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kissinskin.net/tools/ideal-type/teddy-bear/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kissinskin.net/tools/ideal-type/deer/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kissinskin.net/tools/ideal-type/wolf/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kissinskin.net/tools/ideal-type/dino/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
 
   <!-- Long-form Guide -->
   <url>
@@ -578,7 +578,7 @@
   <!-- Legal -->
   <url>
     <loc>https://kissinskin.net/terms/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -658,7 +658,7 @@
   </url>
   <url>
     <loc>https://kissinskin.net/en/terms/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.25</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/terms/" />
@@ -769,17 +769,17 @@
   <url><loc>https://kissinskin.net/en/tools/perfume-type/gourmand/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/perfume-type/gourmand/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/perfume-type/gourmand/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/perfume-type/gourmand/" /></url>
 
   <!-- EN Ideal Type Test -->
-  <url><loc>https://kissinskin.net/en/tools/ideal-type/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/" /></url>
-  <url><loc>https://kissinskin.net/en/tools/job-card/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/job-card/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/job-card/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/job-card/" /></url>
-  <url><loc>https://kissinskin.net/en/tools/ideal-type/photo/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/photo/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/photo/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/photo/" /></url>
-  <url><loc>https://kissinskin.net/en/tools/ideal-type/golden-retriever/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/golden-retriever/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/golden-retriever/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/golden-retriever/" /></url>
-  <url><loc>https://kissinskin.net/en/tools/ideal-type/black-cat/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/black-cat/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/black-cat/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/black-cat/" /></url>
-  <url><loc>https://kissinskin.net/en/tools/ideal-type/fox/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/fox/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/fox/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/fox/" /></url>
-  <url><loc>https://kissinskin.net/en/tools/ideal-type/bunny/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/bunny/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/bunny/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/bunny/" /></url>
-  <url><loc>https://kissinskin.net/en/tools/ideal-type/teddy-bear/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/teddy-bear/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/teddy-bear/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/teddy-bear/" /></url>
-  <url><loc>https://kissinskin.net/en/tools/ideal-type/deer/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/deer/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/deer/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/deer/" /></url>
-  <url><loc>https://kissinskin.net/en/tools/ideal-type/wolf/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/wolf/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/wolf/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/wolf/" /></url>
-  <url><loc>https://kissinskin.net/en/tools/ideal-type/dino/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/dino/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/dino/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/dino/" /></url>
+  <url><loc>https://kissinskin.net/en/tools/ideal-type/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/" /></url>
+  <url><loc>https://kissinskin.net/en/tools/job-card/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/job-card/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/job-card/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/job-card/" /></url>
+  <url><loc>https://kissinskin.net/en/tools/ideal-type/photo/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/photo/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/photo/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/photo/" /></url>
+  <url><loc>https://kissinskin.net/en/tools/ideal-type/golden-retriever/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/golden-retriever/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/golden-retriever/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/golden-retriever/" /></url>
+  <url><loc>https://kissinskin.net/en/tools/ideal-type/black-cat/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/black-cat/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/black-cat/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/black-cat/" /></url>
+  <url><loc>https://kissinskin.net/en/tools/ideal-type/fox/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/fox/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/fox/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/fox/" /></url>
+  <url><loc>https://kissinskin.net/en/tools/ideal-type/bunny/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/bunny/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/bunny/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/bunny/" /></url>
+  <url><loc>https://kissinskin.net/en/tools/ideal-type/teddy-bear/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/teddy-bear/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/teddy-bear/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/teddy-bear/" /></url>
+  <url><loc>https://kissinskin.net/en/tools/ideal-type/deer/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/deer/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/deer/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/deer/" /></url>
+  <url><loc>https://kissinskin.net/en/tools/ideal-type/wolf/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/wolf/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/wolf/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/wolf/" /></url>
+  <url><loc>https://kissinskin.net/en/tools/ideal-type/dino/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/tools/ideal-type/dino/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/tools/ideal-type/dino/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/tools/ideal-type/dino/" /></url>
 
   <!-- EN Tools Hub -->
   <url>
@@ -882,8 +882,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/makeup/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/makeup/" />
   </url>
-  <url><loc>https://kissinskin.net/makeup-finder/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/makeup-finder/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/makeup-finder/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/makeup-finder/" /></url>
-  <url><loc>https://kissinskin.net/en/makeup-finder/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/makeup-finder/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/makeup-finder/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/makeup-finder/" /></url>
+  <url><loc>https://kissinskin.net/makeup-finder/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/makeup-finder/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/makeup-finder/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/makeup-finder/" /></url>
+  <url><loc>https://kissinskin.net/en/makeup-finder/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/makeup-finder/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/makeup-finder/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/makeup-finder/" /></url>
   <url><loc>https://kissinskin.net/concerns/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/concerns/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/concerns/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/concerns/" /></url>
   <url><loc>https://kissinskin.net/en/concerns/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/concerns/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/concerns/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/concerns/" /></url>
   <url><loc>https://kissinskin.net/concerns/lipstick-wont-last/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/concerns/lipstick-wont-last/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/concerns/lipstick-wont-last/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/concerns/lipstick-wont-last/" /></url>
@@ -906,14 +906,16 @@
   <url><loc>https://kissinskin.net/en/looks/smoky-berry/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/looks/smoky-berry/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/looks/smoky-berry/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/looks/smoky-berry/" /></url>
   <url><loc>https://kissinskin.net/looks/festival-glitter/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/looks/festival-glitter/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/looks/festival-glitter/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/looks/festival-glitter/" /></url>
   <url><loc>https://kissinskin.net/en/looks/festival-glitter/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/looks/festival-glitter/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/looks/festival-glitter/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/looks/festival-glitter/" /></url>
-  <url><loc>https://kissinskin.net/sticker-photo/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/sticker-photo/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/sticker-photo/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/sticker-photo/" /></url>
-  <url><loc>https://kissinskin.net/en/sticker-photo/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/sticker-photo/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/sticker-photo/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/sticker-photo/" /></url>
-  <url><loc>https://kissinskin.net/sticker-photo/friends/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/sticker-photo/friends/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/sticker-photo/friends/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/sticker-photo/friends/" /></url>
-  <url><loc>https://kissinskin.net/en/sticker-photo/friends/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/sticker-photo/friends/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/sticker-photo/friends/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/sticker-photo/friends/" /></url>
-  <url><loc>https://kissinskin.net/sticker-photo/makeup/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/sticker-photo/makeup/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/sticker-photo/makeup/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/sticker-photo/makeup/" /></url>
-  <url><loc>https://kissinskin.net/en/sticker-photo/makeup/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/sticker-photo/makeup/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/sticker-photo/makeup/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/sticker-photo/makeup/" /></url>
-  <url><loc>https://kissinskin.net/caricature/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/caricature/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/caricature/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/caricature/" /></url>
-  <url><loc>https://kissinskin.net/en/caricature/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/caricature/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/caricature/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/caricature/" /></url>
+  <url><loc>https://kissinskin.net/sticker-photo/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/sticker-photo/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/sticker-photo/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/sticker-photo/" /></url>
+  <url><loc>https://kissinskin.net/en/sticker-photo/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/sticker-photo/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/sticker-photo/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/sticker-photo/" /></url>
+  <url><loc>https://kissinskin.net/sticker-photo/friends/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/sticker-photo/friends/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/sticker-photo/friends/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/sticker-photo/friends/" /></url>
+  <url><loc>https://kissinskin.net/en/sticker-photo/friends/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/sticker-photo/friends/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/sticker-photo/friends/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/sticker-photo/friends/" /></url>
+  <url><loc>https://kissinskin.net/sticker-photo/makeup/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/sticker-photo/makeup/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/sticker-photo/makeup/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/sticker-photo/makeup/" /></url>
+  <url><loc>https://kissinskin.net/en/sticker-photo/makeup/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/sticker-photo/makeup/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/sticker-photo/makeup/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/sticker-photo/makeup/" /></url>
+  <url><loc>https://kissinskin.net/face-stickers/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/face-stickers/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/face-stickers/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/face-stickers/" /></url>
+  <url><loc>https://kissinskin.net/caricature/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/caricature/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/caricature/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/caricature/" /></url>
+  <url><loc>https://kissinskin.net/en/face-stickers/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/face-stickers/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/face-stickers/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/face-stickers/" /></url>
+  <url><loc>https://kissinskin.net/en/caricature/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/caricature/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/caricature/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/caricature/" /></url>
   <url><loc>https://kissinskin.net/news/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://kissinskin.net/en/news/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="ko" href="https://kissinskin.net/news/" /><xhtml:link rel="alternate" hreflang="en" href="https://kissinskin.net/en/news/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://kissinskin.net/news/" /></url>
   <url><loc>https://kissinskin.net/products/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>

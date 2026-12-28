@@ -36,7 +36,7 @@ const RULES = [
   [/^src\/pages\/HairColor|^src\/lib\/hair\/|^pages\/(en\/)?hair-color\//, ['/hair-color/']],
   [/^src\/pages\/ColorFinder|^src\/lib\/color-finder\/|^pages\/(en\/)?color-finder\//, ['/color-finder/']],
   [/^src\/pages\/MakeupFinder|^src\/(lib|components)\/finder\/|^pages\/(en\/)?makeup-finder\//, ['/makeup-finder/']],
-  [/^src\/pages\/(StickerPhoto|CrewPhoto|CellMakeup|Caricature)|^src\/(lib\/photo-booth|components\/booth)\/|^pages\/(en\/)?(sticker-photo|caricature)\//, ['/sticker-photo/', '/sticker-photo/friends/', '/sticker-photo/makeup/', '/caricature/']],
+  [/^src\/pages\/(StickerPhoto|CrewPhoto|CellMakeup|Caricature|FaceStickers)|^src\/(lib\/photo-booth|components\/booth)\/|^pages\/(en\/)?(sticker-photo|caricature|face-stickers)\//, ['/sticker-photo/', '/sticker-photo/friends/', '/sticker-photo/makeup/', '/caricature/', '/face-stickers/']],
   [/^src\/pages\/Concerns|^src\/lib\/concerns\/|^pages\/(en\/)?concerns\//, ['/concerns/', '/concerns/lipstick-wont-last/', '/concerns/cushion-caking/', '/concerns/where-to-put-blush/']],
   [/^src\/pages\/FortuneMakeup|^pages\/(en\/)?lucky-makeup\/\+/, ['/lucky-makeup/']],
   [/^src\/lib\/fortune\/|^public\/fortune\/|^src\/pages\/LuckyLookHowTo|^pages\/(en\/)?lucky-makeup\/@id/, ['/lucky-makeup/', ...lucky]],
