@@ -3377,5 +3377,102 @@
     "chartPrompt": "front view of a woman with a clean Korean touch-up makeup look, smooth semi-matte skin around the cheeks and T-zone, clear eyes with subtle brown liner, and a soft velvet rosy lip tint in the center of the lips",
     "videoTitleKo": "수정 화장",
     "videoTitleEn": "Touch Up Makeup"
+  },
+  {
+    "slug": "colors-for-personal-color",
+    "publishedAt": "2026-12-29",
+    "introKo": "퍼스널 컬러를 알면 내 얼굴에 더 자연스럽게 어울리는 색을 고를 수 있어요. 립, 블러셔, 섀도는 계절별 유형에 따라 어울리는 컬러군이 달라요. 매장에서 직접 테스트하는 방법까지 함께 알아보세요.",
+    "introEn": "Knowing your personal color helps you choose shades that look most natural on you. Lip, blush, and shadow shades vary depending on your seasonal tone. Here is how to pick and test the right tones in-store.",
+    "minutes": 12,
+    "levelKo": "보통",
+    "levelEn": "Medium",
+    "steps": [
+      {
+        "area": "cheeks",
+        "titleKo": "계절별 블러셔 계열 고르기",
+        "titleEn": "Pick blush by season",
+        "bodyKo": "봄·가을 웜톤은 살구, 코랄, 피치 계열이 자연스러워요. 여름·겨울 쿨톤은 라벤더, 핑크, 로즈 계열이 더 맑아 보여요. 너무 탁하거나 칙칙한 색은 피하세요.",
+        "bodyEn": "For spring and autumn warm tones, apricot, coral, and peach blushes look natural. For summer and winter cool tones, lavender, pink, or rose shades look brighter and clearer. Avoid muddy or dull colors.",
+        "toolsKo": "파우더 블러셔 · 크림 블러셔",
+        "toolsEn": "Powder blush · cream blush",
+        "swatches": [
+          "#fbc6b0",
+          "#f7b6c3",
+          "#e3d0f7"
+        ],
+        "searchKeywords": "코랄 피치 핑크 블러셔",
+        "shopEn": "peach pink blush",
+        "shortKo": "블러셔는 맑은 색이 좋아요",
+        "shortEn": "Choose clear blush shades"
+      },
+      {
+        "area": "lips",
+        "crop": "lipLine",
+        "titleKo": "립 컬러 계열 고르기",
+        "titleEn": "Choose your lip color family",
+        "bodyKo": "봄·가을은 오렌지, 코랄, 브릭, 베이지가 잘 어울려요. 여름·겨울은 핑크, 플럼, 베리, 쿨 레드가 더 자연스러워요. 노란기가 많이 도는 립은 쿨톤에, 푸른기가 도는 립은 웜톤에 어울리지 않아요.",
+        "bodyEn": "For spring and autumn, orange, coral, brick, and beige lips suit you best. For summer and winter, pink, plum, berry, and cool reds look most natural. Strongly yellow-based lips do not suit cool tones, and blue-based lips do not suit warm tones.",
+        "toolsKo": "틴트 · 립스틱 · 립밤",
+        "toolsEn": "Tint · lipstick · lip balm",
+        "swatches": [
+          "#f26a4d",
+          "#e85d85",
+          "#a44d7e"
+        ],
+        "searchKeywords": "코랄 브릭 핑크 립스틱",
+        "shopEn": "coral pink lipstick",
+        "shortKo": "립은 계절별로 다르게",
+        "shortEn": "Lip color by season"
+      },
+      {
+        "area": "eyes",
+        "crop": "eyeLid",
+        "titleKo": "섀도우 색상 고르기",
+        "titleEn": "Pick eyeshadow colors",
+        "bodyKo": "웜톤은 살구, 브라운, 골드, 올리브 계열이 자연스러워요. 쿨톤은 로즈, 모브, 쿨 브라운, 그레이 계열이 깨끗해 보여요. 너무 진하거나 탁한 색은 초보자가 활용하기 어렵고 눈매가 답답해 보일 수 있어요.",
+        "bodyEn": "For warm tones, apricot, brown, gold, and olive shadows look natural. For cool tones, rose, mauve, cool brown, and grey shades look clean. Very dark or muddy shadows can be tricky for beginners and may make eyes look heavy.",
+        "toolsKo": "섀도 팔레트 · 단색 섀도",
+        "toolsEn": "Shadow palette · single shadow",
+        "swatches": [
+          "#e2b18c",
+          "#bfa6c9",
+          "#b6b7b8"
+        ],
+        "searchKeywords": "웜톤 쿨톤 아이섀도 팔레트",
+        "shopEn": "warm cool eyeshadow palette",
+        "shortKo": "섀도는 맑은 계열 추천",
+        "shortEn": "Go for clear shadow shades"
+      },
+      {
+        "area": "skin",
+        "titleKo": "매장에서 테스트하는 법",
+        "titleEn": "How to test in-store",
+        "bodyKo": "블러셔와 섀도는 손등보다 볼에, 립은 입술에 직접 발라보세요. 자연광 근처에서 거울을 보며 얼굴 전체와 어울리는지 확인하세요. 색을 비교할 때는 테스트 후 닦아내며 여러 색을 확인해 봅니다.",
+        "bodyEn": "Test blush and shadow on your cheeks rather than your hand, and try lip products directly on your lips. Check your face in natural light to see if the colors suit your overall look. Wipe off between tests as you compare different shades.",
+        "toolsKo": "테스터 브러시 · 거울 · 휴지",
+        "toolsEn": "Tester brush · mirror · tissue",
+        "swatches": [
+          "#f6d6c8",
+          "#f9e2e7"
+        ],
+        "searchKeywords": "테스터 브러시 거울 휴지",
+        "shopEn": "tester brush mirror",
+        "shortKo": "테스트는 얼굴에 직접",
+        "shortEn": "Test shades on your face"
+      }
+    ],
+    "tipsKo": [
+      "색이 너무 튀면 얼굴이 칙칙해 보일 수 있어요.",
+      "매장의 자연광 근처에서 색을 확인하는 것이 가장 정확해요."
+    ],
+    "tipsEn": [
+      "If a color is too bright or harsh, it can make your complexion look dull.",
+      "Checking shades near natural light in-store provides the most accurate view."
+    ],
+    "mistakeKo": "손등에만 테스트하면 실제 얼굴에 올렸을 때 색이 다르게 보일 수 있어요.",
+    "mistakeEn": "Testing shades only on your hand can make colors look different than they do on your face.",
+    "chartPrompt": "a face chart with blush stripes on each cheek (one warm coral, one cool pink), swatches of lipstick on each side of the lips (one coral, one berry), and two eyeshadow stripes on each eyelid (one warm apricot, one cool mauve), showing comparison of warm and cool makeup colors",
+    "videoTitleKo": "퍼스널컬러 색 고르기",
+    "videoTitleEn": "Pick Colors for Your Tone"
   }
 ]
