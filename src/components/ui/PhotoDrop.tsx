@@ -53,8 +53,10 @@ export function PhotoDrop({ onFiles, isEn, max = 1, disabled = false, label }: {
       if (!ok.length || live.current.disabled) return
       // 올리는 칸이 화면 밖이면 거기로 데려간다(안내 줄이 늘 그 칸 옆에 있다)
       const hint = [...document.querySelectorAll('[data-drop-hint]')].filter((h) => h.getClientRects().length).pop()
-      const y = hint?.getBoundingClientRect().top ?? 0
-      const box = y < 0 || y > window.innerHeight ? hint?.parentElement : null
+      const slot = stack.length === 1 ? document.getElementById('my-photo') : null // '내 사진' 칸이 있으면 늘 거기로
+      const goal = slot?.getClientRects().length ? slot : hint?.parentElement
+      const at = goal?.getBoundingClientRect()
+      const box = at && (at.top < 0 || at.bottom > window.innerHeight) ? goal : null
       live.current.onFiles(ok, target)
       box?.scrollIntoView({ block: 'center', behavior: 'smooth' })
     }

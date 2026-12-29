@@ -6,6 +6,7 @@
 //   · 5장은 항상 크레딧으로 만든다(무료권은 1장 탭에서 쓴다 — 9장 묶음과 같은 규칙).
 //   · 룩마다 jobId 를 고정한다. 실패·새로고침 후 다시 만들어도 이중 차감 없음(jobId 가 있으면 이미 차감된 것으로 센다).
 //   · 셀카·결과는 이 기기(IndexedDB)에만 둔다(fiveStore.ts).
+import { GenWait } from '../ui/GenWait'
 import { DropHint } from '../ui/PhotoDrop'
 import { newJobId } from '../../lib/makeup/jobId'
 import { useEffect, useRef, useState } from 'react'
@@ -300,7 +301,7 @@ export default function FiveLooksBox({ storeKey, isEn, base, photo, picked, look
       <div className="mt-4 space-y-2">
         {msg && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{msg}</p>}
         {running ? (
-          <p className="bg-white/10 py-4 text-center text-sm font-bold">{isEn ? `Making ${FIVE_COUNT - unfinished.length} / 5 done… keep this page open` : `${FIVE_COUNT - unfinished.length} / 5장 완성… 이 화면을 열어 두세요`}</p>
+          <GenWait kind="five" isEn={isEn} photo={selfie} tone="dark" done={FIVE_COUNT - unfinished.length} total={FIVE_COUNT} parallel={CONCURRENCY} />
         ) : waiting ? (
           <p className="bg-white/10 py-4 text-center text-sm font-bold">{isEn ? 'Payment done. Checking your looks…' : '결제 확인 중… 들어오면 바로 만들어요'}</p>
         ) : done ? (

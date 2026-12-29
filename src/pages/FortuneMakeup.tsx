@@ -15,13 +15,15 @@ import { useI18n } from '../i18n/I18nContext'
 import { ToolsNav, ToolsFooter } from '../components/ToolsLayout'
 import { pickImage } from '../lib/nativePicker'
 import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
+import { MyPhotoSlot } from '../components/ui/MyPhotoSlot'
+import { GenWait } from '../components/ui/GenWait'
 import { trackEvent } from '../lib/analytics'
 import type { Element } from '../lib/fortune/saju'
 import { FORTUNE_LOOKS, fortuneLookById, ELEMENT_ACCENT, type FortuneLookId, luckyLookImg, LUCKY_BEFORE_IMG } from '../lib/fortune/looks'
 import { loadLast } from '../lib/fortune/state'
 import { generateFortuneMakeup, keepPendingLook, takePendingLook, type GenError } from '../lib/fortune/generate'
 import { getFreeStatus, type FreeStatus, type PayChoice } from '../lib/freeStatus'
-import { savePendingSelfieFromSrc, takePendingSelfie, keepPendingSelfie, clearPendingSelfie } from '../lib/makeup/pendingSelfie'
+import { savePendingSelfieFromSrc, takePendingSelfie, keepPendingSelfie, carriedPhoto, forgetMyPhoto, rememberMyPhoto } from '../lib/makeup/pendingSelfie'
 import { supabase } from '../lib/supabase'
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
 import ChargeReceiptToast from '../components/credits/ChargeReceiptToast'
@@ -56,6 +58,7 @@ export default function FortuneMakeup() {
   const [note, setNote] = useState<string | null>(null)
   const [preview, setPreview] = useState<FortuneLookId>('wealth')
   const [photo, setPhoto] = useState<string | null>(null)
+  const [nineBusy, setNineBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const [gen, setGen] = useState<Gen>({ k: 'idle' })
   const [free, setFree] = useState<FreeStatus | null>(null)
@@ -102,6 +105,18 @@ export default function FortuneMakeup() {
       scrollToMake()
     }
   }, [fortuneHref])
+
+  // 만들던 9장이 기기에 있거나 9장 결제에서 돌아왔으면 그 사진, 아니면 같은 탭에서 이미 올린 사진을 맨 위 칸에 보여 준다
+  useEffect(() => {
+    let off = false
+    const back = new URLSearchParams(window.location.search).get('nine') === '1'
+    const ph = carriedPhoto()
+    void loadLucky().then((s) => {
+      const show = s && (back || Object.values(s.items).some(Boolean)) ? s.selfie : ph
+      if (!off && show) setPhoto((p) => p ?? show)
+    })
+    return () => { off = true }
+  }, [])
 
   // 로그인·무료권 상태 — 처음 한 번 + 생성할 때마다(남은 수 갱신)
   useEffect(() => {
@@ -175,7 +190,7 @@ export default function FortuneMakeup() {
     const small = ok ? takePendingSelfie() : null
     URL.revokeObjectURL(url)
     if (!small) { setErr(T.badFile); return }
-    keepPendingSelfie(small)
+    keepPendingSelfie(small); rememberMyPhoto(small)
     setPhoto(small); setErr(null); setGen({ k: 'idle' })
     trackEvent('fortune_photo', { mode })
   }
@@ -207,12 +222,13 @@ export default function FortuneMakeup() {
   const cur = fortuneLookById(look)
   const btn = 'flex w-full items-center justify-center gap-1.5 py-3.5 text-[15px] font-bold transition-colors disabled:opacity-60'
   const busy = gen.k === 'busy'
+  const photoLocked = busy || nineBusy || (mode === 'five' && fiveLocked)
   const none = !!free && freeLeft === 0 && credits === 0
   return (
     <div className="font-display bg-background-light min-h-screen text-navy">
       <ChargeReceiptToast st={charge} onClose={closeCharge} isEn={isEn} />
       <ToolsNav />
-      {mode !== 'nine' && <PhotoDrop isEn={isEn} disabled={gen.k === 'busy' || gen.k === 'done' || (mode === 'five' && fiveLocked)} onFiles={([f]) => void takePhoto(f, 'drop')} />}
+      <PhotoDrop isEn={isEn} disabled={photoLocked || gen.k === 'done'} onFiles={([f]) => void takePhoto(f, 'drop')} />
       <main className="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
         <section className="pt-10 md:pt-14">
           {/* 히어로 — 이름 = 럭키 메이크업(운영자 10/22 확정). 가격 한 줄을 첫 화면에 */}
@@ -220,6 +236,8 @@ export default function FortuneMakeup() {
             <div className="min-w-0">
               <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.08] break-keep">{T.title1}<br /><span className="text-primary">{T.title2}</span></h1>
               <p className="mt-4 max-w-lg text-base md:text-lg text-slate-600 leading-relaxed">{T.lead}</p>
+              <MyPhotoSlot className="mt-5" photo={photo} isEn={isEn} busy={photoLocked} onPick={(m) => void choosePhoto(m)} onClear={() => { setPhoto(null); forgetMyPhoto(); setGen({ k: 'idle' }) }}
+                next={{ label: isEn ? 'Now pick a luck' : '운 고르기', href: '#looks' }}>{err && <p role="alert" className="mt-3 rounded-xl bg-accent-soft px-3 py-2 text-[13px] font-bold">{err}</p>}</MyPhotoSlot>
             </div>
             <div className="min-w-0 md:justify-self-end md:w-full md:max-w-sm">
               <ul className="app-hide grid grid-cols-3 border border-slate-200 bg-white text-center divide-x divide-slate-200">
@@ -296,7 +314,7 @@ export default function FortuneMakeup() {
               </div>
             ) : null}
             <div className="mt-3 flex gap-4">
-              {gen.k !== 'done' && <img src={photo && busy ? photo : lookImg(look)} alt="" className={`h-36 w-24 shrink-0 object-cover object-[50%_22%] ${busy ? 'animate-pulse' : ''}`} />}
+              {gen.k !== 'done' && <img src={lookImg(look)} alt="" className={`h-36 w-24 shrink-0 object-cover object-[50%_22%]`} />}
               <div className="min-w-0">
                 <p className="text-xl font-extrabold leading-tight">{isEn ? `${cur.nameEn} makeup` : cur.nameKo}</p>
                 <p className="mt-1 text-[13px] leading-snug text-white/80">{isEn ? cur.hookEn : cur.hookKo}</p>
@@ -310,7 +328,7 @@ export default function FortuneMakeup() {
               {err && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{err}</p>}
               {gen.k === 'error' && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{gen.e === 'topup' ? topupMsg(isEn, T.genErr[gen.e]) : T.genErr[gen.e]}</p>}
               {busy ? (
-                <p className="bg-white/10 py-4 text-center text-sm font-bold">{T.generating}</p>
+                <GenWait kind="lucky" isEn={isEn} photo={photo} tone="dark" />
               ) : gen.k === 'error' && gen.e === 'topup' ? (
                 <><button type="button" disabled={paying} onClick={() => void buyFive()} className={`app-hide ${btn} bg-white text-navy hover:bg-cream`}>{T.topup}</button></>
               ) : gen.k === 'done' ? (
@@ -328,7 +346,7 @@ export default function FortuneMakeup() {
                     <div className="flex items-center gap-3 bg-white/10 p-2 text-xs">
                       <img src={photo} alt="" className="h-12 w-12 object-cover" />
                       <span className="min-w-0 flex-1 font-bold">{T.photoReady}</span>
-                      <button type="button" onClick={() => { setPhoto(null); clearPendingSelfie() }} className="font-bold underline underline-offset-4">{T.change}</button>
+                      <button type="button" onClick={() => { setPhoto(null); forgetMyPhoto() }} className="font-bold underline underline-offset-4">{T.change}</button>
                     </div>
                   ) : (
                     <><div className="grid grid-cols-2 gap-2">
@@ -373,7 +391,7 @@ export default function FortuneMakeup() {
             <FiveLooksBox storeKey="lucky" isEn={isEn} base={base} photo={photo} picked={picked} loggedIn={loggedIn} free={free}
               looks={FORTUNE_LOOKS.map((l) => ({ id: l.id, name: isEn ? l.nameEn : l.fortuneKo, desc: isEn ? l.hookEn : l.hookKo, img: lookImg(l.id), howHref: `${base}${l.id}/` }))}
               generate={async (id, selfie, jobId) => { const r = await generateFortuneMakeup({ photo: selfie, lookId: id as FortuneLookId, lacking, styleTag: 'lucky5', jobId, pay: 'credit' }); return r.ok ? { ok: true, image: r.image, balance: r.balance } : r }}
-              onPhoto={(m) => void choosePhoto(m)} onClearPhoto={() => { setPhoto(null); clearPendingSelfie() }}
+              onPhoto={(m) => void choosePhoto(m)} onClearPhoto={() => { setPhoto(null); forgetMyPhoto() }}
               onRestore={(ids, selfie, open) => { setPicked(ids as FortuneLookId[]); if (open) { setPhoto(selfie); setMode('five') } }}
               onLocked={setFiveLocked} onReset={() => setPicked([])} onFree={refreshFree} onLoggedOut={() => setLoggedIn(false)} />
           </div>
@@ -381,7 +399,7 @@ export default function FortuneMakeup() {
           {/* 3) 9장 전부 — $4.99 */}
           <div className={`mx-auto max-w-xl ${mode === 'nine' ? '' : 'hidden'}`}>
             <NineBox isEn={isEn} base={base} photo={photo} lacking={lacking} order={FORTUNE_LOOKS.map((l) => l.id)}
-              loggedIn={loggedIn} free={free} resume={nineResume} onPhoto={() => void choosePhoto('gallery')} onDropPhoto={(f) => void takePhoto(f, 'drop')}
+              loggedIn={loggedIn} free={free} resume={nineResume} onPhoto={() => void choosePhoto('gallery')} onBusy={setNineBusy}
               onLogin={() => { if (photo) keepPendingSelfie(photo); window.location.assign('/auth?next=' + encodeURIComponent(base + '?resume=1&mode=9')) }}
               onFree={() => getFreeStatus().then(setFree)} />
           </div>
@@ -457,10 +475,10 @@ function PriceTable({ isEn, onMode, onFifteen, paying }: { isEn: boolean; onMode
 // ── 9장 전부 — 셀카 한 장으로 9가지 운. 진행·셀카는 기기(IndexedDB)에만, 결제 복귀 후 이어 만든다 ──
 const NINE_PACK = { id: 'collection' as const, credits: LUCKY_PRICE.nine.credits, value: LUCKY_PRICE.nine.usd }
 
-function NineBox({ isEn, base, photo, lacking, order, loggedIn, free, resume, onPhoto, onDropPhoto, onLogin, onFree }: {
+function NineBox({ isEn, base, photo, lacking, order, loggedIn, free, resume, onPhoto, onBusy, onLogin, onFree }: {
   isEn: boolean; base: string; photo: string | null; lacking?: Element; order: FortuneLookId[]
   loggedIn: boolean | null; free: FreeStatus | null; resume: boolean
-  onPhoto: () => void; onDropPhoto: (f: File) => void; onLogin: () => void; onFree: () => void
+  onPhoto: () => void; onBusy: (b: boolean) => void; onLogin: () => void; onFree: () => void
 }) {
   const [st, setSt] = useState<LuckyState | null>(null)
   const [busy, setBusy] = useState<FortuneLookId | null>(null)
@@ -474,6 +492,7 @@ function NineBox({ isEn, base, photo, lacking, order, loggedIn, free, resume, on
   const [mail, setMail] = useState<'idle' | 'sending' | 'sent' | 'error' | 'limit'>('idle')
   const [mailTo, setMailTo] = useState('')
   const autoRef = useRef(false)
+  useEffect(() => { onBusy(!!busy) }, [busy, onBusy]) // 만드는 동안 맨 위 칸에서 사진을 바꾸지 못하게
   const credits = free?.balance ?? 0
 
   useEffect(() => { let off = false; loadLucky().then((v) => { if (!off) setSt(v) }); return () => { off = true } }, [])
@@ -615,7 +634,7 @@ function NineBox({ isEn, base, photo, lacking, order, loggedIn, free, resume, on
       </div>
       <div className="mt-4 space-y-2">
         {msg && <p className="bg-primary/10 px-3 py-2 text-[13px] font-bold text-primary-dark">{msg}</p>}
-        {busy ? <p className="py-3 text-center text-sm font-bold">{isEn ? `Making ${order.length - left.length + 1} / 9… (about 30s each — keep this page open)` : `${order.length - left.length + 1} / 9장 만드는 중… (장당 30초 안팎 · 이 화면을 열어 두세요)`}</p>
+        {busy ? <GenWait kind="nine" isEn={isEn} photo={selfie} done={order.length - left.length} total={order.length} />
           : done ? (
             <>
               {board && <img src={board} alt={isEn ? 'My 9 lucky looks in one image' : '나의 럭키 메이크업 9 모아보기'} className="w-full border border-slate-200" />}
@@ -635,7 +654,7 @@ function NineBox({ isEn, base, photo, lacking, order, loggedIn, free, resume, on
               <GalleryShareList isEn={isEn} source="lucky" items={order.map((id) => ({ id, name: isEn ? fortuneLookById(id).nameEn : fortuneLookById(id).fortuneKo, image: images[id]! }))} />
             </>
           )
-          : !selfie ? <><button type="button" onClick={onPhoto} className={`${btn} bg-navy text-white hover:bg-navy-mid`}>{isEn ? 'Add a selfie to make all 9' : '셀카 올리고 9장 만들기'}</button><DropHint isEn={isEn} className="text-slate-500" /><PhotoDrop isEn={isEn} onFiles={([f]) => onDropPhoto(f)} /></>
+          : !selfie ? <><button type="button" onClick={onPhoto} className={`${btn} bg-navy text-white hover:bg-navy-mid`}>{isEn ? 'Add a selfie to make all 9' : '셀카 올리고 9장 만들기'}</button><DropHint isEn={isEn} className="text-slate-500" /></>
           : loggedIn === false ? <button type="button" onClick={onLogin} className={`${btn} bg-navy text-white hover:bg-navy-mid`}>{isEn ? `Log in to make all 9 — $${LUCKY_PRICE.nine.usd}` : `로그인하고 9장 만들기 — $${LUCKY_PRICE.nine.usd}`}</button>
           : free && credits >= needed ? <button type="button" onClick={() => void make()} className={`${btn} bg-primary text-ink hover:brightness-95`}>{needed === 0
               ? (isEn ? `Finish the last ${left.length} — no extra charge` : `남은 ${left.length}장 이어서 만들기 (추가 차감 없음)`)

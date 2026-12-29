@@ -15,6 +15,8 @@ import AffiliateDisclosure from '../components/AffiliateDisclosure'
 import ResultSaveEmail from '../components/makeup/ResultSaveEmail'
 import { pickImage } from '../lib/nativePicker'
 import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
+import { MyPhotoSlot } from '../components/ui/MyPhotoSlot'
+import { GenWait } from '../components/ui/GenWait'
 import { trackEvent } from '../lib/analytics'
 import { supabase } from '../lib/supabase'
 import { getFreeStatus, type FreeStatus, type PayChoice } from '../lib/freeStatus'
@@ -22,7 +24,7 @@ import { MAKEUP_STYLES, styleById, type MakeupStyleId } from '../lib/makeup/styl
 import { LOOK_HERO, lookThumb } from '../lib/makeup/lookImages'
 import { lookProducts } from '../lib/makeup/lookProducts'
 import { generateMakeupLook, keepPendingStyle, takePendingStyle, type GenError } from '../lib/makeup/generateLook'
-import { savePendingSelfieFromSrc, takePendingSelfie, keepPendingSelfie, clearPendingSelfie } from '../lib/makeup/pendingSelfie'
+import { savePendingSelfieFromSrc, takePendingSelfie, keepPendingSelfie, carriedPhoto, forgetMyPhoto, rememberMyPhoto } from '../lib/makeup/pendingSelfie'
 import { startPackCheckout, type CheckoutPack } from '../lib/makeup/packCheckout'
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
 import ChargeReceiptToast from '../components/credits/ChargeReceiptToast'
@@ -119,6 +121,9 @@ export default function AiMakeupPage() {
     if (q.get('paid') === '1') { trackCheckoutReturn(); setPaidBack(true) }
   }, [])
 
+  // 같은 탭에서 이미 올린 사진이 있으면 이어 쓴다
+  useEffect(() => { const t = window.setTimeout(() => { const ph = carriedPhoto(); if (ph) setPhoto((p) => p ?? ph) }, 0); return () => window.clearTimeout(t) }, [])
+
   useEffect(() => {
     let off = false
     supabase.auth.getSession().then(({ data }) => {
@@ -170,7 +175,7 @@ export default function AiMakeupPage() {
     const small = ok ? takePendingSelfie() : null
     URL.revokeObjectURL(url)
     if (!small) { setErr(T.badFile); return }
-    keepPendingSelfie(small)
+    keepPendingSelfie(small); rememberMyPhoto(small)
     setPhoto(small); setErr(null); setGen({ k: 'idle' })
     trackEvent('makeup_photo', { mode })
   }
@@ -217,13 +222,15 @@ export default function AiMakeupPage() {
     <div className="font-display bg-background-light min-h-screen text-navy">
       <ChargeReceiptToast st={charge} onClose={closeCharge} isEn={isEn} />
       <ToolsNav />
-      {mode !== 'nine' && <PhotoDrop isEn={isEn} disabled={gen.k === 'busy' || gen.k === 'done' || (mode === 'five' && fiveLocked)} onFiles={([f]) => void takePhoto(f, 'drop')} />}
+      <PhotoDrop isEn={isEn} disabled={gen.k === 'busy' || gen.k === 'done' || (mode === 'five' && fiveLocked)} onFiles={([f]) => void takePhoto(f, 'drop')} />
       <main className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <section className="pt-10 md:pt-14">
           <div className="grid gap-8 md:grid-cols-2 md:items-end">
             <div className="min-w-0">
               <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight md:text-6xl break-keep">{T.title1}<br /><span className="text-primary-dark">{T.title2}</span></h1>
               <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-600 md:text-lg break-keep">{T.lead}</p>
+              <MyPhotoSlot className="mt-5" photo={photo} isEn={isEn} busy={busy || (mode === 'five' && fiveLocked)} onPick={(m) => void choosePhoto(m)} onClear={() => { setPhoto(null); forgetMyPhoto(); setGen({ k: 'idle' }) }}
+                next={{ label: isEn ? 'Now pick a look' : '룩 고르기', href: '#looks' }}>{err && <p role="alert" className="mt-3 rounded-xl bg-accent-soft px-3 py-2 text-[13px] font-bold">{err}</p>}</MyPhotoSlot>
             </div>
             <div className="min-w-0 md:w-full md:max-w-sm md:justify-self-end">
               <ul className="app-hide grid grid-cols-3 divide-x divide-slate-200 border border-slate-200 bg-white text-center">
@@ -280,7 +287,7 @@ export default function AiMakeupPage() {
               </div>
             )}
             <div className="mt-3 flex gap-4">
-              {gen.k !== 'done' && <img src={photo && busy ? photo : LOOK_HERO[look].after} alt="" className={`h-36 w-24 shrink-0 object-cover object-[50%_26%] ${busy ? 'animate-pulse' : ''}`} />}
+              {gen.k !== 'done' && <img src={LOOK_HERO[look].after} alt="" className={`h-36 w-24 shrink-0 object-cover object-[50%_26%]`} />}
               <div className="min-w-0">
                 <p className="text-xl font-extrabold leading-tight">{name}</p>
                 <p className="mt-1 text-[13px] leading-snug text-white/80 break-keep">{isEn ? cur.descEn : cur.descKo}</p>
@@ -291,7 +298,7 @@ export default function AiMakeupPage() {
               {err && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{err}</p>}
               {gen.k === 'error' && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{gen.e === 'topup' ? topupMsg(isEn, T.genErr[gen.e]) : T.genErr[gen.e]}</p>}
               {busy ? (
-                <p className="bg-white/10 py-4 text-center text-sm font-bold">{T.generating}</p>
+                <GenWait kind="makeup" isEn={isEn} photo={photo} tone="dark" />
               ) : gen.k === 'done' ? (
                 <>
                   <ResultSaveEmail image={gen.image} name={name} desc={isEn ? cur.descEn : cur.descKo} fileName={`kissinskin-makeup-${look}.jpg`} tag={`makeup:${look}`} isEn={isEn} gallery={{ source: 'makeup', lookId: look }} />
@@ -304,7 +311,7 @@ export default function AiMakeupPage() {
                     <div className="flex items-center gap-3 bg-white/10 p-2 text-xs">
                       <img src={photo} alt="" className="h-12 w-12 object-cover" />
                       <span className="min-w-0 flex-1 font-bold">{T.photoReady}</span>
-                      <button type="button" onClick={() => { setPhoto(null); clearPendingSelfie() }} className="font-bold underline underline-offset-4">{T.change}</button>
+                      <button type="button" onClick={() => { setPhoto(null); forgetMyPhoto() }} className="font-bold underline underline-offset-4">{T.change}</button>
                     </div>
                   ) : (
                     <><div className="grid grid-cols-2 gap-2">
@@ -351,7 +358,7 @@ export default function AiMakeupPage() {
             <FiveLooksBox storeKey="makeup" isEn={isEn} base={base} photo={photo} picked={picked} loggedIn={loggedIn} free={free}
               looks={MAKEUP_STYLES.map((s) => ({ id: s.id, name: isEn ? s.subEn : s.nameKo, desc: isEn ? s.descEn : s.descKo, img: LOOK_HERO[s.id].after, howHref: `${isEn ? '/en' : ''}/looks/${s.id}/` }))}
               generate={async (id, selfie, jobId) => { const r = await generateMakeupLook({ photo: selfie, styleId: id as MakeupStyleId, jobId, pay: 'credit' }); return r.ok ? { ok: true, image: r.image, balance: r.balance } : r }}
-              onPhoto={(m) => void choosePhoto(m)} onClearPhoto={() => { setPhoto(null); clearPendingSelfie() }}
+              onPhoto={(m) => void choosePhoto(m)} onClearPhoto={() => { setPhoto(null); forgetMyPhoto() }}
               onRestore={(ids, selfie, open) => { setPicked(ids as MakeupStyleId[]); if (open) { setPhoto(selfie); setMode('five') } }}
               onLocked={setFiveLocked} onReset={() => setPicked([])} onFree={refreshFree} onLoggedOut={() => setLoggedIn(false)} />
           </div>

@@ -72,3 +72,24 @@ export function takePendingSelfie(): string | null {
     return null
   }
 }
+
+// ── 내 사진 이어 쓰기(2026-12-29) — 한 번 올린 사진을 같은 탭의 다른 AI 화면에서도 바로 쓴다.
+// 위의 '맡겨둔 셀카'와 열쇠를 따로 둔다: /analysis/ 는 맡겨둔 셀카가 있으면 바로 생성으로 넘어가므로,
+// 다른 화면에서 올린 사진 때문에 누르지도 않은 생성이 시작되면 안 된다. 탭을 닫으면 사라진다.
+const MINE = 'kisskin_my_photo'
+export function rememberMyPhoto(dataUrl: string) {
+  try { sessionStorage.setItem(MINE, dataUrl) } catch { /* 못 맡겨도 이 화면에서는 쓸 수 있다 */ }
+}
+/** 사용자가 직접 뺐을 때 — 맡겨둔 것까지 모두 지운다 */
+export function forgetMyPhoto() {
+  try { sessionStorage.removeItem(MINE) } catch { /* 무시 */ }
+  clearPendingSelfie()
+}
+/** 이어 쓸 사진. 로그인·결제에서 돌아온 화면은 각자 되살리는 순서가 있으므로 끼어들지 않는다 */
+export function carriedPhoto(): string | null {
+  const q = new URLSearchParams(window.location.search)
+  if (['paid', 'resume', 'nine', 'side', 'jc'].some((k) => q.has(k))) return null
+  try { return sessionStorage.getItem(MINE) } catch { return null }
+}
+/** 제목 아래 '내 사진' 칸(MyPhotoSlot)으로 데려간다 */
+export const scrollToMyPhoto = () => document.getElementById('my-photo')?.scrollIntoView({ block: 'center', behavior: 'smooth' })

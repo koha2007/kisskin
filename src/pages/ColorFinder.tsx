@@ -14,10 +14,11 @@ import { isMerchantMonetized } from '../config/affiliate'
 import AiFinish from '../components/edit/AiFinish'
 import { pickImage } from '../lib/nativePicker'
 import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
+import { MyPhotoSlot } from '../components/ui/MyPhotoSlot'
 import { trackEvent } from '../lib/analytics'
 import { trackAffiliateClick } from '../lib/affiliate/track'
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
-import { savePendingSelfieFromSrc, takePendingSelfie, keepPendingSelfie, clearPendingSelfie } from '../lib/makeup/pendingSelfie'
+import { savePendingSelfieFromSrc, takePendingSelfie, keepPendingSelfie, carriedPhoto, forgetMyPhoto, rememberMyPhoto } from '../lib/makeup/pendingSelfie'
 import { initEngine, type Engine, type LM } from '../lib/makeup/looksEngine'
 import { tintLips, tintCheeks } from '../lib/color-finder/realTint'
 import { buildMask } from '../lib/makeup/maskBuilder'
@@ -209,6 +210,9 @@ export default function ColorFinder() {
     }
   }, 0); return () => window.clearTimeout(t) }, [])
 
+  // 같은 탭에서 이미 올린 사진이 있으면 이어 쓴다
+  useEffect(() => { const t = window.setTimeout(() => { const ph = carriedPhoto(); if (ph) setPhoto((p) => p ?? ph) }, 0); return () => window.clearTimeout(t) }, [])
+
   // 사진 + 얼굴 인식
   useEffect(() => {
     let off = false
@@ -250,7 +254,7 @@ export default function ColorFinder() {
       c.width = w; c.height = h
       const ctx = c.getContext('2d', { willReadFrequently: true })!; ctx.drawImage(img, 0, 0)
       if (!lm) { setStatus('noface'); return }
-      tintCheeks(ctx, lm, w, h, set.cheeks.hex, hero === 'cheeks' ? 0.42 : 0.3)
+      tintCheeks(ctx, lm, w, h, set.cheeks.hex, hero === 'cheeks' ? 0.44 : 0.32)
       tintLips(ctx, lm, w, h, set.lips.hex)
     })
     return () => { off = true }
@@ -281,7 +285,7 @@ export default function ColorFinder() {
     const small = ok ? takePendingSelfie() : null
     URL.revokeObjectURL(url)
     if (!small) { setErr(T.badFile); return }
-    keepPendingSelfie(small); setStatus('loading'); setPhoto(small); setErr(null); setAiLip(null)
+    keepPendingSelfie(small); rememberMyPhoto(small); setStatus('loading'); setPhoto(small); setErr(null); setAiLip(null)
     trackEvent('makeup_photo', { mode, store: 'color' })
   }
   const stash = useCallback(() => {
@@ -329,11 +333,12 @@ export default function ColorFinder() {
           <p className="hidden text-[11px] font-bold uppercase tracking-[0.18em] text-primary-dark md:block">{T.kicker}</p>
           <h1 className="text-[22px] md:mt-1 md:text-4xl font-extrabold leading-[1.15] tracking-tight break-keep">{T.title} <span className="text-primary-dark">{T.title2}</span></h1>
           <p className="mt-0.5 text-[13px] text-slate-600 break-keep md:mt-1 md:text-[14px]">{T.lead}</p>
+          <MyPhotoSlot slim className="mt-3 max-w-[640px]" photo={photo} isEn={isEn} onPick={(m) => void choosePhoto(m)} onClear={() => { setStatus('loading'); setPhoto(null); forgetMyPhoto(); setAiLip(null) }} clearLabel={isEn ? 'Use the sample' : '예시 모델로'}>{err && <p role="alert" className="mt-3 rounded-xl bg-accent-soft px-3 py-2 text-[13px] font-bold">{err}</p>}</MyPhotoSlot>
         </section>
 
         <div className="mt-3 grid gap-3 md:mt-4 md:grid-cols-[minmax(0,440px)_minmax(0,1fr)] md:items-start md:gap-8">
           {/* 얼굴 — 누르고 있으면 원래 얼굴 */}
-          <div ref={frameRef} className="relative h-[38vh] max-h-[560px] min-h-[260px] select-none overflow-hidden rounded-2xl bg-slate-200 md:h-[600px] md:max-h-none"
+          <div ref={frameRef} className="relative h-[38vh] max-h-[560px] min-h-[260px] select-none overflow-hidden rounded-2xl bg-slate-200 md:h-[clamp(420px,calc(100dvh-360px),600px)] md:max-h-none"
             style={{ WebkitTouchCallout: 'none' }}
             onPointerDown={() => status === 'ready' && setPeek(true)} onPointerUp={peekOff} onPointerLeave={peekOff} onPointerCancel={peekOff} onContextMenu={(e) => e.preventDefault()}>
             <img src={photo ?? DEMO} alt="" aria-hidden="true" draggable={false} className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl" />
@@ -390,10 +395,6 @@ export default function ColorFinder() {
             </div>
 
             <div ref={aiRef} className="mt-2 space-y-2 scroll-mt-20">
-              <button type="button" onClick={() => void choosePhoto('gallery')} className="w-full rounded-xl bg-navy py-3.5 text-[15px] font-black text-white">{photo ? T.change : T.tryFree}</button>
-              <DropHint isEn={isEn} className="text-slate-600" />
-              {photo && <button type="button" onClick={() => { setStatus('loading'); setPhoto(null); clearPendingSelfie(); setAiLip(null) }} className="mx-auto block text-[12px] font-bold text-slate-500 underline underline-offset-4">{T.backDemo}</button>}
-              {err && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{err}</p>}
               <AiFinish isEn={isEn} base={base} pool="color" ready={!!photo && !!img}
                 compact={{ sub: T.aiSub, onBlocked: () => void choosePhoto('gallery') }}
                 build={() => (img ? { source: img, prompt: promptColorSet(set, FINISH, INTENSITY), styleId: `${chip.id}:${hero}:${FINISH}:${INTENSITY}` } : null)}

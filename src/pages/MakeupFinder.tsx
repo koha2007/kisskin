@@ -3,6 +3,7 @@
 // 얼굴형·퍼스널 컬러 도구(/tools/…)는 그대로 두고 여기서는 둘을 이어 "룩 하나"까지 정해 준다.
 // SSR: 첫 렌더는 항상 시작 화면(저장된 결과·로그인은 effect 에서만 읽는다).
 // GA4: finder_start{via} · finder_drape{round,side} · finder_occasion · finder_result{shape,season,occasion,look} · finder_retest{same} · finder_report_view/buy
+import { MyPhotoSlot } from '../components/ui/MyPhotoSlot'
 import { useEffect, useRef, useState } from 'react'
 import { ToolsFooter, ToolsNav } from '../components/ToolsLayout'
 import { Button, buttonClass } from '../components/ui'
@@ -23,7 +24,7 @@ import { loadFive, saveFive } from '../lib/makeup/fiveStore'
 import { startPackCheckout } from '../lib/makeup/packCheckout'
 import { savePendingSelfieFromSrc } from '../lib/makeup/pendingSelfie'
 import { pickImage } from '../lib/nativePicker'
-import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
+import { PhotoDrop } from '../components/ui/PhotoDrop'
 import { PC_QUESTIONS } from '../lib/personal-color/questions'
 import { PERSONAL_COLOR_TYPES } from '../lib/personal-color/types'
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
@@ -62,6 +63,7 @@ export default function MakeupFinder() {
   const [err, setErr] = useState<string | null>(null)
   const [scan, setScan] = useState<FaceScan | null>(null)
   const [photo, setPhoto] = useState<string | null>(null)
+  const [seen, setSeen] = useState<string | null>(null) // 재는 동안 '올린 사진' 칸에 보여 줄 사진
   const [shape, setShape] = useState<FaceShapeCode | null>(null)
   const [answers, setAnswers] = useState<(Side | null)[]>([])
   const [result, setResult] = useState<FinderResult | null>(null)
@@ -117,7 +119,7 @@ export default function MakeupFinder() {
     void p.then((file) => { if (file) void take(file, then) })
   }
   const take = async (file: File, then: 'drape' | 'report') => {
-      setBusy(true); setErr(null)
+      setBusy(true); setErr(null); setSeen(URL.createObjectURL(file))
       try {
         const ph = await toPhoto(file)
         const labels = { length: t('세로', 'length'), forehead: t('이마', 'forehead'), cheek: t('광대', 'cheekbones'), jaw: t('턱', 'jaw') }
@@ -128,6 +130,7 @@ export default function MakeupFinder() {
         setScan(r); setShape(r.scan.mix[0].code); setAnswers([]); go('drape')
       } catch { setErr(ERR['bad-file'][isEn ? 1 : 0]) } finally { setBusy(false) }
   }
+  useEffect(() => () => { if (seen) URL.revokeObjectURL(seen) }, [seen])
 
   const round = nextRound(answers)
   const answer = (side: Side | null) => {
@@ -210,15 +213,13 @@ export default function MakeupFinder() {
             <div>
               <h1 className="rd-display text-balance text-ink">{isEn ? 'Find the makeup that fits your face' : <>내 얼굴에 맞는<br />메이크업 찾기</>}</h1>
               <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted md:mt-5 md:text-lg break-keep">{t('셀카로 얼굴형을 재고 색을 대 보면, 나에게 맞는 룩 하나를 골라 드려요. 무료예요.', 'Measure your face shape from a selfie, compare two colors at a time, and get one matching look. Free.')}</p>
-              <div className="mt-6 flex max-w-md gap-2">
-                <Button size="lg" disabled={busy} onClick={() => start('gallery')} className="flex-1 !px-4">{busy ? t('얼굴 재는 중…', 'Measuring…') : t('셀카로 시작하기', 'Start with a selfie')}</Button>
-                <Button variant="secondary" size="lg" disabled={busy} onClick={() => start('camera')} className="!px-5">{t('촬영', 'Camera')}</Button>
-              </div>
-              <DropHint isEn={isEn} className="mt-2 max-w-md text-muted" />
-              <div className="max-w-md">{errorBox}</div>
+              <MyPhotoSlot className="mt-6 max-w-lg" photo={seen} isEn={isEn} busy={busy} onPick={(m) => start(m)} filled={t('이 사진으로 얼굴형을 재요.', 'We measure your face shape from this photo.')} note={t('셀카를 올리면 얼굴형부터 바로 재요.', 'Add a selfie and we’ll measure your face shape right away.')}>
+                {busy && <p role="status" className="mt-3 rounded-xl bg-accent-soft px-3 py-2.5 text-[14px] font-bold">{t('얼굴을 재고 있어요. 몇 초면 끝나요.', 'Measuring your face. Just a few seconds.')}</p>}
+                {errorBox}
+              </MyPhotoSlot>
               <p className="mt-3 max-w-md text-[13px] leading-relaxed text-muted break-keep">{t('얼굴을 재는 동안 셀카는 이 기기를 떠나지 않아요. 밝은 곳에서 정면으로 찍은 사진이 좋아요.', 'Your selfie stays on this device while we measure. A front-facing photo in daylight works best.')}</p>
               <div className="mt-2 -ml-3 flex flex-wrap">
-                <button type="button" className={link} onClick={() => { trackEvent('finder_start', { via: 'questions' }); setScan(null); setPhoto(null); setAnswers([]); go('shape') }}>{t('사진 없이 하기', 'Continue without a photo')}</button>
+                <button type="button" className={link} onClick={() => { trackEvent('finder_start', { via: 'questions' }); setScan(null); setPhoto(null); setSeen(null); setErr(null); setAnswers([]); go('shape') }}>{t('사진 없이 하기', 'Continue without a photo')}</button>
                 <button type="button" className={`${link} ${last ? '' : 'hidden'}`} onClick={() => { setResult(last); go('result') }}>{t('지난 결과 보기', 'See my last result')}</button>
               </div>
             </div>

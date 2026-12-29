@@ -1,5 +1,6 @@
 // 칸마다 다른 메이크업 — /sticker-photo/makeup/ (2026-12-26, 크레딧 2)
 // 나 혼자(4칸) · 친구 4명 · 친구 6명. 칸마다 9룩 중 하나, 사진은 끌거나 "자리 바꾸기"로 옮긴다.
+import { GenWait } from '../components/ui/GenWait'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { BoothFaq } from '../components/booth/BoothFaq'
 import { Consent, Seg, StudioNotice } from '../components/booth/StudioNotice'
@@ -139,7 +140,7 @@ export default function CellMakeup() {
                   })}
                 </div>
                 <DropHint isEn={isEn} many={!me} className="mt-3 text-muted" />
-                <p role="status" className={`mt-3 text-center text-[15px] font-bold ${busy ? '' : 'hidden'}`}>{t('메이크업하는 중… 약 30초', 'Doing the makeup… about 30 sec')}</p>
+                {busy && <GenWait className="mt-3" kind="cells" isEn={isEn} title={t('메이크업하고 있어요', 'Doing the makeup')} />}
               </div>
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">

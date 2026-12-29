@@ -1,3 +1,4 @@
+import { GenWait } from '../ui/GenWait'
 import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../../i18n/I18nContext'
 import { useAuth } from '../../hooks/useAuth'
@@ -200,10 +201,7 @@ export default function DnaPortrait({ dna, cached, readOnly = false }: Props) {
             <p className="text-sm text-slate-600 leading-relaxed mt-2 max-w-md mx-auto">{L.desc}</p>
 
             {phase === 'loading' ? (
-              <p className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary-dark">
-                <span className="material-symbols-outlined animate-spin text-base">progress_activity</span>
-                {L.loading}
-              </p>
+              <GenWait className="mx-auto mt-5 max-w-md" kind="dna" isEn={isEn} title={isEn ? 'Making your model' : '모델을 만들고 있어요'} />
             ) : phase === 'error' ? (
               <div className="mt-5">
                 <p className="text-sm text-slate-600">

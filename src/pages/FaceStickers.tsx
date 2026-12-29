@@ -2,6 +2,9 @@
 // 캐리커처 페이지 아래에 있던 것을 "이모티콘 만들기" 검색용 전용 페이지로 분리 + 움직이는 GIF. 셀카는 캐리커처와 같은 칸에 두어 이어진다.
 // GIF 는 이 기기 안에서 만든다(lib/photo-booth/motion.ts). 아이폰 공유 창은 누른 즉시 열어야 해서 고르는 순간 미리 만들어 둔다.
 // GA4: caricature_start{kind:'emotion',style} · caricature_done{…} · caricature_save{kind:'emotion',n,file} — 기존 이름 유지(측정 연속)
+import { MyPhotoSlot } from '../components/ui/MyPhotoSlot'
+import { GenWait } from '../components/ui/GenWait'
+import { carriedPhoto, forgetMyPhoto, rememberMyPhoto, scrollToMyPhoto } from '../lib/makeup/pendingSelfie'
 import { useEffect, useRef, useState } from 'react'
 import { BoothFaq } from '../components/booth/BoothFaq'
 import { MotionStage } from '../components/booth/MotionStage'
@@ -12,7 +15,7 @@ import { useI18n } from '../i18n/I18nContext'
 import { trackEvent } from '../lib/analytics'
 import { saveFailText } from '../lib/makeup/collectionSave'
 import { isNativeApp, pickImage } from '../lib/nativePicker'
-import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
+import { PhotoDrop } from '../components/ui/PhotoDrop'
 import { callStudio, cameBack, newStudioJob, type StudioErr } from '../lib/photo-booth/api'
 import { fileToPhoto, saveImages } from '../lib/photo-booth/image'
 import { makeGif } from '../lib/photo-booth/motion'
@@ -60,8 +63,9 @@ export default function FaceStickers() {
     void supabase.auth.getSession().then(({ data }) => setOut(!data.session))
     const returned = cameBack()
     void getBooth<Saved>('caricature').then((s) => {
-      if (!s) return
-      stRef.current = s; setSt(s)
+      if (s) { stRef.current = s; setSt(s) }
+      const ph = carriedPhoto() // 다른 AI 화면에서 올린 사진을 이어 쓴다
+      if (ph && !stRef.current.photo) { stRef.current = { ...stRef.current, photo: ph }; setSt(stRef.current) }
       if (returned) setConsent(true) // 나가기 전에 이미 체크한 사람
     })
     void getBooth<string[]>('emotion').then((e) => { if (e?.length) setEmo(e) })
@@ -91,9 +95,8 @@ export default function FaceStickers() {
   }, [moving, emo, cap, bg, key, isEn])
 
   const style: EmoStyle = st.emoStyle ?? 'photo'
-  const choose = (after?: (photo: string) => void) => {
-    if (!consent) { setMsg('consent'); return }
-    void pickImage('gallery').then(async (f) => {
+  const choose = (after?: (photo: string) => void, mode: 'camera' | 'gallery' = 'gallery') => {
+    void pickImage(mode).then(async (f) => {
       if (f) await take(f, after)
     })
   }
@@ -102,6 +105,7 @@ export default function FaceStickers() {
     try {
       const photo = await fileToPhoto(f, 1024)
       await put({ photo, art: undefined }) // 작업 번호는 결과를 못 받았을 때만 남는다 → 사진을 바꿔도 유지(두 번 차감 X)
+      rememberMyPhoto(photo)
       after?.(photo)
     } catch { setMsg('file') }
   }
@@ -125,7 +129,7 @@ export default function FaceStickers() {
     } else { setErr(r.err); if (r.over) await put({ emoJob: undefined }) }
     setBusy(false)
   }
-  const main = () => { if (!consent) { setMsg('consent'); return } if (st.photo) void make(st.photo); else choose((p) => void make(p)) }
+  const main = () => { if (!consent) { setMsg('consent'); scrollToMyPhoto(); return } if (st.photo) void make(st.photo); else choose((p) => void make(p)) }
 
   const save = async (all: boolean) => {
     const pick = all ? emo.map((_, i) => i) : [on]
@@ -137,7 +141,7 @@ export default function FaceStickers() {
   }
 
   const MSG: Record<string, string> = {
-    consent: t('아래 확인 칸을 먼저 눌러 주세요.', 'Please tick the box below first.'),
+    consent: t('확인 칸을 먼저 눌러 주세요.', 'Please tick this box first.'),
     file: t('이 사진은 열 수 없어요. JPG나 PNG 사진으로 넣어 주세요.', 'That photo couldn’t be opened. Try JPG or PNG.'),
     slice: t('이모티콘을 나누지 못했어요. 다시 누르면 크레딧 없이 새로 그려요.', 'We couldn’t separate the stickers. Tap again to redraw at no extra cost.'),
     saved: t('저장했어요.', 'Saved.'), fail: saveFailText(isEn),
@@ -164,12 +168,16 @@ export default function FaceStickers() {
           <div className="rd-container max-w-[1080px] pb-12 pt-6 md:pb-16 md:pt-12">
             <h1 className="rd-display text-ink">{made ? t('내 이모티콘 16개', 'My 16 stickers') : t('내 사진으로 이모티콘 만들기', 'Make stickers of your face')}</h1>
             <p className="mt-2 text-[15px] text-[#554c57] md:text-lg break-keep">{t('셀카 한 장이면 굿모닝부터 잘 자까지 16개. 움직이는 GIF로도 저장해요.', 'One selfie becomes 16 chat stickers, from good morning to good night. Save them as moving GIFs, too.')}</p>
+            <MyPhotoSlot className="mt-5 max-w-[640px]" photo={st.photo} isEn={isEn} busy={busy} onPick={(m) => choose(undefined, m)} onClear={() => { forgetMyPhoto(); void put({ photo: undefined }) }}>
+            <div className="mt-3"><Consent checked={consent} onChange={(v) => { setConsent(v); setMsg(null) }}>{t('만 18세 이상이고, 본인이거나 허락받은 사람의 사진이에요', 'This is me, or someone who said yes, and they’re 18 or older')}</Consent></div>
+            {note(['consent', 'file'])}
+          </MyPhotoSlot>
             <div className="mt-5 grid gap-6 md:mt-9 md:grid-cols-2 [&>*]:min-w-0 md:gap-12">
               <div className="relative flex aspect-square max-h-[460px] w-full items-center justify-center self-start overflow-hidden rounded-card" style={made && bg === 'none' ? CHECKER : { backgroundColor: BG }}>
                 <MotionStage src={src(on)} index={on} alt={t(e.capKo, e.capEn)} moving={moving} dim={busy} />
                 <span className={`absolute bottom-4 -rotate-3 rounded-full border-2 border-ink bg-white px-5 py-1.5 text-[24px] font-extrabold ${cap === 'text' ? '' : 'hidden'}`}>{t(e.capKo, e.capEn)}</span>
                 <span className="absolute right-3 top-3 rounded-full bg-ink/85 px-3 py-1 text-[12px] font-semibold text-white">{made ? t('AI 생성', 'AI-generated') : t('예시 · AI 모델', 'Example · AI model')}</span>
-                <p role="status" className={`absolute inset-x-0 top-1/2 text-center ${busy ? '' : 'hidden'}`}><span className="rounded-full bg-ink px-5 py-3 text-[15px] font-bold text-white">{t('16개 만드는 중… 약 40초', 'Making 16… about 40 sec')}</span></p>
+                {busy && <div className="absolute inset-x-3 top-1/2 -translate-y-1/2"><GenWait kind="emotion" isEn={isEn} photo={st.photo} title={t('이모티콘 16개를 그리고 있어요', 'Drawing your 16 stickers')} /></div>}
               </div>
               <div>
                 <div className="mb-3"><Seg label={t('그림체', 'Style')} cols={2} value={style} onPick={(v) => void put({ emoStyle: v })} items={EMO_STYLES.map((x) => ({ id: x.id, label: t(x.ko, x.en) }))} /></div>
@@ -194,13 +202,7 @@ export default function FaceStickers() {
                   <a href={`${prefix}/sticker-photo/?emo=1`} className="mt-2 flex min-h-12 items-center justify-center rounded-full bg-white font-bold text-accent-ink">{hasDraft ? t('내 스티커 사진에 붙이기', 'Add to my photo strip') : t('스티커 사진 찍고 붙이기', 'Use them on a photo strip')}</a>
                 </div>
                 <div className={made ? 'mt-6 border-t border-[#cbb8ec] pt-5' : 'mt-5'}>
-                  <div className={`mb-4 items-center gap-3 ${st.photo ? 'flex' : 'hidden'}`}>
-                    <img src={st.photo} alt={t('내 셀카', 'My selfie')} className="h-14 w-14 rounded-full object-cover" />
-                    <Button variant="ghost" disabled={busy} onClick={() => choose()}>{t('다른 사진으로', 'Change photo')}</Button>
-                  </div>
-                  <Consent checked={consent} onChange={(v) => { setConsent(v); setMsg(null) }}>{t('만 18세 이상이고, 본인이거나 허락받은 사람의 사진이에요', 'This is me, or someone who said yes, and they’re 18 or older')}</Consent>
-                  {note(['consent', 'file', 'slice'])}
-                  <DropHint isEn={isEn} className="mt-3 text-muted" />
+                  {note(['slice'])}
                   <Button size="lg" variant={made ? 'secondary' : 'primary'} className="mt-4 w-full" disabled={busy} onClick={main}>{busy ? t('그리는 중…', 'Drawing…') : made ? t('새로 16개 만들기', 'Make a new set') : st.photo ? t('이모티콘 16개 만들기', 'Make my 16 stickers') : t('셀카 올리고 16개 만들기', 'Upload a selfie, make 16')}<span className="rounded-full bg-white px-2.5 py-1 text-[13px] font-bold text-ink">{t(`크레딧 ${STUDIO_COST.emotion}`, `${STUDIO_COST.emotion} credits`)}</span></Button>
                   <p className={`mt-2 text-center text-[14px] font-semibold text-accent-ink ${out ? '' : 'hidden'}`}>{t('가입하면 크레딧 2개를 무료로 드려요', 'Sign up and get 2 free credits')}</p>
                   <StudioNotice err={err} isEn={isEn} cost={STUDIO_COST.emotion} path={path} onLeave={() => put({})} />

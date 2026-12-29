@@ -1,5 +1,6 @@
 // 내 얼굴 메이크업 리포트 — 산 사람에게만 (2026-12-25)
 // 룩 3장 = 리포트에 든 크레딧 3개로 만든다(같은 jobId 재시도는 추가 차감 없음). 작업은 이 기기(IndexedDB)에만 보관.
+import { GenWait } from '../ui/GenWait'
 import { useEffect, useRef, useState } from 'react'
 import { FACE_SHAPE_TYPES } from '../../lib/face-shape/types'
 import { PERSONAL_COLOR_TYPES } from '../../lib/personal-color/types'
@@ -96,7 +97,7 @@ export default function FinderReport({ r, isEn, photo, autoStart, onNeedPhoto }:
         </ul>
         {msg && <p role="alert" className="mt-4 rounded-card bg-accent-soft p-3 text-sm font-semibold text-ink break-keep">{msg}</p>}
         {busy ? (
-          <p className="mt-4 text-center text-[15px] font-semibold text-ink">{isEn ? 'Making your looks… about a minute each. Keep this page open.' : '만드는 중이에요. 한 장에 1분쯤 걸려요. 이 화면을 열어 두세요.'}</p>
+          <GenWait className="mt-4" kind="finder" isEn={isEn} photo={run?.selfie} done={ids.length - left} total={ids.length} />
         ) : left > 0 ? (
           <div className="mt-4 text-center">
             {run ? (

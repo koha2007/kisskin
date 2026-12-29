@@ -7,6 +7,7 @@
 //   · 비용 가드: 서버에서 무료 1회(fingerprint+IP). 초과 시 402.
 //   · Stage 2(MediaPipe 마스크+glow) 코드는 maskBuilder/compose에 보존(재사용 대비).
 
+import { GenWait } from '../ui/GenWait'
 import { stampPreview } from '../../lib/aiStamp'
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { navigate } from 'vike/client/router'
@@ -394,12 +395,10 @@ export default function MakeupFlow() {
   if (step === 'processing') {
     return (
       <div className="min-h-[100dvh] flex flex-col items-center justify-center gap-5 font-display text-white px-8 text-center" style={screenBg}>
-        <div className="w-12 h-12 border-[3px] border-white/25 border-t-white rounded-full animate-spin" />
         <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/55">
           {isEn ? 'AI Makeup' : 'AI 메이크업'}
         </p>
-        <p className="text-lg font-extrabold tracking-tight">{status || (isEn ? 'Analyzing…' : '분석 중…')}</p>
-        <p className="text-xs text-white/55">{isEn ? 'This can take up to a minute.' : '최대 1분 정도 걸려요.'}</p>
+        <GenWait className="max-w-md" kind="makeup" isEn={isEn} photo={selfie?.photo} title={status || undefined} tone="dark" />
       </div>
     )
   }

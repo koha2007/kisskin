@@ -351,3 +351,8 @@ html.in-app { --safe-b: 0px; }
    미리 그린 HTML 과 같은 마크업을 쓰고 CSS 로만 갈라서 하이드레이션이 어긋나지 않는다. */
 html.in-app .app-hide { display: none !important; }
 html:not(.in-app) .app-only { display: none !important; }
+
+/* 만드는 중 — 내 사진 위로 지나가는 빛(GenWait) */
+@keyframes gen-sweep { from { transform: translateY(-100%) } to { transform: translateY(200%) } }
+.gen-sweep { background: linear-gradient(to bottom, transparent, rgb(255 255 255 / .55), transparent); animation: gen-sweep 1.9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .gen-sweep { animation: none; opacity: 0 } }

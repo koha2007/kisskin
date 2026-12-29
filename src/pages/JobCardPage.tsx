@@ -7,7 +7,10 @@
 //   · 저장본 = 9:16, 맨 밑에 kissinskin 로고 띠 + "AI 생성"(makeup/composite.ts — 12/27 전 기능 공통 카드)
 // 결과는 주소(?m=INTP&g=f)로 남는다 → 결과 링크 공유 = 무료. 로그인·충전 왕복은 셀카를 세션에 맡기고 ?jc=1#result 로 돌아온다.
 // GA4: job_card_start · job_card_result · job_card_preview · job_card_hd · job_card_hd_done · job_card_save · job_card_to_makeup · job_card_example
-import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
+import { MyPhotoSlot } from '../components/ui/MyPhotoSlot'
+import { GenWait } from '../components/ui/GenWait'
+import { pickImage } from '../lib/nativePicker'
+import { PhotoDrop } from '../components/ui/PhotoDrop'
 import { newJobId } from '../lib/makeup/jobId'
 import { useEffect, useRef, useState } from 'react'
 import { ToolsNav, ToolsFooter } from '../components/ToolsLayout'
@@ -15,7 +18,7 @@ import { supabase } from '../lib/supabase'
 import { trackEvent } from '../lib/analytics'
 import { useI18n } from '../i18n/I18nContext'
 import { fitPreserveAspect } from '../lib/makeup/compose'
-import { keepPendingSelfie, takePendingSelfie } from '../lib/makeup/pendingSelfie'
+import { carriedPhoto, forgetMyPhoto, keepPendingSelfie, rememberMyPhoto, scrollToMyPhoto, takePendingSelfie } from '../lib/makeup/pendingSelfie'
 import { startPackCheckout } from '../lib/makeup/packCheckout'
 import { resultCardUrl } from '../lib/makeup/composite'
 import { JOB_BY_ID, JOB_EXAMPLES, MBTI_JOBS, MBTI_NAME, MBTI_TYPES, QUESTIONS, isMbti, jobExampleSrc, traitGrade, type JobGender, type Letter, type Mbti } from '../lib/job-card/jobs'
@@ -46,7 +49,6 @@ export default function JobCardPage() {
   // 12/4 운영자: 셀카 없이 결과에서 맛보기를 누르면 말없이 위로 튀던 문제 → 그 자리에서 사진 고르기 → 체크 → 바로 시작
   const [pending, setPending] = useState<{ id: string; hd: boolean } | null>(null)
   const [previewUsed, setPreviewUsed] = useState(false)
-  const fileRef = useRef<HTMLInputElement>(null)
   const touch = useRef<number | null>(null)
 
   // 주소(?m=&g=) → 결과 바로 보기(공유 링크) · 로그인/결제 복귀(?jc=1·?paid=1) → 셀카 되살리기
@@ -63,6 +65,8 @@ export default function JobCardPage() {
     }
   }, [])
 
+  useEffect(() => { const t = window.setTimeout(() => { const ph = carriedPhoto(); if (ph) setPhoto((p) => p ?? ph) }, 0); return () => window.clearTimeout(t) }, [])
+
   const n = JOB_EXAMPLES.length
   const at = (k: number) => JOB_EXAMPLES[(k + n) % n]
   const go = (d: number) => { setEx((i) => (i + d + n) % n); trackEvent('job_card_example', { dir: d }) }
@@ -72,9 +76,11 @@ export default function JobCardPage() {
     if (!f) return
     const url = URL.createObjectURL(f)
     const img = new Image()
-    img.onload = () => { setPhoto(fitPreserveAspect(img).canvas.toDataURL('image/jpeg', 0.9)); URL.revokeObjectURL(url); setGen({}) }
+    img.onload = () => { const ph = fitPreserveAspect(img).canvas.toDataURL('image/jpeg', 0.9); rememberMyPhoto(ph); setPhoto(ph); URL.revokeObjectURL(url); setGen({}) }
     img.src = url
   }
+
+  const choosePhoto = (mode: 'camera' | 'gallery' = 'gallery') => { void pickImage(mode).then((file) => pick(file ?? undefined)) }
 
   const showResult = (m: Mbti) => {
     setMbti(m); setShown(m); setGen({})
@@ -98,7 +104,7 @@ export default function JobCardPage() {
   }
 
   const run = async (jobIdName: string, hd: boolean): Promise<boolean> => {
-    if (!photo || !agree || !shown) { document.getElementById('start')?.scrollIntoView({ behavior: 'smooth' }); return false }
+    if (!photo || !agree || !shown) { scrollToMyPhoto(); return false }
     const job = JOB_BY_ID[jobIdName]
     const set = (v: Gen) => setGen((s) => ({ ...s, [jobIdName]: v }))
     set({ k: 'busy', hd })
@@ -140,7 +146,7 @@ export default function JobCardPage() {
   const start = (id: string, hd: boolean) => {
     if (photo && agree) { if (id === ALL) void runAll(); else void run(id, hd); return }
     setPending({ id, hd })
-    if (!photo) fileRef.current?.click()
+    if (!photo) choosePhoto()
   }
   useEffect(() => {
     if (!pending || !photo || !agree) return
@@ -196,6 +202,13 @@ export default function JobCardPage() {
         <p className="text-[11px] font-bold tracking-[0.18em] text-white/70">AI JOB CARD</p>
         <h1 className="mt-2 text-[34px] font-extrabold leading-[1.2] tracking-[-0.03em] md:text-[48px] break-keep">{isEn ? 'What job suits me?' : '나에게 맞는 직업은?'}</h1>
         <p className="mt-2 text-[15px] leading-relaxed text-white/80 md:text-[17px] break-keep">{isEn ? 'One selfie + your MBTI. Your own face, as 3 job cards picked from 32.' : '셀카 한 장 + MBTI면 끝. 내 얼굴 그대로, 직업 32종 중 어울리는 3장.'}</p>
+        <MyPhotoSlot className="mt-5" photo={photo} isEn={isEn} busy={Object.values(gen).some((v) => v?.k === 'busy')} onPick={(m) => { setPending(null); choosePhoto(m) }} onClear={() => { setPhoto(null); forgetMyPhoto(); setGen({}) }}
+          next={{ label: isEn ? 'Now pick your MBTI' : 'MBTI 고르기', href: '#start' }} note={isEn ? 'Needed for the cards. Job results work without it.' : '카드를 만들 때 써요. 직업 결과는 사진 없이도 볼 수 있어요.'}>
+          <label className="mt-3 flex items-start gap-2 text-[13px] leading-snug text-ink break-keep">
+            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#ef4da0]" />
+            <span>{isEn ? 'This is a photo of me (not someone else), and I am 14 or older.' : '내 사진이에요(다른 사람 사진 X), 만 14세 이상이에요.'}</span>
+          </label>
+        </MyPhotoSlot>
 
         <section aria-label={isEn ? 'Example job cards' : '직업 카드 예시'} className="mt-5 select-none"
           onTouchStart={(e) => { touch.current = e.touches[0].clientX }}
@@ -229,24 +242,7 @@ export default function JobCardPage() {
 
         {/* ② 입력 — 셀카·성별·MBTI */}
         <section id="start" aria-labelledby="jc-start" className="mt-10 scroll-mt-20">
-          <h2 id="jc-start" className="text-[22px] font-extrabold tracking-[-0.02em]">{isEn ? '1. Selfie · gender · MBTI' : '1. 셀카 · 성별 · MBTI'}</h2>
-
-          <div className="mt-4 flex items-center gap-4 border p-3" style={{ background: SURFACE, borderColor: BORDER }}>
-            <button type="button" onClick={() => fileRef.current?.click()} className="flex h-[100px] w-[80px] shrink-0 items-center justify-center overflow-hidden rounded-md border-2 border-dashed border-white/40 text-[12px] font-bold">
-              {photo ? <img src={photo} alt={isEn ? 'Your selfie' : '내 셀카'} className="h-full w-full object-cover" /> : <span className="px-1 text-center">{isEn ? '+ Selfie' : '+ 셀카'}</span>}
-            </button>
-            <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => pick(e.target.files?.[0])} />
-            <div className="min-w-0 text-[13px] leading-snug break-keep">
-              <p className="text-[14px] font-extrabold">{isEn ? 'One selfie' : '셀카 1장'}</p>
-              <p className="text-white/70">{isEn ? 'Front-facing, bright, face large. No sunglasses or group photos.' : '정면 · 밝은 곳 · 얼굴 크게. 선글라스·여러 명 사진은 피해 주세요.'}</p>
-              <DropHint isEn={isEn} className="!text-left text-white/70" />
-              <p className="mt-1 text-white/55">{isEn ? 'Needed only for the card — results work without it.' : '카드 만들 때만 필요해요. 직업 결과는 없어도 봐요.'}</p>
-            </div>
-          </div>
-          <label className="mt-3 flex items-start gap-2 text-[13px] leading-snug text-white/85 break-keep">
-            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#ef4da0]" />
-            <span>{isEn ? 'This is a photo of me (not someone else), and I am 14 or older.' : '내 사진이에요(다른 사람 사진 X), 만 14세 이상이에요.'}</span>
-          </label>
+          <h2 id="jc-start" className="text-[22px] font-extrabold tracking-[-0.02em]">{isEn ? '1. Gender · MBTI' : '1. 성별 · MBTI'}</h2>
 
           <h3 className="mt-5 text-[14px] font-extrabold">{isEn ? 'Gender' : '성별'}</h3>
           <div className="mt-2 grid grid-cols-3 gap-1.5" role="group" aria-label={isEn ? 'Gender' : '성별'}>
@@ -312,10 +308,11 @@ export default function JobCardPage() {
                         </figcaption>
                       </figure>
                     ) : (
+                      <>{busy && <GenWait className="mt-4" kind={s.hd ? 'job' : 'preview'} isEn={isEn} photo={photo} tone="dark" free={!s.hd} />}
                       <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                        {i === 0 && <button type="button" disabled={busy || previewUsed} onClick={() => start(id, false)} className="min-h-[48px] border text-[14px] font-extrabold disabled:opacity-40" style={{ borderColor: 'rgba(255,255,255,0.4)' }}>{busy && !s.hd ? (isEn ? 'Making… (up to 1 min)' : '만드는 중… (최대 1분)') : previewUsed ? (isEn ? 'Free preview used' : '무료 맛보기 사용함') : !photo ? (isEn ? 'Add selfie → free preview' : '셀카 올리고 무료 맛보기') : (isEn ? 'Free preview with my face' : '내 얼굴로 무료 맛보기')}</button>}
-                        <button type="button" disabled={busy} onClick={() => start(id, true)} className={`min-h-[48px] text-[14px] font-extrabold disabled:opacity-40 ${i === 0 ? '' : 'sm:col-span-2'}`} style={{ background: PINK, color: '#18141a' }}>{busy && s.hd ? (isEn ? 'Making HD… (up to 1 min)' : '고화질 만드는 중… (최대 1분)') : !photo ? (isEn ? 'Add selfie → HD · 1 credit' : '셀카 올리고 고화질 · 크레딧 1개') : (isEn ? 'HD card · 1 credit' : '고화질 카드 · 크레딧 1개')}</button>
-                      </div>
+                        {i === 0 && <button type="button" disabled={busy || previewUsed} onClick={() => start(id, false)} className="min-h-[48px] border text-[14px] font-extrabold disabled:opacity-40" style={{ borderColor: 'rgba(255,255,255,0.4)' }}>{busy && !s.hd ? (isEn ? 'Making…' : '만드는 중…') : previewUsed ? (isEn ? 'Free preview used' : '무료 맛보기 사용함') : !photo ? (isEn ? 'Add selfie → free preview' : '셀카 올리고 무료 맛보기') : (isEn ? 'Free preview with my face' : '내 얼굴로 무료 맛보기')}</button>}
+                        <button type="button" disabled={busy} onClick={() => start(id, true)} className={`min-h-[48px] text-[14px] font-extrabold disabled:opacity-40 ${i === 0 ? '' : 'sm:col-span-2'}`} style={{ background: PINK, color: '#18141a' }}>{busy && s.hd ? (isEn ? 'Making HD…' : '고화질 만드는 중…') : !photo ? (isEn ? 'Add selfie → HD · 1 credit' : '셀카 올리고 고화질 · 크레딧 1개') : (isEn ? 'HD card · 1 credit' : '고화질 카드 · 크레딧 1개')}</button>
+                      </div></>
                     )}
                     {pending && pending.id !== ALL && pending.id === id && photo && !agree && (
                       <div className="mt-3 flex items-center gap-3 border p-3" style={{ borderColor: 'rgba(239,77,160,0.6)', background: NAVY }}>

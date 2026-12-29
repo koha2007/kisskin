@@ -1,6 +1,7 @@
 // AI 완성본(크레딧 1개) — 페이스 페인팅·헤어 컬러 공용 (2026-11-11)
 // 로그인 → 크레딧 확인 → 생성 → 전후 비교 + 저장·메일(ResultSaveEmail). 크레딧이 없으면 5장 $2.99 충전 후 같은 페이지로 복귀(?paid=1).
 // 페이지를 떠나기 전 onStash 로 사진·고른 것을 세션에 맡긴다(로그인·결제 왕복).
+import { GenWait } from '../ui/GenWait'
 import { newJobId } from '../../lib/makeup/jobId'
 import { useEffect, useRef, useState } from 'react'
 import ResultSaveEmail from '../makeup/ResultSaveEmail'
@@ -137,7 +138,7 @@ export default function AiFinish({ isEn, base, pool, ready, blockedHint, build, 
     return (
       <div className="space-y-1.5">
         {gen.k === 'busy' ? (
-          <p className="animate-pulse rounded-xl bg-primary/30 py-4 text-center text-sm font-black text-navy">{T.loading}</p>
+          <GenWait kind="finish" isEn={isEn} photo={before} />
         ) : (
           <button type="button" disabled={paying} onClick={onTap} className="w-full rounded-xl bg-primary py-3 text-center text-ink transition-opacity disabled:opacity-50">
             <span className="block text-[15px] font-black">{label}</span>
@@ -180,7 +181,7 @@ export default function AiFinish({ isEn, base, pool, ready, blockedHint, build, 
         {err && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{err}</p>}
         {gen.k === 'error' && T.err[gen.e] && !(gen.e === 'topup' && noCredit && !canPurchaseHere()) && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{gen.e === 'topup' ? topupMsg(isEn, T.err[gen.e]) : T.err[gen.e]}</p>}
         {gen.k === 'busy' ? (
-          <p className="animate-pulse bg-white/10 py-4 text-center text-sm font-bold">{T.loading}</p>
+          <GenWait kind="finish" isEn={isEn} photo={before} tone="dark" />
         ) : loggedIn === false ? (
           <button type="button" disabled={!ready} onClick={() => void make()} className={`${btn} bg-primary text-ink`}>{T.login}</button>
         ) : noCredit ? (

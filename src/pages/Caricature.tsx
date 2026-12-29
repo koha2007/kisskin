@@ -2,6 +2,9 @@
 // 크레딧 1. 무료 맛보기 대신 이상형 모델 샘플을 원본과 나란히 보여 준다(운영자 12/26). 가입하면 무료 크레딧 2개.
 // 셀카·그림은 이 기기(IndexedDB)에만 둔다. 서버는 저장하지 않는다.
 // GA4: caricature_start{kind,style,level} · caricature_done{…} · caricature_save{kind,n}
+import { MyPhotoSlot } from '../components/ui/MyPhotoSlot'
+import { GenWait } from '../components/ui/GenWait'
+import { carriedPhoto, forgetMyPhoto, rememberMyPhoto, scrollToMyPhoto } from '../lib/makeup/pendingSelfie'
 import { useEffect, useRef, useState } from 'react'
 import { BoothFaq } from '../components/booth/BoothFaq'
 import { Consent, SaveViewer, StudioNotice } from '../components/booth/StudioNotice'
@@ -13,7 +16,7 @@ import { resultCardUrl } from '../lib/makeup/composite'
 import { saveFailText } from '../lib/makeup/collectionSave'
 import { trackEvent } from '../lib/analytics'
 import { pickImage } from '../lib/nativePicker'
-import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
+import { PhotoDrop } from '../components/ui/PhotoDrop'
 import { callStudio, cameBack, newStudioJob, type StudioErr } from '../lib/photo-booth/api'
 import { fileToPhoto, saveImages, shareImage } from '../lib/photo-booth/image'
 import { getBooth, putBooth } from '../lib/photo-booth/store'
@@ -73,8 +76,9 @@ export default function Caricature() {
     void supabase.auth.getSession().then(({ data }) => setOut(!data.session))
     const returned = cameBack()
     void getBooth<Saved>('caricature').then((s) => {
-      if (!s) return
-      stRef.current = s; setSt(s)
+      if (s) { stRef.current = s; setSt(s) }
+      const ph = carriedPhoto() // 다른 AI 화면에서 올린 사진을 이어 쓴다
+      if (ph && !stRef.current.photo) { stRef.current = { ...stRef.current, photo: ph }; setSt(stRef.current) }
       if (returned) setConsent(true) // 나가기 전에 이미 체크한 사람
     })
     // 예전 이모티콘 자리로 온 링크 → 전용 페이지
@@ -91,9 +95,8 @@ export default function Caricature() {
     return () => { off = true }
   }, [st.art, st.made, isEn])
 
-  const choose = (after?: (photo: string) => void) => {
-    if (!consent) { setMsg('consent'); return }
-    const p = pickImage('gallery')
+  const choose = (after?: (photo: string) => void, mode: 'camera' | 'gallery' = 'gallery') => {
+    const p = pickImage(mode)
     void p.then(async (f) => {
       if (f) await take(f, after)
     })
@@ -103,6 +106,7 @@ export default function Caricature() {
     try {
       const photo = await fileToPhoto(f, 1024)
       await put({ photo, art: undefined }) // 작업 번호는 결과를 못 받았을 때만 남는다 → 사진을 바꿔도 유지(두 번 차감 X)
+      rememberMyPhoto(photo)
       after?.(photo)
     } catch { setMsg('file') }
   }
@@ -123,7 +127,7 @@ export default function Caricature() {
       artRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })
     } else { setErr(r.err); if (r.over) await put({ job: undefined }) }
   }
-  const main = () => { if (!consent) { setMsg('consent'); return } if (st.photo) void draw(st.photo); else choose((p) => void draw(p)) }
+  const main = () => { if (!consent) { setMsg('consent'); scrollToMyPhoto(); return } if (st.photo) void draw(st.photo); else choose((p) => void draw(p)) }
 
   const TITLE = t('캐리커처', 'Caricature')
   const saveArt = async (share: boolean) => {
@@ -135,7 +139,7 @@ export default function Caricature() {
     if (how === 'viewer') setViewer([out]); else if (how !== 'cancel') setMsg(how === 'failed' ? 'fail' : 'saved')
   }
   const MSG: Record<string, string> = {
-    consent: t('아래 확인 칸을 먼저 눌러 주세요.', 'Please tick the box below first.'),
+    consent: t('확인 칸을 먼저 눌러 주세요.', 'Please tick this box first.'),
     file: t('이 사진은 열 수 없어요. JPG나 PNG 사진으로 넣어 주세요.', 'That photo couldn’t be opened. Try JPG or PNG.'),
     saved: t('저장했어요.', 'Saved.'), fail: saveFailText(isEn),
   }
@@ -143,7 +147,7 @@ export default function Caricature() {
   const consentBox = <Consent checked={consent} onChange={(v) => { setConsent(v); setMsg(null) }}>{t('만 18세 이상이고, 본인이거나 허락받은 사람의 사진이에요', 'This is me, or someone who said yes, and they’re 18 or older')}</Consent>
 
   const sample = ex(who, st.style, st.level)
-  const drawLabel = busy === 'art' ? t('그리는 중… 약 20초', 'Drawing… about 20 sec') : !st.photo ? t('셀카 올리고 그리기', 'Upload a selfie') : st.art ? t('이 그림체로 새로 그리기', 'Draw in this style') : t('그리기', 'Draw it')
+  const drawLabel = busy === 'art' ? t('그리는 중…', 'Drawing…') : !st.photo ? t('셀카 올리고 그리기', 'Upload a selfie') : st.art ? t('이 그림체로 새로 그리기', 'Draw in this style') : t('그리기', 'Draw it')
   const pill = <span className="rounded-full bg-white px-2.5 py-1 text-[13px] font-bold text-ink">{t('크레딧 1', '1 credit')}</span>
   const bonus = <p className={`mt-2 text-center text-[14px] font-semibold text-accent-ink ${out ? '' : 'hidden'}`}>{t('가입하면 크레딧 2개를 무료로 드려요', 'Sign up and get 2 free credits')}</p>
 
@@ -155,10 +159,14 @@ export default function Caricature() {
         <section className="rd-container max-w-[1080px] pb-12 pt-6 md:pt-12">
           <h1 className="rd-display text-ink">{t('내 얼굴 캐리커처', 'Turn yourself into a caricature')}</h1>
           <p className="mt-2 text-[15px] text-muted md:text-lg break-keep">{t('그림체와 과장을 고르면 셀카를 그림으로 그려요. 모델 샘플로 먼저 비교해 보세요.', 'Pick a style and how far to push it. Compare the samples first.')}</p>
+          <MyPhotoSlot className="mt-5 max-w-[640px]" photo={st.photo} isEn={isEn} busy={!!busy} onPick={(m) => choose(undefined, m)} onClear={() => { forgetMyPhoto(); void put({ photo: undefined }) }}>
+            <div className="mt-3">{consentBox}</div>
+            {note(['consent', 'file'])}
+          </MyPhotoSlot>
           <div className="mt-5 grid gap-6 md:mt-9 md:grid-cols-2 [&>*]:min-w-0 md:gap-12">
             <div ref={artRef} className="relative flex items-center justify-center self-start overflow-hidden rounded-card border border-line bg-white">
               <img src={view ?? sample} alt={view ? t('내 캐리커처', 'My caricature') : t('AI 모델 캐리커처 예시', 'Caricature example of an AI model')} width={1024} height={1536} className={`h-[52dvh] max-h-[720px] min-h-[340px] w-auto max-w-full object-contain md:h-[70dvh] ${busy === 'art' ? 'opacity-30' : ''}`} fetchPriority="high" />
-              <p role="status" className={`absolute inset-x-0 top-1/2 text-center ${busy === 'art' ? '' : 'hidden'}`}><span className="rounded-full bg-ink px-5 py-3 text-[15px] font-bold text-white">{t('그리는 중… 약 20초', 'Drawing… about 20 sec')}</span></p>
+              {busy === 'art' && <div className="absolute inset-x-3 top-1/2 -translate-y-1/2"><GenWait kind="caricature" isEn={isEn} photo={st.photo} /></div>}
               <figure className={`absolute left-3 top-3 w-[84px] overflow-hidden rounded-xl border-2 border-white bg-white shadow-lg md:w-[112px] ${busy === 'art' ? 'hidden' : ''}`}>
                 <img src={view ? st.photo : FACE(who)} alt={t('원본 사진', 'Original photo')} className="aspect-[4/5] w-full object-cover object-top" />
                 <figcaption className="bg-white py-0.5 text-center text-[12px] font-bold">{t('원본', 'Original')}</figcaption>
@@ -177,15 +185,7 @@ export default function Caricature() {
               <div className="grid grid-cols-3 gap-2.5">{CARI_STYLES.map((s) => <PickCard key={s.id} img={ex(who, s.id, st.level)} label={t(s.ko, s.en)} active={st.style === s.id} onPick={() => void put({ style: s.id })} />)}</div>
               <h2 className="mb-2 mt-5 text-[16px] font-bold">{t('과장', 'How far')}</h2>
               <div className="grid grid-cols-3 gap-2.5">{CARI_LEVELS.map((l) => <PickCard key={l.id} img={ex(who, st.style, l.id)} label={t(l.ko, l.en)} active={st.level === l.id} onPick={() => void put({ level: l.id })} />)}</div>
-
-              <div className={`mt-5 items-center gap-3 ${st.photo ? 'flex' : 'hidden'}`}>
-                <img src={st.photo} alt={t('내 셀카', 'My selfie')} className="h-14 w-14 rounded-full object-cover" />
-                <Button variant="ghost" disabled={!!busy} onClick={() => choose()}>{t('다른 사진으로', 'Change photo')}</Button>
-              </div>
-              <div className="mt-4">{consentBox}</div>
-              {note(['consent', 'file'])}
               <Button size="lg" variant={view ? 'secondary' : 'primary'} className="mt-4 w-full" disabled={!!busy} onClick={main}>{drawLabel}{pill}</Button>
-              <DropHint isEn={isEn} className="mt-2 text-muted" />
               {bonus}
               <StudioNotice err={err} isEn={isEn} cost={1} path={path} onLeave={() => put({})} />
               <p className="mt-3 text-[13px] leading-relaxed text-muted break-keep">{t('사진은 그림을 그리는 데만 쓰고 바로 버려요. 만들기에 실패하면 크레딧은 돌려드려요.', 'Your photo is used only to draw this, then discarded. If it fails, your credit comes back.')}</p>

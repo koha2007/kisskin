@@ -10,9 +10,10 @@ import { ToolsNav, ToolsFooter } from '../components/ToolsLayout'
 import AiFinish from '../components/edit/AiFinish'
 import ResultSaveEmail from '../components/makeup/ResultSaveEmail'
 import { pickImage } from '../lib/nativePicker'
-import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
+import { PhotoDrop } from '../components/ui/PhotoDrop'
+import { MyPhotoSlot } from '../components/ui/MyPhotoSlot'
 import { trackEvent } from '../lib/analytics'
-import { savePendingSelfieFromSrc, takePendingSelfie, keepPendingSelfie, clearPendingSelfie } from '../lib/makeup/pendingSelfie'
+import { savePendingSelfieFromSrc, takePendingSelfie, keepPendingSelfie, carriedPhoto, forgetMyPhoto, rememberMyPhoto } from '../lib/makeup/pendingSelfie'
 import { initEngine, buildHairMask, recolorHair, fadeHair, type Engine, type HairMask } from '../lib/makeup/looksEngine'
 import { HAIR_COLORS, SEASON_LABEL, hairById, promptHair, type Season } from '../lib/hair/colors'
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
@@ -151,6 +152,9 @@ export default function HairColor() {
     recolorHair(c, img, mask, hairById(color)!.hex, strength)
   }, [img, mask, color, strength, peek, photo, demoAi, demoMask])
 
+  // 같은 탭에서 이미 올린 사진이 있으면 이어 쓴다
+  useEffect(() => { const t = window.setTimeout(() => { const ph = carriedPhoto(); if (ph) setPhoto((p) => p ?? ph) }, 0); return () => window.clearTimeout(t) }, [])
+
   const choosePhoto = async (mode: 'camera' | 'gallery') => { const f = await pickImage(mode); if (f) await takePhoto(f, mode) }
   const takePhoto = async (file: File, mode: 'camera' | 'gallery' | 'drop') => {
     const url = URL.createObjectURL(file)
@@ -158,7 +162,7 @@ export default function HairColor() {
     const small = ok ? takePendingSelfie() : null
     URL.revokeObjectURL(url)
     if (!small) { setErr(T.badFile); return }
-    keepPendingSelfie(small); setStatus('loading'); setPhoto(small); setErr(null); setSaved(null)
+    keepPendingSelfie(small); rememberMyPhoto(small); setStatus('loading'); setPhoto(small); setErr(null); setSaved(null)
     trackEvent('makeup_photo', { mode, store: 'hair' })
   }
   const stash = useCallback(() => {
@@ -189,6 +193,8 @@ export default function HairColor() {
             <div className="min-w-0">
               <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight md:text-6xl break-keep">{T.title1}<br /><span className="text-primary-dark">{T.title2}</span></h1>
               <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-600 md:text-lg break-keep">{T.lead}</p>
+              <MyPhotoSlot className="mt-5" photo={photo} isEn={isEn} onPick={(m) => void choosePhoto(m)} onClear={() => { setStatus('loading'); setPhoto(null); forgetMyPhoto(); setSaved(null) }} clearLabel={isEn ? 'Use the sample' : '예시 모델로'}
+                next={{ label: isEn ? 'See the colors on me' : '머리색 입혀 보기', href: '#make' }}>{err && <p role="alert" className="mt-3 rounded-xl bg-accent-soft px-3 py-2 text-[13px] font-bold">{err}</p>}</MyPhotoSlot>
             </div>
             <div className="min-w-0 md:w-full md:max-w-sm md:justify-self-end">
               <ul className="grid grid-cols-3 divide-x divide-slate-200 border border-slate-200 bg-white text-center">
@@ -224,12 +230,7 @@ export default function HairColor() {
                   className="mx-auto mt-2 block w-full max-w-md select-none border border-slate-300 bg-white py-2 text-[13px] font-bold touch-none">{T.compare}</button>
               )}
               {!photo && <p className="mx-auto mt-2 max-w-md text-center text-[12px] font-semibold text-slate-600">{T.demo}</p>}
-              <div className="mx-auto mt-2 grid max-w-md grid-cols-2 gap-2">
-                <button type="button" onClick={() => void choosePhoto('camera')} className="bg-navy py-3 text-sm font-bold text-white">{T.camera}</button>
-                <button type="button" onClick={() => void choosePhoto('gallery')} className="border border-navy bg-white py-3 text-sm font-bold">{photo ? T.change : T.gallery}</button>
-              </div>
-              <DropHint isEn={isEn} className="mt-2 text-slate-600" />
-              {photo && <button type="button" onClick={() => { setStatus('loading'); setPhoto(null); clearPendingSelfie() }} className="mx-auto mt-2 block text-[12px] font-bold text-slate-500 underline underline-offset-4">{T.backDemo}</button>}
+              {!photo && <button type="button" onClick={() => void choosePhoto('gallery')} className="mx-auto mt-2 block w-full max-w-md bg-navy py-3 text-sm font-bold text-white">{isEn ? 'Try it on my photo' : '내 사진으로 해 보기'}</button>}
               <p className="mx-auto mt-2 max-w-md text-center text-[11px] text-slate-500">{T.tip}</p>
               {err && <p className="mx-auto mt-2 max-w-md bg-primary/20 px-3 py-2 text-[13px] font-bold">{err}</p>}
             </div>

@@ -19,11 +19,12 @@
 
 import { useState } from 'react'
 import { pickImage } from '../../lib/nativePicker'
-import { DropHint, PhotoDrop } from '../ui/PhotoDrop'
+import { PhotoDrop } from '../ui/PhotoDrop'
+import { MyPhotoSlot } from '../ui/MyPhotoSlot'
 import { lookThumb } from '../../lib/makeup/lookImages'
 import {
-  screenBg, surfaceStyle, footerScrim, BORDER, SURFACE,
-  btnPrimary, btnPrimaryStyle, btnGhost, btnGhostStyle, chip, stepBar,
+  screenBg, surfaceStyle, footerScrim,
+  btnPrimary, btnPrimaryStyle, chip, stepBar,
 } from './theme'
 
 interface Props {
@@ -138,42 +139,8 @@ export default function MakeupSelfieUpload({ onNext, onBack, isEn = false, hintL
           </div>
         )}
 
-        {/* 업로드 프레임 — 결과물과 같은 3:4. 누르면 앨범(가장 흔한 경로)이 열리고,
-            촬영은 아래 버튼으로 명시한다. */}
-        <button
-          type="button"
-          onClick={() => pick('gallery')}
-          aria-label={isEn ? 'Choose from album' : '앨범에서 사진 선택'}
-          className="mt-5 relative w-full max-w-[200px] mx-auto aspect-[3/4] rounded-2xl overflow-hidden flex flex-col items-center justify-center gap-2.5 transition-colors hover:brightness-110"
-          style={{ background: SURFACE, border: photo ? `1px solid ${BORDER}` : `1px dashed rgba(255,255,255,0.3)` }}
-        >
-          {photo ? (
-            <img src={photo} alt={isEn ? 'Your selfie' : '내 셀카'} className="absolute inset-0 w-full h-full object-cover" />
-          ) : (
-            <>
-              <span className="material-symbols-outlined text-5xl text-white/45" style={{ fontVariationSettings: "'FILL' 1" }}>
-                face
-              </span>
-              <span className="text-[12px] font-bold text-white/55">
-                {isEn ? 'Tap to choose a photo' : '눌러서 사진 고르기'}
-              </span>
-            </>
-          )}
-        </button>
-
-        {/* 두 경로를 글자로 명시 — 아이콘만으로는 카메라/앨범 구분이 안 보인다 */}
-        <div className="mt-3 grid grid-cols-2 gap-2 w-full max-w-[200px] mx-auto">
-          <button type="button" onClick={() => pick('camera')} className={btnGhost} style={btnGhostStyle}>
-            <span className="material-symbols-outlined text-[17px]" style={{ fontVariationSettings: "'FILL' 1" }}>photo_camera</span>
-            {isEn ? 'Camera' : '촬영'}
-          </button>
-          <button type="button" onClick={() => pick('gallery')} className={btnGhost} style={btnGhostStyle}>
-            <span className="material-symbols-outlined text-[17px]" style={{ fontVariationSettings: "'FILL' 1" }}>photo_library</span>
-            {isEn ? 'Album' : '앨범'}
-          </button>
-        </div>
-
-        <DropHint isEn={isEn} className="mt-3 text-white/70" />
+        {/* 사진 칸 — 다른 AI 화면과 같은 모양(12/29) */}
+        <MyPhotoSlot className="mt-5" photo={photo} isEn={isEn} onPick={pick} filled={isEn ? 'Tap Next below to go on.' : '아래 ‘다음’을 누르면 이어져요.'} />
         <PhotoDrop isEn={isEn} onFiles={([f]) => take(f)} />
 
         {/* 셀카 가이드 — 좋은 입력이 결과 품질의 절반 (측면/모자/그림자 대응) */}

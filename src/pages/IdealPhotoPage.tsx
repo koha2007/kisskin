@@ -3,6 +3,8 @@
 // 11/26: 컷 2종(나+이상형 데이트컷 / 이상형 단독 스튜디오컷) · 장소 9곳(10·20대 인기 5곳 추가) · 내 메이크업 = K-pop 아이돌.
 // 이상형을 모르면 1분 테스트로. 고른 값은 주소(?t=&g=&p=&o=)와 세션에 둔다(로그인·결제 왕복 대비).
 // 11/27: 고르기 카드 = 실사 AI 가상 인물(무료 퀴즈 그림과 구분, 생성 참고와 같은 얼굴) · 이상형 의상 8종(IDEAL_OUTFITS, 20대 트렌드).
+import { MyPhotoSlot } from '../components/ui/MyPhotoSlot'
+import { useIdealSelfie } from '../components/ideal/useIdealSelfie'
 import { useEffect, useState } from 'react'
 import { ToolsNav, ToolsFooter } from '../components/ToolsLayout'
 import IdealSideBySide, { type IdealCutKind } from '../components/ideal/IdealSideBySide'
@@ -20,6 +22,7 @@ export default function IdealPhotoPage() {
   const [g, setG] = useState<IdealGender>('m')
   const [place, setPlace] = useState<SidePlace>('picnic')
   const [kind, setKind] = useState<IdealCutKind>('side')
+  const selfie = useIdealSelfie()
   const [outfit, setOutfit] = useState<IdealOutfit>('type')
 
   // 주소 → 세션 순으로 되살린다(결제 복귀는 경로만 남아서)
@@ -55,6 +58,9 @@ export default function IdealPhotoPage() {
           <li className="rounded-full bg-white px-3 py-1.5 shadow-sm">{isEn ? 'HD: 1 credit · 5 credits $2.99' : '고화질: 크레딧 1개 · 5개 $2.99'}</li>
         </ul>
 
+        <MyPhotoSlot className={`mt-5 max-w-[640px] ${kind === 'solo' ? 'hidden' : ''}`} photo={selfie.photo} isEn={isEn} onPick={(m) => void selfie.pick(m)} onClear={selfie.clear}
+          next={{ label: isEn ? 'Now pick your ideal type' : '이상형 고르기', href: '#photo-pick' }} />
+
         {/* ① 예시 */}
         <section aria-labelledby="photo-ex" className="mt-6">
           <h2 id="photo-ex" className="text-[15px] font-extrabold">{isEn ? 'Examples — 9 photos made with this tool' : '예시 9장 — 실제로 이 기능으로 만든 사진'}</h2>
@@ -74,7 +80,7 @@ export default function IdealPhotoPage() {
 
         {/* ② 이상형 고르기 */}
         <section aria-labelledby="photo-pick" className="mt-8">
-          <h2 id="photo-pick" className="text-[22px] font-extrabold tracking-[-0.03em]">{isEn ? '1. Pick your ideal type' : '1. 이상형 고르기'}</h2>
+          <h2 id="photo-pick" className="scroll-mt-24 text-[22px] font-extrabold tracking-[-0.03em]">{isEn ? '1. Pick your ideal type' : '1. 이상형 고르기'}</h2>
           <p className="mt-1 text-[13px] text-slate-600 break-keep">{isEn ? 'Not sure? ' : '내 이상형을 모르겠다면 '}<a href={quiz} onClick={() => trackEvent('ideal_photo_to_quiz')} className="font-extrabold underline">{isEn ? 'Take the free 1-minute test →' : '무료 1분 테스트로 찾기 →'}</a></p>
           <div className="mt-3 flex gap-2" role="group" aria-label={isEn ? 'Gender' : '성별'}>
             <button type="button" aria-pressed={g === 'm'} onClick={() => setG('m')} className={chip(g === 'm')}>{isEn ? 'A man' : '남자'}</button>
@@ -137,7 +143,7 @@ export default function IdealPhotoPage() {
         </section>
 
         {/* ③ 셀카 → 만들기 */}
-        <IdealSideBySide isEn={isEn} code={code} g={g} place={place} name={isEn ? t.en : t.ko} hideSamples step="2." kind={kind} outfit={outfit} />
+        <IdealSideBySide isEn={isEn} code={code} g={g} place={place} name={isEn ? t.en : t.ko} hideSamples step="2." kind={kind} outfit={outfit} selfie={selfie} />
       </main>
       <ToolsFooter />
     </div>

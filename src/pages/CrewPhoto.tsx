@@ -1,6 +1,7 @@
 // 얼굴 사진으로 모이기 — /sticker-photo/friends/ (2026-12-26, 크레딧 2)
 // 멀리 있는 친구 얼굴 사진만으로 한자리에서 찍은 사진. 2~4명 = 네 컷, 5~8명 = 크게 한 컷.
 // 만 18세 이상 + 허락받은 사진만(확인 칸). 사진은 서버에 저장하지 않는다.
+import { GenWait } from '../components/ui/GenWait'
 import { useEffect, useRef, useState } from 'react'
 import { BoothFaq } from '../components/booth/BoothFaq'
 import { Consent, Seg, StudioNotice } from '../components/booth/StudioNotice'
@@ -80,7 +81,7 @@ export default function CrewPhoto() {
               <div className="relative self-start">
                 <img src={n > 0 && crewIsSheet(n) ? '/sticker-photo/ex/crew4-wide.webp' : '/sticker-photo/ex/crew8.webp'} width={1000} height={667} alt={t('AI 모델들로 만든 단체 사진 예시', 'Example group photo of AI models')} className={`w-full rounded-card object-cover ${busy ? 'opacity-30' : ''}`} fetchPriority="high" />
                 <span className="absolute right-3 top-3 rounded-full bg-ink/85 px-3 py-1 text-[12px] font-semibold text-white">{t('예시 · AI 모델', 'Example · AI models')}</span>
-                <p role="status" className={`absolute inset-x-0 top-1/2 text-center ${busy ? '' : 'hidden'}`}><span className="rounded-full bg-ink px-5 py-3 text-[15px] font-bold text-white">{t('모이는 중… 약 30초', 'Getting together… about 30 sec')}</span></p>
+                {busy && <div className="absolute inset-x-3 top-1/2 -translate-y-1/2"><GenWait kind="crew" isEn={isEn} title={t('한자리에 모으고 있어요', 'Getting everyone together')} /></div>}
               </div>
               <div>
                 <div className="flex items-baseline justify-between"><h2 className="text-[19px] font-extrabold">{n ? t(`${n}명`, `${n} ${n > 1 ? 'people' : 'person'}`) : t('얼굴 사진', 'Face photos')}</h2><span className="text-[14px] text-muted">{n > 4 ? t('두 줄로 서서 크게 한 컷', 'One big photo, two rows') : t('포즈 네 가지, 네 컷으로', 'Four photos, four poses')}</span></div>

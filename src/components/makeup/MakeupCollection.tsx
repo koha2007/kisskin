@@ -11,6 +11,7 @@
 //     달라져 모아보기가 깨진다). 서버도 `collection: true` 면 무료 1회를 건드리지 않는다.
 //   · 룩마다 jobId 를 고정해 둔다 → 실패 재시도·새로고침 후 이어 만들기에도 이중 차감 없음.
 //   · 셀카·결과는 이 기기(IndexedDB)에만 둔다(collectionStore.ts). 서버 업로드 없음.
+import { GenWait } from '../ui/GenWait'
 import { newJobId } from '../../lib/makeup/jobId'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '../../lib/supabase'
@@ -415,16 +416,10 @@ export default function MakeupCollection({ isEn, photo, resume, onBack, onRetake
         </div>
 
         {running ? (
-          <div className="mt-6 text-center">
-            <p className="text-base font-extrabold">
-              {phase === 'waiting'
-                ? (isEn ? 'Confirming payment…' : '결제 확인 중…')
-                : (isEn ? `Creating… ${doneCount(state)} / 9` : `만드는 중… ${doneCount(state)} / 9`)}
-            </p>
-            <p className="mt-1 text-xs text-white/60 break-keep">
-              {isEn ? 'Takes about 2–3 minutes. If you close this, you can pick up where you left off.' : '2~3분 걸려요. 창을 닫아도 다시 들어오면 이어서 만들어요.'}
-            </p>
-          </div>
+          phase === 'waiting'
+            ? <p role="status" className="mt-6 text-center text-base font-extrabold">{isEn ? 'Confirming payment…' : '결제 확인 중…'}</p>
+            : <><GenWait className="mt-6" kind="nine" isEn={isEn} photo={state?.selfie} tone="dark" done={doneCount(state)} total={9} parallel={CONCURRENCY} />
+              <p className="mt-2 text-center text-xs text-white/70 break-keep">{isEn ? 'If you close this, you can pick up where you left off.' : '창을 닫아도 다시 들어오면 이어서 만들어요.'}</p></>
         ) : (
           <div className="mt-6 space-y-3">
             {state?.selfie && (

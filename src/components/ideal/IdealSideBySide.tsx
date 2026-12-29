@@ -3,14 +3,16 @@
 // 본인 사진만(동의 체크) · 상대는 AI 가상 인물 · 결과 이미지에 "AI 생성" 표시를 박는다(AI 기본법 31조).
 // 11/26: 내 얼굴 메이크업 = K-pop 아이돌 고정 · 장소 9곳(SidePlace) · kind 'solo' = 이상형 혼자 스튜디오 컷(셀카 없음).
 // 로그인·충전 왕복: 셀카를 세션에 맡기고 ?side=1#side 로 돌아온다.
+import { MyPhotoSlot } from '../ui/MyPhotoSlot'
+import { GenWait } from '../ui/GenWait'
+import { useIdealSelfie, type IdealSelfie } from './useIdealSelfie'
 import { newJobId } from '../../lib/makeup/jobId'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
-import { DropHint, PhotoDrop } from '../ui/PhotoDrop'
+import { PhotoDrop } from '../ui/PhotoDrop'
 import { trackEvent } from '../../lib/analytics'
 import { resultCardUrl } from '../../lib/makeup/composite'
-import { fitPreserveAspect } from '../../lib/makeup/compose'
-import { keepPendingSelfie, takePendingSelfie } from '../../lib/makeup/pendingSelfie'
+import { keepPendingSelfie } from '../../lib/makeup/pendingSelfie'
 import { startPackCheckout } from '../../lib/makeup/packCheckout'
 import { IDEAL_EXAMPLES, IDEAL_PAID_SAMPLES } from '../home/HomeIdealBanner'
 import { SIDE_PLACE_LABEL, type IdealGender, type IdealOutfit, type IdealTypeCode, type SidePlace } from '../../lib/ideal-type/types'
@@ -20,31 +22,15 @@ type St = { k: 'idle' } | { k: 'busy'; hd: boolean } | { k: 'done'; image: strin
 const JOB_KEY = 'kisskin_ideal_side_job'
 export type IdealCutKind = 'side' | 'solo'
 
-export default function IdealSideBySide({ isEn, code, g, place, name, hideSamples = false, step, kind = 'side', outfit = 'type' }: { isEn: boolean; code: IdealTypeCode; g: IdealGender; place: SidePlace; name: string; hideSamples?: boolean; step?: string; kind?: IdealCutKind; outfit?: IdealOutfit }) {
+export default function IdealSideBySide({ isEn, code, g, place, name, hideSamples = false, step, kind = 'side', outfit = 'type', selfie }: { isEn: boolean; code: IdealTypeCode; g: IdealGender; place: SidePlace; name: string; hideSamples?: boolean; step?: string; kind?: IdealCutKind; outfit?: IdealOutfit; /** 사진 칸을 페이지 맨 위에 둘 때(이상형 옆에 선 나) */ selfie?: IdealSelfie }) {
   const solo = kind === 'solo'
   const jobKey = `${JOB_KEY}_${kind}`
-  const [photo, setPhoto] = useState<string | null>(null)
-  const [agree, setAgree] = useState(false)
+  const own = useIdealSelfie()
+  const { photo, agree, setAgree, pick, clear } = selfie ?? own
   const [st, setSt] = useState<St>({ k: 'idle' })
-  const fileRef = useRef<HTMLInputElement>(null)
 
-  // 로그인·결제 복귀 — 맡겨 둔 셀카 되살리기
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search)
-    if (q.get('side') !== '1' && q.get('paid') !== '1') return
-    const p = takePendingSelfie()
-    if (p) { setPhoto(p); setAgree(true); keepPendingSelfie(p) }
-  }, [])
   // 고른 장면이 바뀌면 이전 결과를 지운다
-  useEffect(() => { setSt({ k: 'idle' }) }, [code, g, place, kind, outfit])
-
-  const pick = (f: File | undefined) => {
-    if (!f) return
-    const url = URL.createObjectURL(f)
-    const img = new Image()
-    img.onload = () => { setPhoto(fitPreserveAspect(img).canvas.toDataURL('image/jpeg', 0.9)); URL.revokeObjectURL(url); setSt({ k: 'idle' }) }
-    img.src = url
-  }
+  useEffect(() => { setSt({ k: 'idle' }) }, [code, g, place, kind, outfit, photo])
 
   const backHere = () => {
     const p = new URLSearchParams(window.location.search); p.set('side', '1')
@@ -121,12 +107,11 @@ export default function IdealSideBySide({ isEn, code, g, place, name, hideSample
         </div>
       )}
 
-      <div className={`mt-5 grid gap-5 ${solo ? 'md:max-w-[420px]' : 'md:grid-cols-[200px_minmax(0,1fr)]'}`}>
-        {!solo && <button type="button" onClick={() => fileRef.current?.click()} className="flex aspect-[3/4] w-[150px] md:w-full md:max-w-[200px] items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-white/40 bg-white/5 text-[14px] font-bold">
-          {photo ? <img src={photo} alt={isEn ? 'Your selfie' : '내 셀카'} className="h-full w-full object-cover" /> : <span className="px-3 text-center">{isEn ? '+ Add a selfie (front-facing)' : '+ 셀카 올리기 (정면)'}<DropHint isEn={isEn} className="mt-2 font-normal text-white/70" /></span>}
-        </button>}
-        {!solo && <PhotoDrop isEn={isEn} disabled={st.k === 'busy'} onFiles={([f]) => pick(f)} />}
-        {!solo && <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => pick(e.target.files?.[0])} />}
+      {!solo && !selfie && <MyPhotoSlot className="mt-5" photo={photo} isEn={isEn} busy={busy} onPick={(m) => void pick(m)} onClear={clear} />}
+      {!solo && <PhotoDrop isEn={isEn} disabled={busy} onFiles={([f]) => void pick(f)} />}
+      <div className={`mt-5 grid gap-5 ${solo ? 'md:max-w-[420px]' : ''}`}>
+        {selfie && !solo && photo && <p className="flex items-center gap-3 text-[14px] font-bold"><img src={photo} alt={isEn ? 'Your selfie' : '내 셀카'} className="h-16 w-12 rounded-lg object-cover" />{isEn ? 'Using this photo' : '이 사진으로 만들어요'}</p>}
+        {selfie && !solo && !photo && <button type="button" onClick={() => void pick('gallery')} className="min-h-[48px] rounded-full bg-white px-5 text-[15px] font-extrabold text-ink">{isEn ? 'Add my photo first' : '먼저 내 사진 올리기'}</button>}
         <div className="flex flex-col gap-3">
           {/* 11/26 운영자: 어떤 사진을 넣어야 하는지 짧게 — 얼굴만 나와도 된다, 몸·옷은 AI가 만든다 */}
           {!solo && (
@@ -143,11 +128,12 @@ export default function IdealSideBySide({ isEn, code, g, place, name, hideSample
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#ef4da0]" />
             <span>{isEn ? 'This is a photo of me (not someone else), and I am 14 or older. The other person is a fictional AI character.' : '내 사진이에요(다른 사람 사진 X), 만 14세 이상이에요. 옆 사람은 AI 가상 인물이에요.'}</span>
           </label>}
+          {busy && <GenWait kind={st.hd ? 'ideal' : 'preview'} isEn={isEn} photo={solo ? undefined : photo} title={solo ? (isEn ? 'Shooting your ideal type' : '이상형 사진을 만들고 있어요') : undefined} tone="dark" free={!st.hd} />}
           <button type="button" disabled={(!solo && (!photo || !agree)) || busy} onClick={() => run(false)} className="min-h-[48px] rounded-full border border-white px-5 text-[15px] font-extrabold disabled:opacity-40">
-            {busy && !st.hd ? (isEn ? 'Making… (up to 1 min)' : '만드는 중… (최대 1분)') : (isEn ? 'Free preview (low-res)' : '무료 맛보기 (저화질)')}
+            {(isEn ? 'Free preview (low-res)' : '무료 맛보기 (저화질)')}
           </button>
           <button type="button" disabled={(!solo && (!photo || !agree)) || busy} onClick={() => run(true)} className="min-h-[48px] rounded-full px-5 text-[15px] font-extrabold text-ink disabled:opacity-40" style={{ background: '#ef4da0' }}>
-            {busy && st.hd ? (isEn ? 'Making HD… (up to 1 min)' : '고화질 만드는 중… (최대 1분)') : (isEn ? 'Get HD · 1 credit' : '고화질로 받기 · 크레딧 1개')}
+            {(isEn ? 'Get HD · 1 credit' : '고화질로 받기 · 크레딧 1개')}
           </button>
           <p className="text-[11px] leading-snug text-white/60 break-keep">{solo ? (isEn ? 'A fictional AI person — not anyone real. Every result carries an "AI-generated" label.' : 'AI가 만든 가상 인물이에요(실존 인물 아님). 결과에는 "AI 생성" 표시가 들어가요.') : (isEn ? 'Your selfie is sent to the AI only to make this photo and is not stored. Every result carries an "AI-generated" label.' : '셀카는 이 사진을 만드는 데만 AI로 보내고 저장하지 않아요. 결과에는 "AI 생성" 표시가 들어가요.')}</p>
         </div>
