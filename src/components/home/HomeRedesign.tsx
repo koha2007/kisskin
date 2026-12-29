@@ -24,6 +24,7 @@ import { StudioGrid } from '../ServiceCards'
 import { FREE, LEARN, serviceHref } from '../../config/services'
 import type { Service } from '../../config/services'
 import { pickImage } from '../../lib/nativePicker'
+import { DropHint, PhotoDrop } from '../ui/PhotoDrop'
 import { savePendingSelfie } from '../../lib/makeup/pendingSelfie'
 
 const track = (slot: string, id?: string) => () => trackEvent('select_promotion', id ? { creative_slot: slot, promotion_id: id } : { creative_slot: slot })
@@ -54,13 +55,13 @@ function HeroUpload({ look, isEn }: { look: MakeupStyleId; isEn: boolean }) {
   const [state, setState] = useState<'idle' | 'busy' | 'error'>('idle')
   const choose = (mode: 'gallery' | 'camera') => {
     trackEvent('select_promotion', { creative_slot: 'home_hero_primary', promotion_id: mode })
-    pickImage(mode).then(async (f) => {
-      if (!f) return
-      setState('busy')
-      if (!(await savePendingSelfie(f))) { setState('error'); return }
-      trackEvent('home_hero_upload', { style: look })
-      window.location.href = `/analysis/?pick=${look}`
-    })
+    pickImage(mode).then((f) => { if (f) void take(f) })
+  }
+  const take = async (f: File) => {
+    setState('busy')
+    if (!(await savePendingSelfie(f))) { setState('error'); return }
+    trackEvent('home_hero_upload', { style: look })
+    window.location.href = `/analysis/?pick=${look}`
   }
   return (
     <div className="mt-5 max-w-md rounded-card border border-dashed border-accent-ink/45 bg-accent-soft p-3 md:mt-8 md:p-5">
@@ -76,6 +77,8 @@ function HeroUpload({ look, isEn }: { look: MakeupStyleId; isEn: boolean }) {
       <p className="mt-2.5 text-center text-sm font-semibold text-ink break-keep">
         {isEn ? '1 free preview, no sign-up' : '가입 없이 1장 미리보기'}
       </p>
+      <DropHint isEn={isEn} className="mt-1 text-muted" />
+      <PhotoDrop isEn={isEn} disabled={state === 'busy'} onFiles={([f]) => { trackEvent('select_promotion', { creative_slot: 'home_hero_primary', promotion_id: 'drop' }); void take(f) }} />
       {state === 'error' && (
         <p role="alert" className="mt-1 text-center text-sm text-accent-ink break-keep">
           {isEn ? 'We couldn’t open that photo. Please pick a JPG or PNG.' : '이 사진은 열 수 없어요. JPG나 PNG 사진으로 골라 주세요.'}
@@ -213,7 +216,7 @@ function PhotoPlay({ isEn, prefix }: { isEn: boolean; prefix: string }) {
               {PHOTO_PLAY.map((s) => (
                 <li key={s.id}>
                   <a href={`${prefix}${s.path}`} onClick={track('home_booth', s.id)} className="flex items-center gap-3 rounded-card border border-line p-2.5 pr-3 transition-colors hover:border-ink md:p-3">
-                    <img src={s.img} alt="" width={72} height={72} loading="lazy" decoding="async" className="h-[72px] w-[72px] shrink-0 rounded-xl bg-accent-soft object-cover object-top" />
+                    <img src={s.img} alt="" width={64} height={96} loading="lazy" decoding="async" className="h-24 w-16 shrink-0 rounded-xl bg-accent-soft object-cover" />
                     <span className="min-w-0 flex-1"><strong className="block text-base font-bold leading-tight break-keep">{isEn ? s.en : s.ko}</strong><span className="mt-1 block text-[13px] leading-snug text-muted break-keep">{isEn ? s.enDesc : s.koDesc}</span></span>
                     <PriceBadge kind="credit" credits={s.c} isEn={isEn} className="shrink-0" />
                   </a>
@@ -284,7 +287,7 @@ function Learn({ isEn, prefix }: { isEn: boolean; prefix: string }) {
             <li key={s.id}>
               <a href={serviceHref(s, isEn)} onClick={track(s.slot, s.promo ?? s.path)} className="group block text-ink hover:text-accent-ink">
                 <span className="block overflow-hidden rounded-card bg-accent-soft">
-                  <img {...smImg(s.img)} alt="" width={240} height={240} loading="lazy" decoding="async" className="aspect-square w-full object-cover md:aspect-[16/10] transition-transform duration-500 group-hover:scale-[1.03]" />
+                  <img {...smImg(s.img)} alt="" width={240} height={240} loading="lazy" decoding="async" className="aspect-square w-full object-cover md:aspect-[4/3] transition-transform duration-500 group-hover:scale-[1.03]" />
                 </span>
                 <span className="mt-2 block text-sm font-bold leading-tight break-keep md:text-base">{isEn ? s.en : s.ko}</span>
                 <span className="mt-1 block text-xs leading-snug text-muted break-keep md:text-[13px]">{isEn ? s.enDesc : s.koDesc}</span>

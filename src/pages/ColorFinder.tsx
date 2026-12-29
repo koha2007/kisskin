@@ -13,6 +13,7 @@ import { ToolsNav, ToolsFooter } from '../components/ToolsLayout'
 import { isMerchantMonetized } from '../config/affiliate'
 import AiFinish from '../components/edit/AiFinish'
 import { pickImage } from '../lib/nativePicker'
+import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
 import { trackEvent } from '../lib/analytics'
 import { trackAffiliateClick } from '../lib/affiliate/track'
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
@@ -273,8 +274,8 @@ export default function ColorFinder() {
     const next = row[Math.min(chip.step, row.length - 1)]
     if (next) pick(next.id, 'family')
   }
-  const choosePhoto = async (mode: 'camera' | 'gallery') => {
-    const file = await pickImage(mode); if (!file) return
+  const choosePhoto = async (mode: 'camera' | 'gallery') => { const f = await pickImage(mode); if (f) await takePhoto(f, mode) }
+  const takePhoto = async (file: File, mode: 'camera' | 'gallery' | 'drop') => {
     const url = URL.createObjectURL(file)
     const ok = await savePendingSelfieFromSrc(url)
     const small = ok ? takePendingSelfie() : null
@@ -322,6 +323,7 @@ export default function ColorFinder() {
   return (
     <div className="font-display bg-background-light min-h-screen text-navy">
       <ToolsNav />
+      <PhotoDrop isEn={isEn} onFiles={([f]) => void takePhoto(f, 'drop')} />
       <main className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
         <section className="pt-3 md:pt-10">
           <p className="hidden text-[11px] font-bold uppercase tracking-[0.18em] text-primary-dark md:block">{T.kicker}</p>
@@ -389,6 +391,7 @@ export default function ColorFinder() {
 
             <div ref={aiRef} className="mt-2 space-y-2 scroll-mt-20">
               <button type="button" onClick={() => void choosePhoto('gallery')} className="w-full rounded-xl bg-navy py-3.5 text-[15px] font-black text-white">{photo ? T.change : T.tryFree}</button>
+              <DropHint isEn={isEn} className="text-slate-600" />
               {photo && <button type="button" onClick={() => { setStatus('loading'); setPhoto(null); clearPendingSelfie(); setAiLip(null) }} className="mx-auto block text-[12px] font-bold text-slate-500 underline underline-offset-4">{T.backDemo}</button>}
               {err && <p className="bg-primary/20 px-3 py-2 text-[13px] font-bold">{err}</p>}
               <AiFinish isEn={isEn} base={base} pool="color" ready={!!photo && !!img}
@@ -480,12 +483,15 @@ function PickSheet({ T, isEn, onClose, onPick, initialHero }: { T: typeof KO; is
     setHex(rgbToHex(rr / n, gg / n, bb / n)); setDot({ x: x * 100, y: y * 100 })
   }
   const upload = async () => {
-    const f = await pickImage('gallery'); if (!f) return
-    setSrc(URL.createObjectURL(f)); setHex(null); setDot(null)
+    const f = await pickImage('gallery'); if (f) loadFile(f)
+  }
+  const loadFile = (f: File) => {
+    setTab('photo'); setSrc(URL.createObjectURL(f)); setHex(null); setDot(null)
   }
   const near = hex ? nearestChip(hex, hero === 'eyes') : null
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={T.sheetTitle}>
+      <PhotoDrop isEn={isEn} onFiles={([f]) => loadFile(f)} />
       <button type="button" aria-label={T.close} onClick={onClose} className="absolute inset-0 bg-navy/40" />
       <div className="absolute inset-x-0 bottom-0 mx-auto max-h-[88vh] max-w-lg overflow-y-auto overflow-x-hidden rounded-t-2xl bg-white px-4 pb-6 pt-2.5">
         <div className="mx-auto mb-3 h-1 w-10 rounded bg-slate-300" />
@@ -503,6 +509,7 @@ function PickSheet({ T, isEn, onClose, onPick, initialHero }: { T: typeof KO; is
             ) : (
               <button type="button" onClick={() => void upload()} className="flex h-40 w-full items-center justify-center rounded-xl border-2 border-dashed border-slate-300 text-sm font-bold text-slate-500">{T.pickPhoto}</button>
             )}
+            <DropHint isEn={isEn} className="mt-2 text-slate-600" />
             <p className="mt-2 text-[12px] text-slate-600">{T.photoHint}</p>
             {src && <button type="button" onClick={() => void upload()} className="mt-1 text-[12px] font-bold underline underline-offset-4">{T.pickPhoto}</button>}
           </div>

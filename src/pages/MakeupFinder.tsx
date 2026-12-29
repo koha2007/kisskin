@@ -23,6 +23,7 @@ import { loadFive, saveFive } from '../lib/makeup/fiveStore'
 import { startPackCheckout } from '../lib/makeup/packCheckout'
 import { savePendingSelfieFromSrc } from '../lib/makeup/pendingSelfie'
 import { pickImage } from '../lib/nativePicker'
+import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
 import { PC_QUESTIONS } from '../lib/personal-color/questions'
 import { PERSONAL_COLOR_TYPES } from '../lib/personal-color/types'
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
@@ -113,8 +114,9 @@ export default function MakeupFinder() {
   const start = (mode: 'camera' | 'gallery', then: 'drape' | 'report' = 'drape') => {
     const p = pickImage(mode) // 클릭 안에서 바로 불러야 선택창이 열린다
     trackEvent('finder_start', { via: mode })
-    void p.then(async (file) => {
-      if (!file) return
+    void p.then((file) => { if (file) void take(file, then) })
+  }
+  const take = async (file: File, then: 'drape' | 'report') => {
       setBusy(true); setErr(null)
       try {
         const ph = await toPhoto(file)
@@ -125,7 +127,6 @@ export default function MakeupFinder() {
         if (then === 'report') { await saveFive('report', { selfie: r.photo, ids: matchLooks(result!.occasion, result!.season), items: {} }); return }
         setScan(r); setShape(r.scan.mix[0].code); setAnswers([]); go('drape')
       } catch { setErr(ERR['bad-file'][isEn ? 1 : 0]) } finally { setBusy(false) }
-    })
   }
 
   const round = nextRound(answers)
@@ -196,6 +197,7 @@ export default function MakeupFinder() {
   return (
     <div className="palette-brand min-h-screen bg-white font-display text-ink">
       <ToolsNav />
+      <PhotoDrop isEn={isEn} disabled={busy || !(step === 'start' || (step === 'result' && !photo))} onFiles={([f]) => { trackEvent('finder_start', { via: 'drop' }); void take(f, step === 'result' ? 'report' : 'drape') }} />
       <main>
         <div ref={topRef} className="scroll-mt-16" />
 
@@ -203,7 +205,7 @@ export default function MakeupFinder() {
         <section className={step === 'start' ? '' : 'hidden'}>
           <div className="rd-container grid items-center gap-6 pb-10 pt-5 md:grid-cols-2 md:gap-14 md:py-16">
             <div className="md:order-2">
-              <img src="/finder/hero.webp?v=20261225" alt={t('얼굴 아래에 따뜻한 코랄 천과 차가운 핑크 천을 나란히 댄 AI 생성 모델', 'AI-generated model with a warm coral cloth and a cool pink cloth held under the face')} width={800} height={1000} className="aspect-[5/4] w-full rounded-card object-cover object-[50%_78%] md:aspect-[4/5]" fetchPriority="high" />
+              <img src="/finder/hero.webp?v=20261225" alt={t('얼굴 아래에 따뜻한 코랄 천과 차가운 핑크 천을 나란히 댄 AI 생성 모델', 'AI-generated model with a warm coral cloth and a cool pink cloth held under the face')} width={800} height={1000} className="aspect-[5/4] w-full rounded-card object-cover object-[50%_65%] md:aspect-[4/5]" fetchPriority="high" />
             </div>
             <div>
               <h1 className="rd-display text-balance text-ink">{isEn ? 'Find the makeup that fits your face' : <>내 얼굴에 맞는<br />메이크업 찾기</>}</h1>
@@ -212,6 +214,7 @@ export default function MakeupFinder() {
                 <Button size="lg" disabled={busy} onClick={() => start('gallery')} className="flex-1 !px-4">{busy ? t('얼굴 재는 중…', 'Measuring…') : t('셀카로 시작하기', 'Start with a selfie')}</Button>
                 <Button variant="secondary" size="lg" disabled={busy} onClick={() => start('camera')} className="!px-5">{t('촬영', 'Camera')}</Button>
               </div>
+              <DropHint isEn={isEn} className="mt-2 max-w-md text-muted" />
               <div className="max-w-md">{errorBox}</div>
               <p className="mt-3 max-w-md text-[13px] leading-relaxed text-muted break-keep">{t('얼굴을 재는 동안 셀카는 이 기기를 떠나지 않아요. 밝은 곳에서 정면으로 찍은 사진이 좋아요.', 'Your selfie stays on this device while we measure. A front-facing photo in daylight works best.')}</p>
               <div className="mt-2 -ml-3 flex flex-wrap">

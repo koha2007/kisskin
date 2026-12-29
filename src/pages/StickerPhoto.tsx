@@ -14,6 +14,7 @@ import { Button, PriceBadge, buttonClass } from '../components/ui'
 import { useI18n } from '../i18n/I18nContext'
 import { trackEvent } from '../lib/analytics'
 import { isNativeApp, pickImage } from '../lib/nativePicker'
+import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
 import { BOOTH_BGS, ORIG, bgSrc } from '../lib/photo-booth/backgrounds'
 import { cutout, loadSegmenter, type Cut } from '../lib/photo-booth/cutout'
 import { saveFailText } from '../lib/makeup/collectionSave'
@@ -276,6 +277,7 @@ export default function StickerPhoto() {
   return (
     <div className="palette-brand min-h-screen bg-white font-display text-ink">
       <ToolsNav />
+      <PhotoDrop isEn={isEn} max={step === 'people' ? maxShots : 6} disabled={busy || camera || !(step === 'people' || step === 'pick')} onFiles={(f) => { trackEvent('booth_start', { people: layout, via: 'drop' }); void fromFiles(f, step === 'people') }} />
       <main>
         <div ref={topRef} className="scroll-mt-16" />
 
@@ -325,6 +327,7 @@ export default function StickerPhoto() {
                   <Button size="lg" className="flex-1 !px-4" disabled={busy} onClick={viaCamera}>{t('카메라로 찍기', 'Use camera')}</Button>
                   <Button size="lg" variant="secondary" className="flex-1 !px-4" disabled={busy} onClick={() => viaAlbum(true)}>{busy ? t('여는 중…', 'Opening…') : t('사진첩에서', 'From album')}</Button>
                 </div>
+                <DropHint isEn={isEn} many className="mt-2 text-muted" />
                 {note}
                 <p className="mt-4 text-[13px] leading-relaxed text-muted break-keep">{t('사진은 이 기기 안에서만 다뤄요. 서버로 보내지 않아요.', 'Your photos stay on this device. Nothing is uploaded.')}</p>
                 <a href={`${prefix}/sticker-photo/friends/`} className="mt-1 inline-flex min-h-11 items-center font-bold text-accent-ink underline underline-offset-4">{t('친구가 옆에 없어요', 'My friends aren’t here')}</a>
@@ -351,6 +354,7 @@ export default function StickerPhoto() {
                 )
               })}
             </div>
+            <DropHint isEn={isEn} many className="mt-3 text-muted" />
             {note}
             <div className="mt-6 flex gap-2">
               <Button size="lg" variant="secondary" className="flex-1 !px-4" onClick={() => go('people')}>{t('다시 찍기', 'Start over')}</Button>
@@ -497,7 +501,7 @@ export default function StickerPhoto() {
 function NextCard({ n, isEn }: { n: { to: string; href: string; img: string; title: string; desc: string; c: number }; isEn: boolean }) {
   return (
     <a href={n.href} onClick={() => trackEvent('booth_next', { to: n.to })} className="flex items-center gap-4 rounded-card border border-line p-3 hover:border-ink">
-      <img src={n.img} alt="" loading="lazy" className="h-[72px] w-[72px] shrink-0 rounded-xl bg-accent-soft object-cover object-top" />
+      <img src={n.img} alt="" loading="lazy" className="h-24 w-16 shrink-0 rounded-xl bg-accent-soft object-cover" />
       <span className="min-w-0 flex-1"><strong className="block text-[16px] font-bold">{n.title}</strong><span className="block text-[14px] text-muted">{n.desc}</span></span>
       <PriceBadge kind="credit" credits={n.c} isEn={isEn} className="shrink-0" />
     </a>

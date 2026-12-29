@@ -171,7 +171,7 @@ export default function MakeupStyleSelect({ onConfirm, onBack, isEn = false, ini
             선택 즉시 큰 프리뷰로 보여주고, 비포와 직접 견줘 볼 수 있게 토글을 단다.
             이 이미지들은 라이브와 같은 파이프라인(gpt-image-2 + promptWholeFace)의 실제 출력이다(§8). */}
         {preview && (
-          <figure className="relative rounded-2xl overflow-hidden mb-3" style={{ background: selectedStyle.mood }}>
+          <figure className="relative mx-auto aspect-[4/5] w-full max-w-[max(240px,38vh)] rounded-2xl overflow-hidden mb-3" style={{ background: selectedStyle.mood }}>
             <img
               key={`${selected}-${showBefore ? 'b' : 'a'}`}
               src={showBefore ? preview.before : preview.after}
@@ -180,7 +180,7 @@ export default function MakeupStyleSelect({ onConfirm, onBack, isEn = false, ini
                   ? `${selectedStyle.subEn} — ${showBefore ? 'before (bare face)' : 'after'} example`
                   : `${selectedStyle.nameKo} — ${showBefore ? '비포(민낯)' : '애프터'} 예시`
               }
-              className="w-full h-[36vh] min-h-[200px] max-h-[330px] object-cover object-top"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_30%]"
               decoding="async"
             />
 

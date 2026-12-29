@@ -13,6 +13,7 @@ import { resultCardUrl } from '../lib/makeup/composite'
 import { saveFailText } from '../lib/makeup/collectionSave'
 import { trackEvent } from '../lib/analytics'
 import { pickImage } from '../lib/nativePicker'
+import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
 import { callStudio, cameBack, newStudioJob, type StudioErr } from '../lib/photo-booth/api'
 import { fileToPhoto, saveImages, shareImage } from '../lib/photo-booth/image'
 import { getBooth, putBooth } from '../lib/photo-booth/store'
@@ -39,7 +40,7 @@ function PickCard({ img, label, active, onPick }: { img: string; label: string; 
 function Faces({ list, value, onPick, isEn }: { list: Who[]; value: Who; onPick: (w: Who) => void; isEn: boolean }) {
   return (
     <div className="flex gap-2.5" role="group" aria-label={isEn ? 'Sample model' : '샘플 모델'}>
-      {list.map((w, i) => <button key={w} type="button" aria-pressed={value === w} aria-label={isEn ? `Model ${i + 1}` : `모델 ${i + 1}`} onClick={() => onPick(w)} className={`h-14 w-14 overflow-hidden rounded-full border-[3px] ${value === w ? 'border-primary' : 'border-white'}`}><img src={FACE(w)} alt="" className="h-full w-full object-cover object-top" /></button>)}
+      {list.map((w, i) => <button key={w} type="button" aria-pressed={value === w} aria-label={isEn ? `Model ${i + 1}` : `모델 ${i + 1}`} onClick={() => onPick(w)} className={`h-14 w-14 overflow-hidden rounded-full border-[3px] ${value === w ? 'border-primary' : 'border-white'}`}><img src={FACE(w)} alt="" className="h-full w-full object-cover object-[50%_60%]" /></button>)}
     </div>
   )
 }
@@ -94,14 +95,16 @@ export default function Caricature() {
     if (!consent) { setMsg('consent'); return }
     const p = pickImage('gallery')
     void p.then(async (f) => {
-      if (!f) return
-      setMsg(null); setErr(null)
-      try {
-        const photo = await fileToPhoto(f, 1024)
-        await put({ photo, art: undefined }) // 작업 번호는 결과를 못 받았을 때만 남는다 → 사진을 바꿔도 유지(두 번 차감 X)
-        after?.(photo)
-      } catch { setMsg('file') }
+      if (f) await take(f, after)
     })
+  }
+  const take = async (f: File, after?: (photo: string) => void) => {
+    setMsg(null); setErr(null)
+    try {
+      const photo = await fileToPhoto(f, 1024)
+      await put({ photo, art: undefined }) // 작업 번호는 결과를 못 받았을 때만 남는다 → 사진을 바꿔도 유지(두 번 차감 X)
+      after?.(photo)
+    } catch { setMsg('file') }
   }
 
   const draw = async (photo: string) => {
@@ -147,6 +150,7 @@ export default function Caricature() {
   return (
     <div className="palette-brand min-h-screen bg-white font-display text-ink">
       <ToolsNav />
+      <PhotoDrop isEn={isEn} disabled={!!busy} onFiles={([f]) => void take(f)} />
       <main>
         <section className="rd-container max-w-[1080px] pb-12 pt-6 md:pt-12">
           <h1 className="rd-display text-ink">{t('내 얼굴 캐리커처', 'Turn yourself into a caricature')}</h1>
@@ -181,6 +185,7 @@ export default function Caricature() {
               <div className="mt-4">{consentBox}</div>
               {note(['consent', 'file'])}
               <Button size="lg" variant={view ? 'secondary' : 'primary'} className="mt-4 w-full" disabled={!!busy} onClick={main}>{drawLabel}{pill}</Button>
+              <DropHint isEn={isEn} className="mt-2 text-muted" />
               {bonus}
               <StudioNotice err={err} isEn={isEn} cost={1} path={path} onLeave={() => put({})} />
               <p className="mt-3 text-[13px] leading-relaxed text-muted break-keep">{t('사진은 그림을 그리는 데만 쓰고 바로 버려요. 만들기에 실패하면 크레딧은 돌려드려요.', 'Your photo is used only to draw this, then discarded. If it fails, your credit comes back.')}</p>

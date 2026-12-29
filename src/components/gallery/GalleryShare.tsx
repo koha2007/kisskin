@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { trackEvent } from '../../lib/analytics'
 import { supabase } from '../../lib/supabase'
+import { DropHint, PhotoDrop } from '../ui/PhotoDrop'
 import { submitToGallery, GALLERY_SOURCES, SOURCE_LABEL, UPLOAD_LOOK_ID, type GallerySource, type SubmitResult } from '../../lib/gallery'
 
 function GalleryDialog({ image, name, source, lookId, isEn, onClose }: { image: string; name: string; source: GallerySource; lookId: string; isEn: boolean; onClose: () => void }) {
@@ -110,6 +111,12 @@ export function GalleryUploadButton({ isEn, className, onDone }: { isEn: boolean
     setFile({ url: URL.createObjectURL(f) })
     setSource(null); setMine(false); setAgree(false); setAdult(false); setState('idle')
   }
+  const dropped = async (f: File) => {
+    const { data: { session } } = await supabase.auth.getSession()
+    if (!session) { window.location.href = '/auth?next=' + encodeURIComponent(window.location.pathname); return }
+    trackEvent('gallery_upload_open', { via: 'drop' })
+    pick(f)
+  }
   const close = () => { setFile(null); setState('idle'); if (fileRef.current) fileRef.current.value = '' }
   const send = async () => {
     if (!file || !source) return
@@ -127,6 +134,8 @@ export function GalleryUploadButton({ isEn, className, onDone }: { isEn: boolean
         <span className="material-symbols-outlined text-base">add_photo_alternate</span>{isEn ? 'Upload from my photos' : '내 사진첩에서 올리기'}
       </button>
       <input ref={fileRef} type="file" accept="image/*" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => pick(e.target.files?.[0])} />
+      <DropHint isEn={isEn} className="mt-2 text-slate-500" />
+      <PhotoDrop isEn={isEn} disabled={state === 'sending'} onFiles={([f]) => void dropped(f)} />
       {state === 'badfile' && !file && <p role="status" className="mt-2 text-xs font-bold text-primary-dark">{isEn ? 'Please choose an image file.' : '사진 파일을 골라 주세요.'}</p>}
       {file && (
         <div role="dialog" aria-modal="true" aria-label={isEn ? 'Upload from my photos' : '내 사진첩에서 올리기'} className="fixed inset-0 z-[110] flex items-center justify-center overflow-y-auto bg-navy/70 p-4 text-left text-navy">

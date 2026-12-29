@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { pickImage } from '../../lib/nativePicker'
+import { DropHint, PhotoDrop } from '../ui/PhotoDrop'
 import { scanFace, storeMix, type ScanResult, type ScanError } from '../../lib/face-shape/measure'
 import { FACE_SHAPE_TYPES } from '../../lib/face-shape/types'
 import { trackEvent, trackToolComplete } from '../../lib/analytics'
@@ -56,7 +57,9 @@ export default function FaceShapeScan({ isEn, basePath, onQuiz }: { isEn: boolea
     const p = pickImage(mode) // 클릭 핸들러 안에서 바로 호출해야 파일 선택창이 열린다
     trackEvent('face_scan_start', { mode })
     const file = await p
-    if (!file) return
+    if (file) await scan(file)
+  }
+  const scan = async (file: File) => {
     setSt({ k: 'busy' })
     const url = URL.createObjectURL(file)
     try {
@@ -101,6 +104,8 @@ export default function FaceShapeScan({ isEn, basePath, onQuiz }: { isEn: boolea
               <span className="material-symbols-outlined text-xl">image</span>{T.gallery}
             </button>
           </div>
+          <DropHint isEn={isEn} className="mt-3 !text-left text-slate-600" />
+          <PhotoDrop isEn={isEn} disabled={st.k === 'busy'} onFiles={([f]) => { trackEvent('face_scan_start', { mode: 'drop' }); void scan(f) }} />
           <p className="mt-3 text-xs text-slate-500">{T.tips}</p>
           <button type="button" onClick={onQuiz} className="mt-4 text-sm font-semibold text-slate-600 underline underline-offset-4 decoration-slate-300 hover:text-navy">{T.quiz}</button>
         </div>

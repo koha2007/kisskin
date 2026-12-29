@@ -7,6 +7,7 @@
 //   · 저장본 = 9:16, 맨 밑에 kissinskin 로고 띠 + "AI 생성"(makeup/composite.ts — 12/27 전 기능 공통 카드)
 // 결과는 주소(?m=INTP&g=f)로 남는다 → 결과 링크 공유 = 무료. 로그인·충전 왕복은 셀카를 세션에 맡기고 ?jc=1#result 로 돌아온다.
 // GA4: job_card_start · job_card_result · job_card_preview · job_card_hd · job_card_hd_done · job_card_save · job_card_to_makeup · job_card_example
+import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
 import { newJobId } from '../lib/makeup/jobId'
 import { useEffect, useRef, useState } from 'react'
 import { ToolsNav, ToolsFooter } from '../components/ToolsLayout'
@@ -189,6 +190,7 @@ export default function JobCardPage() {
   return (
     <div className="font-display min-h-screen text-white" style={{ background: NAVY }}>
       <ToolsNav />
+      <PhotoDrop isEn={isEn} disabled={Object.values(gen).some((v) => v?.k === 'busy')} onFiles={([f]) => pick(f)} />
       <main className="mx-auto max-w-[720px] px-5 pb-16 pt-6 md:pt-10" style={{ background: `radial-gradient(95% 30% at 92% 0%, rgba(239,77,160,0.14) 0%, transparent 62%)` }}>
         {/* ① 시작 — 예시 슬라이드 */}
         <p className="text-[11px] font-bold tracking-[0.18em] text-white/70">AI JOB CARD</p>
@@ -237,6 +239,7 @@ export default function JobCardPage() {
             <div className="min-w-0 text-[13px] leading-snug break-keep">
               <p className="text-[14px] font-extrabold">{isEn ? 'One selfie' : '셀카 1장'}</p>
               <p className="text-white/70">{isEn ? 'Front-facing, bright, face large. No sunglasses or group photos.' : '정면 · 밝은 곳 · 얼굴 크게. 선글라스·여러 명 사진은 피해 주세요.'}</p>
+              <DropHint isEn={isEn} className="!text-left text-white/70" />
               <p className="mt-1 text-white/55">{isEn ? 'Needed only for the card — results work without it.' : '카드 만들 때만 필요해요. 직업 결과는 없어도 봐요.'}</p>
             </div>
           </div>

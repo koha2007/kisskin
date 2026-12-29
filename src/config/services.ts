@@ -33,7 +33,7 @@ export interface Service {
 }
 
 export const STUDIO: Service[] = [
-  { id: 'finder', group: 'studio', path: '/makeup-finder/', ko: '내 얼굴 메이크업 찾기', en: 'Find My Makeup', koDesc: '얼굴형 · 어울리는 색 · 쓰는 날을 한 번에', enDesc: 'Face shape, your colors and the day, all in one', free: true, img: '/finder/hero.webp?v=20261225', pos: '50% 30%', slot: 'home_studio_finder' },
+  { id: 'finder', group: 'studio', path: '/makeup-finder/', ko: '내 얼굴 메이크업 찾기', en: 'Find My Makeup', koDesc: '얼굴형 · 어울리는 색 · 쓰는 날을 한 번에', enDesc: 'Face shape, your colors and the day, all in one', free: true, img: '/finder/hero.webp?v=20261225', pos: '50% 50%', slot: 'home_studio_finder' },
   { id: 'makeup', group: 'studio', path: '/makeup/', ko: 'AI 메이크업', en: 'AI Makeup', koDesc: '셀카 한 장으로 K-뷰티 9룩', enDesc: 'Nine K-beauty looks from one selfie', koTry: '무료 체험', enTry: 'Free try', img: LOOK_HERO['smoky-berry'].after, pos: '50% 30%', slot: 'home_studio_makeup' },
   { id: 'lucky', group: 'studio', path: '/lucky-makeup/', ko: '럭키 메이크업', en: 'Lucky Makeup', koDesc: '운을 부르는 메이크업 9가지', enDesc: 'Nine looks to call in luck', img: luckyLookImg('wealth'), pos: '50% 20%', slot: 'home_hero_lucky' },
   { id: 'color', group: 'studio', path: '/color-finder/', ko: '컬러 픽', en: 'Color Pick', koDesc: '맞는 색을 내 입술·볼에', enDesc: 'Your shades on your lips and cheeks', koTry: '무료 체험', enTry: 'Free try', img: LOOK_HERO['douyin'].after, pos: '50% 45%', slot: 'home_ideal_banner', promo: 'color_pick' },
@@ -52,7 +52,7 @@ export const FREE: Service[] = [
   { id: 'face-shape', group: 'free', path: '/tools/face-shape/', ko: '얼굴형', en: 'Face Shape', koDesc: '6문항 · 약 1분', enDesc: '6 questions · ~1 min', img: TOOL_CARD_IMAGES.faceShape, slot: 'home_tile' },
   { id: 'mbti', group: 'free', path: '/tools/makeup-mbti/', ko: '메이크업 MBTI', en: 'Makeup MBTI', koDesc: '8문항 · 약 2분', enDesc: '8 questions · ~2 min', img: TOOL_CARD_IMAGES.mbti, slot: 'home_tile' },
   { id: 'ideal', group: 'free', path: '/tools/ideal-type/', ko: 'AI 이상형', en: 'Ideal Type', koDesc: '10문항 · 약 1분', enDesc: '10 questions · ~1 min', img: idealImage('golden-retriever', 'f'), pos: '50% 30%', slot: 'home_ideal_banner', promo: 'free' },
-  { id: 'fortune', group: 'free', path: '/tools/today-fortune/', ko: '오늘의 운세', en: 'Today’s Fortune', koDesc: '생년월일만 입력', enDesc: 'Just your birth date', img: luckyLookImg('travel'), pos: '50% 20%', slot: 'home_tile' },
+  { id: 'fortune', group: 'free', path: '/tools/today-fortune/', ko: '오늘의 운세', en: 'Today’s Fortune', koDesc: '생년월일만 입력', enDesc: 'Just your birth date', img: luckyLookImg('travel'), pos: '50% 45%', slot: 'home_tile' },
   { id: 'perfume', group: 'free', path: '/tools/perfume-type/', ko: '향수 찾기', en: 'Perfume Finder', koDesc: '5문항 · 약 1분', enDesc: '5 questions · ~1 min', img: TOOL_CARD_IMAGES.perfume, slot: 'home_tile' },
 ]
 

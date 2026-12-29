@@ -12,7 +12,7 @@ const go = (s: Service, from: string) => () =>
 function StudioCard({ s, isEn, from, big }: { s: Service; isEn: boolean; from: string; big?: boolean }) {
   const tryLabel = isEn ? s.enTry : s.koTry
   return (
-    <a href={serviceHref(s, isEn)} onClick={go(s, from)} className={`group relative block h-full overflow-hidden rounded-card bg-navy-light ${big ? 'aspect-[4/3] md:aspect-[2/1] lg:aspect-auto' : 'aspect-[3/4]'}`}>
+    <a href={serviceHref(s, isEn)} onClick={go(s, from)} className={`group relative block h-full overflow-hidden rounded-card bg-navy-light ${big ? 'aspect-[4/3] md:aspect-[3/2] lg:aspect-auto' : 'aspect-[3/4]'}`}>
       <img {...smImg(s.img)} alt="" width={big ? 960 : 480} height={640} loading="lazy" decoding="async" style={{ objectPosition: s.pos }} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
       <span className={`absolute inset-x-0 bottom-0 ${big ? 'h-1/2' : 'h-2/3'} bg-gradient-to-t from-black/90 via-black/55 to-transparent`} aria-hidden="true" />
       <PriceBadge kind={s.free ? 'free' : 'credit'} isEn={isEn} className="absolute left-2.5 top-2.5 md:left-3 md:top-3" />

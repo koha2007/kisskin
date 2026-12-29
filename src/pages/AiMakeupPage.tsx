@@ -14,6 +14,7 @@ import { ProductGridCard } from '../components/result-grid/ProductGridCard'
 import AffiliateDisclosure from '../components/AffiliateDisclosure'
 import ResultSaveEmail from '../components/makeup/ResultSaveEmail'
 import { pickImage } from '../lib/nativePicker'
+import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
 import { trackEvent } from '../lib/analytics'
 import { supabase } from '../lib/supabase'
 import { getFreeStatus, type FreeStatus, type PayChoice } from '../lib/freeStatus'
@@ -162,9 +163,8 @@ export default function AiMakeupPage() {
       if (r.error === 'login') setLoggedIn(false)
     }
   }
-  const choosePhoto = async (mode: 'camera' | 'gallery') => {
-    const file = await pickImage(mode)
-    if (!file) return
+  const choosePhoto = async (mode: 'camera' | 'gallery') => { const f = await pickImage(mode); if (f) await takePhoto(f, mode) }
+  const takePhoto = async (file: File, mode: 'camera' | 'gallery' | 'drop') => {
     const url = URL.createObjectURL(file)
     const ok = await savePendingSelfieFromSrc(url)
     const small = ok ? takePendingSelfie() : null
@@ -217,6 +217,7 @@ export default function AiMakeupPage() {
     <div className="font-display bg-background-light min-h-screen text-navy">
       <ChargeReceiptToast st={charge} onClose={closeCharge} isEn={isEn} />
       <ToolsNav />
+      {mode !== 'nine' && <PhotoDrop isEn={isEn} disabled={gen.k === 'busy' || gen.k === 'done' || (mode === 'five' && fiveLocked)} onFiles={([f]) => void takePhoto(f, 'drop')} />}
       <main className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <section className="pt-10 md:pt-14">
           <div className="grid gap-8 md:grid-cols-2 md:items-end">
@@ -306,10 +307,10 @@ export default function AiMakeupPage() {
                       <button type="button" onClick={() => { setPhoto(null); clearPendingSelfie() }} className="font-bold underline underline-offset-4">{T.change}</button>
                     </div>
                   ) : (
-                    <div className="grid grid-cols-2 gap-2">
+                    <><div className="grid grid-cols-2 gap-2">
                       <button type="button" onClick={() => void choosePhoto('camera')} className={`${btn} bg-white text-navy`}>{T.camera}</button>
                       <button type="button" onClick={() => void choosePhoto('gallery')} className={`${btn} border border-white/40 text-white`}>{T.gallery}</button>
-                    </div>
+                    </div><DropHint isEn={isEn} className="text-white/70" /></>
                   )}
                   {loggedIn === false ? (
                     <>

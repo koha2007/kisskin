@@ -19,6 +19,7 @@
 
 import { useState } from 'react'
 import { pickImage } from '../../lib/nativePicker'
+import { DropHint, PhotoDrop } from '../ui/PhotoDrop'
 import { lookThumb } from '../../lib/makeup/lookImages'
 import {
   screenBg, surfaceStyle, footerScrim, BORDER, SURFACE,
@@ -42,15 +43,15 @@ export default function MakeupSelfieUpload({ onNext, onBack, isEn = false, hintL
   // 클릭마다 일회용 <input> 을 만든다. 숨긴 input 재사용은 안드로이드 웹뷰에서
   // 첫 닫힘 이후 얼어붙는 버그(2026-07-16 실기기)가 있어 금지.
   const pick = (mode: 'gallery' | 'camera') => {
-    pickImage(mode).then((f) => {
-      if (!f) return
+    pickImage(mode).then((f) => { if (f) take(f) })
+  }
+  const take = (f: File) => {
       // 교체 시 이전 미리보기만 해제한다. 현재 photo 는 언마운트 후에도 다음 단계
       // (MakeupFlow 의 이미지 로드 · 결과화면 BEFORE)에서 계속 쓰이므로 해제하면 안 된다.
       setPhoto((prev) => {
         if (prev) URL.revokeObjectURL(prev)
         return URL.createObjectURL(f)
       })
-    })
   }
 
   const ready = !!photo
@@ -171,6 +172,9 @@ export default function MakeupSelfieUpload({ onNext, onBack, isEn = false, hintL
             {isEn ? 'Album' : '앨범'}
           </button>
         </div>
+
+        <DropHint isEn={isEn} className="mt-3 text-white/70" />
+        <PhotoDrop isEn={isEn} onFiles={([f]) => take(f)} />
 
         {/* 셀카 가이드 — 좋은 입력이 결과 품질의 절반 (측면/모자/그림자 대응) */}
         <ul className="mt-6 grid grid-cols-2 gap-x-3 gap-y-2 text-[12.5px] text-white/70 break-keep">

@@ -132,7 +132,7 @@ export default function LuckyLookHowTo({ id }: { id: FortuneLookId }) {
             {FORTUNE_LOOKS.map((o) => (
               <a key={o.id} href={`${hub}${o.id}/`} aria-current={o.id === id ? 'page' : undefined}
                 className={`block bg-white border transition-colors ${o.id === id ? 'border-primary' : 'border-slate-200 hover:border-navy'}`}>
-                <span className="block aspect-square overflow-hidden bg-cream"><img src={lookImg(o.id)} alt="" loading="lazy" className="h-full w-full origin-[50%_42%] scale-[1.5] object-cover object-[50%_30%]" /></span>
+                <span className="block aspect-square overflow-hidden bg-cream"><img src={lookImg(o.id)} alt="" loading="lazy" className="h-full w-full scale-[1.25] object-cover object-[50%_45%]" /></span>
                 <span className="block px-2 py-2 text-center text-xs md:text-sm font-extrabold leading-tight">{isEn ? o.nameEn : o.fortuneKo}</span>
               </a>
             ))}

@@ -6,6 +6,7 @@
 //   · 5장은 항상 크레딧으로 만든다(무료권은 1장 탭에서 쓴다 — 9장 묶음과 같은 규칙).
 //   · 룩마다 jobId 를 고정한다. 실패·새로고침 후 다시 만들어도 이중 차감 없음(jobId 가 있으면 이미 차감된 것으로 센다).
 //   · 셀카·결과는 이 기기(IndexedDB)에만 둔다(fiveStore.ts).
+import { DropHint } from '../ui/PhotoDrop'
 import { newJobId } from '../../lib/makeup/jobId'
 import { useEffect, useRef, useState } from 'react'
 import { trackEvent } from '../../lib/analytics'
@@ -348,6 +349,7 @@ export default function FiveLooksBox({ storeKey, isEn, base, photo, picked, look
               <><AppNoCredit isEn={isEn} /><button type="button" disabled={!selfie || paying} onClick={() => void buy()} className={`app-hide ${btn} bg-primary text-ink`}>{paying ? '…' : (isEn ? 'Buy & make all 5 · $2.99' : '5장 구매하고 만들기 · $2.99')}</button></>
             )}
             {free && <p className="text-center text-[11px] text-white/70">{isEn ? `You have ${credits} looks (incl. free credits)` : `보유 ${credits}장 (가입 무료 크레딧 포함)`}</p>}
+            {!selfie && <DropHint isEn={isEn} className="text-white/70" />}
             {!selfie && <p className="text-center text-[11px] text-white/60 break-keep">{isEn ? 'All 5 use the same selfie. Front-facing, even light works best.' : '5장 모두 같은 셀카로 만들어요. 정면·고른 조명이면 더 잘 나와요.'}</p>}
           </>
         )}

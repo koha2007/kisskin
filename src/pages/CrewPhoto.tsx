@@ -12,6 +12,7 @@ import { trackEvent } from '../lib/analytics'
 import { callStudio, cameBack, newStudioJob, type StudioErr } from '../lib/photo-booth/api'
 import { BG_BY_ID, bgSrc } from '../lib/photo-booth/backgrounds'
 import { fileToPhoto, pickPhotos } from '../lib/photo-booth/image'
+import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
 import { getBooth, putBooth } from '../lib/photo-booth/store'
 import { CREW_BGS, CREW_MAX, CREW_MOODS, STUDIO_COST, crewIsSheet, type CrewBg, type CrewMood } from '../lib/photo-booth/studio'
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
@@ -43,12 +44,13 @@ export default function CrewPhoto() {
   const n = s.photos.length
   const add = () => {
     const p = pickPhotos(CREW_MAX - n)
-    void p.then(async (files) => {
+    void p.then(put8)
+  }
+  const put8 = async (files: File[]) => {
       const ok: string[] = []
       for (const f of files) { try { ok.push(await fileToPhoto(f, 1024)) } catch { /* 아래 */ } }
       if (ok.length) change({ photos: [...ref.current.photos, ...ok].slice(0, CREW_MAX) })
       if (ok.length < files.length) setMsg(t('열 수 없는 사진이 있어요. JPG나 PNG 사진으로 넣어 주세요.', 'Some photos couldn’t be opened. Try JPG or PNG.'))
-    })
   }
   const make = async () => {
     if (busy) return
@@ -66,6 +68,7 @@ export default function CrewPhoto() {
   return (
     <div className="palette-brand min-h-screen bg-white font-display text-ink">
       <ToolsNav />
+      <PhotoDrop isEn={isEn} max={CREW_MAX - n} disabled={busy || !!s.image || n >= CREW_MAX} onFiles={(f) => void put8(f)} />
       <main>
         <div ref={top} className="scroll-mt-16" />
         <section className="rd-container max-w-[1080px] pb-12 pt-6 md:pt-12">
@@ -90,6 +93,7 @@ export default function CrewPhoto() {
                   ))}
                   {Array.from({ length: CREW_MAX - n }, (_, i) => <button key={`a${i}`} type="button" disabled={busy} onClick={add} aria-label={t('사진 추가', 'Add photos')} className="flex aspect-square items-center justify-center rounded-2xl border-2 border-dashed border-[#cfc6cc] text-[14px] font-bold text-muted hover:bg-accent-soft">+ {t('추가', 'Add')}</button>)}
                 </div>
+                <DropHint isEn={isEn} many className="mt-3 text-muted" />
                 <p className="mt-3 text-[14px] text-muted break-keep">{t('한 명씩, 정면 얼굴이 크게 나온 사진이 좋아요.', 'One person per photo, facing the camera, nice and close.')}</p>
                 <h2 className="mb-2 mt-5 text-[16px] font-bold">{t('분위기', 'Mood')}</h2>
                 <Seg label={t('분위기', 'Mood')} cols={3} value={s.mood} onPick={(mood) => change({ mood })} items={CREW_MOODS.map((m) => ({ id: m.id, label: t(m.ko, m.en) }))} />

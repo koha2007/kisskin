@@ -128,7 +128,7 @@ export function BentoPhoto({
   span?: BentoSpan
 }) {
   return (
-    <BentoTile span={span} rowSpan={2} className="relative min-h-[15rem] md:min-h-0">
+    <BentoTile span={span} rowSpan={2} className="relative min-h-[22rem] md:min-h-0">
       <MoodImage src={image} alt={caption} gradient={gradient} emoji={emoji} />
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-4">
         <p className="t-caption font-semibold text-white">{caption}</p>

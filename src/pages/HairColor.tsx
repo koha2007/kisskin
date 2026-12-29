@@ -10,6 +10,7 @@ import { ToolsNav, ToolsFooter } from '../components/ToolsLayout'
 import AiFinish from '../components/edit/AiFinish'
 import ResultSaveEmail from '../components/makeup/ResultSaveEmail'
 import { pickImage } from '../lib/nativePicker'
+import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
 import { trackEvent } from '../lib/analytics'
 import { savePendingSelfieFromSrc, takePendingSelfie, keepPendingSelfie, clearPendingSelfie } from '../lib/makeup/pendingSelfie'
 import { initEngine, buildHairMask, recolorHair, fadeHair, type Engine, type HairMask } from '../lib/makeup/looksEngine'
@@ -150,8 +151,8 @@ export default function HairColor() {
     recolorHair(c, img, mask, hairById(color)!.hex, strength)
   }, [img, mask, color, strength, peek, photo, demoAi, demoMask])
 
-  const choosePhoto = async (mode: 'camera' | 'gallery') => {
-    const file = await pickImage(mode); if (!file) return
+  const choosePhoto = async (mode: 'camera' | 'gallery') => { const f = await pickImage(mode); if (f) await takePhoto(f, mode) }
+  const takePhoto = async (file: File, mode: 'camera' | 'gallery' | 'drop') => {
     const url = URL.createObjectURL(file)
     const ok = await savePendingSelfieFromSrc(url)
     const small = ok ? takePendingSelfie() : null
@@ -181,6 +182,7 @@ export default function HairColor() {
   return (
     <div className="font-display bg-background-light min-h-screen text-navy">
       <ToolsNav />
+      <PhotoDrop isEn={isEn} disabled={false} onFiles={([f]) => void takePhoto(f, 'drop')} />
       <main className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <section className="pt-10 md:pt-14">
           <div className="grid gap-8 md:grid-cols-2 md:items-end">
@@ -226,6 +228,7 @@ export default function HairColor() {
                 <button type="button" onClick={() => void choosePhoto('camera')} className="bg-navy py-3 text-sm font-bold text-white">{T.camera}</button>
                 <button type="button" onClick={() => void choosePhoto('gallery')} className="border border-navy bg-white py-3 text-sm font-bold">{photo ? T.change : T.gallery}</button>
               </div>
+              <DropHint isEn={isEn} className="mt-2 text-slate-600" />
               {photo && <button type="button" onClick={() => { setStatus('loading'); setPhoto(null); clearPendingSelfie() }} className="mx-auto mt-2 block text-[12px] font-bold text-slate-500 underline underline-offset-4">{T.backDemo}</button>}
               <p className="mx-auto mt-2 max-w-md text-center text-[11px] text-slate-500">{T.tip}</p>
               {err && <p className="mx-auto mt-2 max-w-md bg-primary/20 px-3 py-2 text-[13px] font-bold">{err}</p>}

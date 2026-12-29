@@ -12,6 +12,7 @@ import { lookLabel } from '../lib/makeup/lookLink'
 import type { MakeupStyleId } from '../lib/makeup/styles'
 import { callStudio, cameBack, newStudioJob, type StudioErr } from '../lib/photo-booth/api'
 import { fileToPhoto, pickPhotos } from '../lib/photo-booth/image'
+import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
 import { getBooth, putBooth } from '../lib/photo-booth/store'
 import { CELL_LOOKS, STUDIO_COST } from '../lib/photo-booth/studio'
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
@@ -52,7 +53,9 @@ export default function CellMakeup() {
 
   const fill = (at: number | null) => {
     const p = pickPhotos(at === null && !me ? n - have : 1)
-    void p.then(async (files) => {
+    void p.then((files) => putIn(files, at))
+  }
+  const putIn = async (files: File[], at: number | null) => {
       const ok: string[] = []
       for (const f of files) { try { ok.push(await fileToPhoto(f, 1024)) } catch { /* 아래 */ } }
       if (ok.length) {
@@ -63,7 +66,11 @@ export default function CellMakeup() {
         change({ photos: next })
       }
       if (ok.length < files.length) setMsg(t('열 수 없는 사진이 있어요. JPG나 PNG 사진으로 넣어 주세요.', 'Some photos couldn’t be opened. Try JPG or PNG.'))
-    })
+  }
+  // 한 장을 칸 위에 놓으면 그 칸, 아니면 빈칸부터. 다 찼으면 고른 칸을 바꾼다
+  const dropped = (files: File[], el: Element | null) => {
+    const on = el?.closest('[data-cell]')?.getAttribute('data-cell')
+    void putIn(files, files.length > 1 && have < n ? null : on != null ? Number(on) : have < n ? null : cell)
   }
   const swapWith = (a: number, b: number) => { if (a === b) return; const next = [...s.photos]; [next[a], next[b]] = [next[b], next[a]]; change({ photos: next }); trackEvent('studio_swap', { kind: 'cells' }) }
   const tap = (i: number) => {
@@ -95,6 +102,7 @@ export default function CellMakeup() {
   return (
     <div className="palette-brand min-h-screen bg-white font-display text-ink">
       <ToolsNav />
+      <PhotoDrop isEn={isEn} max={me ? 1 : Math.max(1, n - have)} disabled={busy || !!s.image || !!drag} onFiles={dropped} label={me ? undefined : t('원하는 칸에 놓으세요', 'Drop it on the spot you want')} />
       <main>
         <div ref={top} className="scroll-mt-16" />
         <section className="rd-container max-w-[1080px] pb-12 pt-6 md:pt-12">
@@ -130,6 +138,7 @@ export default function CellMakeup() {
                     )
                   })}
                 </div>
+                <DropHint isEn={isEn} many={!me} className="mt-3 text-muted" />
                 <p role="status" className={`mt-3 text-center text-[15px] font-bold ${busy ? '' : 'hidden'}`}>{t('메이크업하는 중… 약 30초', 'Doing the makeup… about 30 sec')}</p>
               </div>
               <div>

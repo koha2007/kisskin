@@ -6,6 +6,7 @@
 import { newJobId } from '../../lib/makeup/jobId'
 import { useEffect, useRef, useState } from 'react'
 import { supabase } from '../../lib/supabase'
+import { DropHint, PhotoDrop } from '../ui/PhotoDrop'
 import { trackEvent } from '../../lib/analytics'
 import { resultCardUrl } from '../../lib/makeup/composite'
 import { fitPreserveAspect } from '../../lib/makeup/compose'
@@ -122,8 +123,9 @@ export default function IdealSideBySide({ isEn, code, g, place, name, hideSample
 
       <div className={`mt-5 grid gap-5 ${solo ? 'md:max-w-[420px]' : 'md:grid-cols-[200px_minmax(0,1fr)]'}`}>
         {!solo && <button type="button" onClick={() => fileRef.current?.click()} className="flex aspect-[3/4] w-[150px] md:w-full md:max-w-[200px] items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-white/40 bg-white/5 text-[14px] font-bold">
-          {photo ? <img src={photo} alt={isEn ? 'Your selfie' : '내 셀카'} className="h-full w-full object-cover" /> : <span className="px-3 text-center">{isEn ? '+ Add a selfie (front-facing)' : '+ 셀카 올리기 (정면)'}</span>}
+          {photo ? <img src={photo} alt={isEn ? 'Your selfie' : '내 셀카'} className="h-full w-full object-cover" /> : <span className="px-3 text-center">{isEn ? '+ Add a selfie (front-facing)' : '+ 셀카 올리기 (정면)'}<DropHint isEn={isEn} className="mt-2 font-normal text-white/70" /></span>}
         </button>}
+        {!solo && <PhotoDrop isEn={isEn} disabled={st.k === 'busy'} onFiles={([f]) => pick(f)} />}
         {!solo && <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => pick(e.target.files?.[0])} />}
         <div className="flex flex-col gap-3">
           {/* 11/26 운영자: 어떤 사진을 넣어야 하는지 짧게 — 얼굴만 나와도 된다, 몸·옷은 AI가 만든다 */}

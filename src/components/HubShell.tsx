@@ -393,10 +393,10 @@ function FeaturedCard({ item, href, isEn }: { item: HubItem; href: string; isEn:
   return (
     <a
       href={href}
-      className="group mb-6 grid md:grid-cols-2 overflow-hidden rounded-lg border border-slate-200 bg-white transition-colors hover:border-navy"
+      className="group mb-6 grid md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] overflow-hidden rounded-lg border border-slate-200 bg-white transition-colors hover:border-navy"
     >
       <div
-        className="relative min-h-[200px] md:min-h-[300px] flex items-center justify-center"
+        className={`relative flex items-center justify-center ${item.image ? 'aspect-[4/5]' : 'min-h-[200px] md:min-h-[300px]'}`}
         style={{ background: headerGradient(item.categoryColor) }}
       >
         {item.image ? (

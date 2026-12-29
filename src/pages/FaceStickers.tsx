@@ -12,6 +12,7 @@ import { useI18n } from '../i18n/I18nContext'
 import { trackEvent } from '../lib/analytics'
 import { saveFailText } from '../lib/makeup/collectionSave'
 import { isNativeApp, pickImage } from '../lib/nativePicker'
+import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
 import { callStudio, cameBack, newStudioJob, type StudioErr } from '../lib/photo-booth/api'
 import { fileToPhoto, saveImages } from '../lib/photo-booth/image'
 import { makeGif } from '../lib/photo-booth/motion'
@@ -93,14 +94,16 @@ export default function FaceStickers() {
   const choose = (after?: (photo: string) => void) => {
     if (!consent) { setMsg('consent'); return }
     void pickImage('gallery').then(async (f) => {
-      if (!f) return
-      setMsg(null); setErr(null)
-      try {
-        const photo = await fileToPhoto(f, 1024)
-        await put({ photo, art: undefined }) // 작업 번호는 결과를 못 받았을 때만 남는다 → 사진을 바꿔도 유지(두 번 차감 X)
-        after?.(photo)
-      } catch { setMsg('file') }
+      if (f) await take(f, after)
     })
+  }
+  const take = async (f: File, after?: (photo: string) => void) => {
+    setMsg(null); setErr(null)
+    try {
+      const photo = await fileToPhoto(f, 1024)
+      await put({ photo, art: undefined }) // 작업 번호는 결과를 못 받았을 때만 남는다 → 사진을 바꿔도 유지(두 번 차감 X)
+      after?.(photo)
+    } catch { setMsg('file') }
   }
   const make = async (photo: string) => {
     if (busy) return
@@ -154,6 +157,7 @@ export default function FaceStickers() {
   return (
     <div className="palette-brand min-h-screen bg-white font-display text-ink">
       <ToolsNav />
+      <PhotoDrop isEn={isEn} disabled={busy} onFiles={([f]) => void take(f)} />
       <main>
         <div ref={top} className="scroll-mt-16" />
         <section className="bg-[#ece2fd]">
@@ -170,7 +174,7 @@ export default function FaceStickers() {
               <div>
                 <div className="mb-3"><Seg label={t('그림체', 'Style')} cols={2} value={style} onPick={(v) => void put({ emoStyle: v })} items={EMO_STYLES.map((x) => ({ id: x.id, label: t(x.ko, x.en) }))} /></div>
                 <div className={made ? 'hidden' : 'mb-3 flex gap-2.5'} role="group" aria-label={t('샘플 모델', 'Sample model')}>
-                  {WHO.map((w, i) => <button key={w} type="button" aria-pressed={who === w} aria-label={t(`모델 ${i + 1}`, `Model ${i + 1}`)} onClick={() => setWho(w)} className={`h-14 w-14 overflow-hidden rounded-full border-[3px] ${who === w ? 'border-primary' : 'border-white'}`}><img src={`/caricature/ex/${w}-face.webp`} alt="" className="h-full w-full object-cover object-top" /></button>)}
+                  {WHO.map((w, i) => <button key={w} type="button" aria-pressed={who === w} aria-label={t(`모델 ${i + 1}`, `Model ${i + 1}`)} onClick={() => setWho(w)} className={`h-14 w-14 overflow-hidden rounded-full border-[3px] ${who === w ? 'border-primary' : 'border-white'}`}><img src={`/caricature/ex/${w}-face.webp`} alt="" className="h-full w-full object-cover object-[50%_60%]" /></button>)}
                 </div>
                 <div className="grid grid-cols-4 gap-2">
                   {EMOTIONS.map((x, i) => <button key={x.capEn} type="button" aria-pressed={on === i} aria-label={t(x.capKo, x.capEn)} onClick={() => setOn(i)} className={`aspect-square rounded-2xl bg-white p-1.5 ${on === i ? 'ring-[3px] ring-ink' : ''}`}><img src={src(i)} alt={t(`${x.capKo} 이모티콘`, `${x.capEn} sticker`)} loading="lazy" className="h-full w-full object-contain" /></button>)}
@@ -196,6 +200,7 @@ export default function FaceStickers() {
                   </div>
                   <Consent checked={consent} onChange={(v) => { setConsent(v); setMsg(null) }}>{t('만 18세 이상이고, 본인이거나 허락받은 사람의 사진이에요', 'This is me, or someone who said yes, and they’re 18 or older')}</Consent>
                   {note(['consent', 'file', 'slice'])}
+                  <DropHint isEn={isEn} className="mt-3 text-muted" />
                   <Button size="lg" variant={made ? 'secondary' : 'primary'} className="mt-4 w-full" disabled={busy} onClick={main}>{busy ? t('그리는 중…', 'Drawing…') : made ? t('새로 16개 만들기', 'Make a new set') : st.photo ? t('이모티콘 16개 만들기', 'Make my 16 stickers') : t('셀카 올리고 16개 만들기', 'Upload a selfie, make 16')}<span className="rounded-full bg-white px-2.5 py-1 text-[13px] font-bold text-ink">{t(`크레딧 ${STUDIO_COST.emotion}`, `${STUDIO_COST.emotion} credits`)}</span></Button>
                   <p className={`mt-2 text-center text-[14px] font-semibold text-accent-ink ${out ? '' : 'hidden'}`}>{t('가입하면 크레딧 2개를 무료로 드려요', 'Sign up and get 2 free credits')}</p>
                   <StudioNotice err={err} isEn={isEn} cost={STUDIO_COST.emotion} path={path} onLeave={() => put({})} />

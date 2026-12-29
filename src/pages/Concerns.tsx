@@ -32,7 +32,7 @@ function RowLinks({ rows, slot }: { rows: { href: string; title: string; desc?: 
 function Tile({ c, isEn, slot }: { c: Concern; isEn: boolean; slot: string }) {
   return (
     <a href={`${isEn ? '/en' : ''}/concerns/${c.slug}/`} onClick={() => trackEvent('select_promotion', { promotion_id: c.slug, creative_slot: slot })} className="group block overflow-hidden rounded-card border border-line bg-white transition-colors hover:border-ink">
-      <img {...smImg(c.img)} alt="" width={480} height={360} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
+      <img {...smImg(c.img)} alt="" width={480} height={480} loading="lazy" decoding="async" className="aspect-square w-full object-cover object-[50%_55%]" />
       <span className="block p-4 md:p-5">
         <span className="block text-lg font-bold leading-snug tracking-[-0.02em] break-keep md:text-xl">{isEn ? c.card.en : c.card.ko}</span>
         <span className="mt-1.5 block text-sm leading-relaxed text-muted break-keep">{isEn ? c.desc.en : c.desc.ko}</span>
