@@ -29,6 +29,12 @@ export function isNativeApp(): boolean {
   return getBridge() !== null
 }
 
+/** 앱이 PNG·GIF 를 그 형식대로 저장·공유하는지(1.0.2~). 1.0.1 까지는 전부 .jpg 로 저장해 GIF 가 멈추고 투명이 검게 된다 */
+export function nativeKeepsFormat(): boolean {
+  const f = (window as unknown as { __kisskinApp?: { formats?: string[] } }).__kisskinApp?.formats
+  return isNativeApp() && !!f?.includes('gif')
+}
+
 /** dataURL → File. 브릿지 결과를 브라우저 경로와 같은 타입으로 맞춘다. */
 async function dataUrlToFile(dataUrl: string): Promise<File> {
   const blob = await (await fetch(dataUrl)).blob()

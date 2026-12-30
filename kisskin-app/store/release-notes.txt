@@ -1,10 +1,8 @@
 <ko-KR>
-- 앱 용량을 줄였어요.
-- 태블릿과 가로 화면에서도 볼 수 있어요.
-- 최신 안드로이드에 맞게 화면을 다듬었어요.
+- 움직이는 이모티콘(GIF)을 앱에서도 저장하고 보낼 수 있어요.
+- 배경 없는 그림(PNG)이 배경 없이 그대로 저장돼요.
 </ko-KR>
 <en-US>
-- Smaller app size.
-- Now works on tablets and in landscape.
-- Screen layout refined for the latest Android.
+- Save and send moving stickers (GIF) right from the app.
+- Pictures with no background (PNG) now stay that way when saved.
 </en-US>

@@ -14,10 +14,10 @@ import { Button } from '../components/ui'
 import { useI18n } from '../i18n/I18nContext'
 import { trackEvent } from '../lib/analytics'
 import { saveFailText } from '../lib/makeup/collectionSave'
-import { isNativeApp, pickImage } from '../lib/nativePicker'
+import { isNativeApp, nativeKeepsFormat, pickImage } from '../lib/nativePicker'
 import { PhotoDrop } from '../components/ui/PhotoDrop'
 import { callStudio, cameBack, newStudioJob, type StudioErr } from '../lib/photo-booth/api'
-import { fileToPhoto, saveImages } from '../lib/photo-booth/image'
+import { canShareGif, fileToPhoto, saveImages, shareImage } from '../lib/photo-booth/image'
 import { makeGif } from '../lib/photo-booth/motion'
 import { finishEmotion, sliceEmotions } from '../lib/photo-booth/slice'
 import { getBooth, putBooth } from '../lib/photo-booth/store'
@@ -28,7 +28,9 @@ import { supabase } from '../lib/supabase'
 interface Saved { photo?: string; art?: string; style: string; level: string; emoStyle?: EmoStyle; emoJob?: string }
 const WHO = ['golden', 'deer', 'dino'] as const // AI 이상형 테스트의 실사 모델(전부 AI 생성)
 type Who = (typeof WHO)[number]
-const BG = '#d9c6fb' // 배경 있음 = 미리보기 바탕
+// 채팅 앱은 투명한 그림을 사진으로 바꾸며 빈 곳을 검게 칠한다 → 기본은 카톡 기본 채팅방 색(배경이 없는 듯 보인다)
+type Bg = 'chat' | 'lilac' | 'none'
+const BGS: Record<Bg, string | undefined> = { chat: '#bacee0', lilac: '#d9c6fb', none: undefined }
 const CHECKER = { backgroundColor: '#ffffff', backgroundImage: 'conic-gradient(#ece6f3 25%, transparent 0 50%, #ece6f3 0 75%, transparent 0)', backgroundSize: '28px 28px' }
 
 export default function FaceStickers() {
@@ -42,7 +44,8 @@ export default function FaceStickers() {
   const [st, setSt] = useState<Saved>({ style: 'toon', level: 'fun' })
   const stRef = useRef(st)
   const [out, setOut] = useState(false) // 로그아웃 상태(가입 안내용, 첫 렌더엔 모름)
-  const [app, setApp] = useState(false) // 지금 앱(1.0.1)은 받은 그림을 전부 .jpg 로 저장해 GIF 가 멈춘다 → 앱에서는 멈춘 그림만
+  const [app, setApp] = useState(false) // 옛 앱(1.0.1 까지)은 받은 그림을 전부 .jpg 로 저장 → 움직임·배경 없음을 숨긴다
+  const [canSend, setCanSend] = useState(false)
   const [consent, setConsent] = useState(false)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<StudioErr | null>(null)
@@ -51,7 +54,7 @@ export default function FaceStickers() {
   const [on, setOn] = useState(1)
   const [cap, setCap] = useState<'mark' | 'text'>('text')
   const [move, setMove] = useState<'gif' | 'still'>('gif')
-  const [bg, setBg] = useState<'none' | 'color'>('none')
+  const [bg, setBg] = useState<Bg>('chat')
   const [gifs, setGifs] = useState<{ key: string; list: string[]; bad?: boolean }>({ key: '', list: [] })
   const [viewer, setViewer] = useState<string[] | null>(null)
   const [hasDraft, setHasDraft] = useState(false)
@@ -71,7 +74,8 @@ export default function FaceStickers() {
     void getBooth<string[]>('emotion').then((e) => { if (e?.length) setEmo(e) })
     void getBooth('draft').then((d) => setHasDraft(!!d))
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (isNativeApp()) { setApp(true); setMove('still') }
+    if (isNativeApp() && !nativeKeepsFormat()) { setApp(true); setMove('still') }
+    setCanSend(canShareGif())
   }, [])
 
   const moving = move === 'gif' && !app
@@ -84,7 +88,7 @@ export default function FaceStickers() {
       const list: string[] = []
       try {
         for (let i = 0; i < emo.length; i++) {
-          list.push(await makeGif(emo[i], i, cap === 'text' ? (isEn ? EMOTIONS[i].capEn : EMOTIONS[i].capKo) : null, isEn, bg === 'color' ? BG : undefined))
+          list.push(await makeGif(emo[i], i, cap === 'text' ? (isEn ? EMOTIONS[i].capEn : EMOTIONS[i].capKo) : null, isEn, BGS[bg]))
           if (off) return
           setGifs({ key, list: [...list] })
           await new Promise((r) => setTimeout(r, 0)) // 화면이 멈추지 않게 한 개마다 쉰다
@@ -131,11 +135,17 @@ export default function FaceStickers() {
   }
   const main = () => { if (!consent) { setMsg('consent'); scrollToMyPhoto(); return } if (st.photo) void make(st.photo); else choose((p) => void make(p)) }
 
+  const fileType = moving ? 'gif' : BGS[bg] ? 'jpg' : 'png'
+  const filesOf = async (pick: number[]) => (moving ? pick.map((i) => gifs.list[i])
+    : Promise.all(pick.map((i) => finishEmotion(emo[i], cap === 'text' ? t(EMOTIONS[i].capKo, EMOTIONS[i].capEn) : null, isEn, BGS[bg]))))
+  const send = async () => {
+    const [file] = await filesOf([on])
+    trackEvent('caricature_share', { kind: 'emotion', file: fileType })
+    if (!(await shareImage(file, `kissinskin-sticker-${on + 1}`, t('내 이모티콘', 'My stickers')))) setMsg('send')
+  }
   const save = async (all: boolean) => {
-    const pick = all ? emo.map((_, i) => i) : [on]
-    const files = moving ? pick.map((i) => gifs.list[i])
-      : await Promise.all(pick.map((i) => finishEmotion(emo[i], cap === 'text' ? t(EMOTIONS[i].capKo, EMOTIONS[i].capEn) : null, isEn, bg === 'color' ? BG : undefined)))
-    trackEvent('caricature_save', { kind: 'emotion', n: files.length, file: moving ? 'gif' : bg === 'color' ? 'jpg' : 'png' })
+    const files = await filesOf(all ? emo.map((_, i) => i) : [on])
+    trackEvent('caricature_save', { kind: 'emotion', n: files.length, file: fileType })
     const how = await saveImages(files, `kissinskin-sticker${all ? '' : `-${on + 1}`}`, t('내 이모티콘', 'My stickers'))
     if (how === 'viewer') setViewer(files); else if (how !== 'cancel') setMsg(how === 'failed' ? 'fail' : 'saved')
   }
@@ -144,6 +154,7 @@ export default function FaceStickers() {
     consent: t('확인 칸을 먼저 눌러 주세요.', 'Please tick this box first.'),
     file: t('이 사진은 열 수 없어요. JPG나 PNG 사진으로 넣어 주세요.', 'That photo couldn’t be opened. Try JPG or PNG.'),
     slice: t('이모티콘을 나누지 못했어요. 다시 누르면 크레딧 없이 새로 그려요.', 'We couldn’t separate the stickers. Tap again to redraw at no extra cost.'),
+    send: t('공유 창을 열지 못했어요. 저장한 뒤 채팅방에서 보내 주세요.', 'Couldn’t open sharing. Save it, then send it from your chat.'),
     saved: t('저장했어요.', 'Saved.'), fail: saveFailText(isEn),
   }
   const note = (keys: string[]) => msg && keys.includes(msg) && <p role="status" className="mt-3 rounded-xl bg-accent-soft px-4 py-3 text-[14px] text-ink break-keep">{MSG[msg]}</p>
@@ -153,9 +164,9 @@ export default function FaceStickers() {
   const wait = moving && !ready && !gifs.bad
 
   const KINDS = [
-    { h: t('움직이는 GIF', 'Moving GIF'), p: t('ㅋㅋㅋ는 들썩이고 퇴근은 뛰어올라요. 표정마다 움직임이 달라요. 채팅 앱에 따라 눌러야 움직이기도 해요.', 'LOL shakes, Off work jumps: every mood moves its own way. Some chat apps play it only after a tap.') },
-    { h: t('배경 없는 PNG', 'PNG, no background'), p: t('사진 위에 겹치거나 스티커처럼 붙일 때 좋아요.', 'Best for layering on photos and using as a cut-out sticker.') },
-    { h: t('배경 있는 JPG', 'JPG with a background'), p: t('어느 채팅방에서나 똑같이 보여요. 프로필 사진으로도 써요.', 'Looks the same in every chat, and works as a profile photo.') },
+    { h: t('움직이는 GIF', 'Moving GIF'), p: t('ㅋㅋㅋ는 들썩이고 퇴근은 뛰어올라요. 표정마다 움직임이 다르고 멈추지 않고 반복돼요. 카톡에서 사진으로 고를 때는 "원본"으로 보내세요.', 'LOL shakes, Off work jumps: every mood moves its own way, on repeat. If your chat app offers “original” quality, send it that way.') },
+    { h: t('배경 없는 PNG', 'PNG, no background'), p: t('사진 위에 겹치거나 스티커처럼 붙일 때 좋아요. 채팅방에서는 빈 곳이 검게 나올 수 있어요.', 'Best for layering on photos as a cut-out. Chat apps may turn the empty area black.') },
+    { h: t('배경 있는 JPG', 'JPG with a background'), p: t('움직임 없이 보낼 때 좋아요. 어느 채팅방에서나 똑같이 보이고 프로필 사진으로도 써요.', 'Looks the same in every chat, and works as a profile photo.') },
   ]
 
   return (
@@ -173,7 +184,7 @@ export default function FaceStickers() {
             {note(['consent', 'file'])}
           </MyPhotoSlot>
             <div className="mt-5 grid gap-6 md:mt-9 md:grid-cols-2 [&>*]:min-w-0 md:gap-12">
-              <div className="relative flex aspect-square max-h-[460px] w-full items-center justify-center self-start overflow-hidden rounded-card" style={made && bg === 'none' ? CHECKER : { backgroundColor: BG }}>
+              <div className="relative flex aspect-square max-h-[460px] w-full items-center justify-center self-start overflow-hidden rounded-card" style={made && bg === 'none' ? CHECKER : { backgroundColor: made ? BGS[bg] : BGS.lilac }}>
                 <MotionStage src={src(on)} index={on} alt={t(e.capKo, e.capEn)} moving={moving} dim={busy} />
                 <span className={`absolute bottom-4 -rotate-3 rounded-full border-2 border-ink bg-white px-5 py-1.5 text-[24px] font-extrabold ${cap === 'text' ? '' : 'hidden'}`}>{t(e.capKo, e.capEn)}</span>
                 <span className="absolute right-3 top-3 rounded-full bg-ink/85 px-3 py-1 text-[12px] font-semibold text-white">{made ? t('AI 생성', 'AI-generated') : t('예시 · AI 모델', 'Example · AI model')}</span>
@@ -190,15 +201,18 @@ export default function FaceStickers() {
                 <div className="mt-3 grid gap-2">
                   <div className={app ? 'hidden' : ''}><Seg label={t('움직임', 'Motion')} cols={2} value={move} onPick={(v) => { setMove(v); setMsg(null) }} items={[{ id: 'gif', label: t('움직이는 GIF', 'Moving GIF') }, { id: 'still', label: t('멈춘 그림', 'Still') }]} /></div>
                   <Seg label={t('글씨', 'Caption')} cols={2} value={cap} onPick={(v) => { setCap(v); setMsg(null) }} items={[{ id: 'text', label: t('글씨도 넣기', 'Add words') }, { id: 'mark', label: t('느낌표만', 'Marks only') }]} />
-                  <div className={made ? '' : 'hidden'}><Seg label={t('배경', 'Background')} cols={2} value={bg} onPick={(v) => { setBg(v); setMsg(null) }} items={[{ id: 'none', label: moving ? t('배경 없음', 'Clear') : t('배경 없음 · PNG', 'Clear · PNG') }, { id: 'color', label: moving ? t('배경 있음', 'Background') : t('배경 있음 · JPG', 'Background · JPG') }]} /></div>
+                  <div className={made ? '' : 'hidden'}><Seg label={t('배경', 'Background')} cols={app ? 2 : 3} value={bg} onPick={(v) => { setBg(v); setMsg(null) }} items={[{ id: 'chat' as Bg, label: t('채팅방 색', 'Chat blue') }, { id: 'lilac' as Bg, label: t('연보라', 'Lilac') }, ...(app ? [] : [{ id: 'none' as Bg, label: t('배경 없음', 'Clear') }])]} />
+                    <p className={`mt-2 text-[13px] leading-relaxed text-[#554c57] break-keep ${bg === 'none' ? '' : 'hidden'}`}>{t('카톡에 보내면 빈 곳이 검게 나올 수 있어요. 채팅에는 "채팅방 색"을 골라 주세요.', 'Chat apps may fill the empty area with black. For chats, pick “Chat blue”.')}</p>
+                    <p className={`mt-2 text-[13px] leading-relaxed text-[#554c57] break-keep ${app ? '' : 'hidden'}`}>{t('움직이는 GIF와 배경 없는 PNG는 앱을 새 버전으로 업데이트하면 저장할 수 있어요.', 'Update the app to the newest version to save moving GIFs and clear PNGs.')}</p></div>
                 </div>
                 <div className={made ? 'mt-5' : 'hidden'}>
                   <div className="flex gap-2">
                     <Button size="lg" className="flex-1 !px-4" disabled={!ready} onClick={() => void save(true)}>{wait ? t(`움직임 넣는 중 ${gifs.key === key ? gifs.list.length : 0}/16`, `Adding motion ${gifs.key === key ? gifs.list.length : 0}/16`) : t('16개 모두 저장', 'Save all 16')}</Button>
                     <Button size="lg" variant="secondary" className="flex-1 !px-4" disabled={moving && !(gifs.key === key && gifs.list[on])} onClick={() => void save(false)}>{t('이것만 저장', 'Save this one')}</Button>
                   </div>
+                  <Button size="lg" variant="secondary" className={`mt-2 w-full ${canSend ? '' : '!hidden'}`} disabled={moving && !(gifs.key === key && gifs.list[on])} onClick={() => void send()}>{t('이것만 채팅방에 보내기', 'Send this one to a chat')}</Button>
                   <p role="status" className={`mt-3 text-[14px] break-keep ${moving && gifs.bad ? '' : 'hidden'}`}>{t('이 브라우저에서는 GIF를 만들지 못했어요. 멈춘 그림으로 저장해 주세요.', 'This browser couldn’t make the GIFs. Save them as still pictures instead.')}</p>
-                  {note(['saved', 'fail'])}
+                  {note(['saved', 'fail', 'send'])}
                   <a href={`${prefix}/sticker-photo/?emo=1`} className="mt-2 flex min-h-12 items-center justify-center rounded-full bg-white font-bold text-accent-ink">{hasDraft ? t('내 스티커 사진에 붙이기', 'Add to my photo strip') : t('스티커 사진 찍고 붙이기', 'Use them on a photo strip')}</a>
                 </div>
                 <div className={made ? 'mt-6 border-t border-[#cbb8ec] pt-5' : 'mt-5'}>

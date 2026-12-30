@@ -100,6 +100,16 @@ async function openExternalUrl(url: string): Promise<boolean> {
   }
 }
 
+// 웹에 "이 앱은 그림 형식을 지켜 저장한다"고 알린다(1.0.2~). 표시가 없는 옛 앱은 전부 .jpg 로 저장해
+// GIF 가 멈추고 투명 배경이 검게 됐다. 웹 쪽: src/lib/nativePicker.ts nativeKeepsFormat()
+const APP_FLAGS_JS = `window.__kisskinApp = { formats: ['jpg', 'png', 'gif', 'webp'] }; true;`;
+
+// dataURL 앞머리로 실제 형식을 읽는다. 모르는 형식은 예전처럼 jpg.
+function formatOf(dataUrl: string): { ext: string; mime: string } {
+  const type = /^data:image\/(png|gif|webp)[;,]/i.exec(dataUrl)?.[1]?.toLowerCase();
+  return type ? { ext: type, mime: `image/${type}` } : { ext: 'jpg', mime: 'image/jpeg' };
+}
+
 // dataURL 의 base64 본문을 캐시 파일로 내려 파일 URI 를 돌려준다.
 // (MediaLibrary/Sharing 은 dataURL 을 못 받고 파일 URI 만 받는다)
 async function dataUrlToCacheFile(dataUrl: string, name: string): Promise<string | null> {
@@ -118,7 +128,7 @@ async function saveImageToGallery(dataUrl: string): Promise<boolean> {
     // writeOnly=true: 저장만 할 거라 사진 읽기 권한까지 요구하지 않는다
     const perm = await MediaLibrary.requestPermissionsAsync(true);
     if (!perm.granted) return false;
-    const fileUri = await dataUrlToCacheFile(dataUrl, `kisskin-makeup-${Date.now()}.jpg`);
+    const fileUri = await dataUrlToCacheFile(dataUrl, `kisskin-makeup-${Date.now()}.${formatOf(dataUrl).ext}`);
     if (!fileUri) return false;
     await MediaLibrary.saveToLibraryAsync(fileUri);
     return true;
@@ -133,9 +143,10 @@ async function saveImageToGallery(dataUrl: string): Promise<boolean> {
 async function shareImageFile(dataUrl: string): Promise<boolean> {
   try {
     if (!(await Sharing.isAvailableAsync())) return false;
-    const fileUri = await dataUrlToCacheFile(dataUrl, `kisskin-share-${Date.now()}.jpg`);
+    const { ext, mime } = formatOf(dataUrl);
+    const fileUri = await dataUrlToCacheFile(dataUrl, `kisskin-share-${Date.now()}.${ext}`);
     if (!fileUri) return false;
-    await Sharing.shareAsync(fileUri, { mimeType: 'image/jpeg', dialogTitle: 'kissinskin' });
+    await Sharing.shareAsync(fileUri, { mimeType: mime, dialogTitle: 'kissinskin' });
     return true;
   } catch (err) {
     console.warn('[bridge] share failed:', err);
@@ -389,6 +400,7 @@ export default function App() {
           }
         }}
         onMessage={handleMessage}
+        injectedJavaScriptBeforeContentLoaded={APP_FLAGS_JS}
         userAgent={CHROME_UA}
         javaScriptEnabled
         domStorageEnabled

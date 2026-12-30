@@ -1,5 +1,5 @@
 // 사진 읽기 · 고르기 · 저장 · 공유 공용
-import { isNativeApp, nativeShareImage, pickImage } from '../nativePicker'
+import { isNativeApp, nativeKeepsFormat, nativeShareImage, pickImage } from '../nativePicker'
 import { dataUrlToFile, saveAllImages } from '../makeup/collectionSave'
 
 export function loadImg(src: string): Promise<HTMLImageElement> {
@@ -41,6 +41,13 @@ const extOf = (url: string) => (url.startsWith('data:image/png') ? 'png' : url.s
 export function saveImages(urls: string[], name: string, title: string) {
   const ext = extOf(urls[0])
   return saveAllImages(urls.map((u, i) => dataUrlToFile(u, `${name}${urls.length > 1 ? `-${i + 1}` : ''}.${ext}`)), urls, title)
+}
+
+/** 이 브라우저·앱이 GIF 를 공유 창으로 넘길 수 있는지 */
+export function canShareGif(): boolean {
+  if (isNativeApp()) return nativeKeepsFormat()
+  const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean }
+  return typeof nav.share === 'function' && !!nav.canShare?.({ files: [new File(['x'], 'a.gif', { type: 'image/gif' })] })
 }
 
 /** 공유 창. 지원하지 않는 브라우저면 false → 저장으로 대신한다 */
