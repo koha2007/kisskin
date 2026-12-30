@@ -21,7 +21,7 @@ async function run<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRe
   } finally { db.close() }
 }
 
-export type BoothKey = 'caricature' | 'emotion' | 'cells' | 'crew' | 'import' | 'draft'
+export type BoothKey = 'caricature' | 'emotion' | 'cells' | 'crew' | 'import' | 'draft' | 'resume'
 export async function putBooth(key: BoothKey, v: unknown): Promise<boolean> {
   try { await run('readwrite', (s) => s.put(v, key)); return true } catch { return false }
 }

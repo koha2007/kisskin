@@ -28,7 +28,8 @@ export function loadSegmenter(): Promise<Segmenter> {
 
 /** 사람이 차지한 네모(사진 크기 대비 0~1) */
 export interface Box { x0: number; y0: number; x1: number; y1: number }
-export interface Cut { canvas: HTMLCanvasElement; box: Box }
+/** sil = 테두리용 실루엣(가장자리를 매끈하게 다듬은 검은 그림자) */
+export interface Cut { canvas: HTMLCanvasElement; sil: HTMLCanvasElement; box: Box }
 
 function boxBlur(a: Float32Array, w: number, h: number, r: number): Float32Array {
   const o = new Float32Array(w * h), t = new Float32Array(w * h)
@@ -51,6 +52,27 @@ function boxBlur(a: Float32Array, w: number, h: number, r: number): Float32Array
     }
   }
   return o
+}
+
+/** 사람과 떨어진 작은 조각(배경 부스러기) 지우기 — 가장 큰 덩어리의 2% 보다 작으면 뺀다 */
+function dropSpecks(al: Float32Array, w: number, h: number) {
+  const N = w * h, id = new Int32Array(N), q = new Int32Array(N), size = [0]
+  for (let s = 0; s < N; s++) {
+    if (id[s] || al[s] < 0.2) continue
+    const n = size.length
+    let a = 0, b = 0
+    q[b++] = s; id[s] = n
+    while (a < b) {
+      const i = q[a++], x = i % w
+      if (x > 0 && !id[i - 1] && al[i - 1] >= 0.2) { id[i - 1] = n; q[b++] = i - 1 }
+      if (x < w - 1 && !id[i + 1] && al[i + 1] >= 0.2) { id[i + 1] = n; q[b++] = i + 1 }
+      if (i >= w && !id[i - w] && al[i - w] >= 0.2) { id[i - w] = n; q[b++] = i - w }
+      if (i < N - w && !id[i + w] && al[i + w] >= 0.2) { id[i + w] = n; q[b++] = i + w }
+    }
+    size.push(b)
+  }
+  const lim = Math.max(...size) * 0.02
+  for (let i = 0; i < N; i++) if (id[i] ? size[id[i]] < lim : true) al[i] = id[i] ? 0 : al[i] < 0.06 ? 0 : al[i]
 }
 
 /** 사람만 남긴 캔버스. 사람이 없으면 null. 모델을 못 받으면 throw */
@@ -102,10 +124,42 @@ export async function cutout(photo: string): Promise<Cut | null> {
   const A = new Float32Array(N), B = new Float32Array(N)
   for (let i = 0; i < N; i++) { A[i] = (cIP[i] - mI[i] * mP[i]) / (cII[i] - mI[i] * mI[i] + 1e-3); B[i] = mP[i] - A[i] * mI[i] }
   const mA = boxBlur(A, w, h, R), mB = boxBlur(B, w, h, R)
+  const al = new Float32Array(N)
   for (let i = 0; i < N; i++) {
     const a = Math.max(0, Math.min(1, (mA[i] * I[i] + mB[i] - 0.25) / 0.45))
-    px[i * 4 + 3] = a * a * (3 - 2 * a) * 255
+    al[i] = a * a * (3 - 2 * a)
   }
+  // 옅은 얼룩 지우기 — 두께가 있는 몸 둘레(약 12px)에서 벗어난 흐린 점은 옛 배경의 그림자다
+  const core = new Float32Array(N)
+  for (let i = 0; i < N; i++) core[i] = al[i] > 0.6 ? 1 : 0
+  const thick = boxBlur(core, w, h, 4)
+  for (let i = 0; i < N; i++) core[i] = thick[i] > 0.97 ? 1 : 0
+  const near = boxBlur(core, w, h, 12)
+  for (let i = 0; i < N; i++) if (near[i] < 0.03) al[i] *= Math.max(0, near[i] / 0.03)
+  dropSpecks(al, w, h)
+  // 지운 조각의 흐린 테두리까지 — 남은 몸에서 10px 넘게 떨어진 점은 모두 뺀다
+  for (let i = 0; i < N; i++) core[i] = al[i] > 0.5 ? 1 : 0
+  const body = boxBlur(core, w, h, 10)
+  for (let i = 0; i < N; i++) if (body[i] < 0.002) al[i] = 0
+  // 가장자리에 남은 옛 배경색 빼기 — 반투명한 점의 색을 바로 안쪽 사람 색으로 바꾼다
+  const S = new Float32Array(N), E = 7
+  for (let i = 0; i < N; i++) S[i] = al[i] > 0.96 ? 1 : 0
+  const bS = boxBlur(S, w, h, E), ch = new Float32Array(N)
+  for (let k = 0; k < 3; k++) {
+    for (let i = 0; i < N; i++) ch[i] = S[i] * px[i * 4 + k]
+    const bC = boxBlur(ch, w, h, E)
+    for (let i = 0; i < N; i++) if (al[i] > 0 && al[i] <= 0.96 && bS[i] > 0.02) {
+      const m = Math.min(1, (1 - al[i]) * 1.6)
+      px[i * 4 + k] = px[i * 4 + k] * (1 - m) + (bC[i] / bS[i]) * m
+    }
+  }
+  for (let i = 0; i < N; i++) px[i * 4 + 3] = al[i] * 255
   ctx.putImageData(d, 0, 0)
-  return { canvas: c, box: { x0: x0 / mw, y0: y0 / mh, x1: (x1 + 1) / mw, y1: (y1 + 1) / mh } }
+  const sil = document.createElement('canvas'); sil.width = w; sil.height = h
+  const sg = sil.getContext('2d')!, sd = sg.createImageData(w, h)
+  for (let i = 0; i < N; i++) S[i] = al[i] > 0.5 ? 1 : 0
+  const sm = boxBlur(boxBlur(S, w, h, 3), w, h, 3)
+  for (let i = 0; i < N; i++) sd.data[i * 4 + 3] = Math.max(0, Math.min(1, (sm[i] - 0.3) / 0.3)) * 255
+  sg.putImageData(sd, 0, 0)
+  return { canvas: c, sil, box: { x0: x0 / mw, y0: y0 / mh, x1: (x1 + 1) / mw, y1: (y1 + 1) / mh } }
 }

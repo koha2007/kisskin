@@ -6,6 +6,8 @@ const KO: Record<Page, QA[]> = {
     ['정말 무료예요?', '네. 찍기, 배경 바꾸기, 프레임과 스티커, 저장까지 모두 무료이고 가입도 필요 없어요. 크레딧은 AI로 새로 그리는 기능에만 써요.'],
     ['몇 명까지 찍을 수 있어요?', '여덟 명까지 권해요. 혼자면 세로 네 칸, 2~4명은 가로 두 칸, 5~8명은 크게 한 칸이 얼굴이 가장 잘 나와요.'],
     ['배경은 어떻게 바뀌어요?', '휴대폰 안에서 사람만 남기고 배경을 지운 뒤, 고른 배경 16가지 중 하나를 넣어요. 벽 앞에서 한 걸음 떨어져 밝게 찍으면 가장 깔끔해요.'],
+    ['사진이 한 장뿐인데 네 칸을 만들 수 있어요?', '네. 한 장을 고르고 "이 사진으로 4칸 채우기"를 누르면 칸마다 다른 배경이 들어가요.'],
+    ['어떻게 꾸밀 수 있어요?', '사람 둘레 테두리, 프레임 18가지, 사진 톤 8가지, 스티커 32가지, 글씨와 낙서 펜을 무료로 쓸 수 있어요.'],
     ['사진이 서버에 올라가나요?', '아니요. 스티커 사진은 사용하는 기기 안에서만 만들어져요.'],
   ],
   crew: [
@@ -39,6 +41,8 @@ const EN: Record<Page, QA[]> = {
     ['Is it really free?', 'Yes. Shooting, swapping backgrounds, frames, stickers and saving are all free, with no sign-up. Credits are only for features where AI draws something new.'],
     ['How many people fit?', 'Up to eight works best. Solo gets four tall photos, 2 to 4 people get two wide ones, and 5 to 8 people get one big photo.'],
     ['How does the background change?', 'Your phone keeps the people, clears the background and drops in one of 16 backdrops. Stand a step away from the wall in good light for the cleanest edges.'],
+    ['Can I make a strip from one photo?', 'Yes. Pick your photo and tap “Fill all 4”. Each spot gets a different background.'],
+    ['What can I decorate with?', 'Outlines around you, 18 frames, 8 photo tones, 32 stickers, text and a drawing pen, all free.'],
     ['Are my photos uploaded?', 'No. Photo strips are made entirely on your device.'],
   ],
   crew: [

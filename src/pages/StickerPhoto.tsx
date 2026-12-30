@@ -3,10 +3,12 @@
 // 흐름: 시작 → 몇 명 → 연속 촬영(웹 카메라) 또는 사진첩 → 고르기 → 배경 → 꾸미기 → 완성
 // 화면 단계는 주소의 #해시로 둔다 — 휴대폰 뒤로 가기를 눌러도 찍은 사진이 사라지지 않게.
 // 앱(웹뷰)은 연속 촬영 권한이 없어 기존 카메라 다리로 한 장씩 찍는다.
-// GA4: booth_start{people,via} · booth_shots{n} · booth_bg{bg,mode} · booth_done{layout,frame,items} · booth_save{via} · booth_next{to} · booth_signup_view
-import { useCallback, useEffect, useRef, useState } from 'react'
+// GA4: booth_start{people,via} · booth_shots{n} · booth_bg{bg,mode} · booth_fill{n,cells} · booth_done{layout,frame,items,tone,edge,pens} · booth_save{via} · booth_next{to} · booth_signup_view
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import CameraShoot from '../components/booth/CameraShoot'
 import DecoCanvas from '../components/booth/DecoCanvas'
+import DecoPanel, { type Pen, type Tab } from '../components/booth/DecoPanel'
+import { StepBar } from '../components/booth/StepBar'
 import { SaveViewer, Seg, StepHead } from '../components/booth/StudioNotice'
 import { BoothFaq } from '../components/booth/BoothFaq'
 import { ToolsFooter, ToolsNav } from '../components/ToolsLayout'
@@ -18,16 +20,19 @@ import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
 import { BOOTH_BGS, ORIG, bgSrc } from '../lib/photo-booth/backgrounds'
 import { cutout, loadSegmenter, type Cut } from '../lib/photo-booth/cutout'
 import { saveFailText } from '../lib/makeup/collectionSave'
-import { fileToPhoto, pickPhotos, saveImages, shareImage } from '../lib/photo-booth/image'
+import { fileToPhoto, loadImg, pickPhotos, saveImages, shareImage } from '../lib/photo-booth/image'
 import { getBooth, putBooth, takeBooth } from '../lib/photo-booth/store'
-import { PHRASES, VEC, VEC_IDS } from '../lib/photo-booth/stickers'
+import { onBeforeLocaleSwitch } from '../i18n/beforeSwitch'
+import { FRAMES } from '../lib/photo-booth/frames'
+import { TONES, applyTone } from '../lib/photo-booth/tone'
 import { supabase } from '../lib/supabase'
-import { FRAMES, LAYOUT, drawStrip, renderBase, type Item, type Layout, type Shot } from '../lib/photo-booth/strip'
+import { EDGES, LAYOUT, drawStrip, renderBase, type Edge, type EdgeSize, type Item, type Layout, type Shot, type Stroke } from '../lib/photo-booth/strip'
 
 type Step = 'home' | 'people' | 'pick' | 'bg' | 'deco' | 'done'
 const STEPS: Step[] = ['home', 'people', 'pick', 'bg', 'deco', 'done']
-type Tab = 'frame' | 'sticker' | 'text' | 'emo'
-interface Draft { layout: Layout; shots: { id: number; src: string }[]; order: number[]; bgs: string[]; frame: string; items: Item[]; imported?: string }
+interface Draft { layout: Layout; shots: { id: number; src: string }[]; order: number[]; bgs: string[]; frame: string; items: Item[]; imported?: string
+  step?: Step; each?: boolean; cell?: number; tab?: Tab; tone?: string; edge?: Edge; edgeSize?: EdgeSize; zoom?: number; round?: boolean; showDate?: boolean; pens?: Stroke[]; result?: string | null }
+const RESUME = 'kisskin_booth_resume' // 언어를 바꿔 새로 열린 화면이라는 표시(이 탭에서만)
 
 const MIX = ['sky', 'curtain-red', 'plane', 'sakura']
 const SPOTS = [[0.14, 0.09], [0.86, 0.47], [0.2, 0.84], [0.84, 0.1], [0.5, 0.48], [0.14, 0.47], [0.82, 0.82]]
@@ -52,7 +57,16 @@ export default function StickerPhoto() {
   const [items, setItems] = useState<Item[]>([])
   const [sel, setSel] = useState<number | null>(null)
   const [tab, setTab] = useState<Tab>('frame')
-  const [text, setText] = useState('')
+  const [tone, setTone] = useState('none')
+  const [toneThumbs, setToneThumbs] = useState<Record<string, string>>({})
+  const [edge, setEdge] = useState<Edge>('none')
+  const [edgeSize, setEdgeSize] = useState<EdgeSize>('m')
+  const [zoom, setZoom] = useState(1)
+  const [round, setRound] = useState(false)
+  const [showDate, setShowDate] = useState(true)
+  const [pens, setPens] = useState<Stroke[]>([])
+  const [pen, setPen] = useState<Pen>({ c: '#ff5fae', w: 0.011, glow: true })
+  const [past, setPast] = useState<{ items: Item[]; pens: Stroke[] }[]>([])
   const [emo, setEmo] = useState<string[]>([])
   const [imported, setImported] = useState<string | undefined>()
   const [base, setBase] = useState<HTMLCanvasElement | null>(null)
@@ -72,7 +86,10 @@ export default function StickerPhoto() {
 
   const kind = layout === 'import' ? 'one' : layout
   const { cells, shots: maxShots, aspect } = LAYOUT[kind]
-  useEffect(() => { ready.current = { shots: shots.length > 0 || !!imported, picked: !!imported || order.length === cells } }, [shots, order, cells, imported])
+  useEffect(() => { ready.current = { shots: shots.length > 0 || !!imported, picked: !!imported || order.length > 0 } }, [shots, order, imported])
+
+  /** 칸 순서대로 들어갈 사진. 고른 장수가 모자라면 고른 사진을 되풀이해 채운다 */
+  const slots = useMemo(() => (order.length ? Array.from({ length: cells }, (_, i) => order[i % order.length]) : []), [order, cells])
 
   // ── 단계 이동(#해시) ──
   const go = useCallback((s: Step) => {
@@ -100,34 +117,58 @@ export default function StickerPhoto() {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search)
     void getBooth<string[]>('emotion').then((e) => { if (e?.length) setEmo(e) })
-    const clean = () => window.history.replaceState(window.history.state, '', window.location.pathname + '#deco')
+    // 앞 단계들을 뒤로 가기 기록에 깔아 둔다 — 뒤로 눌러도 하던 화면 안에서 움직이게
+    const enter = (to: Step, from: Step = 'people') => {
+      const path = window.location.pathname
+      window.history.replaceState(window.history.state, '', path)
+      for (const s of STEPS.slice(STEPS.indexOf(from), STEPS.indexOf(to) + 1)) window.history.pushState(window.history.state, '', `${path}#${s}`)
+      setStep(to)
+    }
+    const restore = async (d: Draft, to: Step) => {
+      const list: Shot[] = d.shots
+      nextId.current = Math.max(0, ...d.shots.map((s) => s.id), ...d.items.map((i) => i.id)) + 1
+      setLayout(d.layout); setShots(list); setOrder(d.order); setBgs(d.bgs); setItems(d.items); setImported(d.imported)
+      setEach(d.each ?? new Set(d.bgs.slice(0, LAYOUT[d.layout === 'import' ? 'one' : d.layout].cells)).size > 1); setCell(d.cell ?? 0)
+      setFrame(FRAMES.find((f) => f.id === d.frame) ?? FRAMES[0]); setTab(d.tab ?? 'frame')
+      setTone(d.tone ?? 'none'); setEdge(d.edge ?? 'none'); setEdgeSize(d.edgeSize ?? 'm'); setZoom(d.zoom ?? 1); setRound(!!d.round); setShowDate(d.showDate ?? true); setPens(d.pens ?? []); setResult(d.result ?? null)
+      ready.current = { shots: list.length > 0 || !!d.imported, picked: !!d.imported || d.order.length > 0 }
+      enter(to, d.imported ? 'deco' : 'people')
+      if (!d.imported && STEPS.indexOf(to) >= STEPS.indexOf('bg')) await cutAll(list, d.order)
+      if (to === 'done') setStale(true) // 저장본의 글자도 새 언어로 다시 그린다
+    }
+    let resume = false
+    try { resume = sessionStorage.getItem(RESUME) === '1'; sessionStorage.removeItem(RESUME) } catch { /* 없음 */ }
+    if (resume) { void takeBooth<Draft>('resume').then((d) => { if (d) void restore(d, d.step ?? 'people') }); return }
     if (q.get('import') === '1') {
       void takeBooth<string>('import').then((img) => {
         if (!img) return
         setImported(img); setLayout('import'); setItems([]); ready.current = { shots: true, picked: true }
-        clean(); setStep('deco')
+        enter('deco', 'deco')
       })
     } else if (q.get('emo') === '1') {
       void takeBooth<Draft>('draft').then(async (d) => {
         if (!d) { setMsg('emo'); window.history.replaceState(window.history.state, '', window.location.pathname); return }
-        const list: Shot[] = d.shots
-        nextId.current = Math.max(0, ...d.shots.map((s) => s.id), ...d.items.map((i) => i.id)) + 1
-        setLayout(d.layout); setShots(list); setOrder(d.order); setBgs(d.bgs); setItems(d.items); setImported(d.imported)
-        setEach(new Set(d.bgs.slice(0, d.order.length)).size > 1)
-        setFrame(FRAMES.find((f) => f.id === d.frame) ?? FRAMES[0]); setTab('emo')
-        ready.current = { shots: true, picked: true }
-        clean(); setStep('deco')
-        if (!d.imported) await cutAll(list, d.order)
+        await restore({ ...d, tab: 'emo' }, 'deco')
       })
     } else if (window.location.hash) window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 들어올 때 한 번만
   }, [])
 
+  // ── 언어를 바꿔도 하던 데서 이어지게 — 이 기기 안에만 잠깐 두고, 새 화면이 열리면 꺼내고 지운다 ──
+  const draft = (): Draft => ({ layout, shots: shots.map(({ id, src }) => ({ id, src })), order, bgs, frame: frame.id, items, imported, step, each, cell, tab, tone, edge, edgeSize, zoom, round, showDate, pens, result })
+  const latest = useRef(draft)
+  useEffect(() => { latest.current = draft })
+  useEffect(() => onBeforeLocaleSwitch(async () => {
+    const d = latest.current()
+    if (d.step === 'home') return
+    if (await putBooth('resume', d)) { try { sessionStorage.setItem(RESUME, '1') } catch { /* 없음 */ } }
+  }), [])
+
   // ── 사진 넣기 ──
   const addPhotos = (srcs: string[], fresh = false) => {
     const add = srcs.map((src) => ({ id: nextId.current++, src }))
     const all = fresh ? add : [...shots, ...add]
-    if (fresh) { cuts.current.clear(); setItems([]); setImported(undefined) }
+    if (fresh) { cuts.current.clear(); setItems([]); setPens([]); setPast([]); setImported(undefined) }
     setShots(all)
     const keep = fresh ? [] : order
     setOrder([...keep, ...all.map((s) => s.id).filter((id) => !keep.includes(id))].slice(0, cells))
@@ -154,7 +195,7 @@ export default function StickerPhoto() {
 
   // ── 배경 지우기 ──
   const cutAll = async (list: Shot[], ids: number[]) => {
-    const todo = ids.filter((id) => !cuts.current.has(id))
+    const todo = [...new Set(ids)].filter((id) => !cuts.current.has(id))
     let fail = false
     for (let i = 0; i < todo.length && !fail; i++) {
       setCutting(t(`배경 지우는 중 ${i + 1}/${todo.length}`, `Removing the background ${i + 1}/${todo.length}`))
@@ -166,18 +207,51 @@ export default function StickerPhoto() {
     if (fail) { setMsg('model'); setBgs((b) => b.map(() => ORIG)); setBgTab('orig') }
     else if (ids.some((id) => cuts.current.get(id) === null)) setMsg('noone')
   }
-  const toBg = () => { go('bg'); void cutAll(shots, order) }
+  const toBg = () => {
+    if (order.length < cells) {
+      trackEvent('booth_fill', { n: order.length, cells })
+      // 같은 사진이 되풀이되니 배경이라도 칸마다 다르게
+      if (new Set(bgs).size === 1) { setEach(true); setBgs(MIX) }
+      setZoom(0.82) // 얼굴이 크게 나온 사진이 많다 → 배경이 보이게
+    }
+    go('bg'); void cutAll(shots, order)
+  }
   const retryCut = () => { setMsg(null); setBgs((b) => b.map(() => 'sky')); setBgTab('plain'); void cutAll(shots, order) }
 
   // ── 바탕 다시 그리기 ──
   const drawing = useRef(0)
+  const [stale, setStale] = useState(false)
+  const hasImg = items.some((i) => i.kind === 'img')
   useEffect(() => {
     if (step !== 'bg' && step !== 'deco' && step !== 'done') return
     const my = ++drawing.current
-    const picked = order.map((id) => shots.find((s) => s.id === id)!).filter(Boolean)
-    void renderBase({ layout, shots: picked, bgs, frame, date: today(), isEn, imported, aiSticker: items.some((i) => i.kind === 'img') })
+    const picked = slots.map((id) => shots.find((s) => s.id === id)!).filter(Boolean)
+    void renderBase({ layout, shots: picked, bgs, frame, date: today(), isEn, imported, aiSticker: hasImg, tone, edge, edgeSize, zoom, round, showDate })
       .then((c) => { if (my === drawing.current) setBase(c) }).catch(() => setMsg('draw'))
-  }, [step, layout, order, shots, bgs, frame, isEn, imported, items])
+  }, [step, layout, slots, shots, bgs, frame, isEn, imported, hasImg, tone, edge, edgeSize, zoom, round, showDate])
+  useEffect(() => {
+    if (!stale || !base || cutting) return
+    const c = document.createElement('canvas')
+    let off = false
+    void drawStrip(c, base, items, pens).then(() => { if (!off) setResult(c.toDataURL('image/jpeg', 0.93)) })
+    return () => { off = true }
+  }, [stale, base, cutting, items, pens])
+  // 톤 고르기 견본 — 내 첫 사진으로
+  const first = imported ?? shots.find((s) => s.id === order[0])?.src
+  useEffect(() => {
+    if (step !== 'deco' || !first) return
+    let off = false
+    void loadImg(first).then((im) => {
+      const out: Record<string, string> = {}, side = Math.min(im.naturalWidth, im.naturalHeight)
+      for (const x of TONES) {
+        const c = document.createElement('canvas'); c.width = c.height = 132
+        c.getContext('2d')!.drawImage(im, (im.naturalWidth - side) / 2, (im.naturalHeight - side) * 0.2, side, side, 0, 0, 132, 132)
+        applyTone(c, x.id); out[x.id] = c.toDataURL('image/jpeg', 0.85)
+      }
+      if (!off) setToneThumbs(out)
+    }).catch(() => { /* 견본만 빈다 */ })
+    return () => { off = true }
+  }, [step, first])
 
   const pickBg = (id: string) => {
     setBgs((b) => (each ? b.map((v, i) => (i === cell ? id : v)) : b.map(() => id)))
@@ -190,24 +264,27 @@ export default function StickerPhoto() {
   }
 
   // ── 꾸미기 ──
-  const add = (k: Item['kind'], ref: string) => {
+  const keep = () => setPast((p) => [...p.slice(-29), { items, pens }])
+  const undo = () => { const last = past[past.length - 1]; if (!last) return; setItems(last.items); setPens(last.pens); setPast(past.slice(0, -1)); setSel(null) }
+  const add = (k: Item['kind'], ref: string, more: Partial<Item> = {}) => {
+    keep()
     const id = nextId.current++, [x, y] = SPOTS[items.length % SPOTS.length]
-    setItems((l) => [...l, { id, kind: k, ref, x: k === 'text' ? Math.max(0.24, Math.min(0.76, x)) : x, y, s: k === 'text' ? 0.36 : k === 'img' ? 0.26 : 0.15, r: k === 'text' ? -5 : k === 'vec' ? -10 : 0 }])
+    setItems((l) => [...l, { id, kind: k, ref, x: k === 'text' ? Math.max(0.24, Math.min(0.76, x)) : x, y, s: k === 'text' ? 0.36 : k === 'img' ? 0.26 : 0.15, r: k === 'text' ? -5 : k === 'vec' ? -10 : 0, ...more }])
     setSel(id)
   }
-  const edit = (f: (i: Item) => Item) => setItems((l) => l.map((i) => (i.id === sel ? f(i) : i)))
+  const editItem = (id: number, p: Partial<Item>) => setItems((l) => l.map((i) => (i.id === id ? { ...i, ...p } : i)))
   const leaveForEmo = async () => {
     trackEvent('booth_next', { to: 'emotion' })
-    if (shots.length || imported) await putBooth('draft', { layout, shots: shots.map(({ id, src }) => ({ id, src })), order, bgs, frame: frame.id, items, imported } satisfies Draft)
+    if (shots.length || imported) await putBooth('draft', draft())
     window.location.assign(`${prefix}/face-stickers/`)
   }
   const finish = async () => {
     if (!base) return
-    setSel(null)
+    setSel(null); setStale(false)
     const c = document.createElement('canvas')
-    await drawStrip(c, base, items)
+    await drawStrip(c, base, items, pens)
     setResult(c.toDataURL('image/jpeg', 0.93))
-    trackEvent('booth_done', { layout, frame: frame.id, items: items.length })
+    trackEvent('booth_done', { layout, frame: frame.id, items: items.length, tone, edge, pens: pens.length })
     go('done')
   }
   const NAME = 'kissinskin-photo'
@@ -314,6 +391,7 @@ export default function StickerPhoto() {
         {step === 'people' && (
           <section className="rd-container max-w-[1040px] pb-16">
             <StepHead title={t('지금 몇 명이에요?', 'How many people?')} onBack={back} isEn={isEn} />
+            <StepBar step={step} isEn={isEn} imported={!!imported} onGo={go} />
             <div className="mt-3 grid gap-6 md:grid-cols-2 [&>*]:min-w-0 md:gap-12">
               <div className="-mx-5 flex items-center justify-center bg-accent-soft p-5 md:mx-0 md:rounded-card">
                 <img key={layout} src={`/sticker-photo/ex/strip-${kind}.webp`} alt={t('완성 예시(AI 모델)', 'Finished example (AI models)')} className="h-[42dvh] min-h-[280px] w-auto max-w-full object-contain drop-shadow-xl md:h-[60dvh]" />
@@ -327,6 +405,7 @@ export default function StickerPhoto() {
                   <Button size="lg" className="flex-1 !px-4" disabled={busy} onClick={viaCamera}>{t('카메라로 찍기', 'Use camera')}</Button>
                   <Button size="lg" variant="secondary" className="flex-1 !px-4" disabled={busy} onClick={() => viaAlbum(true)}>{busy ? t('여는 중…', 'Opening…') : t('사진첩에서', 'From album')}</Button>
                 </div>
+                <p className={`mt-3 text-[15px] font-bold break-keep ${cells > 1 ? '' : 'hidden'}`}>{t('사진이 한 장뿐이어도 만들 수 있어요.', 'One photo is enough to make a strip.')}</p>
                 <DropHint isEn={isEn} many className="mt-2 text-muted" />
                 {note}
                 <p className="mt-4 text-[13px] leading-relaxed text-muted break-keep">{t('사진은 이 기기 안에서만 다뤄요. 서버로 보내지 않아요.', 'Your photos stay on this device. Nothing is uploaded.')}</p>
@@ -340,7 +419,8 @@ export default function StickerPhoto() {
         {step === 'pick' && (
           <section className="rd-container max-w-[860px] pb-16">
             <StepHead title={t(`${cells}장 고르기`, `Pick ${cells} photo${cells > 1 ? 's' : ''}`)} onBack={back} isEn={isEn} />
-            <p className="mt-1 text-[15px] text-muted">{cells > 1 ? t('누른 순서대로 칸에 들어가요.', 'They go in the order you tap.') : t('제일 마음에 드는 한 장을 눌러요.', 'Tap your favorite.')}</p>
+            <StepBar step={step} isEn={isEn} imported={!!imported} onGo={go} />
+            <p className="mt-1 text-[15px] text-muted">{cells > 1 ? (more > 0 && order.length ? t(`${more}장을 더 넣거나, 고른 사진으로 나머지 칸을 채워요.`, `Add ${more} more, or repeat what you picked to fill the strip.`) : t('누른 순서대로 칸에 들어가요.', 'They go in the order you tap.')) : t('제일 마음에 드는 한 장을 눌러요.', 'Tap your favorite.')}</p>
             <div className={`mt-4 grid gap-3 ${kind === 'quad' ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2'}`}>
               {shots.map((s, i) => {
                 const n = order.indexOf(s.id)
@@ -357,11 +437,15 @@ export default function StickerPhoto() {
             <DropHint isEn={isEn} many className="mt-3 text-muted" />
             {note}
             <div className="mt-6 flex gap-2">
-              <Button size="lg" variant="secondary" className="flex-1 !px-4" onClick={() => go('people')}>{t('다시 찍기', 'Start over')}</Button>
-              <Button size="lg" className="flex-1 !px-4" disabled={more > 0 || busy} onClick={toBg}>{more > 0 ? t(`${more}장 더 골라요`, `Pick ${more} more`) : t('배경 고르기', 'Choose background')}</Button>
+              {more > 0 && order.length > 0
+                ? <Button size="lg" variant="secondary" className="flex-1 !px-3" disabled={busy} onClick={() => viaAlbum(false)}>{t('사진 더 넣기', 'Add photos')}</Button>
+                : <Button size="lg" variant="secondary" className="flex-1 !px-3" onClick={() => go('people')}>{t('다시 찍기', 'Start over')}</Button>}
+              <Button size="lg" className="flex-1 !px-3" disabled={!order.length || busy} onClick={toBg}>{!order.length ? t('사진을 골라 주세요', 'Pick a photo') : more > 0 ? t(`이 사진으로 ${cells}칸 채우기`, `Fill all ${cells}`) : t('배경 고르기', 'Choose background')}</Button>
             </div>
             <div className="mt-1 flex justify-center gap-6">
-              <Button variant="ghost" onClick={() => viaAlbum(false)}>{t('사진첩에서 더 넣기', 'Add from album')}</Button>
+              {more > 0 && order.length > 0
+                ? <Button variant="ghost" onClick={() => go('people')}>{t('다시 찍기', 'Start over')}</Button>
+                : <Button variant="ghost" onClick={() => viaAlbum(false)}>{t('사진첩에서 더 넣기', 'Add from album')}</Button>}
               <Button variant="ghost" onClick={() => viaOneShot(false)}>{t('한 장 더 찍기', 'Take one more')}</Button>
             </div>
           </section>
@@ -371,10 +455,11 @@ export default function StickerPhoto() {
         {(step === 'bg' || step === 'deco') && (
           <section className="rd-container max-w-[1040px] pb-16">
             <StepHead title={step === 'bg' ? t('배경', 'Background') : t('꾸미기', 'Decorate')} onBack={back} isEn={isEn} />
+            <StepBar step={step} isEn={isEn} imported={!!imported} onGo={go} />
             <div className="mt-2 grid gap-5 md:grid-cols-2 [&>*]:min-w-0 md:gap-12">
               <div className="relative -mx-5 flex items-center justify-center bg-[#f7f4f6] p-4 md:mx-0 md:rounded-card md:p-8">
-                <DecoCanvas base={base} items={items} sel={step === 'deco' ? sel : null} label={t('스티커 사진 미리보기', 'Photo strip preview')} className={canvasCls}
-                  onSel={step === 'deco' ? setSel : undefined} onMove={step === 'deco' ? (id, x, y) => setItems((l) => l.map((i) => (i.id === id ? { ...i, x, y } : i))) : undefined} />
+                <DecoCanvas base={base} items={items} pens={pens} sel={step === 'deco' ? sel : null} pen={step === 'deco' && tab === 'pen' ? pen : null} label={t('스티커 사진 미리보기', 'Photo strip preview')} className={canvasCls}
+                  onSel={step === 'deco' ? setSel : undefined} onGrab={keep} onEdit={step === 'deco' ? editItem : undefined} onStroke={(s) => { keep(); setPens((l) => [...l, s]) }} />
                 <p role="status" className={`absolute inset-x-0 bottom-1/2 text-center ${cutting ? '' : 'hidden'}`}><span className="rounded-full bg-ink px-5 py-3 text-[15px] font-bold text-white">{cutting}</span></p>
               </div>
 
@@ -400,57 +485,26 @@ export default function StickerPhoto() {
                     ))}
                   </div>
                   <p className={`text-[15px] text-muted ${bgTab === 'orig' ? '' : 'hidden'}`}>{t('찍은 배경을 그대로 써요.', 'Keeps the background you shot.')}</p>
+                  <h2 className="mt-5 text-[16px] font-extrabold">{t('사람 크기', 'Your size')}</h2>
+                  <div className="mt-2"><Seg label={t('사람 크기', 'Your size')} cols={3} value={zoom < 0.75 ? 's' : zoom < 0.95 ? 'm' : 'l'} onPick={(v) => setZoom({ s: 0.68, m: 0.82, l: 1 }[v])} items={[{ id: 's', label: t('작게', 'Small') }, { id: 'm', label: t('조금 작게', 'Medium') }, { id: 'l', label: t('꽉 차게', 'Full') }]} /></div>
+                  <h2 className="mt-5 text-[16px] font-extrabold">{t('사람 테두리', 'Outline around you')}</h2>
+                  <div role="group" aria-label={t('사람 테두리', 'Outline around you')} className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-7">
+                    {EDGES.map((e) => (
+                      <button key={e.id} type="button" aria-pressed={edge === e.id} disabled={!!cutting} onClick={() => setEdge(e.id)}
+                        className={`min-h-11 whitespace-nowrap rounded-xl border px-1 text-[14px] font-bold ${edge === e.id ? 'border-ink bg-ink text-white' : 'border-[#cfc6cc] bg-white text-ink hover:bg-accent-soft'}`}>{t(e.ko, e.en)}</button>
+                    ))}
+                  </div>
+                  <div className={`mt-2 ${edge === 'none' ? 'hidden' : ''}`}>
+                    <Seg label={t('테두리 굵기', 'Outline size')} cols={3} value={edgeSize} onPick={setEdgeSize} items={[{ id: 's', label: t('얇게', 'Thin') }, { id: 'm', label: t('보통', 'Medium') }, { id: 'l', label: t('두껍게', 'Thick') }]} />
+                  </div>
                   {note}
                   <Button size="lg" className="mt-5 w-full" disabled={!!cutting || !base} onClick={() => go('deco')}>{t('꾸미러 가기', 'Decorate it')}</Button>
                 </div>
               ) : (
                 <div>
-                  <div className={`mb-2 flex items-center gap-2 ${sel === null ? 'hidden' : ''}`} role="group" aria-label={t('고른 스티커', 'Selected sticker')}>
-                    {([[t('작게', 'Smaller'), 'remove', () => edit((i) => ({ ...i, s: Math.max(0.07, i.s * 0.85) }))], [t('크게', 'Bigger'), 'add', () => edit((i) => ({ ...i, s: Math.min(0.7, i.s * 1.18) }))], [t('돌리기', 'Rotate'), 'rotate_right', () => edit((i) => ({ ...i, r: (i.r + 15) % 360 }))], [t('지우기', 'Delete'), 'delete', () => { setItems((l) => l.filter((i) => i.id !== sel)); setSel(null) }]] as [string, string, () => void][]).map(([l, icon, f]) => (
-                      <button key={icon} type="button" onClick={f} className="flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-accent-soft text-[14px] font-bold hover:bg-[#f9dfec]"><span className="material-symbols-outlined !text-[18px]" aria-hidden="true">{icon}</span>{l}</button>
-                    ))}
-                  </div>
-                  <div role="tablist" className="flex">
-                    {([['frame', t('프레임', 'Frame')], ['sticker', t('스티커', 'Stickers')], ['text', t('글씨', 'Text')], ['emo', t('내 표정', 'My faces')]] as [Tab, string][]).map(([id, l]) => (
-                      <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={tabBtn(tab === id)}>{l}</button>
-                    ))}
-                  </div>
-                  <div className="mt-4 min-h-[180px]">
-                    <div className={`grid grid-cols-4 gap-3 ${tab === 'frame' ? '' : 'hidden'}`}>
-                      {FRAMES.map((f) => (
-                        <button key={f.id} type="button" aria-pressed={frame.id === f.id} onClick={() => setFrame(f)} className="text-center text-[13px] font-semibold">
-                          <span className={swatch(frame.id === f.id)} style={{ background: f.bg }} /><span className="mt-1.5 block">{t(f.ko, f.en)}</span>
-                        </button>
-                      ))}
-                    </div>
-                    <div className={`grid grid-cols-4 gap-3 ${tab === 'sticker' ? '' : 'hidden'}`}>
-                      {VEC_IDS.map((id) => (
-                        <button key={id} type="button" aria-label={t(VEC[id].ko, VEC[id].en)} onClick={() => add('vec', id)} className="flex aspect-square items-center justify-center rounded-2xl bg-[#f7f4f6] hover:bg-accent-soft">
-                          <svg viewBox="0 0 100 100" className="h-[62%] w-[62%]" aria-hidden="true">{VEC[id].paths.map((p, i) => <path key={i} d={p.d} fill={p.fill} />)}</svg>
-                        </button>
-                      ))}
-                    </div>
-                    <div className={tab === 'text' ? '' : 'hidden'}>
-                      <div className="flex flex-wrap gap-2">
-                        {PHRASES[isEn ? 'en' : 'ko'].map((p) => <button key={p} type="button" onClick={() => add('text', p)} className="min-h-11 rounded-full border border-[#cfc6cc] px-4 text-[15px] font-bold text-accent-ink hover:bg-accent-soft">{p}</button>)}
-                      </div>
-                      <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); const v = text.trim(); if (v) { add('text', v); setText('') } }}>
-                        <input value={text} onChange={(e) => setText(e.target.value)} maxLength={16} aria-label={t('넣을 글씨', 'Your text')} placeholder={t('직접 쓰기 (16자까지)', 'Write your own (16 max)')} className="min-h-11 min-w-0 flex-1 rounded-xl border border-[#8d848b] px-3 text-[16px]" />
-                        <Button type="submit" variant="secondary">{t('넣기', 'Add')}</Button>
-                      </form>
-                    </div>
-                    <div className={tab === 'emo' ? '' : 'hidden'}>
-                      <div className={`grid grid-cols-4 gap-3 ${emo.length ? '' : 'hidden'}`}>
-                        {emo.map((e, i) => <button key={i} type="button" aria-label={t(`표정 ${i + 1}`, `Face ${i + 1}`)} onClick={() => add('img', e)} className="aspect-square rounded-2xl bg-[#f7f4f6] p-1 hover:bg-accent-soft"><img src={e} alt="" className="h-full w-full object-contain" /></button>)}
-                      </div>
-                      <div className={emo.length ? 'hidden' : 'flex items-center gap-4'}>
-                        <img src="/caricature/ex/emo/golden-photo-1.webp" alt="" loading="lazy" className="h-24 w-24 rounded-2xl bg-[#e6dafc] object-contain" />
-                        <div><p className="text-[15px] font-bold break-keep">{t('내 얼굴로 만든 이모티콘을 붙여요.', 'Stick on cartoon faces of you.')}</p>
-                          <Button className="mt-2" variant="secondary" onClick={() => void leaveForEmo()}>{t('이모티콘 16개 만들기', 'Make 16 stickers')} <PriceBadge kind="credit" credits={2} isEn={isEn} /></Button></div>
-                      </div>
-                    </div>
-                  </div>
-                  <p className={`mt-2 text-[13px] text-muted ${items.length ? '' : 'hidden'}`}>{t('스티커는 끌어서 옮겨요.', 'Drag stickers to move them.')}</p>
+                  <DecoPanel isEn={isEn} tab={tab} setTab={(x) => { setTab(x); if (x === 'pen') setSel(null) }} frame={frame} setFrame={setFrame} round={round} setRound={setRound} showDate={showDate} setShowDate={setShowDate}
+                    tone={tone} setTone={setTone} toneThumbs={toneThumbs} sel={items.find((i) => i.id === sel)} add={add} edit={(p) => { if (sel !== null) { keep(); editItem(sel, p) } }} remove={() => { keep(); setItems((l) => l.filter((i) => i.id !== sel)); setSel(null) }}
+                    pen={pen} setPen={setPen} pens={pens.length} clearPens={() => { keep(); setPens([]) }} canUndo={past.length > 0} undo={undo} emo={emo} onMakeEmo={() => void leaveForEmo()} />
                   {note}
                   <Button size="lg" className="mt-4 w-full" disabled={!base || !!cutting} onClick={() => void finish()}>{t('완성하기', 'Finish')}</Button>
                 </div>
@@ -463,6 +517,7 @@ export default function StickerPhoto() {
         {step === 'done' && result && (
           <section className="rd-container max-w-[1040px] pb-16">
             <StepHead title={t('완성', 'All done')} onBack={back} isEn={isEn} />
+            <StepBar step={step} isEn={isEn} imported={!!imported} onGo={go} />
             <div className="mt-2 grid gap-6 md:grid-cols-2 [&>*]:min-w-0 md:gap-12">
               <div className="-mx-5 flex items-center justify-center bg-[#fbd9ea] p-5 md:mx-0 md:rounded-card md:p-8">
                 <img src={result} alt={t('완성한 스티커 사진', 'Your finished photo strip')} className={`shadow-[0_10px_28px_rgba(24,20,26,0.2)] ${canvasCls}`} />
@@ -485,7 +540,7 @@ export default function StickerPhoto() {
                 )}
                 <h2 className="mt-7 text-[21px] font-extrabold">{t('더 해볼까요?', 'Try one more?')}</h2>
                 <div className="mt-3 grid gap-3">{NEXT.map((n) => <NextCard key={n.to} n={n} isEn={isEn} />)}</div>
-                <button type="button" className={buttonClass('ghost', 'md', 'mt-3')} onClick={() => { setShots([]); setOrder([]); setItems([]); setImported(undefined); setLayout('quad'); cuts.current.clear(); go('people') }}>{t('새로 찍기', 'Take new photos')}</button>
+                <button type="button" className={buttonClass('ghost', 'md', 'mt-3')} onClick={() => { setShots([]); setOrder([]); setItems([]); setPens([]); setPast([]); setTone('none'); setEdge('none'); setZoom(1); setEach(false); setBgs(['sky', 'sky', 'sky', 'sky']); setImported(undefined); setLayout('quad'); cuts.current.clear(); go('people') }}>{t('새로 찍기', 'Take new photos')}</button>
               </div>
             </div>
           </section>

@@ -4,6 +4,7 @@ import ko from './ko'
 import en from './en'
 import { I18nContext } from './I18nContext'
 import { readLocale, localeFromPath, normalize, isAppRoute } from './readLocale'
+import { hasPendingSaves, runLocaleSaves } from './beforeSwitch'
 import { alternateUrl, hasEnglishVersion } from './alternateUrl'
 
 const dictionaries: Record<Locale, Record<string, string>> = { ko, en }
@@ -42,7 +43,9 @@ export function I18nProvider({ children, initialLocale = 'ko' }: { children: Rea
       if (samePage) {
         try { sessionStorage.setItem(SCROLL_RESTORE_KEY, String(window.scrollY)) } catch { /* unavailable */ }
       }
-      window.location.href = target + window.location.search
+      const leave = () => { window.location.href = target + window.location.search }
+      if (hasPendingSaves()) void runLocaleSaves().then(leave) // 하던 작업을 저장하고 옮긴다
+      else leave()
       return
     }
     window.dispatchEvent(new Event(LOCALE_EVENT))
