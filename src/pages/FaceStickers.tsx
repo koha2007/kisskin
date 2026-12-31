@@ -165,7 +165,7 @@ export default function FaceStickers() {
 
   const KINDS = [
     { h: t('움직이는 GIF', 'Moving GIF'), p: t('ㅋㅋㅋ는 들썩이고 퇴근은 뛰어올라요. 표정마다 움직임이 다르고 멈추지 않고 반복돼요. 카톡에서 사진으로 고를 때는 "원본"으로 보내세요.', 'LOL shakes, Off work jumps: every mood moves its own way, on repeat. If your chat app offers “original” quality, send it that way.') },
-    { h: t('배경 없는 PNG', 'PNG, no background'), p: t('사진 위에 겹치거나 스티커처럼 붙일 때 좋아요. 채팅방에서는 빈 곳이 검게 나올 수 있어요.', 'Best for layering on photos as a cut-out. Chat apps may turn the empty area black.') },
+    { h: t('배경 없는 PNG', 'PNG, no background'), p: t('사진 위에 겹치거나 스티커처럼 붙일 때 좋아요. 채팅방에서는 빈 곳이 희거나 검게 나올 수 있어요.', 'Best for layering on photos as a cut-out. Chat apps may turn the empty area white or black.') },
     { h: t('배경 있는 JPG', 'JPG with a background'), p: t('움직임 없이 보낼 때 좋아요. 어느 채팅방에서나 똑같이 보이고 프로필 사진으로도 써요.', 'Looks the same in every chat, and works as a profile photo.') },
   ]
 
@@ -202,7 +202,7 @@ export default function FaceStickers() {
                   <div className={app ? 'hidden' : ''}><Seg label={t('움직임', 'Motion')} cols={2} value={move} onPick={(v) => { setMove(v); setMsg(null) }} items={[{ id: 'gif', label: t('움직이는 GIF', 'Moving GIF') }, { id: 'still', label: t('멈춘 그림', 'Still') }]} /></div>
                   <Seg label={t('글씨', 'Caption')} cols={2} value={cap} onPick={(v) => { setCap(v); setMsg(null) }} items={[{ id: 'text', label: t('글씨도 넣기', 'Add words') }, { id: 'mark', label: t('느낌표만', 'Marks only') }]} />
                   <div className={made ? '' : 'hidden'}><Seg label={t('배경', 'Background')} cols={app ? 2 : 3} value={bg} onPick={(v) => { setBg(v); setMsg(null) }} items={[{ id: 'chat' as Bg, label: t('채팅방 색', 'Chat blue') }, { id: 'lilac' as Bg, label: t('연보라', 'Lilac') }, ...(app ? [] : [{ id: 'none' as Bg, label: t('배경 없음', 'Clear') }])]} />
-                    <p className={`mt-2 text-[13px] leading-relaxed text-[#554c57] break-keep ${bg === 'none' ? '' : 'hidden'}`}>{t('카톡에 보내면 빈 곳이 검게 나올 수 있어요. 채팅에는 "채팅방 색"을 골라 주세요.', 'Chat apps may fill the empty area with black. For chats, pick “Chat blue”.')}</p>
+                    <p className={`mt-2 text-[13px] leading-relaxed text-[#554c57] break-keep ${bg === 'none' ? '' : 'hidden'}`}>{t('카톡에 보내면 빈 곳이 희거나 검게 나올 수 있어요. 채팅에는 "채팅방 색"을 골라 주세요.', 'Chat apps may fill the empty area with white or black. For chats, pick “Chat blue”.')}</p>
                     <p className={`mt-2 text-[13px] leading-relaxed text-[#554c57] break-keep ${app ? '' : 'hidden'}`}>{t('움직이는 GIF와 배경 없는 PNG는 앱을 새 버전으로 업데이트하면 저장할 수 있어요.', 'Update the app to the newest version to save moving GIFs and clear PNGs.')}</p></div>
                 </div>
                 <div className={made ? 'mt-5' : 'hidden'}>
