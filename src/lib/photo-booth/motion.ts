@@ -1,5 +1,6 @@
 // 움직이는 이모티콘 (2026-12-28) — 이미 만든 스티커에 표정별 움직임을 입혀 이 기기 안에서 GIF 로 만든다(서버·크레딧 X, 얼굴이 바뀌지 않는다).
 // 몸 아래쪽을 고정하고 위쪽이 더 크게 움직인다(기울임). 글씨와 AI 표시는 읽기 쉽게 가만히 둔다.
+import { tagAi } from './aiMeta'
 import { loadImg } from './image'
 import { drawCaption } from './slice'
 
@@ -48,7 +49,7 @@ export function drawMotion(g: CanvasRenderingContext2D, img: HTMLImageElement, i
 }
 
 /** 스티커 1개 → 움직이는 GIF data URL. bg 가 없으면 투명 배경 */
-export async function makeGif(png: string, i: number, caption: string | null, isEn: boolean, bg?: string): Promise<string> {
+export async function makeGif(png: string, i: number, caption: string | null, isEn: boolean, mark: boolean, bg?: string): Promise<string> {
   const [{ GIFEncoder, quantize, applyPalette }, img] = await Promise.all([import('gifenc'), loadImg(png)])
   const S = GIF_SIZE, c = document.createElement('canvas'); c.width = S; c.height = S
   const g = c.getContext('2d', { willReadFrequently: true })!
@@ -57,7 +58,7 @@ export async function makeGif(png: string, i: number, caption: string | null, is
     g.clearRect(0, 0, S, S)
     if (bg) { g.fillStyle = bg; g.fillRect(0, 0, S, S) }
     drawMotion(g, img, i, f / GIF_FRAMES)
-    drawCaption(g, caption, isEn)
+    drawCaption(g, caption, isEn, mark)
     const px = g.getImageData(0, 0, S, S).data, clear = new Uint8Array(S * S)
     // GIF 는 반투명이 없다 → 가장자리는 흰색(스티커 테두리색)과 섞고, 절반 넘게 비치면 투명으로
     for (let n = 0, o = 0; n < clear.length; n++, o += 4) {
@@ -84,5 +85,5 @@ export async function makeGif(png: string, i: number, caption: string | null, is
   const bytes = gif.bytes()
   let bin = ''
   for (let o = 0; o < bytes.length; o += 0x8000) bin += String.fromCharCode(...bytes.subarray(o, o + 0x8000))
-  return `data:image/gif;base64,${btoa(bin)}`
+  return tagAi(`data:image/gif;base64,${btoa(bin)}`)
 }

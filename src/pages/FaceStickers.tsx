@@ -25,7 +25,7 @@ import { EMOTIONS, EMO_STYLES, STUDIO_COST, type EmoStyle } from '../lib/photo-b
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
 import { supabase } from '../lib/supabase'
 
-interface Saved { photo?: string; art?: string; style: string; level: string; emoStyle?: EmoStyle; emoJob?: string }
+interface Saved { photo?: string; art?: string; style: string; level: string; emoStyle?: EmoStyle; emoJob?: string; emoJobStyle?: EmoStyle; madeStyle?: EmoStyle }
 const WHO = ['golden', 'deer', 'dino'] as const // AI 이상형 테스트의 실사 모델(전부 AI 생성)
 type Who = (typeof WHO)[number]
 // 채팅 앱은 투명한 그림을 사진으로 바꾸며 빈 곳을 검게 칠한다 → 기본은 카톡 기본 채팅방 색(배경이 없는 듯 보인다)
@@ -79,7 +79,9 @@ export default function FaceStickers() {
   }, [])
 
   const moving = move === 'gif' && !app
-  const key = `${cap}-${bg}`
+  // 실사는 그림 위에 "AI 생성"을 넣고, 만화는 파일 안 표시 + 저장 안내로 대신한다. 그림체를 모르는 예전 세트는 실사로 본다
+  const mark = st.madeStyle !== 'toon'
+  const key = `${cap}-${bg}-${mark}`
   const ready = !moving || (gifs.key === key && gifs.list.length === emo.length)
   useEffect(() => {
     if (!moving || !emo.length) return
@@ -88,7 +90,7 @@ export default function FaceStickers() {
       const list: string[] = []
       try {
         for (let i = 0; i < emo.length; i++) {
-          list.push(await makeGif(emo[i], i, cap === 'text' ? (isEn ? EMOTIONS[i].capEn : EMOTIONS[i].capKo) : null, isEn, BGS[bg]))
+          list.push(await makeGif(emo[i], i, cap === 'text' ? (isEn ? EMOTIONS[i].capEn : EMOTIONS[i].capKo) : null, isEn, mark, BGS[bg]))
           if (off) return
           setGifs({ key, list: [...list] })
           await new Promise((r) => setTimeout(r, 0)) // 화면이 멈추지 않게 한 개마다 쉰다
@@ -96,7 +98,7 @@ export default function FaceStickers() {
       } catch { if (!off) setGifs({ key, list: [], bad: true }) }
     })()
     return () => { off = true }
-  }, [moving, emo, cap, bg, key, isEn])
+  }, [moving, emo, cap, bg, key, isEn, mark])
 
   const style: EmoStyle = st.emoStyle ?? 'photo'
   const choose = (after?: (photo: string) => void, mode: 'camera' | 'gallery' = 'gallery') => {
@@ -116,8 +118,11 @@ export default function FaceStickers() {
   const make = async (photo: string) => {
     if (busy) return
     const job = stRef.current.emoJob || newStudioJob('emotion')
+    // 못 받은 작업을 이어받으면 처음 고른 그림체가 올 수 있다 → 둘 다 만화일 때만 만화로 본다
+    const jobStyle = stRef.current.emoJob ? stRef.current.emoJobStyle ?? 'photo' : style
+    const drawn: EmoStyle = jobStyle === 'toon' && style === 'toon' ? 'toon' : 'photo'
     setBusy(true); setErr(null); setMsg(null)
-    await put({ emoJob: job })
+    await put({ emoJob: job, emoJobStyle: drawn })
     trackEvent('caricature_start', { kind: 'emotion', style })
     const r = await callStudio({ kind: 'emotion', jobId: job, images: [photo], style: stRef.current.emoStyle ?? 'photo' })
     if (r.ok) {
@@ -125,8 +130,9 @@ export default function FaceStickers() {
         const all: string[] = []
         for (const sheet of r.images) all.push(...(await sliceEmotions(sheet)))
         setGifs({ key: '', list: [] }); setEmo(all); setOn(0)
+        await put({ madeStyle: undefined })
         await putBooth('emotion', all)
-        await put({ emoJob: undefined })
+        await put({ madeStyle: drawn, emoJob: undefined })
         trackEvent('caricature_done', { kind: 'emotion', style })
         top.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
       } catch { setMsg('slice') } // 작업 번호를 남겨 두면 다시 눌러도 크레딧이 더 빠지지 않는다
@@ -137,7 +143,7 @@ export default function FaceStickers() {
 
   const fileType = moving ? 'gif' : BGS[bg] ? 'jpg' : 'png'
   const filesOf = async (pick: number[]) => (moving ? pick.map((i) => gifs.list[i])
-    : Promise.all(pick.map((i) => finishEmotion(emo[i], cap === 'text' ? t(EMOTIONS[i].capKo, EMOTIONS[i].capEn) : null, isEn, BGS[bg]))))
+    : Promise.all(pick.map((i) => finishEmotion(emo[i], cap === 'text' ? t(EMOTIONS[i].capKo, EMOTIONS[i].capEn) : null, isEn, mark, BGS[bg]))))
   const send = async () => {
     const [file] = await filesOf([on])
     trackEvent('caricature_share', { kind: 'emotion', file: fileType })
@@ -186,8 +192,9 @@ export default function FaceStickers() {
             <div className="mt-5 grid gap-6 md:mt-9 md:grid-cols-2 [&>*]:min-w-0 md:gap-12">
               <div className="relative flex aspect-square max-h-[460px] w-full items-center justify-center self-start overflow-hidden rounded-card" style={made && bg === 'none' ? CHECKER : { backgroundColor: made ? BGS[bg] : BGS.lilac }}>
                 <MotionStage src={src(on)} index={on} alt={t(e.capKo, e.capEn)} moving={moving} dim={busy} />
-                <span className={`absolute bottom-4 -rotate-3 rounded-full border-2 border-ink bg-white px-5 py-1.5 text-[24px] font-extrabold ${cap === 'text' ? '' : 'hidden'}`}>{t(e.capKo, e.capEn)}</span>
-                <span className="absolute right-3 top-3 rounded-full bg-ink/85 px-3 py-1 text-[12px] font-semibold text-white">{made ? t('AI 생성', 'AI-generated') : t('예시 · AI 모델', 'Example · AI model')}</span>
+                <span className={`absolute bottom-4 -rotate-3 rounded-full border-2 border-ink bg-white px-5 py-1.5 text-[24px] font-extrabold ${cap === 'text' ? '' : 'hidden'}`}>{t(e.capKo, e.capEn)}<span className={`absolute -right-5 -top-3 whitespace-nowrap rounded-full bg-ink px-2 py-0.5 text-[12px] font-bold text-white ${made && mark ? '' : 'hidden'}`}>{t('AI 생성', 'AI-generated')}</span></span>
+                <span className={`absolute bottom-4 right-4 rounded-full bg-ink px-2 py-0.5 text-[12px] font-bold text-white ${made && mark && cap === 'mark' ? '' : 'hidden'}`}>{t('AI 생성', 'AI-generated')}</span>
+                <span className={`absolute right-3 top-3 rounded-full bg-ink/85 px-3 py-1 text-[12px] font-semibold text-white ${made ? 'hidden' : ''}`}>{t('예시 · AI 모델', 'Example · AI model')}</span>
                 {busy && <div className="absolute inset-x-3 top-1/2 -translate-y-1/2"><GenWait kind="emotion" isEn={isEn} photo={st.photo} title={t('이모티콘 16개를 그리고 있어요', 'Drawing your 16 stickers')} /></div>}
               </div>
               <div>
@@ -206,6 +213,7 @@ export default function FaceStickers() {
                     <p className={`mt-2 text-[13px] leading-relaxed text-[#554c57] break-keep ${app ? '' : 'hidden'}`}>{t('움직이는 GIF와 배경 없는 PNG는 앱을 새 버전으로 업데이트하면 저장할 수 있어요.', 'Update the app to the newest version to save moving GIFs and clear PNGs.')}</p></div>
                 </div>
                 <div className={made ? 'mt-5' : 'hidden'}>
+                  <p className="mb-3 text-[14px] text-[#554c57] break-keep">{t('AI로 만든 이모티콘이에요. 파일 정보에도 AI 생성 표시가 들어가요.', 'These stickers are AI-generated. The file details say so, too.')}</p>
                   <div className="flex gap-2">
                     <Button size="lg" className="flex-1 !px-4" disabled={!ready} onClick={() => void save(true)}>{wait ? t(`움직임 넣는 중 ${gifs.key === key ? gifs.list.length : 0}/16`, `Adding motion ${gifs.key === key ? gifs.list.length : 0}/16`) : t('16개 모두 저장', 'Save all 16')}</Button>
                     <Button size="lg" variant="secondary" className="flex-1 !px-4" disabled={moving && !(gifs.key === key && gifs.list[on])} onClick={() => void save(false)}>{t('이것만 저장', 'Save this one')}</Button>

@@ -1,4 +1,5 @@
 // 표정 시트(2×4, 연보라 바탕) → 투명 스티커 8장. 느낌표(하트·Zzz·김)까지 한 칸으로 묶는다. (시험 6장 모두 8개로 잘림)
+import { tagAi } from './aiMeta'
 import { loadImg } from './image'
 
 export async function sliceEmotions(sheet: string, size = 512): Promise<string[]> {
@@ -74,38 +75,44 @@ export async function sliceEmotions(sheet: string, size = 512): Promise<string[]
   return out
 }
 
-/** 글씨(선택)와 작은 "AI" 표시 */
-export function drawCaption(g: CanvasRenderingContext2D, caption: string | null, isEn: boolean) {
+/** 글씨(선택)와 "AI 생성" 표시. mark = 실사 그림체(사람이 알아볼 표시가 있어야 한다). 만화는 파일 안 표시(aiMeta)와 저장 안내로 대신한다 */
+export function drawCaption(g: CanvasRenderingContext2D, caption: string | null, isEn: boolean, mark: boolean) {
   const S = g.canvas.width
   const font = '"Pretendard Variable", Pretendard, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'
+  const f = S * 0.036, label = isEn ? 'AI-generated' : 'AI 생성'
   g.textAlign = 'center'; g.textBaseline = 'middle'
-  if (caption) {
-    // 영문은 길어서(Good morning!) 상자가 그림 밖으로 잘린다 → 폭 90% 안에 들어올 때까지 글씨를 줄인다
-    let f = S * 0.13
-    g.font = `800 ${f}px ${font}`
-    f *= Math.min(1, (S * 0.9) / (g.measureText(caption).width + f * 1.2))
-    g.font = `800 ${f}px ${font}`
-    const w = g.measureText(caption).width + f * 1.2, h = f * 1.5
-    g.save(); g.translate(S / 2, S - h / 2 - 4 - w * 0.025) // 기울인 만큼 올린다
-    g.rotate(-0.05)
-    g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h / 2); g.fill()
-    g.lineWidth = 3; g.strokeStyle = '#18141a'; g.stroke()
-    g.fillStyle = '#18141a'; g.fillText(caption, 0, f * 0.05); g.restore()
-  }
-  const f = S * 0.034, label = isEn ? 'AI-generated' : 'AI 생성'
   g.font = `700 ${f}px ${font}`
-  const w = g.measureText(label).width + f
-  g.fillStyle = 'rgba(24,20,26,0.66)'; g.beginPath(); g.roundRect(S - w - 4, 4, w, f * 1.6, f * 0.8); g.fill()
-  g.fillStyle = '#ffffff'; g.fillText(label, S - w / 2 - 4, 4 + f * 0.84)
+  const lw = g.measureText(label).width + f * 1.3, lh = f * 1.65
+  /** 작은 검은 이름표. (x, y) = 가운데 */
+  const tag = (x: number, y: number) => {
+    g.font = `700 ${f}px ${font}`
+    g.fillStyle = '#18141a'; g.beginPath(); g.roundRect(x - lw / 2, y - lh / 2, lw, lh, lh / 2); g.fill()
+    g.fillStyle = '#ffffff'; g.fillText(label, x, y + f * 0.05)
+  }
+  if (!caption) { if (mark) tag(S - lw / 2 - 6, S - lh / 2 - 6); return }
+  // 영문은 길어서(Good morning!) 상자가 그림 밖으로 잘린다 → 폭 90% 안에 들어올 때까지 글씨를 줄인다
+  let c = S * 0.13
+  g.font = `800 ${c}px ${font}`
+  c *= Math.min(1, (S * 0.9) / (g.measureText(caption).width + c * 1.2))
+  g.font = `800 ${c}px ${font}`
+  const w = g.measureText(caption).width + c * 1.2, h = c * 1.5
+  g.save(); g.translate(S / 2, S - h / 2 - 4 - w * 0.025) // 기울인 만큼 올린다
+  g.rotate(-0.05)
+  g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h / 2); g.fill()
+  g.lineWidth = 3; g.strokeStyle = '#18141a'; g.stroke()
+  g.fillStyle = '#18141a'; g.fillText(caption, 0, c * 0.05)
+  // 글씨 상자 오른쪽 어깨에 걸친다 — 얼굴을 가리지 않고 스티커의 일부처럼 보인다
+  if (mark) tag(Math.min(w / 2 - h * 0.15, S / 2 - lw / 2 - 6), -h / 2 - lh * 0.12)
+  g.restore()
 }
 
 /** 저장용 — bg 가 없으면 투명 PNG, 있으면 그 색을 깐 JPG */
-export async function finishEmotion(png: string, caption: string | null, isEn: boolean, bg?: string): Promise<string> {
+export async function finishEmotion(png: string, caption: string | null, isEn: boolean, mark: boolean, bg?: string): Promise<string> {
   const img = await loadImg(png), S = img.naturalWidth
   const c = document.createElement('canvas'); c.width = S; c.height = S
   const g = c.getContext('2d')!
   if (bg) { g.fillStyle = bg; g.fillRect(0, 0, S, S) }
   g.drawImage(img, 0, 0)
-  drawCaption(g, caption, isEn)
-  return bg ? c.toDataURL('image/jpeg', 0.93) : c.toDataURL('image/png')
+  drawCaption(g, caption, isEn, mark)
+  return tagAi(bg ? c.toDataURL('image/jpeg', 0.93) : c.toDataURL('image/png'))
 }
