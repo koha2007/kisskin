@@ -143,7 +143,7 @@ export default function FaceStickers() {
 
   const fileType = moving ? 'gif' : BGS[bg] ? 'jpg' : 'png'
   const filesOf = async (pick: number[]) => (moving ? pick.map((i) => gifs.list[i])
-    : Promise.all(pick.map((i) => finishEmotion(emo[i], cap === 'text' ? t(EMOTIONS[i].capKo, EMOTIONS[i].capEn) : null, isEn, mark, BGS[bg]))))
+    : Promise.all(pick.map((i) => finishEmotion(emo[i], i, cap === 'text' ? t(EMOTIONS[i].capKo, EMOTIONS[i].capEn) : null, isEn, mark, BGS[bg]))))
   const send = async () => {
     const [file] = await filesOf([on])
     trackEvent('caricature_share', { kind: 'emotion', file: fileType })
@@ -191,9 +191,7 @@ export default function FaceStickers() {
           </MyPhotoSlot>
             <div className="mt-5 grid gap-6 md:mt-9 md:grid-cols-2 [&>*]:min-w-0 md:gap-12">
               <div className="relative flex aspect-square max-h-[460px] w-full items-center justify-center self-start overflow-hidden rounded-card" style={made && bg === 'none' ? CHECKER : { backgroundColor: made ? BGS[bg] : BGS.lilac }}>
-                <MotionStage src={src(on)} index={on} alt={t(e.capKo, e.capEn)} moving={moving} dim={busy} />
-                <span className={`absolute bottom-4 -rotate-3 rounded-full border-2 border-ink bg-white px-5 py-1.5 text-[24px] font-extrabold ${cap === 'text' ? '' : 'hidden'}`}>{t(e.capKo, e.capEn)}<span className={`absolute -right-5 -top-3 whitespace-nowrap rounded-full bg-ink px-2 py-0.5 text-[12px] font-bold text-white ${made && mark ? '' : 'hidden'}`}>{t('AI 생성', 'AI-generated')}</span></span>
-                <span className={`absolute bottom-4 right-4 rounded-full bg-ink px-2 py-0.5 text-[12px] font-bold text-white ${made && mark && cap === 'mark' ? '' : 'hidden'}`}>{t('AI 생성', 'AI-generated')}</span>
+                <MotionStage src={src(on)} index={on} alt={t(e.capKo, e.capEn)} moving={moving} dim={busy} caption={cap === 'text' ? t(e.capKo, e.capEn) : null} isEn={isEn} mark={made && mark} />
                 <span className={`absolute right-3 top-3 rounded-full bg-ink/85 px-3 py-1 text-[12px] font-semibold text-white ${made ? 'hidden' : ''}`}>{t('예시 · AI 모델', 'Example · AI model')}</span>
                 {busy && <div className="absolute inset-x-3 top-1/2 -translate-y-1/2"><GenWait kind="emotion" isEn={isEn} photo={st.photo} title={t('이모티콘 16개를 그리고 있어요', 'Drawing your 16 stickers')} /></div>}
               </div>

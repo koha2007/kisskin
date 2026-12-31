@@ -75,44 +75,61 @@ export async function sliceEmotions(sheet: string, size = 512): Promise<string[]
   return out
 }
 
-/** 글씨(선택)와 "AI 생성" 표시. mark = 실사 그림체(사람이 알아볼 표시가 있어야 한다). 만화는 파일 안 표시(aiMeta)와 저장 안내로 대신한다 */
-export function drawCaption(g: CanvasRenderingContext2D, caption: string | null, isEn: boolean, mark: boolean) {
-  const S = g.canvas.width
-  const font = '"Pretendard Variable", Pretendard, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'
-  const f = S * 0.036, label = isEn ? 'AI-generated' : 'AI 생성'
-  g.textAlign = 'center'; g.textBaseline = 'middle'
-  g.font = `700 ${f}px ${font}`
-  const lw = g.measureText(label).width + f * 1.3, lh = f * 1.65
-  /** 작은 검은 이름표. (x, y) = 가운데 */
+// 글씨 (2026-12-31) — 상자 없이 통통한 색 글씨 + 흰 외곽선(카카오·라인 인기 이모티콘 방식). 글꼴 = 배민 주아(OFL), 쓰는 글자만 담은 조각
+let font: Promise<void> | null = null
+/** 못 받으면 Pretendard 로 그린다 */
+export function stickerFont(): Promise<void> {
+  return (font ??= new FontFace('Sticker Jua', 'url(/fonts/sticker-jua.woff2)').load().then((f) => { document.fonts.add(f) }).catch(() => { font = null }))
+}
+const FAMILY = '"Sticker Jua", "Pretendard Variable", Pretendard, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'
+// EMOTIONS 와 같은 순서 — 표정마다 어울리는 색
+const COLOR = ['#ff7a00', '#ff5a2b', '#f0459a', '#8a4df0', '#1a73e8', '#ff7a00', '#ff4381', '#f03a2e', '#2b6fe0', '#1c8fea', '#5b6ee1', '#6b6472', '#e0344f', '#0f9a4c', '#ff6a1a', '#5a48d6']
+
+/** 글씨(선택)와 "AI 생성" 표시. mark = 실사 그림체(사람이 알아볼 표시가 있어야 한다). 만화는 파일 안 표시(aiMeta)와 저장 안내로 대신한다. ⚠ stickerFont() 를 먼저 기다릴 것 */
+export function drawCaption(g: CanvasRenderingContext2D, caption: string | null, i: number, isEn: boolean, mark: boolean) {
+  const S = g.canvas.width, f = S * 0.042, label = isEn ? 'AI-generated' : 'AI 생성'
+  g.save()
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'
+  g.font = `400 ${f}px ${FAMILY}`
+  const lw = g.measureText(label).width
+  /** 작은 글씨 + 흰 외곽선. (x, y) = 오른쪽 끝, 가운데 */
   const tag = (x: number, y: number) => {
-    g.font = `700 ${f}px ${font}`
-    g.fillStyle = '#18141a'; g.beginPath(); g.roundRect(x - lw / 2, y - lh / 2, lw, lh, lh / 2); g.fill()
-    g.fillStyle = '#ffffff'; g.fillText(label, x, y + f * 0.05)
+    g.font = `400 ${f}px ${FAMILY}`; g.textAlign = 'right'
+    g.lineWidth = f * 0.42; g.strokeStyle = '#ffffff'; g.strokeText(label, x, y)
+    g.fillStyle = '#18141a'; g.fillText(label, x, y)
   }
-  if (!caption) { if (mark) tag(S - lw / 2 - 6, S - lh / 2 - 6); return }
-  // 영문은 길어서(Good morning!) 상자가 그림 밖으로 잘린다 → 폭 90% 안에 들어올 때까지 글씨를 줄인다
-  let c = S * 0.13
-  g.font = `800 ${c}px ${font}`
-  c *= Math.min(1, (S * 0.9) / (g.measureText(caption).width + c * 1.2))
-  g.font = `800 ${c}px ${font}`
-  const w = g.measureText(caption).width + c * 1.2, h = c * 1.5
-  g.save(); g.translate(S / 2, S - h / 2 - 4 - w * 0.025) // 기울인 만큼 올린다
-  g.rotate(-0.05)
-  g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h / 2); g.fill()
-  g.lineWidth = 3; g.strokeStyle = '#18141a'; g.stroke()
-  g.fillStyle = '#18141a'; g.fillText(caption, 0, c * 0.05)
-  // 글씨 상자 오른쪽 어깨에 걸친다 — 얼굴을 가리지 않고 스티커의 일부처럼 보인다
-  if (mark) tag(Math.min(w / 2 - h * 0.15, S / 2 - lw / 2 - 6), -h / 2 - lh * 0.12)
+  if (caption) {
+    // 긴 글씨(Good morning!)는 외곽선까지 폭 94% 안에 들어올 때까지 줄인다
+    let c = S * 0.19
+    const set = () => { g.font = `400 ${c}px ${FAMILY}` }
+    set()
+    const chars = [...caption.replace('…', '...')], // 주아체에는 … 글자가 없다
+      wide = () => chars.reduce((n, ch) => n + g.measureText(ch).width, 0)
+    c *= Math.min(1, (S * 0.94) / (wide() + c * 0.3)); set()
+    const w = wide(), y = S - c * 0.72
+    let x = S / 2 - w / 2
+    // 글자마다 살짝 기울이고 위아래로 어긋나게, 가운데가 조금 높은 활 모양
+    const spots = chars.map((ch, n) => {
+      const cw = g.measureText(ch).width, at = x + cw / 2, u = w ? (at - S / 2) / (w / 2) : 0
+      x += cw
+      return { ch, x: at, y: y + c * (0.1 * u * u + (n % 2 ? 0.035 : -0.035)), r: 0.07 * u + (n % 2 ? 0.05 : -0.05) }
+    })
+    const each = (paint: (ch: string) => void) => { for (const p of spots) { g.save(); g.translate(p.x, p.y); g.rotate(p.r); paint(p.ch); g.restore() } }
+    // 외곽선을 모두 깐 뒤 색을 올린다(옆 글자의 외곽선이 덮지 않게)
+    g.lineWidth = c * 0.25; g.strokeStyle = '#ffffff'; each((ch) => g.strokeText(ch, 0, 0))
+    g.fillStyle = COLOR[i % COLOR.length]; each((ch) => g.fillText(ch, 0, 0))
+    if (mark) tag(Math.min(S - f * 0.4, Math.max(S / 2 + w / 2 + f, S / 2 + lw / 2)), y - c * 0.72)
+  } else if (mark) tag(S - f * 0.4, S - f * 0.8)
   g.restore()
 }
 
 /** 저장용 — bg 가 없으면 투명 PNG, 있으면 그 색을 깐 JPG */
-export async function finishEmotion(png: string, caption: string | null, isEn: boolean, mark: boolean, bg?: string): Promise<string> {
-  const img = await loadImg(png), S = img.naturalWidth
+export async function finishEmotion(png: string, i: number, caption: string | null, isEn: boolean, mark: boolean, bg?: string): Promise<string> {
+  const [img] = await Promise.all([loadImg(png), stickerFont()]), S = img.naturalWidth
   const c = document.createElement('canvas'); c.width = S; c.height = S
   const g = c.getContext('2d')!
   if (bg) { g.fillStyle = bg; g.fillRect(0, 0, S, S) }
   g.drawImage(img, 0, 0)
-  drawCaption(g, caption, isEn, mark)
+  drawCaption(g, caption, i, isEn, mark)
   return tagAi(bg ? c.toDataURL('image/jpeg', 0.93) : c.toDataURL('image/png'))
 }
