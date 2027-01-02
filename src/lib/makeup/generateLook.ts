@@ -1,5 +1,6 @@
 // 9가지 메이크업 1장 생성 — /api/makeup-edit 호출 (2026-11-02, 럭키 generate.ts 와 같은 규칙)
 // 무료권 = makeup 풀(pool 미지정) · 크레딧은 공용 · 같은 작업 재시도는 같은 jobId(이중 차감 X).
+import { keepRecent } from '../recent'
 import { supabase } from '../supabase'
 import { promptWholeFace, styleById, type MakeupStyleId } from './styles'
 import { fitPreserveAspect } from './compose'
@@ -38,6 +39,7 @@ export async function generateMakeupLook(opts: { photo: string; styleId: MakeupS
     return { ok: false, error: 'retry' }
   }
   if (!data.image || (data.tier !== 'free' && data.tier !== 'credit')) return { ok: false, error: 'retry' }
+  void keepRecent('makeup', data.image)
   return { ok: true, image: data.image, tier: data.tier, balance: data.balance, freeLeft: data.freeLeft }
 }
 

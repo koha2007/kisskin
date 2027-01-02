@@ -83,6 +83,7 @@ function PrivacyKo() {
         <li><strong>AI 이상형 테스트 "이상형 옆에 선 나"</strong>: 직접 올린 본인 셀카 1장을 이상형(AI 가상 인물) 옆에 선 사진을 만드는 데만 OpenAI 로 보내며, 처리 방식은 3.1항과 같습니다(서버 저장 없음, 생성 후 즉시 폐기). 다른 사람의 사진은 올릴 수 없으며, 결과 이미지에는 "AI 생성" 표시가 들어갑니다. 무료 맛보기의 하루 1장 제한을 위해 IP 주소를 하루 동안만 기록합니다.</li>
         <li><strong>스티커 사진</strong>: 카메라로 찍거나 고른 사진은 배경 지우기 · 꾸미기 · 저장까지 모두 <strong>이용자의 기기 안에서만</strong> 처리하며 서버로 보내지 않습니다.</li>
         <li><strong>캐리커처 · 표정 이모티콘 · 칸마다 다른 메이크업 · 얼굴 사진으로 모이기</strong>: 올린 사진을 그림을 만드는 데만 OpenAI 로 보내며, 처리 방식은 3.1항과 같습니다(서버 저장 없음, 생성 후 즉시 폐기). 다른 사람의 사진은 만 18세 이상이고 본인이 동의한 경우에만 올릴 수 있습니다. 올린 사진과 결과 이미지는 이어서 만들기 위해 이 기기의 브라우저 저장소에만 남고, 브라우저 데이터를 지우면 사라집니다.</li>
+        <li><strong>지난 결과</strong>: 만든 결과는 다시 열 수 있게 <strong>이 기기의 브라우저 저장소에만 최대 30일</strong> 보관하며 서버로 보내지 않습니다. 홈의 &ldquo;지난 결과&rdquo;에서 지울 수 있고, 회원 탈퇴 시 이 기기에서도 함께 지웁니다.</li>
         <li><strong>정밀 풀이</strong>를 요청하면 생년월일 원본이나 사진이 아니라, 이미 계산된 결과(사주 기둥 한자 · 오행 개수 · 동물상 비율 · 관상 수치 · 운 점수)만 AI 풀이 생성을 위해 서버를 거쳐 OpenAI로 전송됩니다. 당사 서버는 이를 저장하지 않으며, 받은 풀이는 이 기기에만 저장됩니다.</li>
       </ul>
 
@@ -405,6 +406,7 @@ function PrivacyEn() {
         <li><strong>AI Ideal Type Test — "Me + my ideal type"</strong>: the one selfie you upload is sent to OpenAI only to create a photo of you beside your ideal type (a fictional AI character), handled exactly as in Section 3.1 (not stored, discarded right after generation). You may not upload anyone else's photo, and every result carries an "AI-generated" label. For the one-free-preview-per-day limit, your IP address is kept for one day only.</li>
         <li><strong>Photo Booth</strong>: photos you take or choose are processed <strong>only on your device</strong>, including background removal, decorating and saving. They are never sent to our server.</li>
         <li><strong>Caricature, face stickers, makeup photo sheet and group shot from selfies</strong>: the photos you upload are sent to OpenAI only to create your picture, handled exactly as in Section 3.1 (not stored, discarded right after generation). You may upload another person's photo only if they are 18 or older and have agreed. Uploaded photos and results stay in this device's browser storage so you can continue, and disappear when you clear your browser data.</li>
+        <li><strong>Recent results</strong>: so you can reopen them, finished results are kept <strong>only in this device&rsquo;s browser storage for up to 30 days</strong> and are never sent to our server. Delete them any time under &ldquo;Your recent results&rdquo; on the home page; deleting your account also removes them from this device.</li>
         <li>If you request a <strong>full reading</strong>, we send only your already-computed results (pillar characters, element counts, animal-face percentages, face ratios and fortune scores) — never your raw birth date or photo — through our server to OpenAI to write the reading. Our server does not store them, and the reading is saved only on this device.</li>
       </ul>
 

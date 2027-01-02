@@ -3,6 +3,7 @@
 // 9룩(MakeupFlow)과 같은 서버·같은 크레딧. 무료권은 따로 — lucky 풀 1장(2026-10-24, 2026 메이크업 1장과 별개).
 // 지시문: promptWholeFace(관상 룩 + 부족 오행 포인트 색).
 // 규칙(기존과 동일): 무료권/크레딧은 사용자가 고른다(pay) · 같은 작업 재시도는 같은 jobId(이중 차감 X).
+import { keepRecent } from '../recent'
 import { supabase } from '../supabase'
 import { promptWholeFace } from '../makeup/styles'
 import { fitPreserveAspect } from '../makeup/compose'
@@ -61,6 +62,7 @@ export async function generateFortuneMakeup(opts: {
     return { ok: false, error: 'retry' }
   }
   if (!data.image || (data.tier !== 'free' && data.tier !== 'credit')) return { ok: false, error: 'retry' }
+  void keepRecent('lucky', data.image)
   return { ok: true, image: data.image, tier: data.tier, balance: data.balance, freeLeft: data.freeLeft }
 }
 

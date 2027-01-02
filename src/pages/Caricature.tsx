@@ -19,12 +19,13 @@ import { pickImage } from '../lib/nativePicker'
 import { PhotoDrop } from '../components/ui/PhotoDrop'
 import { callStudio, cameBack, newStudioJob, type StudioErr } from '../lib/photo-booth/api'
 import { fileToPhoto, saveImages, shareImage } from '../lib/photo-booth/image'
-import { getBooth, putBooth } from '../lib/photo-booth/store'
+import { keepRecent } from '../lib/recent'
+import { getBooth, putBooth, shouldStartOver } from '../lib/photo-booth/store'
 import { CARI_LEVELS, CARI_STYLES, type CariLevel, type CariStyle, type EmoStyle } from '../lib/photo-booth/studio'
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
 import { supabase } from '../lib/supabase'
 
-interface Saved { photo?: string; art?: string; made?: { style: CariStyle; level: CariLevel }; style: CariStyle; level: CariLevel; emoStyle?: EmoStyle; job?: string; emoJob?: string }
+interface Saved { at?: number; photo?: string; art?: string; made?: { style: CariStyle; level: CariLevel }; style: CariStyle; level: CariLevel; emoStyle?: EmoStyle; job?: string; emoJob?: string }
 type Who = 'deer' | 'golden' | 'dino' | 'wolf'
 // AI 이상형 테스트의 실사 모델(전부 AI 생성). 이모티콘 샘플은 앞의 세 명
 const WHO: Who[] = ['deer', 'golden', 'dino', 'wolf']
@@ -75,7 +76,8 @@ export default function Caricature() {
     void trackCheckoutReturn()
     void supabase.auth.getSession().then(({ data }) => setOut(!data.session))
     const returned = cameBack()
-    void getBooth<Saved>('caricature').then((s) => {
+    void getBooth<Saved>('caricature').then(async (v) => {
+      const s = v && (await shouldStartOver(v, returned, v.job || v.emoJob, 'caricature', v.art)) ? { ...v, photo: undefined, art: undefined } : v
       if (s) { stRef.current = s; setSt(s) }
       const ph = carriedPhoto() // 다른 AI 화면에서 올린 사진을 이어 쓴다
       if (ph && !stRef.current.photo) { stRef.current = { ...stRef.current, photo: ph }; setSt(stRef.current) }
@@ -122,6 +124,7 @@ export default function Caricature() {
     const r = await callStudio({ kind: 'caricature', jobId: job, images: [photo], style, level })
     setBusy(null)
     if (r.ok) {
+      void keepRecent('caricature', r.images[0])
       await put({ art: r.images[0], made: { style, level }, job: undefined })
       trackEvent('caricature_done', { kind: 'art', style, level })
       artRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })

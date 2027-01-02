@@ -3,6 +3,8 @@
 // 본인 사진만(동의 체크) · 상대는 AI 가상 인물 · 결과 이미지에 "AI 생성" 표시를 박는다(AI 기본법 31조).
 // 11/26: 내 얼굴 메이크업 = K-pop 아이돌 고정 · 장소 9곳(SidePlace) · kind 'solo' = 이상형 혼자 스튜디오 컷(셀카 없음).
 // 로그인·충전 왕복: 셀카를 세션에 맡기고 ?side=1#side 로 돌아온다.
+import { freshName } from '../../lib/makeup/collectionSave'
+import { keepRecent } from '../../lib/recent'
 import { MyPhotoSlot } from '../ui/MyPhotoSlot'
 import { GenWait } from '../ui/GenWait'
 import { useIdealSelfie, type IdealSelfie } from './useIdealSelfie'
@@ -60,6 +62,7 @@ export default function IdealSideBySide({ isEn, code, g, place, name, hideSample
       if (res.ok && d.image) {
         const image = await resultCardUrl({ kind: 'ideal', afterSrc: d.image, styleName: solo ? (isEn ? 'My ideal type' : '나만의 이상형') : (isEn ? 'Me & my ideal type' : '이상형 옆에 선 나'), styleDesc: solo ? name : `${name} · ${isEn ? SIDE_PLACE_LABEL[place].en : SIDE_PLACE_LABEL[place].ko}`, isEn, preview: !hd })
         if (hd) { try { sessionStorage.removeItem(jobKey) } catch { /* noop */ } trackEvent('ideal_side_hd_done', { result_slug: code, cut: kind }) }
+        if (hd) void keepRecent('ideal', image, { labelled: true })
         setSt({ k: 'done', image, hd }); return
       }
       if (res.status === 401) { if (photo) keepPendingSelfie(photo); setSt({ k: 'error', msg: isEn ? 'Please log in to get the HD photo.' : '고화질은 로그인 후 받을 수 있어요.', action: 'login' }); return }
@@ -75,7 +78,7 @@ export default function IdealSideBySide({ isEn, code, g, place, name, hideSample
     const blob = await (await fetch(st.image)).blob()
     const file = new File([blob], `kissinskin-ideal-${code}${solo ? '-studio' : ''}.jpg`, { type: 'image/jpeg' })
     if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], title: solo ? (isEn ? 'My ideal type' : '나만의 이상형') : (isEn ? 'Me & my ideal type' : '이상형 옆에 선 나') }); return } catch { /* 취소 */ } }
-    const a = document.createElement('a'); a.href = st.image; a.download = file.name; a.click()
+    const a = document.createElement('a'); a.href = st.image; a.download = freshName(file.name); a.click()
   }
 
   const busy = st.k === 'busy'

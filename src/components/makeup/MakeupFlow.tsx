@@ -7,6 +7,7 @@
 //   · 비용 가드: 서버에서 무료 1회(fingerprint+IP). 초과 시 402.
 //   · Stage 2(MediaPipe 마스크+glow) 코드는 maskBuilder/compose에 보존(재사용 대비).
 
+import { keepRecent } from '../../lib/recent'
 import { GenWait } from '../ui/GenWait'
 import { stampPreview } from '../../lib/aiStamp'
 import { useEffect, useRef, useState, useCallback } from 'react'
@@ -218,6 +219,7 @@ export default function MakeupFlow() {
       await new Promise<void>((r, j) => { editedImg.onload = () => r(); editedImg.onerror = () => j(new Error('result load failed')); editedImg.src = data.image! })
       if (!alive()) return
       setAfterSrc(data.image!)
+      void keepRecent('makeup', data.image!)
       setAfterStyle(id)
       // 결과화면에 "무료 체험 1회 사용" / "크레딧 1개 사용 · N개 남음" 을 표시하기 위해
       // 서버가 판정한 과금 결과를 그대로 전달한다.

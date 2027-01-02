@@ -14,6 +14,16 @@ export function dataUrlToFile(dataUrl: string, name: string): File {
   return new File([arr], name, { type })
 }
 
+/**
+ * 저장할 때마다 다른 파일 이름. 이름이 같으면 안드로이드 크롬이 한 장마다 "다시 다운로드할까요?"를 묻는다
+ * (2027-01-02 운영자: 두 번째 이모티콘 16개를 16번 눌러 저장). 묶음의 번호는 맨 뒤에 남긴다: kissinskin-sticker-0102-221530-03.gif
+ */
+export function freshName(name: string, at = new Date()): string {
+  const p = (n: number) => String(n).padStart(2, '0')
+  const [, base, no, ext] = /^(.*?)(?:-(\d{1,2}))?(\.\w+)$/.exec(name) ?? ['', name, undefined, '']
+  return `${base}-${p(at.getMonth() + 1)}${p(at.getDate())}-${p(at.getHours())}${p(at.getMinutes())}${p(at.getSeconds())}${no ? `-${p(Number(no))}` : ''}${ext}`
+}
+
 // 저장 경로 판정 — 인앱 브라우저(인스타·카톡·틱톡·네이버 등)는 다운로드를 무시하거나 파일 공유를
 // 못 해서 "꾹 눌러 저장" 보기로 보낸다. iOS 는 공유 창의 "이미지 N개 저장"이 사진첩으로 바로 간다.
 // 안드로이드 크롬 공유 창엔 "기기에 저장"이 없는 폰이 많아 공유 대신 다운로드(갤러리에 잡힌다).
@@ -45,11 +55,13 @@ export async function saveAllImages(files: File[], dataUrls: string[], title: st
     }
   }
   // 안드로이드 크롬·데스크톱: 하나씩 내려받기(크롬이 "여러 파일 다운로드 허용"을 한 번 묻는다)
+  const now = new Date()
   for (const f of files) {
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(f)
-    a.download = f.name
+    const a = document.createElement('a'), url = URL.createObjectURL(f)
+    a.href = url
+    a.download = freshName(f.name, now)
     document.body.appendChild(a); a.click(); a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 60_000)
     await new Promise((r) => setTimeout(r, 250))
   }
   return 'download'
@@ -67,7 +79,7 @@ export async function saveOneImage(file: File): Promise<boolean> {
   }
   const a = document.createElement('a')
   a.href = URL.createObjectURL(file)
-  a.download = file.name
+  a.download = freshName(file.name)
   document.body.appendChild(a); a.click(); a.remove()
   return true
 }

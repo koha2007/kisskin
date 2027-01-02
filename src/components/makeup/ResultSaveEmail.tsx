@@ -6,6 +6,7 @@
 //   · 합성은 결과가 나오면 미리 만들어 둔다(iOS 는 탭 직후 동기로 열어야 팝업이 안 막힘)
 //   · 앱 웹뷰 = 네이티브 갤러리 저장 / iOS = 새 탭 열고 "길게 눌러 사진에 저장" / 그 외 = 바로 다운로드
 //   · 메일 = /api/send-report (합성 이미지 첨부), 로그인했으면 이메일 자동 채움 + 주간 메일 동의(선택)
+import { freshName } from '../../lib/makeup/collectionSave'
 import { useEffect, useRef, useState } from 'react'
 import MarketingConsent from '../MarketingConsent'
 import { buildMakeupComposite, kindOfTag, type CardRatio } from '../../lib/makeup/composite'
@@ -84,7 +85,7 @@ export default function ResultSaveEmail({ image, name, desc, fileName, tag, isEn
   const download = (file: File) => {
     const url = URL.createObjectURL(file)
     const a = document.createElement('a')
-    a.href = url; a.download = fileName; a.rel = 'noopener'
+    a.href = url; a.download = freshName(fileName); a.rel = 'noopener'
     document.body.appendChild(a); a.click(); a.remove()
     window.setTimeout(() => URL.revokeObjectURL(url), 1000)
     trackEvent('makeup_save', { style: tag, method: 'download' })

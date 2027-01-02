@@ -14,11 +14,12 @@ import { callStudio, cameBack, newStudioJob, type StudioErr } from '../lib/photo
 import { BG_BY_ID, bgSrc } from '../lib/photo-booth/backgrounds'
 import { fileToPhoto, pickPhotos } from '../lib/photo-booth/image'
 import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
-import { getBooth, putBooth } from '../lib/photo-booth/store'
+import { keepRecent } from '../lib/recent'
+import { getBooth, putBooth, shouldStartOver } from '../lib/photo-booth/store'
 import { CREW_BGS, CREW_MAX, CREW_MOODS, STUDIO_COST, crewIsSheet, type CrewBg, type CrewMood } from '../lib/photo-booth/studio'
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
 
-interface Saved { photos: string[]; mood: CrewMood; bg: CrewBg; job?: string; image?: string }
+interface Saved { photos: string[]; mood: CrewMood; bg: CrewBg; job?: string; image?: string; at?: number }
 
 export default function CrewPhoto() {
   const { locale } = useI18n()
@@ -39,7 +40,11 @@ export default function CrewPhoto() {
   useEffect(() => {
     void trackCheckoutReturn()
     const returned = cameBack()
-    void getBooth<Saved>('crew').then((v) => { if (v) { ref.current = v; setS(v); if (returned) setConsent(true) } })
+    void getBooth<Saved>('crew').then(async (v) => {
+      if (!v) return
+      const s = (await shouldStartOver(v, returned, v.job, 'crew', v.image)) ? { ...v, photos: [], image: undefined } : v
+      ref.current = s; setS(s); if (returned) setConsent(true)
+    })
   }, [])
 
   const n = s.photos.length
@@ -63,7 +68,7 @@ export default function CrewPhoto() {
     trackEvent('studio_start', { kind: 'crew', n, mood: s.mood, bg: s.bg })
     const r = await callStudio({ kind: 'crew', jobId: job, images: s.photos, mood: s.mood, bg: s.bg })
     setBusy(false)
-    if (r.ok) { await put({ image: r.images[0], job: undefined }); trackEvent('studio_done', { kind: 'crew', n }); top.current?.scrollIntoView({ block: 'start' }) } else { setErr(r.err); if (r.over) await put({ job: undefined }) }
+    if (r.ok) { void keepRecent('crew', r.images[0]); await put({ image: r.images[0], job: undefined }); trackEvent('studio_done', { kind: 'crew', n }); top.current?.scrollIntoView({ block: 'start' }) } else { setErr(r.err); if (r.over) await put({ job: undefined }) }
   }
 
   return (

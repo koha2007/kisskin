@@ -11,6 +11,7 @@
 //   · 공유 버튼 — 이미지가 아니라 텍스트+링크만 보냈다(카드 공유가 목적인데)
 // AI 메이크업(MakeupResult.tsx)이 이미 풀어 둔 환경별 분기를 그대로 가져온다.
 
+import { freshName } from '../lib/makeup/collectionSave'
 import { useState, useEffect, useRef } from 'react'
 import type { IdentityCardData } from '../lib/identityCard/types'
 import { buildIdentityCardImage, trackCardSaved, type IdentityCardImage } from '../lib/cardToPng'
@@ -106,7 +107,7 @@ export default function IdentityCard({ label, emoji, card, illustration, fileSlu
     const url = URL.createObjectURL(file)
     const a = document.createElement('a')
     a.href = url
-    a.download = fileName
+    a.download = freshName(fileName)
     a.rel = 'noopener'
     document.body.appendChild(a)
     a.click()

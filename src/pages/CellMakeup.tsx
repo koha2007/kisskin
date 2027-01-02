@@ -14,12 +14,13 @@ import type { MakeupStyleId } from '../lib/makeup/styles'
 import { callStudio, cameBack, newStudioJob, type StudioErr } from '../lib/photo-booth/api'
 import { fileToPhoto, pickPhotos } from '../lib/photo-booth/image'
 import { DropHint, PhotoDrop } from '../components/ui/PhotoDrop'
-import { getBooth, putBooth } from '../lib/photo-booth/store'
+import { keepRecent } from '../lib/recent'
+import { getBooth, putBooth, shouldStartOver } from '../lib/photo-booth/store'
 import { CELL_LOOKS, STUDIO_COST } from '../lib/photo-booth/studio'
 import { trackCheckoutReturn } from '../lib/purchaseTracking'
 
 type Mode = 'me' | 'f4' | 'f6'
-interface Saved { mode: Mode; photos: (string | null)[]; looks: MakeupStyleId[]; job?: string; image?: string; made?: MakeupStyleId[] }
+interface Saved { mode: Mode; photos: (string | null)[]; looks: MakeupStyleId[]; job?: string; at?: number; image?: string; made?: MakeupStyleId[] }
 const LOOKS: MakeupStyleId[] = ['smoky-berry', 'kpop-idol', 'id-photo', 'festival-glitter', 'douyin', 'natural-glow']
 const DEMO = ['bob', 'p5', 'gold', 'jj', 'fox', 'deer'] // 예시 얼굴(AI 모델)
 
@@ -44,7 +45,11 @@ export default function CellMakeup() {
   useEffect(() => {
     void trackCheckoutReturn()
     const returned = cameBack()
-    void getBooth<Saved>('cells').then((v) => { if (v) { ref.current = v; setS(v); if (returned) setConsent(true) } })
+    void getBooth<Saved>('cells').then(async (v) => {
+      if (!v) return
+      const s = (await shouldStartOver(v, returned, v.job, 'cells', v.image)) ? { ...v, photos: v.photos.map(() => null), image: undefined } : v
+      ref.current = s; setS(s); if (returned) setConsent(true)
+    })
   }, [])
 
   const n = s.mode === 'f6' ? 6 : 4, me = s.mode === 'me'
@@ -97,7 +102,7 @@ export default function CellMakeup() {
     trackEvent('studio_start', { kind: 'cells', n: s.mode })
     const r = await callStudio({ kind: 'cells', jobId: job, images: (me ? [s.photos[0]] : s.photos.slice(0, n)) as string[], looks, single: me })
     setBusy(false)
-    if (r.ok) { await put({ image: r.images[0], made: looks, job: undefined }); trackEvent('studio_done', { kind: 'cells', n: s.mode }); top.current?.scrollIntoView({ block: 'start' }) } else { setErr(r.err); if (r.over) await put({ job: undefined }) }
+    if (r.ok) { void keepRecent('cells', r.images[0]); await put({ image: r.images[0], made: looks, job: undefined }); trackEvent('studio_done', { kind: 'cells', n: s.mode }); top.current?.scrollIntoView({ block: 'start' }) } else { setErr(r.err); if (r.over) await put({ job: undefined }) }
   }
 
   return (

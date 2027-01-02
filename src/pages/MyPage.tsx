@@ -6,6 +6,8 @@ import { authErrorMessage } from '../lib/authErrors'
 import { clearDna } from '../lib/beauty-dna/types'
 import { clearCollection } from '../lib/makeup/collectionStore'
 import { clearFortuneData } from '../lib/fortune/state'
+import { clearRecent } from '../lib/recent'
+import { clearBooth } from '../lib/photo-booth/store'
 import { clearLucky } from '../lib/fortune/luckyStore'
 import { getCreditBalance } from '../lib/credits'
 import { getFreeStatus, type FreeStatus } from '../lib/freeStatus'
@@ -271,6 +273,7 @@ export default function MyPage({ onNavigate, user: userProp, onLogout: onLogoutP
       await clearCollection().catch(() => { /* 기기 저장소 없음 */ })   // 9룩 컬렉션 셀카·결과(IndexedDB)
       clearFortuneData()                                                // 관상 결과·도감(localStorage — 생년월일 포함)
       await clearLucky().catch(() => { /* 기기 저장소 없음 */ })        // 럭키 메이크업 9장: 셀카·완성본(IndexedDB)
+      await Promise.all([clearRecent(), clearBooth()])                   // 지난 결과·스티커 사진·이모티콘(IndexedDB)
       await supabase.auth.signOut({ scope: 'local' })
       await onLogout()
       window.location.href = '/'

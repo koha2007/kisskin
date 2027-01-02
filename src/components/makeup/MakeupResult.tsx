@@ -6,6 +6,7 @@
 // 을 free-pivot 흐름에 복원한다. 이 흐름엔 톤 분석 텍스트가 없어 합성/이메일은
 // 룩 이미지 + 스타일명/설명 + 브랜딩으로 구성된다.
 
+import { freshName } from '../../lib/makeup/collectionSave'
 import { useState, useEffect, useRef } from 'react'
 import MarketingConsent from '../MarketingConsent'
 import AffiliateDisclosure from '../AffiliateDisclosure'
@@ -233,7 +234,7 @@ export default function MakeupResult({ styleId, beforeSrc, afterSrc, usage, onRe
     const url = URL.createObjectURL(file)
     const a = document.createElement('a')
     a.href = url
-    a.download = fileName
+    a.download = freshName(fileName)
     a.rel = 'noopener'
     document.body.appendChild(a)
     a.click()

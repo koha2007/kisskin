@@ -1,6 +1,7 @@
 // AI 완성본 1장 — 페이스 페인팅·헤어 컬러 공용 (2026-11-11)
 // /api/makeup-edit 을 그대로 쓰되 pool='paint'|'hair' = 항상 크레딧 1개(가입 무료권 2장은 9가지·럭키 전용, 정책 유지).
 // 같은 작업 재시도는 같은 jobId(이중 차감 X) — generateLook.ts 와 같은 규칙.
+import { keepRecent } from '../recent'
 import { supabase } from '../supabase'
 import { fitPreserveAspect } from './compose'
 import type { GenError } from './generateLook'
@@ -43,5 +44,6 @@ export async function generateEdit(opts: { source: HTMLImageElement | HTMLCanvas
     return { ok: false, error: 'retry' }
   }
   if (!data.image) return { ok: false, error: 'retry' }
+  void keepRecent(opts.pool, data.image)
   return { ok: true, image: data.image, balance: data.balance }
 }

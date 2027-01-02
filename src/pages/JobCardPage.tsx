@@ -7,6 +7,8 @@
 //   · 저장본 = 9:16, 맨 밑에 kissinskin 로고 띠 + "AI 생성"(makeup/composite.ts — 12/27 전 기능 공통 카드)
 // 결과는 주소(?m=INTP&g=f)로 남는다 → 결과 링크 공유 = 무료. 로그인·충전 왕복은 셀카를 세션에 맡기고 ?jc=1#result 로 돌아온다.
 // GA4: job_card_start · job_card_result · job_card_preview · job_card_hd · job_card_hd_done · job_card_save · job_card_to_makeup · job_card_example
+import { freshName } from '../lib/makeup/collectionSave'
+import { keepRecent } from '../lib/recent'
 import { MyPhotoSlot } from '../components/ui/MyPhotoSlot'
 import { GenWait } from '../components/ui/GenWait'
 import { pickImage } from '../lib/nativePicker'
@@ -128,7 +130,7 @@ export default function JobCardPage() {
       if (res.ok && d.image) {
         const image = await resultCardUrl({ kind: 'job', afterSrc: d.image, styleName: isEn ? job.en : job.ko, styleDesc: isEn ? 'What job suits me?' : '나에게 맞는 직업은?', stats: [['TYPE', shown], ...job.traits.map(([ko, en, l]): [string, string] => [isEn ? en : ko, traitGrade(shown, l)])], isEn, preview: !hd })
         if (hd) { try { sessionStorage.removeItem(JOB_KEY + jobIdName) } catch { /* noop */ } trackEvent('job_card_hd_done', { job: jobIdName }) }
-        if (!hd) markPreviewUsed()
+        if (!hd) markPreviewUsed(); else void keepRecent('job', image, { labelled: true })
         set({ k: 'done', image, hd }); return true
       }
       if (res.status === 401) { keepPendingSelfie(photo); set({ k: 'error', msg: isEn ? 'Please log in to get the HD card.' : '고화질은 로그인 후 받을 수 있어요.', action: 'login' }); return false }
@@ -171,7 +173,7 @@ export default function JobCardPage() {
     const blob = await (await fetch(image)).blob()
     const file = new File([blob], `kissinskin-job-${jobIdName}.jpg`, { type: 'image/jpeg' })
     if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], title: isEn ? 'What job suits me?' : '나에게 맞는 직업은?' }); return } catch { /* 취소 */ } }
-    const a = document.createElement('a'); a.href = image; a.download = file.name; a.click()
+    const a = document.createElement('a'); a.href = image; a.download = freshName(file.name); a.click()
   }
 
   const shareLink = async () => {

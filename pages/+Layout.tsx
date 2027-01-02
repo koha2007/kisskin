@@ -7,6 +7,7 @@ import SignupConsentSheet from '../src/components/SignupConsentSheet'
 import MobileBottomNav from '../src/components/home/MobileBottomNav'
 import { hidesBottomNav } from '../src/config/services'
 import { captureRef } from '../src/lib/referral'
+import { startIdleReset } from '../src/lib/idle'
 import { startAuthTracking } from '../src/hooks/useAuth'
 import '../src/index.css'
 import '../src/App.css'
@@ -27,6 +28,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   // 친구 초대 링크(?ref=) — 어느 페이지로 들어와도 기억해 두고, 로그인되면 useAuth 가 서버에 묶는다.
   useEffect(() => { captureRef() }, [path])
   useEffect(() => { startAuthTracking() }, [])
+  useEffect(() => startIdleReset(), []) // 4시간 넘게 비웠다 오면 처음 화면으로
   const isContentArea = /^(\/en)?\/(tools|guides|news|reviews|products|looks)(\/|$)/.test(path)
   return (
     <I18nProvider initialLocale={initialLocale}>

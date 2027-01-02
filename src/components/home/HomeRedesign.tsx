@@ -19,6 +19,7 @@ import { playStoreUrl, trackPlayClick } from '../../lib/playStore'
 import { FREE_CREDIT_DAYS, FREE_SIGNUP_CREDITS, PACKS, perCredit, usd } from '../../config/pricing'
 import { Button, Card, PriceBadge, Section, buttonClass } from '../ui'
 import CompareSlider from '../ui/CompareSlider'
+import RecentResults from './RecentResults'
 import HomeHearts from './HomeHearts'
 import { StudioGrid } from '../ServiceCards'
 import { FREE, LEARN, serviceHref } from '../../config/services'
@@ -354,6 +355,7 @@ export default function HomeRedesign({ isEn }: { isEn: boolean }) {
   return (
     <>
       <Hero isEn={isEn} />
+      <RecentResults isEn={isEn} />
       <PhotoPlay isEn={isEn} prefix={prefix} />
       <FreeTests isEn={isEn} prefix={prefix} />
       <Studio isEn={isEn} />
