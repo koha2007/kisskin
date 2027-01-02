@@ -11,8 +11,8 @@ export default function FortuneHead({ isEn }: { isEn: boolean }) {
     ? 'Lucky Makeup — 9 Makeup Looks for Wealth, Love & More, on Your Selfie'
     : '럭키 메이크업 — 재물운·연애운 메이크업 9가지, 내 셀카에 AI로 | 키스인스킨'
   const desc = isEn
-    ? 'Wealth, love, career, exams… pick one of 9 lucky makeup looks from Korean face reading and AI makes it on your own selfie, with a free how-to and product links. 1 look free with sign-up, 5 looks $2.99, all 9 $4.99.'
-    : '재물운·연애운·승진운·합격운… 럭키 메이크업 9가지 중 원하는 운을 고르고 셀카를 넣으면 AI가 내 얼굴로 만들어 드려요. 따라 하는 방법과 제품 링크까지. 가입하면 1장 무료, 5장 $2.99, 9장 전부 $4.99.'
+    ? 'Wealth, love, career, exams… pick one of 9 lucky makeup looks from Korean face reading and AI makes it on your own selfie, with a free how-to and product links. 2 looks free with sign-up, 5 looks $2.99, all 9 $4.99.'
+    : '재물운·연애운·승진운·합격운… 럭키 메이크업 9가지 중 원하는 운을 고르고 셀카를 넣으면 AI가 내 얼굴로 만들어 드려요. 따라 하는 방법과 제품 링크까지. 가입하면 2장 무료, 5장 $2.99, 9장 전부 $4.99.'
   return (
     <>
       <title>{title}</title>
