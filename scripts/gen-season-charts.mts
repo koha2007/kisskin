@@ -16,7 +16,7 @@ await Promise.all(IDS.map(async (id) => {
   const made = LOOK_HOWTO[id].steps.map((s) => `${s.titleEn} (colours ${s.swatches.join(', ')})`).join('; ')
   const prompt = `Paint makeup onto this exact face chart as a makeup artist would, using real makeup textures (powder, cream, pigment, shimmer) applied on the paper. The look: ${styleById(id).descEn}. Finished makeup, all at once: ${made}. Make each part clearly visible at a glance. Show ONLY ONE face — the single finished look on the original chart. Never a step-by-step sequence, never several faces, never split the image into panels or a grid. Keep the line art, face, pose, framing and paper exactly the same — only add the makeup color on the face and neck. Do not draw hands, tools, products or any other object. No text, no letters, no labels.`
   const fd = new FormData()
-  fd.append('model', 'gpt-image-2'); fd.append('size', '1024x1536'); fd.append('quality', 'medium')
+  fd.append('model', 'gpt-image-2.6-sunburst'); fd.append('size', '1024x1536'); fd.append('quality', 'medium')
   fd.append('image', new Blob([png], { type: 'image/png' }), 'blank.png'); fd.append('prompt', prompt)
   const base = env.OPENAI_BASE_URL?.replace(/\/$/, '')
   const headers: Record<string, string> = {}

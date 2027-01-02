@@ -11,6 +11,7 @@ import {
 import { creditsConfigured, deductCredits } from './_credits'
 import { ensureSignupBonus, verifyUser, type UsageStore } from './_freeUsage'
 import { guardAi, type Paid } from './_aiGuard'
+import { IMAGE_MODEL } from './_models'
 
 interface Env {
   OPENAI_API_KEY?: string
@@ -25,7 +26,6 @@ interface Body {
   style?: string; level?: string; looks?: unknown; single?: boolean; mood?: string; bg?: string
 }
 
-const MODEL = 'gpt-image-2.6-sunburst'
 const MAX_JOB_ATTEMPTS = 5
 const JOB_TTL = 30 * 24 * 60 * 60
 const MAX_IMAGE = 3_000_000 // base64 글자 수(약 2.2MB) — 화면이 1024px JPEG 로 줄여 보낸다
@@ -106,7 +106,7 @@ async function handlePost({ request, env }: { request: Request; env: Env }, paid
 
   const draw = async (prompt: string) => {
     const fd = new FormData()
-    fd.append('model', MODEL)
+    fd.append('model', IMAGE_MODEL)
     ;(images as string[]).forEach((im, i) => fd.append('image[]', toBlob(im), `ref${i + 1}.${im.startsWith('data:image/png') ? 'png' : im.startsWith('data:image/webp') ? 'webp' : 'jpg'}`))
     fd.append('prompt', prompt)
     fd.append('size', plan.size)

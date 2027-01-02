@@ -14,6 +14,7 @@ import { creditsConfigured, deductCredits, getBalance } from './_credits'
 import { FREE_LIMITS, claimFreePass, ensureSignupBonus, getFreeUsed, resolveTier, verifyUser, type FreeClaim, type UsageStore } from './_freeUsage'
 import { ELEMENTS, STEMS_HANJA, BRANCHES_HANJA, controls, generates, generatedBy, monthPillarOf, stemElement, type Element } from '../../src/lib/fortune/saju'
 import { guardAi, type Paid } from './_aiGuard'
+import { textOptions } from './_models'
 
 interface Env {
   OPENAI_API_KEY?: string
@@ -114,7 +115,7 @@ function buildPrompt(c: ReturnType<typeof clean>) {
     : '너는 다정하고 재치 있는 관상·사주 풀이가이자 K-뷰티 메이크업 아티스트다. 자연스럽고 친근한 한국어(해요체)로 쓴다.') +
     ' Rules: (1) This is for fun — never claim scientific accuracy. (2) NEVER mention illness, lifespan, death, accidents, financial loss or misfortune; frame every point as a strength or as "this makes it even better". ' +
     '(3) Never judge appearance negatively or rate attractiveness or trustworthiness. (4) Ground every statement in the given data (face numbers, pillars, element counts, month relations) — do not invent other data. ' +
-    '(5) Makeup advice must be concrete (placement, texture, shade family) and must not promise skin-care effects. No brand names. (6) Output ONLY valid JSON matching the schema.'
+    '(5) Makeup advice must be concrete (placement, texture, shade family) and must not promise skin-care effects. No brand names. (6) Never print raw scores, percentages or element counts, never say a fortune is the lowest or weakest, and never add disclaimers such as "just for fun" — the screen already shows them. (7) Output ONLY valid JSON matching the schema.'
 
   const schema = `{
   "summary": "총평 3~4문장",
@@ -131,10 +132,8 @@ function buildPrompt(c: ReturnType<typeof clean>) {
 
 async function callLLM(env: Env, system: string, user: string): Promise<unknown | null> {
   const body = JSON.stringify({
-    model: 'gpt-4.1',
+    ...textOptions(0.8, 4000),
     messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
-    temperature: 0.8,
-    max_tokens: 2500,
     response_format: { type: 'json_object' },
   })
   const base = env.OPENAI_BASE_URL?.replace(/\/$/, '')

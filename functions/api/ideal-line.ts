@@ -6,6 +6,7 @@ import { IDEAL_TYPES, IDEAL_ORDER, type IdealTypeCode } from '../../src/lib/idea
 import { IQ_QUESTIONS, decodeAnswers } from '../../src/lib/ideal-type/questions'
 import type { UsageStore } from './_freeUsage'
 import { guardAi, type Paid } from './_aiGuard'
+import { textOptions } from './_models'
 
 interface Env { OPENAI_API_KEY?: string; OPENAI_BASE_URL?: string; CF_AIG_TOKEN?: string; MAKEUP_USAGE?: UsageStore }
 
@@ -40,7 +41,7 @@ async function handlePost({ request, env }: { request: Request; env: Env }, paid
     : '공유용 "이상형 테스트" 카드에 들어갈 한 줄(최대 32자)을 쓴다. 테스트한 사람에게 "당신은 ~에 약해요"처럼 다정하고 재치 있게 말한다. 실존 인물·연예인 이름 금지, 외모 평가 금지, 선정적 표현 금지, 이모지·해시태그·따옴표 금지. 한 줄만 출력.'
   const user = `${en ? 'Type' : '유형'}: ${en ? t.en : t.ko} (${en ? t.taglineEn : t.taglineKo})\n${en ? 'Answers' : '답'}:\n${picks}`
 
-  const payload = JSON.stringify({ model: 'gpt-4.1-mini', messages: [{ role: 'system', content: system }, { role: 'user', content: user }], temperature: 0.9, max_tokens: 60 })
+  const payload = JSON.stringify({ ...textOptions(0.9, 60), messages: [{ role: 'system', content: system }, { role: 'user', content: user }] })
   const base = env.OPENAI_BASE_URL?.replace(/\/$/, '')
   const tries: { url: string; headers: Record<string, string> }[] = []
   if (base && env.CF_AIG_TOKEN) tries.push({ url: `${base}/v1/chat/completions`, headers: { 'cf-aig-authorization': `Bearer ${env.CF_AIG_TOKEN}` } })

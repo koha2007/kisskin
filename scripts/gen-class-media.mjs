@@ -38,7 +38,7 @@ async function edit(src, prompt, outPath) {
   if (existsSync(outPath) && !FORCE) { console.log('  skip (exists)', outPath); return }
   for (let attempt = 1; attempt <= 2; attempt++) {
     const fd = new FormData()
-    fd.append('model', 'gpt-image-2'); fd.append('size', '1024x1536'); fd.append('quality', 'high'); fd.append('n', '1'); fd.append('prompt', prompt)
+    fd.append('model', 'gpt-image-2.6-sunburst'); fd.append('size', '1024x1536'); fd.append('quality', 'high'); fd.append('n', '1'); fd.append('prompt', prompt)
     fd.append('image', new Blob([readFileSync(src)], { type: MIME[extname(src)] || 'image/png' }), `ref${extname(src)}`)
     const r = await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: { Authorization: `Bearer ${KEY}` }, body: fd })
     const j = await r.json()

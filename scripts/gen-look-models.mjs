@@ -53,7 +53,7 @@ const OUT_DIR = resolve(
     ?? 'public/styles/looks',
 )
 
-const EDIT_MODEL = 'gpt-image-2'
+const EDIT_MODEL = 'gpt-image-2.6-sunburst'
 
 const args = process.argv.slice(2)
 const FORCE = args.includes('--force')

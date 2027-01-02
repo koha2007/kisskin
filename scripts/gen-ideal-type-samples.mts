@@ -35,7 +35,7 @@ for (const id of ids) {
   let url = 'https://api.openai.com/v1/images/generations'
   if (base && env.CF_AIG_TOKEN) { url = `${base}/v1/images/generations`; headers['cf-aig-authorization'] = `Bearer ${env.CF_AIG_TOKEN}` }
   else { if (base) url = `${base}/v1/images/generations`; headers.Authorization = `Bearer ${env.OPENAI_API_KEY}` }
-  const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify({ model: 'gpt-image-2', prompt, size: '1024x1536', quality: 'high', n: 1 }) })
+  const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify({ model: 'gpt-image-2.6-sunburst', prompt, size: '1024x1536', quality: 'high', n: 1 }) })
   const text = await res.text()
   if (!res.ok) { console.error('FAIL', id, res.status, text.slice(0, 300)); process.exitCode = 1; continue }
   await sharp(Buffer.from(JSON.parse(text).data[0].b64_json, 'base64')).webp({ quality: 88 }).toFile(out)

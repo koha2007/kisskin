@@ -33,7 +33,7 @@ async function edit(style, i) {
   if (existsSync(out)) return console.log('  skip', out)
   for (let a = 1; a <= 2; a++) {
     const fd = new FormData()
-    fd.append('model', 'gpt-image-2'); fd.append('size', '1024x1536'); fd.append('quality', 'high'); fd.append('n', '1'); fd.append('prompt', prompt(style))
+    fd.append('model', 'gpt-image-2.6-sunburst'); fd.append('size', '1024x1536'); fd.append('quality', 'high'); fd.append('n', '1'); fd.append('prompt', prompt(style))
     fd.append('image', new Blob([readFileSync(MASTER)], { type: 'image/webp' }), 'ref.webp')
     const r = await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: { Authorization: `Bearer ${KEY}` }, body: fd })
     const j = await r.json()

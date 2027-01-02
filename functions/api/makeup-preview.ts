@@ -12,6 +12,7 @@
 import { MAKEUP_STYLES, promptWholeFace, type MakeupStyleId } from '../../src/lib/makeup/styles'
 import type { UsageStore } from './_freeUsage'
 import { guardAi, type Paid } from './_aiGuard'
+import { IMAGE_MODEL } from './_models'
 
 interface Env {
   OPENAI_API_KEY?: string
@@ -61,7 +62,7 @@ async function handlePost({ request, env }: { request: Request; env: Env }, paid
   await env.MAKEUP_USAGE.put(allKey, String(all + 1), { expirationTtl: DAY_SEC })
 
   const fd = new FormData()
-  fd.append('model', 'gpt-image-2')
+  fd.append('model', IMAGE_MODEL)
   fd.append('image', dataUrlToBlob(body.image), 'image.png')
   fd.append('prompt', promptWholeFace(style))
   fd.append('size', body.size && /^(auto|\d+x\d+)$/.test(body.size) ? body.size : 'auto')

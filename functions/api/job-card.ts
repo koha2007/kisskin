@@ -8,6 +8,7 @@ import { JOB_BY_ID, buildJobPrompt, type JobGender } from '../../src/lib/job-car
 import { creditsConfigured, deductCredits } from './_credits'
 import { ensureSignupBonus, verifyUser, type UsageStore } from './_freeUsage'
 import { guardAi, type Paid } from './_aiGuard'
+import { IMAGE_MODEL } from './_models'
 
 interface Env {
   OPENAI_API_KEY?: string
@@ -81,7 +82,7 @@ async function handlePost({ request, env }: { request: Request; env: Env }, paid
   }
 
   const fd = new FormData()
-  fd.append('model', 'gpt-image-2')
+  fd.append('model', IMAGE_MODEL)
   fd.append('image[]', dataUrlToBlob(body.image), 'me.png')
   fd.append('prompt', buildJobPrompt(job, g))
   fd.append('size', '1024x1536')

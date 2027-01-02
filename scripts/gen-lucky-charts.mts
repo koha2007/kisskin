@@ -52,7 +52,7 @@ for (const look of FORTUNE_LOOKS) {
   if (DRY) { console.log(`\n── ${look.id}\n${prompt}`); continue }
 
   const fd = new FormData()
-  fd.append('model', 'gpt-image-2')
+  fd.append('model', 'gpt-image-2.6-sunburst')
   fd.append('size', '1024x1536')
   fd.append('quality', 'high')
   fd.append('image', new Blob([blankPng], { type: 'image/png' }), 'blank.png')

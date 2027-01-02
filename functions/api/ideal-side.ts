@@ -13,6 +13,7 @@ import { styleById } from '../../src/lib/makeup/styles'
 import { creditsConfigured, deductCredits } from './_credits'
 import { ensureSignupBonus, verifyUser, type UsageStore } from './_freeUsage'
 import { guardAi, type Paid } from './_aiGuard'
+import { IMAGE_MODEL } from './_models'
 
 interface Env {
   OPENAI_API_KEY?: string
@@ -173,7 +174,7 @@ async function handlePost({ request, env }: { request: Request; env: Env }, paid
   } catch { return json({ error: 'ref_missing', retryable: true }, 502) }
 
   const fd = new FormData()
-  fd.append('model', 'gpt-image-2')
+  fd.append('model', IMAGE_MODEL)
   if (!solo) fd.append('image[]', dataUrlToBlob(body.image!), 'me.png')
   fd.append('image[]', ref, 'ideal.webp')
   fd.append('prompt', solo ? buildSoloPrompt(code, g, outfit) : buildSidePrompt(code, g, place, outfit))

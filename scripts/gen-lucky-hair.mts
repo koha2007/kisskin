@@ -32,7 +32,7 @@ const hairPrompt = (h: string) => `Change ONLY the hairstyle of this exact same 
 
 async function edit(input: Buffer, prompt: string) {
   const fd = new FormData()
-  fd.append('model', 'gpt-image-2'); fd.append('image', new Blob([input], { type: 'image/png' }), 'in.png')
+  fd.append('model', 'gpt-image-2.6-sunburst'); fd.append('image', new Blob([input], { type: 'image/png' }), 'in.png')
   fd.append('prompt', prompt); fd.append('size', '1024x1536'); fd.append('quality', 'high'); fd.append('n', '1')
   const base = env.OPENAI_BASE_URL?.replace(/\/$/, '')
   const headers: Record<string, string> = {}

@@ -12,7 +12,7 @@ export async function makeClassChart(apiKey, slug, makeup) {
   if (!apiKey) throw new Error('OPENAI_API_KEY 없음 — 차트 생성 불가')
   const blankPng = await sharp(readFileSync(resolve('public/looks/charts/blank.webp'))).png().toBuffer()
   const fd = new FormData()
-  fd.append('model', 'gpt-image-2')
+  fd.append('model', 'gpt-image-2.6-sunburst')
   fd.append('size', '1024x1536')
   fd.append('quality', 'high')
   fd.append('image', new Blob([blankPng], { type: 'image/png' }), 'blank.png')

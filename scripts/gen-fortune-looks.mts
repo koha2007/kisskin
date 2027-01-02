@@ -54,7 +54,7 @@ for (const look of FORTUNE_LOOKS) {
   const { width = 1024, height = 1536 } = await sharp(before).metadata()
 
   const fd = new FormData()
-  fd.append('model', 'gpt-image-2')
+  fd.append('model', 'gpt-image-2.6-sunburst')
   fd.append('image', new Blob([beforePng], { type: 'image/png' }), 'before.png')
   fd.append('prompt', prompt)
   fd.append('size', '1024x1536')

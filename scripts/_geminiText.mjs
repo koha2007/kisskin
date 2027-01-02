@@ -78,7 +78,7 @@ async function once(apiKey, model, prompt, opts) {
 // 그라운딩은 Responses API 의 `web_search` 툴로 대체한다(Gemini 의 google_search 대응).
 // 게이트웨이가 아니라 api.openai.com 을 직접 쓴다 — GitHub Actions 는 지역차단이
 // 없고, 중간 단계가 적을수록 발행 실패 지점이 줄어든다.
-const OPENAI_MODEL = process.env.OPENAI_TEXT_MODEL || 'gpt-4.1'
+const OPENAI_MODEL = process.env.OPENAI_TEXT_MODEL || 'gpt-6-luna' // gpt-4.1 은 2027-01-14 종료
 
 function openaiKey() {
   if (process.env.OPENAI_API_KEY) return process.env.OPENAI_API_KEY
@@ -115,6 +115,8 @@ async function openaiFallback(prompt, opts, skipped) {
       '본문에 마크다운 링크나 URL 을 넣지 말 것 — 출처를 밝힐 땐 매체 이름만 쓴다(기존 글 스타일).\n' +
       '배열 개수·글자수 제약은 **주석에 적힌 개수**를 따른다. 예시에 몇 개가 적혀 있든 예시 개수를 흉내내지 말 것.',
     max_output_tokens: Math.max(opts.maxOutputTokens || 4096, 1024),
+    // gpt-6 계열은 추론을 꺼야 temperature 를 받는다
+    reasoning: { effort: 'none' },
     temperature: opts.temperature ?? 0.7,
   }
   if (opts.grounded) body.tools = [{ type: 'web_search' }]
@@ -147,6 +149,8 @@ function stripCitations(s) {
   return s
     .replace(/\[([^\]\n]{1,80})\]\((https?:\/\/[^)\s]+)\)/g, '$1')
     .replace(/[?&]utm_source=openai\b/g, '')
+    // 링크를 벗긴 뒤 남는 '(vogue.com)' 꼴의 주소 표기
+    .replace(/\s*\((?:[\w-]+\.)+[a-z]{2,}\)/g, '')
 }
 
 /** 프롬프트를 넣으면 텍스트를 돌려준다. 되는 모델을 알아서 고른다. */

@@ -3,17 +3,18 @@
 // ────────────────────────────────────────────────────────────────────
 // makeup-edit.ts 와 같은 뼈대:
 //   로그인 필수 → 계정당 무료 1회(셀카 메이크업과 **별도 카운터** mu:dna:) →
-//   소진 시 크레딧 1회 차감(ref=jobId 멱등) → gpt-image-2 /v1/images/edits.
+//   소진 시 크레딧 1회 차감(ref=jobId 멱등) → gpt-image-2.6-sunburst /v1/images/edits.
 //
 // 셀카가 아니라 우리가 만든 민낯 모델(public/dna/base-<faceShape>.webp)에 메이크업만
 // 올린다. 프롬프트는 클라이언트가 4종 결과로 조립해 보낸다(makeup-edit 와 동일 방식).
 //
 // 비용 가드(fail-closed): MAKEUP_USAGE(KV) 없으면 503, 크레딧 미설정 시 유료요청 503.
-// 설정: gpt-image-2, medium, size 1024x1536 (베이스가 3:4 세로).
+// 설정: gpt-image-2.6-sunburst, medium, size 1024x1536 (베이스가 3:4 세로).
 // ════════════════════════════════════════════════════════════════════
 import { creditsConfigured, deductCredits, getBalance } from './_credits'
 import { FREE_LIMITS, claimFreePass, ensureSignupBonus, getFreeUsed, resolveTier, verifyUser, type FreeClaim, type UsageStore } from './_freeUsage'
 import { guardAi, type Paid } from './_aiGuard'
+import { IMAGE_MODEL } from './_models'
 interface Env {
   OPENAI_API_KEY?: string
   OPENAI_BASE_URL?: string
@@ -114,10 +115,10 @@ async function handlePost({ request, env }: { request: Request; env: Env }, paid
     return releaseFree(json({ error: 'base_unavailable', message: '베이스 이미지를 불러오지 못했어요.', retryable: true }, 503))
   }
 
-  // ── gpt-image-2 images/edits ──
+  // ── gpt-image-2.6-sunburst images/edits ──
   const base = env.OPENAI_BASE_URL?.replace(/\/$/, '')
   const fd = new FormData()
-  fd.append('model', 'gpt-image-2')
+  fd.append('model', IMAGE_MODEL)
   fd.append('image', baseBlob, 'base.webp')
   fd.append('prompt', prompt)
   fd.append('size', '1024x1536')

@@ -52,7 +52,7 @@ async function save(text: string, out: string) {
 async function generate(id: string, prompt: string) {
   const { url, headers } = endpoint('generations')
   headers['Content-Type'] = 'application/json'
-  const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify({ model: 'gpt-image-2', prompt, size: '1024x1536', quality: 'high', n: 1 }) })
+  const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify({ model: 'gpt-image-2.6-sunburst', prompt, size: '1024x1536', quality: 'high', n: 1 }) })
   const text = await res.text()
   if (!res.ok) throw new Error(`${id} ${res.status} ${text.slice(0, 200)}`)
   await save(text, resolve(OUT, `${id}.webp`))
@@ -62,7 +62,7 @@ async function edit(id: string, basePath: string, prompt: string) {
   const { url, headers } = endpoint('edits')
   const png = await sharp(basePath).png().toBuffer()
   const fd = new FormData()
-  fd.append('model', 'gpt-image-2'); fd.append('size', '1024x1536'); fd.append('quality', 'high')
+  fd.append('model', 'gpt-image-2.6-sunburst'); fd.append('size', '1024x1536'); fd.append('quality', 'high')
   fd.append('image', new Blob([png], { type: 'image/png' }), 'base.png'); fd.append('prompt', prompt)
   const res = await fetch(url, { method: 'POST', headers, body: fd })
   const text = await res.text()

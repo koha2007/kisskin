@@ -1,8 +1,9 @@
 import { guardAi } from './_aiGuard'
+import { textOptions } from './_models'
 // Makeup Analysis API v10 — 텍스트 리포트 전용 (메이크업은 온디바이스 MediaPipe)
 // - 메이크업 이미지 생성(Gemini/OpenAI)은 완전히 제거됨. 룩은 브라우저(src/lib/makeup)에서
 //   온디바이스로 합성한다 → Gemini ~117s 이미지 생성으로 인한 524 타임아웃 원천 해소.
-// - 리포트(톤 분석/제품 추천): Gemini → AI Gateway gpt-4.1 → 직접 OpenAI (폴백)
+// - 리포트(톤 분석/제품 추천): Gemini → AI Gateway gpt-6-luna → 직접 OpenAI (폴백)
 // - AI Gateway BYOK: cf-aig-authorization 헤더 사용, 저장된 키 자동 주입
 
 interface Env {
@@ -337,7 +338,7 @@ JSON만 응답 (코드펜스, 마크다운 없이):
 
       // 2차: AI Gateway (BYOK, 지역 차단 우회)
       const reportBody = JSON.stringify({
-        model: 'gpt-4.1',
+        ...textOptions(0.7, 4000),
         messages: [
           { role: 'system', content: reportSystemPrompt },
           {
@@ -348,8 +349,6 @@ JSON만 응답 (코드펜스, 마크다운 없이):
             ],
           },
         ],
-        temperature: 0.7,
-        max_tokens: 3000,
       })
 
       if (gatewayUrl) {

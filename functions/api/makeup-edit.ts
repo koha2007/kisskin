@@ -1,7 +1,7 @@
 // ════════════════════════════════════════════════════════════════════
 // AI 메이크업 인페인팅 Worker (FREE_PIVOT_PLAN P1-3)
 // ────────────────────────────────────────────────────────────────────
-// gpt-image-2 /v1/images/edits 호출 (Cloudflare AI Gateway 경유, cf-aig-authorization
+// gpt-image-2.6-sunburst /v1/images/edits 호출 (Cloudflare AI Gateway 경유, cf-aig-authorization
 // 키 주입 방식 유지).
 //   • whole-face(옛 9룩 방식, 2026-07-05 복원): mask 없이 사진 전체를 프롬프트로
 //     재생성한다. 얼굴 보존은 프롬프트 FACE_LOCK 프리앰블에 위임(얼굴 변형 리스크 감수).
@@ -18,11 +18,12 @@
 //   • 잔액 부족 → 402, OpenAI 호출 안 함.
 //   service_role 키로만 차감(클라이언트 절대 불가). 토큰 검증은 /auth/v1/user.
 //
-// 설정: gpt-image-2, medium quality. (input_fidelity 미지원 모델이라 전송 안 함.)
+// 설정: gpt-image-2.6-sunburst, medium quality. (input_fidelity 는 전송 안 함 — 아래 주석.)
 // ════════════════════════════════════════════════════════════════════
 import { creditsConfigured, deductCredits, getBalance } from './_credits'
 import { FREE_LIMITS, claimFreePass, ensureSignupBonus, getFreeUsed, resolveTier, verifyUser, type FreeClaim, type UsageStore } from './_freeUsage'
 import { guardAi, type Paid } from './_aiGuard'
+import { IMAGE_MODEL } from './_models'
 interface Env {
   OPENAI_API_KEY?: string
   OPENAI_BASE_URL?: string
@@ -172,7 +173,7 @@ async function handlePost({ request, env }: { request: Request; env: Env }, paid
   // ── OpenAI images/edits (AI Gateway 우선) ──
   const base = env.OPENAI_BASE_URL?.replace(/\/$/, '')
   const fd = new FormData()
-  fd.append('model', 'gpt-image-2')
+  fd.append('model', IMAGE_MODEL)
   fd.append('image', dataUrlToBlob(image), 'image.png')
   // mask 있으면 부분 편집(Stage 2), 없으면 whole-face 편집(옛 9룩 방식).
   if (mask) fd.append('mask', dataUrlToBlob(mask), 'mask.png')
@@ -182,10 +183,8 @@ async function handlePost({ request, env }: { request: Request; env: Env }, paid
   fd.append('size', body.size === 'auto' || (body.size && /^\d+x\d+$/.test(body.size)) ? body.size : 'auto')
   // 'high' 는 받지 않는다 — 화면은 항상 medium 이고, 요청을 고쳐 보내면 같은 값에 원가만 몇 배가 된다.
   fd.append('quality', body.quality === 'low' ? 'low' : 'medium')
-  // ⚠️ gpt-image-2 는 input_fidelity 파라미터를 지원하지 않는다(보내면 400
-  //    invalid_input_fidelity_model → 생성 전부 실패). 그래서 넣지 않는다.
-  //    얼굴 보존은 프롬프트 FACE_LOCK 에 의존한다(테스트상 gpt-image-2 는 fidelity
-  //    없이도 원본 얼굴을 잘 보존함).
+  // ⚠️ input_fidelity 는 보내지 않는다 — gpt-image-2 는 400 을 냈고, 공식 문서도 그 이후 모델은 생략하라고 한다.
+  //    얼굴 보존은 프롬프트 FACE_LOCK 에 의존한다(2027-01-02 sunburst 9룩 비교에서 얼굴 유지 확인).
   fd.append('n', '1')
 
   let url: string

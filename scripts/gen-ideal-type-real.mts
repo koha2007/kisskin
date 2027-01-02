@@ -33,7 +33,7 @@ async function generate(id: string, prompt: string) {
   const out = resolve(OUT, 'outfit', `${id}.webp`)
   if (existsSync(out)) { console.log('skip', id); return }
   const { url, headers } = endpoint()
-  const res = await fetch(url.replace('/edits', '/generations'), { method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'gpt-image-2', prompt, size: '1024x1024', quality: 'medium', n: 1 }) })
+  const res = await fetch(url.replace('/edits', '/generations'), { method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'gpt-image-2.6-sunburst', prompt, size: '1024x1024', quality: 'medium', n: 1 }) })
   const text = await res.text()
   if (!res.ok) throw new Error(`${id} ${res.status} ${text.slice(0, 300)}`)
   await sharp(Buffer.from(JSON.parse(text).data[0].b64_json, 'base64')).webp({ quality: 88 }).toFile(out)
@@ -50,7 +50,7 @@ async function edit(id: string, images: string[], prompt: string, quality: 'high
   if (existsSync(out)) { console.log('skip', id); return }
   const { url, headers } = endpoint()
   const fd = new FormData()
-  fd.append('model', 'gpt-image-2'); fd.append('size', '1024x1536'); fd.append('quality', quality); fd.append('n', '1')
+  fd.append('model', 'gpt-image-2.6-sunburst'); fd.append('size', '1024x1536'); fd.append('quality', quality); fd.append('n', '1')
   for (const [i, p] of images.entries()) fd.append('image[]', new Blob([await sharp(p).png().toBuffer()], { type: 'image/png' }), `in${i}.png`)
   fd.append('prompt', prompt)
   const res = await fetch(url, { method: 'POST', headers, body: fd })

@@ -26,7 +26,7 @@ let ok = 0, fail = 0
 async function run(j: (typeof jobs)[number]) {
   const png = await sharp(resolve(ROOT, j.base)).png().toBuffer()
   const fd = new FormData()
-  fd.append('model', 'gpt-image-2'); fd.append('image', new Blob([png], { type: 'image/png' }), 'before.png')
+  fd.append('model', 'gpt-image-2.6-sunburst'); fd.append('image', new Blob([png], { type: 'image/png' }), 'before.png')
   fd.append('prompt', j.prompt); fd.append('size', '1024x1536'); fd.append('quality', QUALITY); fd.append('n', '1')
   const base = env.OPENAI_BASE_URL?.replace(/\/$/, '')
   const headers: Record<string, string> = {}
